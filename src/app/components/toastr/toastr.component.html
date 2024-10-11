@@ -1,0 +1,9 @@
+<div *ngIf="showAlert" class="alert alert-success alert-dismissible fade show" role="alert">
+    This is a Bootstrap alert!
+    <button type="button" class="close" (click)="closeAlert()" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  
+  <button class="btn btn-primary" (click)="showAlert = true">Show Alert</button>
+  

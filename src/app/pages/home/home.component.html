@@ -1,0 +1,71 @@
+<div class="home-container">
+    <app-header></app-header>
+    <div class="mobile-view d-lg-none">
+        <div class="search-container">
+            <div class="search-box">
+                <div class="search-field">
+                    <div class="search-label">
+                        <div class="label-text">Search for</div>
+                    </div>
+                    <div class="search-placeholder">
+                        <div class="placeholder-text">Interior designer. Location</div>
+                    </div>
+                </div>
+                <div class="search-button">
+
+                    <div class="button-background">
+                        <img src="../../../assets/images/Search.svg" alt="Search Icon">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="lg-view d-none d-lg-block">
+        <div class="search-container ">
+            <div class="search-box">
+                <div class="search-field input-container" (click)="onsearchclick()">
+                    <div class="search-label" (click)=" toggleInput()" *ngIf="!showCategorySearch">
+                        Search for
+                    </div>
+                    <div class="search-placeholder" (click)="$event.stopPropagation(); toggleInput()"
+                        *ngIf="!showCategorySearch">
+                        Interior designer, architects...
+                    </div>
+                    <!-- Conditionally rendered input field -->
+                    <ng-select *ngIf="isInputVisible" type="text" class="search-input" (blur)="isInputVisible = false"
+                        [items]="cities3" bindLabel="name" bindValue="name" placeholder=""
+                        [(ngModel)]="selectedCityName">
+                        <ng-template ng-label-tmp let-item="item">
+                            <img height="15" width="15" [src]="item.avatar" />
+                            <b>{{ item.name }}</b>
+                        </ng-template>
+                        <ng-template ng-option-tmp let-item="item">
+                            <img height="15" width="15" [src]="item.avatar" />
+                            <b>{{ item.name }}</b>
+                        </ng-template>
+                    </ng-select>
+                    <input *ngIf="isInputVisible" type="text" #searchInput [(ngModel)]="searchQuery"
+                        (blur)="isInputVisible = false" />
+                </div>
+
+                <div class="location-field">
+                    <div class="location-label">Bangalore</div>
+                </div>
+
+                <div class="search-button">
+                    <div class="button-background">
+                        <img src="../../../assets/images/Search.svg" alt="Search Icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <app-category></app-category>
+    <div class="main-container">
+        <!-- <div *ngFor="let key of getGroupedKeys()">
+            <lib-iw-carousel [heading]="key" [carouselList]="categorygroupedDetails[key]"> </lib-iw-carousel>
+        </div> -->
+    </div>
+</div>
