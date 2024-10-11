@@ -1,0 +1,32 @@
+
+    export class Config {
+        static CONSTANTS: any;
+        // Base API endpoints
+        public static get BASE_POINT_API(): string {
+          return "https://inweaver-dev-function.azurewebsites.net/api/";
+        }
+      
+        // Commented out GraphQL API (uncomment if needed)
+        // public static get GRAPH_QL_API(): string {
+        //   return APP_CONSTANTS.GRAPH_QL_API;
+        // }
+      
+        // Base path for JSON files
+        public static get BASE_POINT_JSON(): string {
+          return 'assets/jsons/';
+        }
+      
+        // API endpoints
+        public static API: any = {
+          // ===== LOGIN START ============================
+          GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
+          // Add more endpoints as needed
+        };
+      
+        // JSON file paths
+        public static JSON: any = {
+          LOGIN_JSON: Config.BASE_POINT_JSON + 'login.json',
+          // Add more JSON file paths as needed
+        };
+      }
+      

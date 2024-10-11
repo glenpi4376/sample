@@ -1,0 +1,153 @@
+import { Component, HostListener, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { CarouselModule, OwlOptions, SlidesOutputData } from 'ngx-owl-carousel-o';
+import { CommonModule } from '@angular/common';
+import { trigger, transition, style, animate } from '@angular/animations';
+import { NgSelectModule } from '@ng-select/ng-select';
+
+
+@Component({
+  selector: 'app-category',
+  standalone: true,
+  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule],
+  templateUrl: './category.component.html',
+  styleUrl: './category.component.scss'
+})
+export class CategoryComponent {
+  @ViewChild('owlCar') owlCar!: any;
+  categoryList: any = [{
+    id: 1,
+    icon: "../../../assets/images/int_designer.svg",
+    name: "Interior Designers"
+  },
+  {
+    id: 2,
+    icon: "../../../assets/images/architect.svg",
+    name: "Architects"
+  },
+  {
+    id: 3,
+    icon: "../../../assets/images/project_manager.svg",
+    name: "Project Managers"
+  },
+  {
+    id: 4,
+    icon: "../../../assets/images/cost_ctn.svg",
+    name: "Cost Consultants"
+  },
+  {
+    id: 4,
+    icon: "../../../assets/images/legal_ctn.svg",
+    name: "Legal Consultants"
+  },
+  ]
+  showsmallview = false;
+  carouselOptions: OwlOptions = {
+
+
+    loop: true,
+    mouseDrag: true,
+    touchDrag: true,
+    pullDrag: true,
+    dots: false,
+    navSpeed: 400,
+    nav: false,
+    navText: ['', ''],
+    center: false,
+    items: 5,
+    autoHeight: true,
+
+    startPosition: 0,
+    responsive: {
+      0: {
+        items: 2.4
+      },
+      100: {
+        items: 2.5
+      },
+      750: {
+        items: 4.5
+      },
+    }
+  };
+  isSmallScreen: boolean = window.innerWidth < 900;
+  activeSlides!: SlidesOutputData;
+  categoryChunks: any[] = [];
+  // Method to get the number of items based on screen size
+  getNewItemCount(): number {
+    const width = window.innerWidth;
+    if (width < 600) {
+      return 1;
+    } else if (width < 900) {
+      return 2;
+    } else {
+      return 3;
+    }
+  }
+
+  // HostListener to listen for resize events
+  @HostListener('window:resize', ['$event'])
+
+  onResize(event: Event) {
+
+    this.isSmallScreen = window.innerWidth < 990;
+    this.reinitializeCarousel();
+  }
+
+  // Method to reinitialize carousel options
+  reinitializeCarousel() {
+    this.carouselOptions.items = this.getNewItemCount(); // Update item count based on new size
+    this.destroyCarousel()
+    this.carouselOptions = {
+
+
+      loop: true,
+      mouseDrag: true,
+      touchDrag: true,
+      pullDrag: true,
+      dots: false,
+      navSpeed: 400,
+      nav: false,
+      navText: ['', ''],
+      center: false,
+      items: 5,
+      autoHeight: true,
+
+      startPosition: 0,
+      responsive: {
+        0: {
+          items: 2.4
+        },
+        100: {
+          items: 2.4
+        },
+        750: {
+          items: 4.5
+        },
+      }
+    };
+    this.owlCar.refresh(); // Refresh the carousel
+  }
+  destroyCarousel() {
+    if (this.owlCar) {
+      this.owlCar.destroy(); // Use destroy method to clean up the carousel
+    }
+  }
+  ngOnInit(): void {
+    this.categoryChunks = this.chunkCategories(this.categoryList, 2);
+
+  }
+  chunkCategories(arr: any[], chunkSize: number) {
+
+    const result = [];
+    for (let i = 0; i < arr.length; i += chunkSize) {
+      result.push(arr.slice(i, i + chunkSize));
+    }
+    return result;
+  }
+  getPassedData(data: SlidesOutputData) {
+    this.activeSlides = data;
+    console.log(this.activeSlides);
+  }
+}

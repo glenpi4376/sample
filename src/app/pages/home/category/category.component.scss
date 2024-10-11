@@ -1,0 +1,210 @@
+@import "../../../../assets/scss/variables";
+
+.home-container {
+    height: 100vh !important;
+    background-color: $secondary;
+    overflow-x: hidden;
+}
+.menu-font{
+    color: $primary;
+    font-weight: 600;
+}
+.navbar .nav-link {
+    color: $primary; // Set the link color
+    font-weight: 600; // Set the font weight
+
+    &:hover {
+        color: darken($primary, 10%); // Darken color on hover (optional)
+    }
+}
+.header {
+     position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;  // Ensure full width
+    background-color: $white;
+    z-index: 1000;
+    margin-left: 0px;
+}
+    body {
+        overflow-x: hidden; /* Prevent horizontal scroll */
+        font-family: 'Poppins', sans-serif;
+    }
+
+    $bg-color: #F4E4D8;
+    $item-bg-color: #FBF6F2;
+    $icon-color: #9B785B;
+    $font-family: 'Poppins', sans-serif;
+    $font-color: black;
+    $gap: 10px;
+    
+    .category-container {
+        padding: 20px 100px;
+        background: $bg-color;
+    }
+    
+    .row {
+        justify-content: center; /* Center items in the row */
+    }
+    
+    .category-card {
+        cursor: pointer;
+        background: $item-bg-color; /* Card background color */
+        border-radius: 5px;
+        display: inline-flex; /* Use inline-flex for a flexible layout */
+        justify-content: flex-start; /* Align items to the start */
+        align-items: center; /* Center align items vertically */
+        padding: 10px; /* Card padding */
+        margin: 10px; /* Space between cards */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for visibility */
+    }
+    
+    .icon-container {
+        width: 42px;   /* Fixed width for the icon */
+        height: 42px;  /* Fixed height for the icon */
+        justify-content: center; /* Center the icon */
+        align-items: center; /* Center the icon vertically */
+        display: flex;   /* Align items within this container */
+    }
+    
+    .icon {
+        width: 100%;   /* Make the icon responsive within the container */
+        height: auto;  /* Maintain aspect ratio */
+    }
+    
+    .text-container {
+        padding: 5px; /* Padding for text container */
+        display: flex; /* Flex display for alignment */
+        justify-content: flex-start; /* Align text to the left */
+        align-items: center; /* Center align vertically */
+    }
+    
+    .text {
+        color: $font-color; /* Use defined color variable */
+        font-size: 14px;
+        font-family: $font-family;
+        font-weight: 400;
+        line-height: 20px;
+        word-wrap: break-word; /* Ensure text wraps correctly */
+        margin-left: $gap; /* Space between icon and text */
+    }
+    
+.menu{
+
+    .mobile-view{
+      display: none;
+    }
+    .lg-view{
+      display: block;
+    }
+  }
+
+@media (max-width: 990.98px) {
+    .menu{
+  
+      .mobile-view{
+        display: block;
+      }
+      .lg-view{
+        display: none;
+      }
+    }
+  }
+
+::ng-deep .ng-select {
+   // border: none; // Remove the border
+   // box-shadow: none; // Remove box shadow
+    border-radius: 0; // Remove border radius
+  
+    .ng-select__arrow {
+      display: none;
+    }
+  
+    // Dropdown styling
+    .ng-select__dropdown-panel {
+      background-color: white; // Dropdown background
+      border: 1px solid #ccc; // Optional: border for dropdown
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); // Add a shadow
+    }
+  }
+//   ============================================================================
+$primary: #48332E; // Define your primary color
+$secondary: #B5B5B5; // Define your secondary color
+$font-family: 'Poppins', sans-serif;
+
+@media (max-width: 576px) { /* Mobile view */
+    .category-container {
+        padding: 10px 20px; /* Reduced padding for mobile */
+        
+    }
+}
+
+
+.carousel{
+    width:100% !important;
+}
+  .mobile-view{
+    
+    $border-color: #B5B5B5;
+$button-color: #48332E;
+$icon-color: #9B785B;
+$font-family: 'Poppins', sans-serif;
+
+
+  }
+
+ 
+  @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
+@import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
+
+
+  .owl-nav {
+    display: none !important; // This will hide both next and prev buttons
+  }
+  .owl-item{
+    margin-right:40px !important;
+  }
+
+
+.owl-carousel {
+    display: flex !important; /* Ensure carousel items are displayed in a row */
+    width: 100%; /* Full width for the carousel */
+    height:50px !important;
+}
+.carousel-category-container {
+  padding: 20px 10px; /* Padding around the carousel */
+  background: #F4E4D8; /* Background color below the cards */
+  .category-card {
+    cursor: pointer;
+    background: #FBF6F2; /* Card background color */
+    border-radius: 5px;
+    display: flex;
+    align-items: center; /* Center align items */
+    padding: 10px;
+    margin: 10px; /* Space between cards */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for visibility */
+  }
+  
+  
+  
+  .text {
+    color: black;
+    font-size: 14px;
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+    text-align: left; /* Align text to the left */
+  }
+  
+  .icon-container {
+    width: 42px;
+    height: 42px;
+    margin-right: 10px; /* Space between icon and text */
+  }
+  
+  .icon {
+    width: 100%; /* Responsive icon */
+    height: auto; /* Maintain aspect ratio */
+  }
+}
+
