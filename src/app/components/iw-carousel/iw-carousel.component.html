@@ -14,14 +14,7 @@
         <ng-container class="position:relative" *ngFor="let item of carouselList">
             <ng-template carouselSlide>
               <!-- {{item|json}} -->
-              <!-- <div class="category-card d-flex align-items-center">
-                <div class="card-body d-flex align-items-center">
-                    <div class="icon-container">
-                        <img  alt="{{ designer.name }} icon" class="icon" />
-                    </div>
-                    <div class="text">{{ designer.name }}</div>
-                </div>
-            </div> -->
+         
               <div class="card">
               <div class="header"><img [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img"></div>
               <div class="indicator">
@@ -29,19 +22,27 @@
             </div>
             <div class="content">
                 <div class="card-content">
-                    <!-- <div class="icons">
-                        <div class="icon" *ngFor="let icon of item.icons">
-                            <div class="icon-background"></div>
-                            <div class="icon-border"></div>
+                    <div class="icons" style="display: flex; justify-content: flex-end;">
+                        <!-- Like and Share Icons -->
+                        <div class="icon-border" style="margin-right: 10px;">
+                          <img [src]="'../../../assets/images/like.png'" alt="Like" class="icon">
                         </div>
-                    </div> -->
+                        <div class="icon-border">
+                          <img [src]="'../../../assets/images/Share.png'" alt="Share" class="icon">
+                        </div>
+                      </div>
+                    
+                    <!-- <div class="row d-flex justify-content-end"><div class="col-1"><img [src]="'../../../assets/images/like.png'" alt="img"></div>
+                    <div class="col-1"><img [src]="'../../../assets/images/Share.png'" alt="img"></div></div> -->
                     <div class="title">{{ item.id }}</div>
+
                     <div class="projects">
                         <!-- <div class="project" *ngFor="let project of designer.projects"></div> -->
                         <!-- <div class="count">({{ item.projectCount }})</div> -->
                     </div>
-                    <div class="location">{{ item.location.area }}</div>
+                    <div class="location">Location - {{ item.location.area }}</div>
                     <div class="projects-executed">No. of projects executed - {{ item.projectsExecutedViaApp }}</div>
+                    <div>{{item.ranking}}</div>
                 </div>
             </div>
           </div>

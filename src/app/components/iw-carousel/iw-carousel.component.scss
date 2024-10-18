@@ -279,7 +279,7 @@ $gap: 10px;
           font-weight: 500;
           color: black;
           word-wrap: break-word;
-          text-align: center;
+          text-align: left !important;
       }
 
       .projects {
@@ -324,7 +324,7 @@ $gap: 10px;
 
     .header {
         align-self: stretch;
-        height: 214px;
+        height: 100%;
        // opacity: 0.2;
         background: #7D7D7D;
         border-top-left-radius: 10px;

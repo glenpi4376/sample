@@ -5,26 +5,20 @@ import { CarouselModule, OwlOptions, SlidesOutputData } from 'ngx-owl-carousel-o
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { Detail } from '../../interface';
+import { StarRatingModule } from 'angular-star-rating';
 
-// interface Designer {
-//   name: string;
-//   active: boolean;
-//   dots: number[];
-//   icons: number[];
-//   projects: number[];
-//   projectCount: number;
-//   location: string;
-//   projectsExecuted: number;
-// }
+
 
 @Component({
   selector: 'lib-iw-carousel',
   standalone: true,
-  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule],
+  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule,StarRatingModule],
   templateUrl: './iw-carousel.component.html',
   styleUrls: ['./iw-carousel.component.scss'],
 })
 export class IwCarouselComponent {
+
+  userRating: number = 3.5;
   @ViewChild('owlCar') owlCar!: any;
   @Output() textboxEvent = new EventEmitter<string>();
   @Input() carouselList:Detail[]= [];
@@ -130,7 +124,7 @@ export class IwCarouselComponent {
   onResize(event: Event) {
   
     this.isSmallScreen = window.innerWidth < 990;
-    this.reinitializeCarousel();
+    // this.reinitializeCarousel();
   }
   
   // Method to reinitialize carousel options
@@ -165,11 +159,11 @@ export class IwCarouselComponent {
         },
       }
     };
-    this.owlCar.refresh(); // Refresh the carousel
+   // this.owlCar.refresh(); // Refresh the carousel
   }
   destroyCarousel() {
     if (this.owlCar) {
-      this.owlCar.destroy(); // Use destroy method to clean up the carousel
+      // this.owlCar.destroy(); // Use destroy method to clean up the carousel
     }
   }
   ngOnInit(): void {

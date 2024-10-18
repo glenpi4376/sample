@@ -19,9 +19,10 @@ import { CategoryComponent } from './pages/home/category/category.component';
 import { LoaderServiceService } from './components/loader/loader-service.service';
 import { HttpLayerService } from '../services/http-layer.service';
 import { IwCarouselComponent } from './components/iw-carousel/iw-carousel.component';
+import { AdminComponent } from './pages/admin/admin.component';
 
 @NgModule({
-  declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent],
+  declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent],
   imports: [
     CommonModule,
     BrowserModule,
