@@ -1,0 +1,48 @@
+@import "../../../assets/scss/variables";
+
+.main-container {
+
+    width: 100%;
+    // padding-left: 5%;
+    height: 100vh !important;
+    background-color: $secondary;
+    overflow-x: hidden;
+    padding:10%;
+
+}
+.star {
+    font-size: x-large;
+    width: 20px;
+    display: inline-block;
+    color: gray;
+}
+.star:last-child {
+    margin-right: 0;
+}
+.star:before {
+    content:'\2605';
+}
+.star.on {
+    color: gold;
+}
+.star.half:after {
+    content:'\2605';
+    color: gold;
+    position: absolute;
+    margin-left: -20px;
+    width: 10px;
+    overflow: hidden;
+}
+.star-rating {
+    display: flex;
+  }
+  
+  .star-rating i {
+    color: gold; /* Full and half stars will be gold */
+    font-size: 24px;
+    margin-right: 5px;
+  }
+  
+  .star-rating i.far {
+    color: lightgray; /* Empty stars will be gray */
+  }

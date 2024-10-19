@@ -1,0 +1,36 @@
+<div class="main-container">
+    <div class="star-rating">
+        {{getStarRating(percentage)}}
+        <span *ngFor="let star of getStarRating(percentage)">
+          <!-- Full star -->
+          <span *ngIf="star === 'full'" class="star on"></span>
+      
+          <!-- Half star -->
+          <span *ngIf="star === 'half'" class="star half"></span>
+      
+          <!-- Empty star -->
+          <i *ngIf="star === 'empty'" class="far fa-star"></i>
+          <span *ngIf="star === 'empty'" class="star"></span>
+        </span>
+      </div>
+    <div class="stars"> 
+        <span class="star on"></span>
+        <span class="star half"></span>
+        <span class="star"></span>
+       
+       </div>
+</div>
+{{getStarRating(percentage)}}
+<div class="star-rating">
+    {{getStarRating(percentage)}}
+    <span *ngFor="let star of getStarRating(percentage)">
+      <!-- Full star -->
+      <i *ngIf="star === 'full'" class="fas fa-star"></i>
+  
+      <!-- Half star -->
+      <i *ngIf="star === 'half'" class="fas fa-star-half-alt"></i>
+  
+      <!-- Empty star -->
+      <i *ngIf="star === 'empty'" class="far fa-star"></i>
+    </span>
+  </div>

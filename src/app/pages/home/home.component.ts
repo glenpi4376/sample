@@ -12,6 +12,17 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../servic
 import { OwlOptions } from 'ngx-owl-carousel-o';
 import { IwCarouselComponent } from '../../components/iw-carousel/iw-carousel.component';
 import { Detail } from '../../interface';
+import { SingleCategoryViewModule } from '../../components/single-category-view/single-category-view.module';
+import { SingleCategoryViewComponent } from '../../components/single-category-view/single-category-view.component';
+interface category{
+  id: string,
+        name: string,
+        ranking: number,
+        starRating: number,
+        stakeHolderType: string,
+        imagesForCards:string[],
+        projectsExecutedViaApp:string
+}
 
 interface GroupedDetails {
   [key: string]: Detail[]; // Using a string index to allow dynamic keys
@@ -19,13 +30,16 @@ interface GroupedDetails {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule, HeaderComponent, CategoryComponent, IwCarouselComponent, ToastrComponent],
+  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule, HeaderComponent, CategoryComponent, IwCarouselComponent,SingleCategoryViewComponent, ToastrComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 
 export class HomeComponent {
+  categorySelected='';
+  isShowAll=true;
   @ViewChild('owlCar') owlCar!: any;
+ 
   designers = [
     {
       name: 'Interior Designer 1',
@@ -209,6 +223,8 @@ export class HomeComponent {
 
 
   groupByCategory(details: any[]) {
+
+ 
     return details.reduce((acc, curr) => {
       if (!acc[curr.stakeHolderType]) {
         acc[curr.stakeHolderType] = [];
@@ -273,12 +289,26 @@ export class HomeComponent {
 
 
 
-      this.http.API_REQUEST(request).subscribe((response: any) => {
+      this.http.API_REQUEST(request).subscribe((response: category[]) => {
 
 
         if (response) {
           console.log(response)
-
+          const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+          console.log(ArchitectList)
+          const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+          console.log(groupList)
+          let categorydict : { [key: string]: any[] } = {};
+          groupList.forEach((data)=>{
+           categorydict[data] = [];
+          })
+          const apiResponse=response;
+          apiResponse.forEach((item)=>{
+            if (categorydict.hasOwnProperty(item.stakeHolderType)) {
+              categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
+            }
+          })
+          console.log(categorydict)
           this.categorygroupedDetails = this.groupByCategory(response);
           console.log(this.categorygroupedDetails);
         }
@@ -293,7 +323,7 @@ export class HomeComponent {
   onResize(event: Event) {
 
     this.isSmallScreen = window.innerWidth < 990;
-    this.reinitializeCarousel();
+    // this.reinitializeCarousel();
   }
 
   // Method to reinitialize carousel options
@@ -328,11 +358,11 @@ export class HomeComponent {
         },
       }
     };
-    this.owlCar.refresh(); // Refresh the carousel
+    // this.owlCar.refresh(); // Refresh the carousel
   }
   destroyCarousel() {
     if (this.owlCar) {
-      this.owlCar.destroy(); // Use destroy method to clean up the carousel
+     // this.owlCar.destroy(); // Use destroy method to clean up the carousel
     }
   }
   getNewItemCount(): number {
@@ -344,5 +374,10 @@ export class HomeComponent {
     } else {
       return 3;
     }
+  }
+  onViewAll(category:any){
+console.log(category)
+this.isShowAll=false;
+this.categorySelected=category;
   }
 }

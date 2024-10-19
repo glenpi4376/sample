@@ -273,13 +273,13 @@ $gap: 10px;
 
       .title {
           align-self: stretch;
-          padding: 5px 20px;
+          padding: 5px 10px;
           font-size: 24px;
           font-family: Poppins, sans-serif;
           font-weight: 500;
           color: black;
           word-wrap: break-word;
-          text-align: center;
+          text-align: left !important;
       }
 
       .projects {
@@ -324,7 +324,7 @@ $gap: 10px;
 
     .header {
         align-self: stretch;
-        height: 214px;
+        height: 100%;
        // opacity: 0.2;
         background: #7D7D7D;
         border-top-left-radius: 10px;
@@ -846,4 +846,30 @@ $font-family: 'Poppins', sans-serif;
       height: 100%;
       padding: 30px 16px;
 }
+.star-rating{
+    padding: 5px 10px;
+}
+}
+.star {
+    font-size: x-large;
+    width: 20px;
+    display: inline-block;
+    color: gray;
+}
+.star:last-child {
+    margin-right: 0;
+}
+.star:before {
+    content:'\2605';
+}
+.star.on {
+    color: gold;
+}
+.star.half:after {
+    content:'\2605';
+    color: gold;
+    position: absolute;
+    margin-left: -20px;
+    width: 10px;
+    overflow: hidden;
 }

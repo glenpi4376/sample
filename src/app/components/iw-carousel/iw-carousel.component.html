@@ -2,7 +2,7 @@
   <div class="list-container">
       <div class="list-content">
           <div class="title">Top {{heading}} for you</div>
-          <div class="view-all d-none d-lg-block">View All</div>
+          <div class="view-all d-none d-lg-block" (click)="onViewAll(heading)">View All</div>
           <div class="icon-container" (click)="owlCar.prev()">  <img src="../../../assets/images/left-arrow.svg" alt="left arrow"></div>
           <div class="icon-container "  (click)="owlCar.next()">  <img src="../../../assets/images/right-arrow.svg" alt="right arrow"></div>
       </div>
@@ -14,34 +14,44 @@
         <ng-container class="position:relative" *ngFor="let item of carouselList">
             <ng-template carouselSlide>
               <!-- {{item|json}} -->
-              <!-- <div class="category-card d-flex align-items-center">
-                <div class="card-body d-flex align-items-center">
-                    <div class="icon-container">
-                        <img  alt="{{ designer.name }} icon" class="icon" />
-                    </div>
-                    <div class="text">{{ designer.name }}</div>
-                </div>
-            </div> -->
+         
               <div class="card">
               <div class="header"><img [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img"></div>
-              <div class="indicator">
-                <!-- <div class="dot" [ngClass]="{ active: designer.active }" *ngFor="let dot of item.dots"></div> -->
-            </div>
+           
             <div class="content">
                 <div class="card-content">
-                    <!-- <div class="icons">
-                        <div class="icon" *ngFor="let icon of item.icons">
-                            <div class="icon-background"></div>
-                            <div class="icon-border"></div>
+                    <div class="icons" style="display: flex; justify-content: flex-end;">
+                        <!-- Like and Share Icons -->
+                        <div class="icon-border" style="margin-right: 10px;">
+                          <img [src]="'../../../assets/images/like.png'" alt="Like" class="icon">
                         </div>
-                    </div> -->
-                    <div class="title">{{ item.id }}</div>
+                        <div class="icon-border">
+                          <img [src]="'../../../assets/images/Share.png'" alt="Share" class="icon">
+                        </div>
+                      </div>
+                    <div class="title">
+                      <div>{{ item.id }}</div>
+                      <!-- {{item.starRating}} -->
+                      <div class="star-rating">
+                        <span *ngFor="let star of getStarRating(item.starRating)">
+                          <!-- Full star -->
+                           <!-- {{star}} -->
+                          <span *ngIf="star === 'full'" class="star on"></span>
+                      
+                          <!-- Half star -->
+                          <span *ngIf="star === 'half'" class="star half"></span>
+                      
+                          <!-- Empty star -->
+                          <i *ngIf="star === 'empty'" class="far fa-star"></i>
+                          <span *ngIf="star === 'empty'" class="star"></span>
+                      
+                        </span> <span>({{((item.starRating/100) *5).toFixed(2)}})</span>
+                      </div></div>
                     <div class="projects">
-                        <!-- <div class="project" *ngFor="let project of designer.projects"></div> -->
-                        <!-- <div class="count">({{ item.projectCount }})</div> -->
                     </div>
-                    <div class="location">{{ item.location.area }}</div>
+                    <div class="location">Location - {{ item.location.area }}</div>
                     <div class="projects-executed">No. of projects executed - {{ item.projectsExecutedViaApp }}</div>
+                    <div>{{item.ranking}}</div>
                 </div>
             </div>
           </div>
