@@ -62,10 +62,15 @@
             </div>
         </div>
     </div>
+    <div *ngIf="isShowAll">
     <app-category></app-category>
+</div>
     <div class="main-container">
+        <div *ngIf="isShowAll">
         <div *ngFor="let key of getGroupedKeys()">
-            <lib-iw-carousel [heading]="key" [carouselList]="categorygroupedDetails[key]"> </lib-iw-carousel>
+            <lib-iw-carousel (categorySelectedEvent)="onViewAll($event)" [heading]="key" [carouselList]="categorygroupedDetails[key]"> </lib-iw-carousel>
         </div>
+    </div>
+        <div *ngIf="!isShowAll">to be designed</div>
     </div>
 </div>

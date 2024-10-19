@@ -12,6 +12,8 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../servic
 import { OwlOptions } from 'ngx-owl-carousel-o';
 import { IwCarouselComponent } from '../../components/iw-carousel/iw-carousel.component';
 import { Detail } from '../../interface';
+import { SingleCategoryViewModule } from '../../components/single-category-view/single-category-view.module';
+import { SingleCategoryViewComponent } from '../../components/single-category-view/single-category-view.component';
 interface category{
   id: string,
         name: string,
@@ -28,12 +30,14 @@ interface GroupedDetails {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule, HeaderComponent, CategoryComponent, IwCarouselComponent, ToastrComponent],
+  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule, HeaderComponent, CategoryComponent, IwCarouselComponent,SingleCategoryViewComponent, ToastrComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 
 export class HomeComponent {
+  categorySelected='';
+  isShowAll=true;
   @ViewChild('owlCar') owlCar!: any;
  
   designers = [
@@ -370,5 +374,10 @@ export class HomeComponent {
     } else {
       return 3;
     }
+  }
+  onViewAll(category:any){
+console.log(category)
+this.isShowAll=false;
+this.categorySelected=category;
   }
 }
