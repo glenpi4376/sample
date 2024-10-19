@@ -8,15 +8,15 @@
 @import "assets/scss/variables";
 @font-face {
     font-family: 'Regular';
-    src: url("../../inweaver-ui/src/assets/fonts/Poppins-Regular.ttf");
+    src: url("../src/assets/fonts/Poppins-Regular.ttf");
 }
 @font-face {
     font-family: 'Bold';
-    src: url("../../inweaver-ui/src/assets/fonts/Poppins-Bold.ttf");
+    src: url("../src/assets/fonts/Poppins-Bold.ttf");
 }
 @font-face {
     font-family: 'Medium';
-    src: url("../../inweaver-ui/src/assets/fonts/Poppins-Medium.ttf");
+    src: url("../src/assets/fonts/Poppins-Medium.ttf");
 }
 p{
     font-family:'Regular'
