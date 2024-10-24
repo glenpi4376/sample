@@ -1,0 +1,12 @@
+
+  <app-category></app-category>
+<div *ngFor="let data of categorygroupedDetails">
+          
+    <div *ngFor="let key of getObjectKeys(data)">
+        <div *ngIf="data[key].length">
+          <lib-iw-carousel (categorySelectedEvent)="onViewAll($event)" [heading]="key" [carouselList]="data[key]"> </lib-iw-carousel>
+        </div>
+      </div>
+    <!-- <lib-iw-carousel (categorySelectedEvent)="onViewAll($event)" [heading]="data[key]" [carouselList]="data"> </lib-iw-carousel>
+-->
+</div>

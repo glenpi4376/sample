@@ -5,6 +5,7 @@ import { HomeRoutingModule } from './home-routing.module';
 import { HeaderComponent } from '../../components/header/header.component';
 import { CategoryComponent } from './category/category.component';
 import { IwCarouselModule } from '../../components/iw-carousel/iw-carousel.module';
+import { RouterModule } from '@angular/router';
 
 
 @NgModule({
@@ -13,7 +14,8 @@ import { IwCarouselModule } from '../../components/iw-carousel/iw-carousel.modul
     CommonModule,
     HomeRoutingModule,
     HeaderComponent,
-    
+    RouterModule,
+    IwCarouselModule
     
   ]
 })

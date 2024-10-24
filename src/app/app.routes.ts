@@ -7,8 +7,9 @@ export const appRoutes: Routes = [
     { path: 'test', component:TestComponent },
     { path: 'admin', component:AdminComponent },
     { path: '', redirectTo: 'home',pathMatch:'full' },
-    { path: 'home', 
-        loadChildren:()=>import('../app/pages/home/home.module').then(module=>module.HomeModule)
-     },
-    { path: '', redirectTo: '/home', pathMatch: 'full' }
+   { path: 'home', loadChildren: () =>
+        import('./pages/home/home.module').then(
+          (m) => m.HomeModule
+        )},
+    { path: '', redirectTo: '/home/all-category', pathMatch: 'full' }
 ];

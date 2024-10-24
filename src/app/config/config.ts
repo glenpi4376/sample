@@ -19,7 +19,7 @@
         // API endpoints
         public static API: any = {
           // ===== LOGIN START ============================
-          GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
+          GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
           // Add more endpoints as needed
         };
       

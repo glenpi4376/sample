@@ -1,0 +1,66 @@
+<div class="px-5  pt-5">
+    <div class="row">
+        <div class="col me-auto text-end">
+          <span (click)="OnBackClick()"> <img src="../../../../assets/images/back.svg" alt="go back Icon">Go Back</span>
+        </div>
+      </div>
+<div class="showing-results-for-architects-parent">
+    <div class="showing-results-for">Showing Results for {{this.category}} - {{categoryList.length}} results</div>
+    <div class="showing-results-for1">Showing Results for Bangalore</div>
+</div>
+
+  
+  
+</div>
+<div class="row pt-5"><div class="col-10">
+    <!-- <app-iw-button></app-iw-button> -->
+</div><div class="col">
+    <app-iw-button [buttonLabel]="'Filter'" [buttonThickness]="'thick-button'"></app-iw-button>
+</div></div>
+<div class="container mt-4">
+    <div class="carousel-category-container" style="position:relative">
+    <div class="row">
+        <!-- Use *ngFor to iterate over the cards array -->
+      
+        <!-- <div *ngFor="let item of categoryList" class="col-12 col-md-6 col-lg-4 mb-4">
+            <div *ngIf="item.id"  class="card">
+                <div class="header"><img [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img"></div>
+             
+              <div class="content">
+                  <div class="card-content">
+                      <div class="icons" style="display: flex; justify-content: flex-end;">
+                        
+                          <div class="icon-border" style="margin-right: 10px;">
+                            <img [src]="'../../../assets/images/like.png'" alt="Like" class="icon">
+                          </div>
+                          <div class="icon-border">
+                            <img [src]="'../../../assets/images/Share.png'" alt="Share" class="icon">
+                          </div>
+                        </div>
+                      <div class="title">
+                        <div>{{ item.id }}</div>
+                        <div class="star-rating">
+                          <span *ngFor="let star of getStarRating(item.starRating)">
+                            <span *ngIf="star === 'full'" class="star on"></span>
+                        
+                          
+                            <span *ngIf="star === 'half'" class="star half"></span>
+                      
+                            <i *ngIf="star === 'empty'" class="far fa-star"></i>
+                            <span *ngIf="star === 'empty'" class="star"></span>
+                        
+                          </span> <span>({{((item.starRating/100) *5).toFixed(2)}})</span>
+                        </div></div>
+                      <div class="projects">
+                      </div>
+                      <div class="location">Location - {{ item.location.area }}</div>
+                      <div class="projects-executed">No. of projects executed - {{ item.projectsExecutedViaApp }}</div>
+                      <div>{{item.ranking}}</div>
+                  </div>
+              </div>
+            </div>
+        </div> -->
+        </div>
+    </div>
+</div>
+

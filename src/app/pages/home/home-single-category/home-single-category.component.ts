@@ -1,0 +1,66 @@
+import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
+import { CategoryServiceService } from '../../../services/categoryService/category-service.service';
+import { CommonModule } from '@angular/common';
+import { Detail } from '../../../interface';
+
+@Component({
+  selector: 'app-home-single-category',
+  standalone: true,
+  imports: [IwButtonComponent,CommonModule],
+  templateUrl: './home-single-category.component.html',
+  styleUrl: './home-single-category.component.scss'
+})
+export class HomeSingleCategoryComponent {
+  category:any;
+  categoryList:any;
+ constructor(private router: Router,
+    private activatedRoute: ActivatedRoute,private categoryListService:CategoryServiceService)
+{}  
+  ngOnInit(): void {
+  this.category = this.activatedRoute.snapshot.paramMap.get('category') ;
+  console.log(this.category)
+  const categories=this.categoryListService.getCategory()
+  categories.forEach((item,key)=>{
+    console.log(item)
+
+    console.log(this.category)
+    if(item[this.category]){
+      this.categoryList=item[this.category]
+    console.log(item[this.category])
+    console.log(item[this.category].length)
+    if(item[this.category].length){
+console.log(typeof(item[this.category]))
+    }
+  }
+  })
+  
+  }
+  getStarRating(percentage: number): (string)[] {
+    const starRating = (percentage / 100) * 5; // Convert percentage to 5-star scale
+    const integerPart = Math.floor(starRating); // Full stars
+    const fractionPart = starRating % 1; // Fractional part for half star
+
+    const result = [];
+
+    // Push full stars
+    for (let i = 1; i <= integerPart; i++) {
+      result.push('full'); // Full star
+    }
+
+    // Push half star if fractionPart >= 0.5
+    if (fractionPart >= 0.5) {
+      result.push('half');
+    }
+
+    // Push remaining empty stars to make 5 stars total
+    while (result.length < 5) {
+      result.push('empty');
+    }
+    return result;
+  }
+  OnBackClick(){
+    this.router.navigate(['/home/all-category']);
+  }
+}

@@ -151,6 +151,19 @@ export class IwCarouselComponent {
   
     this.isSmallScreen = window.innerWidth < 990;
     // this.reinitializeCarousel();
+    const cards=Math.ceil(this.getNewItemCount())
+    if (this.carouselList.length<cards){
+      while(this.carouselList.length<cards){
+this.carouselList.push({id:'',name:'',ranking:0,starRating:0, stakeHolderType: '',
+  imagesForCards: [  ],
+  location:{area:''},
+  projectsExecutedViaApp:0})
+
+      }
+      
+      
+
+    }
   }
   onViewAll(category:any){
 
@@ -197,6 +210,21 @@ export class IwCarouselComponent {
   }
   ngOnInit(): void {
     //this.categoryChunks = this.chunkCategories(this.categoryList, 2);
+    console.log(Math.ceil(2.1))
+    console.log(Math.ceil(2.5))
+    const cards=Math.ceil(this.getNewItemCount())
+    if (this.carouselList.length<cards){
+      while(this.carouselList.length<cards){
+this.carouselList.push({id:'',name:'',ranking:0,starRating:0, stakeHolderType: '',
+  imagesForCards: [  ],
+  location:{area:''},
+  projectsExecutedViaApp:0})
+
+      }
+      let i=4
+      
+
+    }
    
   }
   chunkCategories(arr: any[], chunkSize: number) {

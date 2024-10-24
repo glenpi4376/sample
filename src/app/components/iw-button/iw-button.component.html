@@ -1,0 +1,12 @@
+<div class="{{buttonThickness}} {{buttonHeight}}">
+    <div class="">
+      <div class="button-label">
+        <img *ngIf="beforeImg" class="close-icon pr2" alt="" [src]="beforeImg">
+        <span>
+          {{ buttonLabel }} 
+          <img *ngIf="afterImg" class="close-icon" alt="" [src]="afterImg">
+        </span>
+      </div>
+    </div>
+  </div>
+  

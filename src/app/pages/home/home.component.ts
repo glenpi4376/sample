@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
 import { HeaderComponent } from '../../components/header/header.component';
@@ -12,8 +12,6 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../servic
 import { OwlOptions } from 'ngx-owl-carousel-o';
 import { IwCarouselComponent } from '../../components/iw-carousel/iw-carousel.component';
 import { Detail } from '../../interface';
-import { SingleCategoryViewModule } from '../../components/single-category-view/single-category-view.module';
-import { SingleCategoryViewComponent } from '../../components/single-category-view/single-category-view.component';
 interface category{
   id: string,
         name: string,
@@ -30,7 +28,7 @@ interface GroupedDetails {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule, HeaderComponent, CategoryComponent, IwCarouselComponent,SingleCategoryViewComponent, ToastrComponent],
+  imports: [CommonModule, NgSelectModule,RouterModule, FormsModule, CarouselModule, HeaderComponent, CategoryComponent, IwCarouselComponent, ToastrComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -39,39 +37,7 @@ export class HomeComponent {
   categorySelected='';
   isShowAll=true;
   @ViewChild('owlCar') owlCar!: any;
- 
-  designers = [
-    {
-      name: 'Interior Designer 1',
-      active: true,
-      dots: [1, 2, 3, 4, 5],
-      icons: [1, 2], // For simplicity, you can replace this with actual icon data
-      projects: [1, 2, 3, 4, 5], // Dummy project representation
-      projectCount: 0,
-      location: 'Hennur',
-      projectsExecuted: 10
-    },
-    {
-      name: 'Interior Designer 2',
-      active: false,
-      dots: [1, 2, 3, 4, 5],
-      icons: [1, 2],
-      projects: [1, 2, 3, 4, 5],
-      projectCount: 0,
-      location: 'Hennur',
-      projectsExecuted: 10
-    },
-    {
-      name: 'Interior Designer 3',
-      active: false,
-      dots: [1, 2, 3, 4, 5],
-      icons: [1, 2],
-      projects: [1, 2, 3, 4, 5],
-      projectCount: 0,
-      location: 'Hennur',
-      projectsExecuted: 10
-    }
-  ];
+
 
   itemsPerSlide = 2.5;
   singleSlideOffset = true;
@@ -129,7 +95,7 @@ export class HomeComponent {
   menuVisible = false;
   selectedCityName: any;
 
-  categorygroupedDetails: GroupedDetails = {};
+  categorygroupedDetails: any[]=[];
   @ViewChild('collapseMenu') collapseMenu!: ElementRef;
   @ViewChild('searchInput') searchInput!: ElementRef;
   isSmallScreen = false;
@@ -137,6 +103,9 @@ export class HomeComponent {
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
     this.getCategoryDetails();
 
+  }
+  getObjectKeys(obj: any): string[] {
+    return Object.keys(obj);
   }
   carouselOptions: OwlOptions = {
 
@@ -222,17 +191,17 @@ export class HomeComponent {
   }
 
 
-  groupByCategory(details: any[]) {
+  // groupByCategory(details: any[]) {
 
  
-    return details.reduce((acc, curr) => {
-      if (!acc[curr.stakeHolderType]) {
-        acc[curr.stakeHolderType] = [];
-      }
-      acc[curr.stakeHolderType].push(curr);
-      return acc;
-    }, {});
-  }
+  //   return details.reduce((acc, curr) => {
+  //     if (!acc[curr.stakeHolderType]) {
+  //       acc[curr.stakeHolderType] = [];
+  //     }
+  //     acc[curr.stakeHolderType].push(curr);
+  //     return acc;
+  //   }, {});
+  // }
   toggleMenu() {
 
     this.isMenuOpen = !this.isMenuOpen;
@@ -289,29 +258,29 @@ export class HomeComponent {
 
 
 
-      this.http.API_REQUEST(request).subscribe((response: category[]) => {
+      this.http.API_REQUEST(request).subscribe((response: any) => {
 
 
         if (response) {
           console.log(response)
-          const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-          console.log(ArchitectList)
-          const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-          console.log(groupList)
-          let categorydict : { [key: string]: any[] } = {};
-          groupList.forEach((data)=>{
-           categorydict[data] = [];
-          })
-          const apiResponse=response;
-          apiResponse.forEach((item)=>{
-            if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-              categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-            }
-          })
-          console.log(categorydict)
-          this.categorygroupedDetails = this.groupByCategory(response);
+          // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+          // console.log(ArchitectList)
+          // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+          // console.log(groupList)
+          // let categorydict : { [key: string]: any[] } = {};
+          // groupList.forEach((data)=>{
+          //  categorydict[data] = [];
+          // })
+          // const apiResponse=response;
+          // apiResponse.forEach((item)=>{
+          //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
+          //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
+          //   }
+          // })
+          // console.log(categorydict)
+          this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
-        }
+        } 
       })
     } catch (error) { console.error(error) }
   }

@@ -1,22 +1,6 @@
 @import "../../../assets/scss/variables";
 $highlight-color: #D25A40;
-.home-container {
-    height: 100vh !important;
-    background-color: $secondary;
-    overflow-x: hidden;
-}
-.menu-font{
-    color: $primary;
-    font-weight: 600;
-}
-.navbar .nav-link {
-    color: $primary; // Set the link color
-    font-weight: 600; // Set the font weight
 
-    &:hover {
-        color: darken($primary, 10%); // Darken color on hover (optional)
-    }
-}
 .header {
      position: sticky;
     top: 0;
@@ -31,180 +15,7 @@ $highlight-color: #D25A40;
         font-family: 'Poppins', sans-serif;
     }
 
-    .navbar-toggler {
-        border: none; /* Remove default border */
-        background-color: transparent; /* Ensure background is transparent */
-        position: relative; /* Set position for pseudo-elements */
-    }
-    
-    .navbar-toggler-icon {
-        display: none; /* Hide the default icon */
-    }
-    
-    /* Create custom red hamburger icon with four lines */
-    .navbar-toggler .bar {
-        content: '';
-        display: block;
-        width: 30px; /* Width of each bar */
-        height: 3px; /* Height of each bar */
-        background-color: $primary; /* Set color to red */
-        margin: 5px 0; /* Space between bars */
-    }
-    
-    /* Remove the default outline on click */
-    .navbar-toggler:focus {
-        outline: none; /* Remove the focus outline */
-    }
-    
-    /* Optional: Additional styles for clicked state */
-    .navbar-toggler.clicked {
-        border: none; /* Ensures border is removed when clicked */
-    }
-    
-// .search-container {
-//     width: 100%;
-//     height: 100%;
-//     padding: 20px 10px;
-//     background: white;
-//     border-bottom: 1px solid #B5B5B5;
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-// }
-
-// .search-box {
-//     height: 62px;
-//     border-radius: 60px;
-//     border: 1px solid #B5B5B5;
-//     display: flex;
-//     align-items: center;
-//     gap: 10px;
-// }
-
-// .search-input {
-//     width: 288px;
-//     display: flex;
-//     flex-direction: column;
-//     justify-content: center;
-//     padding: 10px 32px;
-// }
-
-.location-container {
-    display: flex;
-    align-items: center;
-}
-
-.line {
-    width: 1px; /* Line thickness */
-    height: 62px; /* Match the height of the ng-select */
-    background-color: #B5B5B5; /* Line color */
-}
-
-// .search-container {
-//     width: 100%;
-//     padding: 20px 10px;
-//     background: white;
-//     border-bottom: 1px solid #B5B5B5;
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-
-//     .search-box {
-//         height: 62px;
-//         border-radius: 60px;
-//         border: 1px solid #B5B5B5;
-//         display: flex;
-//         align-items: center;
-//         gap: 0; // No gap between ng-selects
-
-//         .search-field {
-//             width: 288px;
-//             border-right: 1px solid #B5B5B5;
-//             display: flex;
-//             flex-direction: column;
-//             justify-content: center;
-//             padding: 10px 32px;
-
-//             .search-label {
-//                 color: black;
-//                 font-size: 16px;
-//                 font-family: 'Poppins', sans-serif;
-//                 font-weight: 500;
-//             }
-
-//             .search-placeholder {
-//                 color: #969696;
-//                 font-size: 14px;
-//                 font-family: 'Poppins', sans-serif;
-//                 font-weight: 400;
-//             }
-//         }
-
-//         .location-field {
-//             width: 124px;
-//             border-right: 1px solid #B5B5B5;
-//             display: flex;
-//             align-items: center;
-//             justify-content: center;
-//             padding: 10px;
-
-//             .location-label {
-//                 color: black;
-//                 font-size: 16px;
-//                 font-family: 'Poppins', sans-serif;
-//                 font-weight: 500;
-//             }
-//         }
-
-//         .search-button {
-//             width: 62px;
-//             height: 62px;
-//             display: flex;
-//             justify-content: center;
-//             align-items: center;
-
-//             .button-background {
-//                 height: 52px;
-//                 width: 52px;
-//                 background: #48332E;
-//                 border-radius: 50%;
-//                 display: flex;
-//                 justify-content: center;
-//                 align-items: center;
-//                 position: relative;
-
-//                 .button-icon {
-//                     width: 32px;
-//                     height: 32px;
-//                     position: relative;
-
-//                     &::before {
-//                         content: '';
-//                         width: 18.67px;
-//                         height: 18.67px;
-//                         position: absolute;
-//                         left: 4px;
-//                         top: 4px;
-//                         background: #9B785B;
-//                         opacity: 0.15;
-//                         border-radius: 50%; // Circle effect
-//                     }
-
-//                     &::after {
-//                         content: '';
-//                         width: 22.67px;
-//                         height: 22.67px;
-//                         position: absolute;
-//                         left: 4px;
-//                         top: 4px;
-//                         border: 1.5px solid #9B785B;
-//                         border-radius: 50%; // Circle effect
-//                     }
-//                 }
-//             }
-//         }
-//     }
-// }
+ 
 
 $bg-color: #F4E4D8;
 $item-bg-color: #FBF6F2;
@@ -317,38 +128,25 @@ $gap: 10px;
   }
 }
 .card {
-    flex: 1; // Allow cards to grow
-    margin: 0 25px; // Space between cards (half of 50px for each side)
+    flex: 1; 
+    margin: 0 25px; 
     display: flex;
     flex-direction: column;
 
     .header {
         align-self: stretch;
-        height: 100%;
-       // opacity: 0.2;
+        height: 200px;
         background: #7D7D7D;
         border-top-left-radius: 10px;
         border-top-right-radius: 10px;
-    }
+        overflow: hidden;
+        z-index: 1; // Ensures the image stays above the content
+        position: relative; // Ensures the header remains in its place
 
-    .indicator {
-        width: 100%;
-        padding: 10px 0;
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            background: #DBA980;
-            border-radius: 9999px;
-            opacity: 0.3;
-            margin: 0 5px;
-
-            &.active {
-                opacity: 1;
-            }
+        img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
         }
     }
 
@@ -357,97 +155,26 @@ $gap: 10px;
         flex: 1;
         display: flex;
         flex-direction: column;
-
-        .card-content {
-            align-self: stretch;
-            padding: 10px 10px 30px;
-            background: white;
-            border-top-left-radius: 10px;
-            border-top-right-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-
-            .icons {
-                align-self: stretch;
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
-                gap: 10px;
-                padding: 5px;
-
-                .icon {
-                    position: relative;
-                    width: 28px;
-                    height: 28px;
-
-                    .icon-background {
-                        width: 21px;
-                        height: 21px;
-                        position: absolute;
-                        left: 3.5px;
-                        top: 3.5px;
-                        background: #9B785B;
-                        opacity: 0.2;
-                    }
-
-                    .icon-border {
-                        width: 21px;
-                        height: 21px;
-                        position: absolute;
-                        left: 3.5px;
-                        top: 3.5px;
-                        border: 1.5px solid #9B785B;
-                    }
-                }
-            }
-
-            .title {
-                align-self: stretch;
-                padding: 5px 20px;
-                font-size: 24px;
-                font-family: Poppins, sans-serif;
-                font-weight: 500;
-                color: black;
-                word-wrap: break-word;
-                text-align: center;
-            }
-
-            .projects {
-                align-self: stretch;
-                padding: 5px 20px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-
-                .project {
-                    width: 24px;
-                    height: 22.8px;
-                    background: #EED7C5;
-                    border-radius: 1px;
-                }
-
-                .count {
-                    color: black;
-                    font-size: 16px;
-                    font-family: Poppins, sans-serif;
-                    font-weight: 400;
-                }
-            }
-
-            .location,
-            .projects-executed {
-                align-self: stretch;
-                padding: 5px 20px;
-                color: black;
-                font-size: 16px;
-                font-family: Poppins, sans-serif;
-                font-weight: 400;
-                word-wrap: break-word;
-            }
-        }
+        padding: 10px;
+        background: white;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        z-index: 2; // Ensures content appears above the image
+        position: relative;
     }
 }
+
+/* Page content */
+body {
+    position: relative; 
+    padding-top: 220px; // Add enough padding so the content doesn't scroll behind the image
+}
+
+.showing-results-for {
+    z-index: 2; // Ensure the header section is visible above any scrolling content
+    position: relative;
+}
+
 .category-card {
     cursor: pointer;
     background: #FBF6F2;
@@ -477,177 +204,16 @@ $gap: 10px;
     line-height: 20px;
     text-align: center; /* Center text */
 }
-.menu{
 
-    .mobile-view{
-      display: none;
-    }
-    .lg-view{
-      display: block;
-    }
-  }
 
-@media (max-width: 990.98px) {
-    .menu{
-  
-      .mobile-view{
-        display: block;
-      }
-      .lg-view{
-        display: none;
-      }
-    }
-  }
 
-::ng-deep .ng-select {
-   // border: none; // Remove the border
-   // box-shadow: none; // Remove box shadow
-    border-radius: 0; // Remove border radius
-  
-    // Customize the placeholder and selected item styles
-    // .ng-select__placeholder {
-    //   color: #999; // Placeholder color
-    //   font-style: italic; // Placeholder style
-    // }
-  
-    // .ng-select__item {
-    //   padding: 10px; // Adjust padding
-    //   background-color: transparent; // No background
-    //   color: #333; // Text color
-    // }
-  
-    // .ng-select__control {
-    //   padding: 0; // Remove padding
-    //   background-color: transparent; // Make background transparent
-    // }
-  
-    // Hide dropdown arrow
-    .ng-select__arrow {
-      display: none;
-    }
-  
-    // Dropdown styling
-    .ng-select__dropdown-panel {
-      background-color: white; // Dropdown background
-      border: 1px solid #ccc; // Optional: border for dropdown
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); // Add a shadow
-    }
-  }
-//   ============================================================================
 $primary: #48332E; // Define your primary color
 $secondary: #B5B5B5; // Define your secondary color
 $font-family: 'Poppins', sans-serif;
 
-.search-container {
-    width: 100%;
-    height: 100%;
-    padding: 20px 10px;
-    background: white;
-    border-bottom: 1px solid $secondary;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-}
 
-.search-box {
-    height: 62px;
-    border-radius: 60px;
-    border: 1px solid $secondary;
-    display: flex;
-    align-items: center;
-    gap: 10px; // Space between elements
-}
 
-.search-field {
-    width: 288px;
-    height: 62px;
-    border-right: 1px solid $secondary;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 10px 32px;
 
-    .search-label {
-        color: black;
-        font-size: 16px;
-        font-family: $font-family;
-        font-weight: 500;
-    }
-
-    .search-placeholder {
-        color: #969696;
-        font-size: 14px;
-        font-family: $font-family;
-        font-weight: 400;
-        line-height: 20px;
-    }
-}
-
-.location-field {
-    width: 124px;
-    height: 62px;
-    border-right: 1px solid $secondary;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    .location-label {
-        color: black;
-        font-size: 16px;
-        font-family: $font-family;
-        font-weight: 500;
-    }
-}
-
-.search-button {
-    width: 62px;
-    height: 62px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 5px;
-
-    .button-background {
-        height: 52px;
-        width: 52px;
-        background: $primary;
-        border-radius: 60px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        .button-icon {
-            width: 32px;
-            height: 32px;
-            position: relative;
-
-            &::before {
-                content: '';
-                width: 18.67px;
-                height: 18.67px;
-                position: absolute;
-                left: 4px;
-                top: 4px;
-                background: #9B785B;
-                opacity: 0.15;
-                border-radius: 50%; // Circle effect
-            }
-
-            &::after {
-                content: '';
-                width: 22.67px;
-                height: 22.67px;
-                position: absolute;
-                left: 4px;
-                top: 4px;
-                border: 1.5px solid #9B785B;
-                border-radius: 50%; // Circle effect
-            }
-        }
-    }
-}
 @media (max-width: 576px) { /* Mobile view */
     .category-container {
         padding: 10px 20px; /* Reduced padding for mobile */
@@ -659,10 +225,6 @@ $font-family: 'Poppins', sans-serif;
     // Other styles...
 }
 
-.search-label,
-.search-placeholder {
-    pointer-events: auto; // Ensure these can still be clicked
-}
 
 .carousel{
     width:100% !important;
@@ -675,43 +237,8 @@ $icon-color: #9B785B;
 $font-family: 'Poppins', sans-serif;
 
   }
-  .header-space{
-    padding-left:100px;
-    padding-right:100px;
-  }
-  .test{
-    .category-container {
-        width: 100%;
-      }
-      
-      .row {
-        display: flex;
-      }
-      
-      .col-4 {
-        flex: 0 0 33.33%; /* Adjust as needed for layout */
-        max-width: 33.33%;
-      }
-      
-      .category-card {
-        margin: 0 5px; /* Space between cards */
-        padding: 10px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        text-align: center;
-      }
-      
-      .icon-container {
-        margin-right: 10px;
-      }
-      
-      .icon {
-        width: 40px; /* Adjust the icon size as needed */
-        height: 40px;
-      }
-      
-      
-  }
+
+
   @import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
 @import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
 
@@ -835,9 +362,7 @@ $font-family: 'Poppins', sans-serif;
       }
   }
 
-  .icon-container-duplicate {
-      @extend .icon-container; // Reuse styles
-  }
+ 
 
 }
 @media (max-width: 990.98px){

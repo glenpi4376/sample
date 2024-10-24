@@ -12,10 +12,10 @@
 <div class="carousel-category-container" style="position:relative">
     <owl-carousel-o [options]="carouselOptions" #owlCar>
         <ng-container class="position:relative" *ngFor="let item of carouselList">
-            <ng-template carouselSlide>
+            <ng-template  carouselSlide>
               <!-- {{item|json}} -->
          
-              <div class="card">
+              <div *ngIf="item.id"  class="card">
               <div class="header"><img [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img"></div>
            
             <div class="content">
