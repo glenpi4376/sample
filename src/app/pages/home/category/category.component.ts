@@ -1,4 +1,4 @@
-import { Component, HostListener, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, input, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions, SlidesOutputData } from 'ngx-owl-carousel-o';
@@ -15,7 +15,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
   styleUrl: './category.component.scss'
 })
 export class CategoryComponent {
+  @Input() categorygroupedDetails:any[]=[];
   @ViewChild('owlCar') owlCar!: any;
+  displayList:any[]=[];
   categoryList: any = [{
     id: 1,
     icon: "../../../assets/images/int_designer.svg",
@@ -71,6 +73,7 @@ export class CategoryComponent {
       },
     }
   };
+  isDisplayCategory=false;
   isSmallScreen: boolean = window.innerWidth < 900;
   activeSlides!: SlidesOutputData;
   categoryChunks: any[] = [];
@@ -135,9 +138,27 @@ export class CategoryComponent {
     }
   }
   ngOnInit(): void {
+  
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
+    const keys = this.categorygroupedDetails
+  .filter(obj => {
+    const value = Object.values(obj)[0];  // Get the value of the first (and only) key
+    return Array.isArray(value) && value.length > 0;  // Check if it's a non-empty array
+  })
+  .map(obj => Object.keys(obj)[0]); 
+ console.log( keys)
+
+    this.categoryList.forEach((item:any)=>{
+      console.log(item.name)
+      console.log(keys)
+      console.log(keys.includes(item.name))
+      if(keys.includes(item.name))
+      {this.displayList.push(item)}})
+      console.log(this.displayList)
+      this.isDisplayCategory=true;
 
   }
+
   chunkCategories(arr: any[], chunkSize: number) {
 
     const result = [];

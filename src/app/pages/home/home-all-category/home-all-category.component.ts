@@ -22,13 +22,14 @@ export class HomeAllCategoryComponent {
 
   }
   ngOnInit(): void {
-    const categoryList=this.categoryListService.getCategory()
-    if(!categoryList.length)
-    {
-    this.getCategoryDetails();
-    }else{
-      this.categorygroupedDetails=this.categoryListService.getCategory()
-    }
+    this.categorygroupedDetails= this.categoryListService.getCategory()
+    // const categoryList=this.categoryListService.getCategory()
+    // if(!categoryList.length)
+    // {
+    // this.getCategoryDetails();
+    // }else{
+    //   this.categorygroupedDetails=this.categoryListService.getCategory()
+    // }
 
   }
   getCategoryDetails() {

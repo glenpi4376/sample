@@ -1,5 +1,5 @@
 export interface Detail {
-    id: string,
+    cardTitle: string,
           name: string,
           ranking: number,
           starRating: number,

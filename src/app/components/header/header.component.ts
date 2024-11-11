@@ -25,11 +25,13 @@ export class HeaderComponent {
     {image: '../../../assets/images/architect.svg'},
     {image: '../../../assets/images/int_designer.svg'},
   ];
- 
+ onLogin(){
+    this.router.navigate(['/mobile-signin/signin'])
+ }
   onSlideRangeChange(indexes: number[]|void): void {
     this.slidesChangeMessage = `Slides have been switched: ${indexes}`;
   }
-  isLoggedin=true
+  isLoggedin=false
   categoryList:any=[{
     id:1,
     icon:"../../../assets/images/int_designer.svg",

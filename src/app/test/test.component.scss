@@ -1,83 +1,42 @@
-@import 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
-@import 'ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
-@import "../../assets/scss/variables";
-.product {
+// Overlay style for background
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); // Semi-transparent grey background
+  z-index: 1000;
+}
+
+// Modal container with sliding effect
+.modal-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 25%;
+  background-color: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%); // Start off-screen
+  transition: transform 0.3s ease; // Smooth slide effect
+  z-index: 1001; // Ensure it sits above the overlay
+
+  // Class to bring the modal on-screen
+  &.show {
+    transform: translateX(0);
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    width: 50%;
+  }
+
+  @media (max-width: 480px) {
     width: 100%;
-    background-color: #eee;
-  }
-  .product::before {
-    content: '';
-    display: block;
-    padding-top: 100%;
-  }
-  .product.red {
-    background-color: red;
-  }
-  .product.green {
-    background-color: lightgreen;
-  }
-  .product.blue {
-    background-color: lightblue;
-  }
-  .product.pink {
-    background-color: pink;
-  }
-  .product.gray {
-    background-color: gray;
-  }
-  .product.violet {
-    background-color: violet;
-  }
-  .product.brown {
-    background-color: brown;
-  }
-  .owl-nav {
-    display: none !important; // This will hide both next and prev buttons
-  }
-  .owl-item{
-    margin-right:40px !important;
-  }
-
-
-.owl-carousel {
-    display: flex !important; /* Ensure carousel items are displayed in a row */
-    width: 100%; /* Full width for the carousel */
-    height:50px !important;
-}
-.carousel-category-container {
-  padding: 20px 10px; /* Padding around the carousel */
-  background: #F4E4D8; /* Background color below the cards */
-  .category-card {
-    cursor: pointer;
-    background: #FBF6F2; /* Card background color */
-    border-radius: 5px;
-    display: flex;
-    align-items: center; /* Center align items */
-    padding: 10px;
-    margin: 10px; /* Space between cards */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for visibility */
-  }
-  
-  
-  
-  .text {
-    color: black;
-    font-size: 14px;
-    font-family: Poppins, sans-serif;
-    font-weight: 400;
-    line-height: 20px;
-    text-align: left; /* Align text to the left */
-  }
-  
-  .icon-container {
-    width: 42px;
-    height: 42px;
-    margin-right: 10px; /* Space between icon and text */
-  }
-  
-  .icon {
-    width: 100%; /* Responsive icon */
-    height: auto; /* Maintain aspect ratio */
   }
 }
 
+.modal-content {
+  padding: 20px;
+}

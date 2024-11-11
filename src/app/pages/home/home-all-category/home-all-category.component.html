@@ -1,5 +1,5 @@
 
-  <app-category></app-category>
+  <app-category [categorygroupedDetails]="categorygroupedDetails"></app-category>
 <div *ngFor="let data of categorygroupedDetails">
           
     <div *ngFor="let key of getObjectKeys(data)">

@@ -3,20 +3,21 @@
       <div class="list-content">
           <div class="title">Top {{heading}} for you</div>
           <div class="view-all d-none d-lg-block" (click)="onViewAll(heading)">View All</div>
-          <div class="icon-container" (click)="owlCar.prev()">  <img src="../../../assets/images/left-arrow.svg" alt="left arrow"></div>
-          <div class="icon-container "  (click)="owlCar.next()">  <img src="../../../assets/images/right-arrow.svg" alt="right arrow"></div>
-      </div>
+          <!-- <div class="icon-container" (click)="owlCar.next()">  <img src="../../../assets/images/left-arrow.svg" alt="left arrow"></div>
+          <div class="icon-container "  (click)="owlCar.prev()">  <img src="../../../assets/images/right-arrow.svg" alt="right arrow"></div> -->
+    
+        </div>
   </div>
   
 </div>
-<div class="carousel-category-container" style="position:relative">
+<div class="carousel-category-container " style="position:relative;padding-left:4.5%">
     <owl-carousel-o [options]="carouselOptions" #owlCar>
         <ng-container class="position:relative" *ngFor="let item of carouselList">
             <ng-template  carouselSlide>
               <!-- {{item|json}} -->
          
-              <div *ngIf="item.id"  class="card">
-              <div class="header"><img [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img"></div>
+              <div *ngIf="item.cardTitle"  class="card">
+              <div class="header-carousel"><img [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img"></div>
            
             <div class="content">
                 <div class="card-content">
@@ -30,7 +31,7 @@
                         </div>
                       </div>
                     <div class="title">
-                      <div>{{ item.id }}</div>
+                      <div>{{ item.cardTitle }}</div>
                       <!-- {{item.starRating}} -->
                       <div class="star-rating">
                         <span *ngFor="let star of getStarRating(item.starRating)">
@@ -45,19 +46,21 @@
                           <i *ngIf="star === 'empty'" class="far fa-star"></i>
                           <span *ngIf="star === 'empty'" class="star"></span>
                       
-                        </span> <span>({{((item.starRating/100) *5).toFixed(2)}})</span>
+                        </span> <span class="rating">({{((item.starRating/100) *5).toFixed(2)}})</span>
                       </div></div>
-                    <div class="projects">
-                    </div>
+                    <!-- <div class="projects">
+                    </div> -->
                     <div class="location">Location - {{ item.location.area }}</div>
                     <div class="projects-executed">No. of projects executed - {{ item.projectsExecutedViaApp }}</div>
-                    <div>{{item.ranking}}</div>
+                    <!-- <div>{{item.ranking}}</div> -->
                 </div>
             </div>
           </div>
             </ng-template>
         </ng-container>
     </owl-carousel-o>
+    <a class="btn " style="position: absolute; left: 5%; top: 20%; z-index: 100;" (click)="owlCar.next()"><img src="../../../assets/images/left-arrow.svg" alt="left arrow"></a>
+    <a class="btn " style="position: absolute; right: 2%; top: 20%; z-index: 100;" (click)="owlCar.prev()"><img src="../../../assets/images/right-arrow.svg" alt="right arrow"></a>
 </div>
 
 

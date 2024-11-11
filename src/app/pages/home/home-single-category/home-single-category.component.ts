@@ -1,23 +1,34 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { CategoryServiceService } from '../../../services/categoryService/category-service.service';
 import { CommonModule } from '@angular/common';
 import { Detail } from '../../../interface';
+import { TestComponent } from '../../../test/test.component';
+import { FilterComponent } from '../../../components/filter/filter.component';
 
 @Component({
   selector: 'app-home-single-category',
   standalone: true,
-  imports: [IwButtonComponent,CommonModule],
+  imports: [IwButtonComponent,CommonModule,FilterComponent],
   templateUrl: './home-single-category.component.html',
   styleUrl: './home-single-category.component.scss'
 })
 export class HomeSingleCategoryComponent {
+  isfiltervisible=false;
   category:any;
   categoryList:any;
+  @ViewChild(TestComponent) rightModal!: TestComponent;
  constructor(private router: Router,
     private activatedRoute: ActivatedRoute,private categoryListService:CategoryServiceService)
 {}  
+isModalVisible = false;
+onfilterClick(){
+  this.isfiltervisible=!this.isfiltervisible
+}
+toggleModal() {
+  this.isModalVisible = !this.isModalVisible;
+}
   ngOnInit(): void {
   this.category = this.activatedRoute.snapshot.paramMap.get('category') ;
   console.log(this.category)
@@ -35,8 +46,9 @@ console.log(typeof(item[this.category]))
     }
   }
   })
-  
+
   }
+closeModal(){}
   getStarRating(percentage: number): (string)[] {
     const starRating = (percentage / 100) * 5; // Convert percentage to 5-star scale
     const integerPart = Math.floor(starRating); // Full stars
@@ -63,4 +75,5 @@ console.log(typeof(item[this.category]))
   OnBackClick(){
     this.router.navigate(['/home/all-category']);
   }
+  
 }

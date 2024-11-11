@@ -22,10 +22,10 @@ export class IwCarouselComponent {
   @ViewChild('owlCar') owlCar!: any;
   @Output() textboxEvent = new EventEmitter<string>();
   @Output() categorySelectedEvent = new EventEmitter<string>();
-  @Input() carouselList:Detail[]= [];
+  
   @Input() heading='';
   // designers: Designer[] = [
-  //   {
+ @Input() carouselList:Detail[]= []; //   {
   //     name: 'Interior Designer 1',
   //     active: true,
   //     dots: [1, 2, 3, 4, 5],
@@ -95,9 +95,9 @@ export class IwCarouselComponent {
     startPosition: 0,
     responsive: {
       0: {
-        items:1},
-      700: {
-        items: 2.5
+        items:1.1},
+      500: {
+        items: 2.2
       },
       900: {
         items: 3.5
@@ -154,7 +154,7 @@ export class IwCarouselComponent {
     const cards=Math.ceil(this.getNewItemCount())
     if (this.carouselList.length<cards){
       while(this.carouselList.length<cards){
-this.carouselList.push({id:'',name:'',ranking:0,starRating:0, stakeHolderType: '',
+this.carouselList.push({cardTitle:'',name:'',ranking:0,starRating:0, stakeHolderType: '',
   imagesForCards: [  ],
   location:{area:''},
   projectsExecutedViaApp:0})
@@ -191,13 +191,13 @@ this.carouselList.push({id:'',name:'',ranking:0,starRating:0, stakeHolderType: '
       startPosition: 0,
       responsive: {
         0: {
-          items: 2.4
+          items: 1.1
         },
-        700: {
-          items: 2.4
+        500: {
+          items: 2.2
         },
         900: {
-          items: 4.5
+          items: 3.5
         },
       }
     };
@@ -215,7 +215,7 @@ this.carouselList.push({id:'',name:'',ranking:0,starRating:0, stakeHolderType: '
     const cards=Math.ceil(this.getNewItemCount())
     if (this.carouselList.length<cards){
       while(this.carouselList.length<cards){
-this.carouselList.push({id:'',name:'',ranking:0,starRating:0, stakeHolderType: '',
+this.carouselList.push({cardTitle:'',name:'',ranking:0,starRating:0, stakeHolderType: '',
   imagesForCards: [  ],
   location:{area:''},
   projectsExecutedViaApp:0})

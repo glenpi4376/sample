@@ -1,0 +1,30 @@
+<!-- <button (click)="toggleModal()">Open Modal</button> -->
+
+<!-- Overlay appears when modal is visible -->
+<div *ngIf="isModalVisible" class="overlay" (click)="toggleModal()"></div>
+
+<!-- Modal container slides in with the show class -->
+<div class="modal-container" [ngClass]="{'show': isModalVisible}">
+  <div class="modal-content">
+    <div class="filter-container">
+        <div class="header">Filter</div>
+        
+        <!-- <div class="accordion-section" *ngFor="let item of filterItems">
+          <div class="accordion-header" (click)="toggleAccordion(item)">
+            <div>{{ item.label }}</div>
+            <img *ngIf="item.open" src="../../../assets/images/up-arrow.svg" alt="Logo">
+            <img *ngIf="!item.open" src="../../../assets/images/down-arrow.svg" alt="Logo">
+          </div>
+          <div class="accordion-content" *ngIf="item.open">
+            <p>Content for {{ item.label }}</p>
+          </div>
+        </div> -->
+      
+        <div class="button-group">
+          <button [ngClass]="clearclick?'clear-btn':'apply-btn'" (click)="toggleModal()">Clear</button>
+          <button [ngClass]="!clearclick?'clear-btn':'apply-btn'" (click)="onFilterApply()">Apply</button>
+        </div>
+      </div>
+      
+  </div>
+</div>

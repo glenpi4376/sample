@@ -12,6 +12,7 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../servic
 import { OwlOptions } from 'ngx-owl-carousel-o';
 import { IwCarouselComponent } from '../../components/iw-carousel/iw-carousel.component';
 import { Detail } from '../../interface';
+import { CategoryServiceService } from '../../services/categoryService/category-service.service';
 interface category{
   id: string,
         name: string,
@@ -82,12 +83,13 @@ export class HomeComponent {
     name: "Legal Consultants"
   },
   ]
+  dataLoaded=false;
   public searchTerm: string | undefined;
   location!: string;
   searchItems = [{ name: 'Interior Designers' }, { name: 'Architects' }];
   locationItems = [{ name: 'New York' }, { name: 'Los Angeles' }];
   showFav = true;
-  constructor(private router: Router, private http: CommonServiceLayerService) {
+  constructor(private router: Router, private http: CommonServiceLayerService,private categoryListService:CategoryServiceService) {
 
   }
   public selectedLocation = { id: 1, name: 'Bangalore' };
@@ -278,8 +280,10 @@ export class HomeComponent {
           //   }
           // })
           // console.log(categorydict)
+          this.dataLoaded = true;
           this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
+          this.categoryListService.setCategory(this.categorygroupedDetails);
         } 
       })
     } catch (error) { console.error(error) }

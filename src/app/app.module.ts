@@ -20,6 +20,7 @@ import { LoaderServiceService } from './components/loader/loader-service.service
 import { HttpLayerService } from '../services/http-layer.service';
 import { IwCarouselComponent } from './components/iw-carousel/iw-carousel.component';
 import { AdminComponent } from './pages/admin/admin.component';
+import { MobileSignupModule } from './pages/mobile-signup/mobile-signup.module';
 
 @NgModule({
   declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent],
@@ -34,6 +35,7 @@ import { AdminComponent } from './pages/admin/admin.component';
     SlickCarouselModule,
     CarouselModule,
  HomeModule,
+ MobileSignupModule
  
 
    

@@ -1,0 +1,122 @@
+// Overlay style for background
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); // Semi-transparent grey background
+    z-index: 1000;
+  }
+  
+  // Modal container with sliding effect
+  .modal-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh; // Ensures it occupies the full viewport height
+    overflow-y: auto; // Enables vertical scrolling when content overflows
+    padding: 1rem;
+    width: 25%;
+    background-color: white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    transform: translateX(100%); // Start off-screen
+    transition: transform 0.3s ease; // Smooth slide effect
+    z-index: 1001; // Ensure it sits above the overlay
+  
+    // Class to bring the modal on-screen
+    &.show {
+      transform: translateX(0);
+    }
+  
+    // Responsive adjustments
+    @media (max-width: 768px) {
+      width: 50%;
+    }
+  
+    @media (max-width: 480px) {
+      width: 100%;
+    }
+  }
+  
+  .modal-content {
+    padding: 20px;
+  }
+  .filter-container {
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    .header {
+      font-size: 28px;
+      font-family: Poppins, sans-serif;
+      font-weight: 500;
+      color: black;
+      margin-bottom: 20px;
+    }
+  
+    .accordion-section {
+      width: 100%;
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+    //   border: 1px solid #ddd;
+      
+      .accordion-header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 20px;
+        // background-color: #f9f9f9;
+        cursor: pointer;
+        font-size: 24px;
+        font-family: Poppins, sans-serif;
+        font-weight: 400;
+        color: black;
+  
+        .arrow-icon {
+          width: 16px;
+          height: 16px;
+          background: url('/path/to/arrow-icon.svg') no-repeat center center;
+          transition: transform 0.3s ease;
+          &.open {
+            transform: rotate(180deg);
+          }
+        }
+      }
+  
+      .accordion-content {
+        padding: 10px 20px;
+        font-size: 18px;
+        color: #666;
+      }
+    }
+  
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      
+      .clear-btn, .apply-btn {
+        padding: 10px 30px;
+        font-size: 20px;
+        font-family: Poppins, sans-serif;
+        font-weight: 500;
+        border-radius: 30px;
+        cursor: pointer;
+        &.clear-btn {
+          color: #48332E;
+          border: 2px solid #48332E;
+        }
+        &.apply-btn {
+          background-color: #DBDBDB;
+          color: #B5B5B5;
+        }
+      }
+    }
+  }
+  
+  
