@@ -20,6 +20,8 @@
         public static API: any = {
           // ===== LOGIN START ============================
           GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
+          GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
+          // GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'authenticate',
           // Add more endpoints as needed
         };
       

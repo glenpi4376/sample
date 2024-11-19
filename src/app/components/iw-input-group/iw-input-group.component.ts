@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   Component,
   EventEmitter,
@@ -6,6 +7,7 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 interface Options {
   id: any;
   value: string;
@@ -13,7 +15,7 @@ interface Options {
 @Component({
   selector: 'app-iw-input-group',
   standalone: true,
-  imports: [],
+  imports: [CommonModule,ReactiveFormsModule,FormsModule ],
   templateUrl: './iw-input-group.component.html',
   styleUrl: './iw-input-group.component.scss'
 })

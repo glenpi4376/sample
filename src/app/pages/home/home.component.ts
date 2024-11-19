@@ -153,9 +153,6 @@ export class HomeComponent {
 
   categoryLists = [{ img: "", name: "architect1" }, { img: "", name: "architect2" }, { img: "", name: "architect3" }]
   cities3 = [
-    { id: 1, name: 'Vilnius', avatar: '//www.gravatar.com/avatar/b0d8c6e5ea589e6fc3d3e08afb1873bb?d=retro&r=g&s=30 2x' },
-    { id: 2, name: 'Kaunas', avatar: '//www.gravatar.com/avatar/ddac2aa63ce82315b513be9dc93336e5?d=retro&r=g&s=15' },
-    { id: 3, name: 'Pavilnys', avatar: '//www.gravatar.com/avatar/6acb7abf486516ab7fb0a6efa372042b?d=retro&r=g&s=15' }
   ];
   items = [{ name: "a", id: 1 }]
   showCategorySearch = false;
@@ -233,8 +230,8 @@ export class HomeComponent {
     try {
 
       let payLoad: any = {};
-      payLoad.id = '1';
-
+       payLoad.id = 'd2094168-ebc4-448b-9a76-8c643a7d2130';
+      // payLoad.id = '1';
       payLoad.city = "Bangalore",
         payLoad.countye_Code = "91",
         payLoad.country_Name = "India",
@@ -284,6 +281,7 @@ export class HomeComponent {
           this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
+          console.log("HOME",this.categorygroupedDetails)
         } 
       })
     } catch (error) { console.error(error) }

@@ -10,6 +10,9 @@ $highlight-color: #D25A40;
     z-index: 1000;
     margin-left: 0px;
 }
+.image-carousel{
+    position: relative;
+}
     body {
         overflow-x: hidden; /* Prevent horizontal scroll */
         font-family: 'Poppins', sans-serif;
@@ -408,3 +411,34 @@ $font-family: 'Poppins', sans-serif;
     width: 10px;
     overflow: hidden;
 }
+
+  
+  .dots-overlay {
+    position: absolute;
+    bottom: 5%; /* Adjust vertical position */
+    left: 50%; /* Centers horizontally */
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px; /* Space between the dots */
+  }
+  
+  .dot {
+    width: 10px; /* Size of the dot */
+    height: 10px; /* Size of the dot */
+    background-color: white; /* Default color */
+    border-radius: 50%; /* Makes the dots round */
+    opacity: 0.7; /* Slightly transparent initially */
+    cursor: pointer; /* Indicates clickable dots */
+    transition: background-color 0.3s, opacity 0.3s; /* Smooth transition on click */
+  }
+  
+  .dot.selected {
+    background-color: white; /* Color change when clicked */
+    opacity: 1; /* Fully opaque when clicked */
+  }
+  
+  .dot:hover {
+    opacity: 1; /* Full opacity on hover */
+  }
+  
+  

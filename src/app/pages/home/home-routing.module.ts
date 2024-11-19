@@ -8,6 +8,7 @@ import { MobileSignupComponent } from '../mobile-signup/mobile-signup.component'
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
+      { path: '', redirectTo: 'all-category', pathMatch: 'full' },
       {path: 'single-category/:category', component: HomeSingleCategoryComponent},
       {path: 'all-category', component: HomeAllCategoryComponent}]
   },

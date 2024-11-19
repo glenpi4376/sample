@@ -210,8 +210,10 @@ this.carouselList.push({cardTitle:'',name:'',ranking:0,starRating:0, stakeHolder
   }
   ngOnInit(): void {
     //this.categoryChunks = this.chunkCategories(this.categoryList, 2);
+    console.log(this.carouselList)
     console.log(Math.ceil(2.1))
     console.log(Math.ceil(2.5))
+    debugger;
     const cards=Math.ceil(this.getNewItemCount())
     if (this.carouselList.length<cards){
       while(this.carouselList.length<cards){
@@ -226,6 +228,17 @@ this.carouselList.push({cardTitle:'',name:'',ranking:0,starRating:0, stakeHolder
 
     }
    
+  }
+  changeDotColor(event: Event) {
+    const dots = document.querySelectorAll('.dot');
+    
+    // Reset all dots to their original state
+    dots.forEach(dot => {
+      dot.classList.remove('selected');
+    });
+
+    // Add 'selected' class to the clicked dot
+    (event.target as HTMLElement).classList.add('selected');
   }
   chunkCategories(arr: any[], chunkSize: number) {
       

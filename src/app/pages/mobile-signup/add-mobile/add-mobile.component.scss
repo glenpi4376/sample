@@ -1,221 +1,61 @@
-/* General Layout */
+/* Example Custom CSS */
+@media (max-width: 768px) and (min-width: 576px) {
+    .mobile-input-wrapper {
+        padding: 12px 10px;
+    }
+
+    .col-12 {
+        padding: 5px;
+    }
 
 
-.login-1 {
- 
-    width: 100%;
-    position: relative;
-    background-color: #fbf6f2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: 27px 50px;
-    box-sizing: border-box;
-    text-align: left;
-    font-size: 20px;
-    color: #000;
 }
-
-.frame-parent {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 17px;
+.title{
+    color: black;
+font-size: 20px;
+font-family: Poppins;
+font-weight: 700;
+line-height: 38px;
+word-wrap: break-word
 }
-
-.frame-group {
-    width: 80%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding: 38px 42px;
-    box-sizing: border-box;
-    position: relative;
-    gap: 10px;
+input[type="number"] {
+    border: 2px solid #b5b5b5; /* Gray border */
+  }
+  
+  /* Change border to orange when the input is focused */
+  input[type="number"]:focus {
+    border-color: orange !important; /* Ensure border-color change takes precedence */
+    outline: none !important; /* Remove default blue outline */
+    box-shadow: none;
+  }
+  input:focus, .form-control:focus {
+    outline: none;          /* Remove the default outline */
+    border-color: orange !important; /* Optional: Change the border color to orange */
+  }
+.danger {
+    font-size: 14px;
+    color:red;
 }
-
-.frame-child {
-    width: 774px;
-    position: absolute;
-    margin: 0 !important;
-    top: 0;
-    left: 0;
-    height: 846px;
-    object-fit: cover;
-    z-index: 0;
-}
-
-/* Chevron Icons */
-.chevron-circle-left-parent {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 20px;
-    z-index: 1;
-}
-
-.chevron-circle-left-icon {
-    width: 60px;
-    position: relative;
-    height: 60px;
-}
-
-/* Group Icons */
-.group-icon,
-.group-icon1,
-.group-icon2 {
-    position: absolute;
-    overflow: hidden;
-    max-width: 100%;
-    max-height: 100%;
-}
-
-.group-icon {
-    height: 91.6%;
-    width: 16.44%;
-    top: 8.34%;
-    right: 83.56%;
-    bottom: 0.06%;
-}
-
-.group-icon1 {
-    height: 63.13%;
-    width: 100%;
-    top: 0%;
-    right: 0%;
-    bottom: 36.87%;
-}
-
-.group-icon2 {
-    height: 19.84%;
-    width: 77.37%;
-    top: 80.32%;
-    right: 21.97%;
-    bottom: -0.16%;
-    left: 0.66%;
-}
-
-.group1 {
-    position: absolute;
-    height: 99.8%;
-    width: 73.81%;
-    top: 0%;
-    right: -0.01%;
-    bottom: 0.2%;
-    left: 26.2%;
-}
-
-/* Menu Layout */
-.menu {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: 10px;
-}
-
-.group {
-    width: 229.9px;
-    position: relative;
-    height: 50px;
-}
-
-/* Buttons and Labels */
-.buttons, .buttons1, .buttons3 {
-    border-radius: 30px;
-    height: 40px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 30px;
-    box-sizing: border-box;
-    color: #fbf6f2;
-}
-
-.buttons {
-    background-color: #48332e;
-}
-
-.buttons1 {
-    border: 2px solid #dbdbdb;
-}
-
-.buttons3 {
-    background-color: #dbdbdb;
-    height: 56px;
+input.form-control {
     text-align: center;
-    color: #b5b5b5;
-    padding: 10px 40px;
+    font-size: 1.5rem; /* Make it a bit larger if needed */
+    padding-left: 0;
+    padding-right: 0;
+    width:50px;
+  }
+  /* Hide number input arrows in WebKit-based browsers (Chrome, Safari) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-/* Input Fields */
-.placeholder-input-wrapper,
-.parent {
-    flex: 1;
-    border-radius: 10px;
-    background-color: #fff;
-    border: 2px solid #b5b5b5;
-    box-sizing: border-box;
-    height: 56px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 10px 20px;
-    color: #b5b5b5;
+/* Hide number input arrows in Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
 }
 
-.input-label-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 10px 0px;
-}
-
-/* Misc Layout */
-.good-to-see-you-again-wrapper {
-    font-size: 28px;
-}
-
-.good-to-see {
-    flex: 1;
-    line-height: 38px;
-}
-
-.your-journey-to-your-perfect-f-wrapper {
-    font-size: 16px;
-    padding: 10px 0px;
-}
-
-/* Mobile Input Styles */
-.mobile-input-wrapper {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 0px;
-    font-size: 16px;
-    color: #2d2d2d;
-}
-
-.frame-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.buttons-parent {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    text-align: center;
-    font-size: 16px;
-    color: #b5b5b5;
+/* Optional: To hide the input field's arrow on Edge and IE */
+input[type="number"]::-ms-clear {
+  display: none;
 }

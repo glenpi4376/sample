@@ -18,6 +18,16 @@
     font-family: 'Medium';
     src: url("../src/assets/fonts/Poppins-Medium.ttf");
 }
+input[type="number"] {
+    border: 2px solid #b5b5b5; /* Gray border */
+  }
+  
+  /* Change border to orange when the input is focused */
+  input[type="number"]:focus {
+    border-color: orange !important; /* Ensure border-color change takes precedence */
+    outline: none !important; /* Remove default blue outline */
+    box-shadow: none;
+  }
 p{
     font-family:'Regular'
 }

@@ -1,16 +1,13 @@
-<lib-wl-input-group [label]="label" [required]="true" [validationMessage]="validationMessage">
-    <ng-select class="focus-visible-only " [items]="optionValue" appendTo="body" bindLabel="value" bindValue="value"
-      [multiple]="isMultiple" (clear)="clearValue()" (change)="selectedValue($event)" placeholder="{{placeholder}}" [(ngModel)]="selectedValues[0]"
-      #name="ngModel" [required]="required"></ng-select>
-    <div class="row pt-4">
-      <div class="col validation-general error " *ngIf="isSubmitted &&  ( name.invalid )  ">
-        <div *ngIf="name.touched || name.errors">
-            Please select the {{fieldLabel}}
-        </div>
-      </div>
-    </div>
-  </lib-wl-input-group>
-  
-  
-  
+
+
+<!-- <div class="row" *ngIf="validationMessage">
+  <div class="col validation ">
+    <span class="error"  >{{ validationMessage }}</span>
+  </div>
+</div> -->
+
+<div >
+  <label *ngIf="label">{{label}}</label>
+  <ng-content></ng-content>
+  </div>
   

@@ -1,0 +1,62 @@
+.input-wrapper {
+    font-size: small !important;
+    position: relative;
+    width: calc(100% - 24px);
+    .palceholder {
+      display: flex;
+      position: absolute;
+      top: 10px;
+      left: 8px;
+      z-index: 2;
+    }
+    .text {
+      font-weight: normal;
+      font-size:  0.8125rem;;
+    //   color: $input-placeholder-color;
+      margin-right: 5px;
+    }
+    .star {
+      color:red;
+    }
+  }
+  input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+  .validation {
+    margin-top:-22px;
+    text-align : left !important;
+    padding-left: 4%;
+    &.error {
+      color:red;
+      font-size: 12px;
+    }
+    &.noIcon{
+      padding-left: 0px !important;
+    }
+  }
+  
+  .iconlessWidth{
+    width: 100% !important;
+  }
+  @media (max-width: 767.98px) {
+    .input-wrapper {
+      .text {
+        // font-size:$font-size-base * .85!important;
+      }
+    }
+  }
+  .password-icon{
+    float: right;
+    margin-right: 5px;
+    margin-top: -25px;
+    position: relative;
+    z-index: 2;
+  }
+  
