@@ -5,6 +5,12 @@
     background-color: $secondary;
     overflow-x: hidden;
 }
+.arrow-btn{
+  display: none
+}
+.carousel-category-container:hover .arrow-btn{
+  display: block !important; /* Show this div when the container is hovered */
+}
 .menu-font{
     color: $primary;
     font-weight: 600;

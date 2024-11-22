@@ -213,7 +213,7 @@ this.carouselList.push({cardTitle:'',name:'',ranking:0,starRating:0, stakeHolder
     console.log(this.carouselList)
     console.log(Math.ceil(2.1))
     console.log(Math.ceil(2.5))
-    debugger;
+    
     const cards=Math.ceil(this.getNewItemCount())
     if (this.carouselList.length<cards){
       while(this.carouselList.length<cards){

@@ -12,7 +12,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
- 
+  isLoggedin=false
   itemsPerSlide = 2.5;
   singleSlideOffset = true;
  
@@ -31,7 +31,7 @@ export class HeaderComponent {
   onSlideRangeChange(indexes: number[]|void): void {
     this.slidesChangeMessage = `Slides have been switched: ${indexes}`;
   }
-  isLoggedin=false
+
   categoryList:any=[{
     id:1,
     icon:"../../../assets/images/int_designer.svg",
@@ -73,7 +73,8 @@ selectedCityName:any;
 @ViewChild('collapseMenu') collapseMenu!: ElementRef;
 @ViewChild('searchInput') searchInput!: ElementRef;
   ngOnInit(): void {
-    this.categoryChunks = this.chunkCategories(this.categoryList, 2);
+    
+    this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
    
   }
   @HostListener('document:click', ['$event'])

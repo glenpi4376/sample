@@ -11,15 +11,14 @@
                         <span class="bar"></span>
                         <span class="bar"></span>
                     </button>
-                    
                     <div class="collapse navbar-collapse top_nav" id="navbarSupportedContent">
                         <ul class="navbar-nav mx-auto">
-                            <li  class="nav-item" *ngIf="isLoggedin"><a href="#" class="nav-link">My Connections</a></li>
-                            <li class="nav-item"><a href="#" class="nav-link">Browse categories</a></li>
-                            <li class="nav-item" *ngIf="isLoggedin"><a href="#" class="nav-link">Favorites</a></li>
-                            <li class="nav-item" *ngIf="!isLoggedin"><a href="#" class="nav-link" (click)="onLogin()">Login</a></li>
-                            <li class="nav-item" *ngIf="isLoggedin"><a href="#" class="nav-link">Logout</a></li>
-                            <li class="nav-item" *ngIf="isLoggedin"><a href="#" class="nav-link">Settings</a></li>
+                            <li  class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">My Connections</a></li>
+                            <li class="nav-item pr-2"><a href="#" class="nav-link">Browse categories</a></li>
+                            <li class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">Favorites</a></li>
+                            <li class="nav-item pr-2" *ngIf="!isLoggedin"><a href="#" class="nav-link" (click)="onLogin()">Login</a></li>
+                            <li class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">Logout</a></li>
+                            <li class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">Settings</a></li>
                         </ul>
                     </div>
                 </div>
@@ -29,16 +28,17 @@
             <div class="row justify-content-between header-space">
                 <div class="col-2"><img src="../../../assets/images/web-logo.png" alt="Web Logo"></div>
                 <div class="col-6 ">
-                    <div class="row  menu-font">
-                        <div class="col d-flex justify-content-end">
-                            <span *ngIf="isLoggedin"  class="pt-3 mr-2">My Connections</span>&nbsp;
-                            <span class="pt-3 mr-2" style="display: flex; gap: 10px;">Browse categories</span>&nbsp;
-                            <span *ngIf="isLoggedin" class="pt-3 mr-2">Favorites</span>&nbsp;
-                            <span *ngIf="!isLoggedin" class="pt-3 mr-2" (click)="onLogin()">Login</span>&nbsp;
-                            <span *ngIf="isLoggedin" class="pt-3 mr-2">Logout</span>&nbsp;
-                            <span><img src="../../../assets/images/Profile.svg" alt="Profile Icon"></span>
+                    <div class="row menu-font">
+                        <div class="col d-flex justify-content-end" style="gap: 15px;">
+                          <span *ngIf="isLoggedin" class="pt-3">My Connections</span>
+                          <span class="pt-3" style="display: flex; gap: 10px;">Browse categories</span>
+                          <span *ngIf="isLoggedin" class="pt-3">Favorites</span>
+                          <span *ngIf="!isLoggedin" class="pt-3" (click)="onLogin()">Login</span>
+                          <span *ngIf="isLoggedin" class="pt-3">Logout</span>
+                          <span><img src="../../../assets/images/Profile.svg" alt="Profile Icon"></span>
                         </div>
-                    </div>
+                      </div>
+                      
                 </div>
             </div>
         </div>

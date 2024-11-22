@@ -19,11 +19,12 @@
               <div *ngIf="item.cardTitle"  class="card">
               <div class="header-carousel"><img class="image-carousel" [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img">
               
-                <div class="dots-overlay">
+                <!-- <div class="dots-overlay">
                   <span class="dot" (click)="changeDotColor($event)"></span>
                   <span class="dot" (click)="changeDotColor($event)"></span>
                   <span class="dot" (click)="changeDotColor($event)"></span>
-                </div></div>
+                </div> -->
+              </div>
            
             <div class="content">
                 <div class="card-content">
@@ -65,8 +66,8 @@
             </ng-template>
         </ng-container>
     </owl-carousel-o>
-    <a class="btn " style="position: absolute; left: 5%; top: 20%; z-index: 100;" (click)="owlCar.next()"><img src="../../../assets/images/left-arrow.svg" alt="left arrow"></a>
-    <a class="btn " style="position: absolute; right: 2%; top: 20%; z-index: 100;" (click)="owlCar.prev()"><img src="../../../assets/images/right-arrow.svg" alt="right arrow"></a>
+    <a class="btn " style="position: absolute; left: 5%; top: 20%; z-index: 100;" (click)="owlCar.prev()"><img src="../../../assets/images/left-arrow.svg" alt="left arrow"></a>
+    <a class="btn " style="position: absolute; right: 2%; top: 20%; z-index: 100;" (click)="owlCar.next()"><img src="../../../assets/images/right-arrow.svg" alt="right arrow"></a>
 </div>
 
 

@@ -56,7 +56,7 @@ export class HomeComponent {
   onSlideRangeChange(indexes: number[] | void): void {
     this.slidesChangeMessage = `Slides have been switched: ${indexes}`;
   }
-  isLoggedin = true
+  isLoggedin = false
   categoryList: any = [{
     id: 1,
     icon: "../../../assets/images/int_designer.svg",
@@ -104,6 +104,9 @@ export class HomeComponent {
   ngOnInit(): void {
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
     this.getCategoryDetails();
+   console.log(localStorage.getItem('access_token'))
+    this.isLoggedin=(localStorage.getItem('access_token')=='true')?true:false;
+ 
 
   }
   getObjectKeys(obj: any): string[] {

@@ -17,5 +17,5 @@ export const appRoutes: Routes = [
           import('./pages/mobile-signup/mobile-signup.module').then(
             (m) => m.MobileSignupModule
           )},
-    { path: '', redirectTo: '/home/all-category', pathMatch: 'full' }
+     { path: '', redirectTo: '/home/all-category', pathMatch: 'full' }
 ];

@@ -16,6 +16,10 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
 export class AddMobileComponent {
   isSubmitted = false;
   showOtpPage = false;
+  otp:any;
+  userId:any;
+  userExists:Boolean=false;
+  userType:string=''
   type = 1;
   // Initialize these as empty strings
   codeModel1: string = ''; 
@@ -24,7 +28,7 @@ export class AddMobileComponent {
   codeModel4: string = '';
 
   counter: number = 160;
-  timeLeft: number = 120; // 2 minutes in seconds
+  timeLeft: number = 0; // 2 minutes in seconds
   minutes: number = 0;
   seconds: number = 0;
   private interval: any;
@@ -53,7 +57,7 @@ export class AddMobileComponent {
     this.startCountdown1();
   }
   onMobileNoSubmit(){
-    debugger;
+    
     this.isMobileSubmitted=true;
     if(!this.mobilevalidationForm.invalid)
     {
@@ -63,19 +67,25 @@ export class AddMobileComponent {
   
   }
   onOTPSubmit(){
+    
     console.log(this.otpvalidationForm)
     if(!this.otpvalidationForm.invalid){
     console.log(this.otpvalidationForm)
     try {
-
-      let payLoad: any = {};
-      payLoad.otp = '';
+this.otp=(this.otpvalidationForm.value.code1).toString()+(this.otpvalidationForm.value.code2).toString()+(this.otpvalidationForm.value.code3).toString()+(this.otpvalidationForm.value.code4).toString();
+console.log(this.otp)     
+let payLoad: any = {};
+      payLoad.userId = this.userId;
+      payLoad.userType = this.userType;
+      payLoad.userExists = this.userExists;
+      payLoad.phoneNumber=this.mobilevalidationForm.value.mobileNo
+      payLoad.otp = this.otp;
 
 
 
       const request: RequestPayLoadFormat = {
 
-        api: 'GET_USERID_SEND_OTP',
+        api: 'VERIFY_OTP',
 
         method: 'post',
 
@@ -93,9 +103,13 @@ export class AddMobileComponent {
       this.http.API_REQUEST(request).subscribe((response: any) => {
 
 
-        if (response) {
+        if (response.token) {
           console.log(response)
-          this.router.navigate(['/home/all-category']);
+          localStorage.setItem('access_token',response.token)
+          localStorage.setItem('user_id',this.userId)
+          localStorage.setItem('user_type',this.userType)
+          localStorage.setItem('isLoggedin','true')
+         this.router.navigate(['/home/all-category']);
         } 
       })
     } catch (error) { console.error(error) }
@@ -105,7 +119,7 @@ export class AddMobileComponent {
   }
   getMobileOtp(mobileNo:any) {
     try {
-debugger;
+
       let payLoad: any = {};
       payLoad.phoneNumber = mobileNo;
 
@@ -126,14 +140,19 @@ debugger;
         hideErrorMessage: false
       };
 
-debugger;
+
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
 
 
         if (response) {
           console.log(response)
-          debugger;
+          
+          // this.otp=;
+          this.userId=response.userId;
+          this.userExists=response.userExists;
+          this.userType=response.userType;
+          this.timeLeft=parseInt(response.otpValidForTimeInSeconds)
           this.onshowOTP();
         } 
       })
