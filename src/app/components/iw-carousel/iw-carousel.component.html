@@ -17,7 +17,7 @@
               <!-- {{item|json}} -->
          
               <div *ngIf="item.cardTitle"  class="card">
-              <div class="header-carousel"><img class="image-carousel" [src]="'data:image/png;base64,'+item.imagesForCards[0]" alt="img">
+              <div class="header-carousel"><img class="image-carousel" [src]="item.imagesForCards[0]" alt="img">
               
                 <!-- <div class="dots-overlay">
                   <span class="dot" (click)="changeDotColor($event)"></span>
