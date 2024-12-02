@@ -4,7 +4,6 @@
             <nav class="navbar navbar-expand-lg navbar-light">
                 <div class="container-fluid">
                     <img src="../../../assets/images/small-logo.svg" alt="Logo">
-                    
                     <button class="navbar-toggler" style="margin-right:5px !important;" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
                         <span class="bar"></span>
                         <span class="bar"></span>
@@ -16,7 +15,7 @@
                             <li  class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">My Connections</a></li>
                             <li class="nav-item pr-2"><a href="#" class="nav-link">Browse categories</a></li>
                             <li class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">Favorites</a></li>
-                            <li class="nav-item pr-2" *ngIf="!isLoggedin"><a href="#" class="nav-link" (click)="onLogin()">Login</a></li>
+                            <li class="nav-item pr-2" *ngIf="!isLoggedin"><a href="#" class="nav-link" (click)="onLogin($event)">Login</a></li>
                             <li class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">Logout</a></li>
                             <li class="nav-item pr-2" *ngIf="isLoggedin"><a href="#" class="nav-link">Settings</a></li>
                         </ul>
@@ -28,12 +27,13 @@
             <div class="row justify-content-between header-space">
                 <div class="col-2"><img src="../../../assets/images/web-logo.png" alt="Web Logo"></div>
                 <div class="col-6 ">
+                  
                     <div class="row menu-font">
                         <div class="col d-flex justify-content-end" style="gap: 15px;">
                           <span *ngIf="isLoggedin" class="pt-3">My Connections</span>
                           <span class="pt-3" style="display: flex; gap: 10px;">Browse categories</span>
                           <span *ngIf="isLoggedin" class="pt-3">Favorites</span>
-                          <span *ngIf="!isLoggedin" class="pt-3" (click)="onLogin()">Login</span>
+                          <span *ngIf="!isLoggedin" class="pt-3" (click)="onLogin($event)">Login</span>
                           <span *ngIf="isLoggedin" class="pt-3">Logout</span>
                           <span><img src="../../../assets/images/Profile.svg" alt="Profile Icon"></span>
                         </div>

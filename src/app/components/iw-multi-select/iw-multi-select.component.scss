@@ -1,0 +1,185 @@
+/* Ensure focus outline is orange */
+ng-select.ng-select-focused,
+ng-select:focus {
+  outline: none !important; /* Remove default blue outline */
+  box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5) !important; /* Optional: Add soft orange shadow */
+}
+
+/* Reduce border thickness and add border radius */
+ng-select .ng-select-container {
+  border: 1px solid orange !important;  /* Reduced border thickness */
+  border-radius: 8px !important;  /* Add border radius for rounded corners */
+}
+
+/* Focus state border changes */
+/* Change the border and outline of the ng-select input */
+ng-select .ng-select-container {
+    border: 1px solid #ccc !important; /* Default border color */
+    border-radius: 8px !important; /* Rounded corners for the input */
+    padding: 5px 10px; /* Padding inside the input */
+    height: 40px !important; /* Adjust the height of the input */
+  }
+  
+  /* Change the input border color to orange on focus */
+  ng-select:focus .ng-select-container {
+    border-color: orange !important; /* Border color changes to orange */
+    box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5) !important; /* Optional: Soft orange glow */
+  }
+  
+  /* Change the input border color when the ng-select is focused */
+  ng-select.ng-select-focused .ng-select-container {
+    border-color: orange !important; /* Border color remains orange */
+    box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5) !important; /* Soft orange glow */
+  }
+  
+  /* Remove the default focus outline from the input */
+  ng-select:focus {
+    outline: none !important; /* Remove blue outline */
+  }
+  
+  /* Ensure the input container has rounded corners */
+  .ng-select .ng-select-container {
+    border-radius: 8px !important; /* Rounded corners */
+  }
+  
+  /* Adjust the dropdown panel for ng-select */
+  .ng-select.ng-select-focused:not(.ng-select-opened)>.ng-select-container {
+    border-color: red;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.075), 0 0 0 3px rgba(0,126,255,0.1);
+}
+  
+/* Set a fixed width for ng-select */
+ng-select {
+    width: 80px !important; /* Set the fixed width to your desired value */
+  }
+  
+  /* Optional: Adjust the width of the input container inside ng-select */
+  ng-select .ng-select-container {
+    width: 80px !important; /* Same fixed width for the input container */
+    max-width: 100%; /* Ensure it does not exceed the parent container */
+  }
+  
+/* Optional: Change the placeholder font size and color */
+ng-select.ng-select-focused .ng-placeholder {
+  font-size: 0.8125rem !important; /* Placeholder font size */
+  color: #6c757d !important; /* Optional: Placeholder text color */
+}
+
+/* Adjust border when the select is invalid */
+ng-select.ng-select-invalid.ng-select-focused .ng-select-container {
+  border-color: red !important; /* Border color for invalid input */
+}
+
+
+
+/* In your component's CSS file or styles.scss/styles.css */
+
+
+/* Style the entire placeholder text */
+// .ng-select-container .ng-placeholder {
+//     color: black; /* Set the color you want for the entire placeholder text */
+//   }
+ 
+//   /* Style only the asterisk in the placeholder */
+//   .ng-select-container .ng-placeholder::after {
+//     content: '*';
+//     color: red; /* Set the color you want for the asterisk */
+//   } .custom ::ng-deep .ng-placeholder::before{
+//     font-family: "Roboto-regular";
+//     content: "\f002";
+// }
+.error {
+  color: red;
+  font-size: 11px;
+}
+.input-wrapper {
+  font-size: small !important;
+  position: relative;
+  width: calc(100% - 24px);
+
+
+  .palceholder {
+    display: flex;
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    z-index: 2;
+  }
+
+
+  // .grey-label{
+  //   color:green;
+  // }
+  .placeholder-text {
+    font-weight: normal;
+    color: rgb(190, 187, 187);
+    margin-right: 5px;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+  }
+  .position{
+    position:relative
+  }
+  .maxwidth-col1{
+    max-width: 150px;
+  }
+  .maxwidth-datamodel{
+    max-width: 225px;
+  }
+  .maxwidth-col2{
+    max-width: 100px;
+  }
+  .fa-info-circle {
+    font-size: 13px; /* Adjust the size as needed */
+    height: 13px; /* Ensure height matches the font-size */
+    width: 13px; /* Ensure width matches the font-size */
+    color: grey; /* Retain the color */
+  }
+  .message {
+    width:172px;
+    font-size:80%;
+    font-style:italic;
+    position: absolute;
+    left: 100%;
+    top: 0;
+  }
+  .option-long{
+  .ng-dropdown-panel { width: auto !important; max-width: 550px; min-width: 150% !important; }
+  }
+  ::ng-deep ng-select {
+    .ng-option,
+    .ng-option-label {
+      text-transform: uppercase;
+    }
+ 
+    .ng-value {
+      text-transform: uppercase;
+    }
+  }
+  .label-text {
+    font-weight: normal;
+    color: rgb(155, 153, 153);
+    margin-right: 5px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+  }
+  .star {
+    color: red;
+  }
+}
+::ng-deep ng-select .ng-select-container {
+    height: 50px !important; /* Set desired height */
+    font-size: 14px !important;  /* Adjust font size inside the container */
+    border-radius: 8px !important;  /* Rounded corners */
+    border: 1px solid rgb(228, 228, 228) !important;  /* Optional: Set border color */
+  }
+
+::ng-deep ng-select .ng-select-container {
+    height: 50px !important; /* Set desired height */
+    font-size: 14px !important;  /* Adjust font size inside the container */
+    border-radius: 8px !important;  /* Rounded corners */
+    border: 1px solid rgb(228, 228, 228) !important;  /* Optional: Set border color */
+  }
+
+
+ 
+
+

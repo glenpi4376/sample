@@ -104,7 +104,6 @@ export class HomeComponent {
   ngOnInit(): void {
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
     this.getCategoryDetails();
-   console.log(localStorage.getItem('access_token'))
     this.isLoggedin=(localStorage.getItem('access_token')=='true')?true:false;
  
 

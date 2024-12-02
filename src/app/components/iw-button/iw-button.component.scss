@@ -9,20 +9,36 @@
     height: 18px;
 }
 .thick-button {
- &.small{
-    width:10rem;
- }
-    border-radius: 30px;
-    border: 2px solid #48332e;
-    box-sizing: border-box;
+    &.small{
+       width:10rem;
+    }
+       border-radius: 30px;
+       border: 2px solid #48332e;
+       box-sizing: border-box;
+      
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       padding: 10px 30px;
    
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 30px;
-
-        height:60px;
+           height:60px;
+          
        
+   }
+.brown-thick-button {
+
+  // Continue
+  border-radius: 30px;
+  background-color: #48332E;
+  box-sizing: border-box;
+ color: #FBF6F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 30px;
+
+      height:60px;
+     
     
 }
 .thin-button {

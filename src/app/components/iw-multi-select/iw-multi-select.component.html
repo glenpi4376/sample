@@ -1,1 +1,56 @@
-<p>iw-multi-select works!</p>
+<app-iw-input-group [label]="label" [required]="true" [validationMessage]="validationMessage">
+  <div class="input-wrapper">
+    <div *ngIf="!(selectedValues.length>0)"  class="palceholder">
+      <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="placeholder-text">{{placeholder}}</label>
+      <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible && showStar" class="star">*</span>
+    </div>
+    <ng-select [disabled]="true"   #selectComp   [hideSelected]="true" (blur)="resetSearchTerm(selectComp)"
+    [closeOnSelect]="false"     #selectcomp  class="focus-visible-only position  {{maxwidthClass}} " name="{{name}}" [items]="optionValue" style="overflow: visible" bindLabel="value" bindValue="value"
+      [multiple]="isMultiple"    
+      [closeOnSelect]="false"  [clearable]="false" (clear)="clearValue()" (change)="selectedValue($event)"  [(ngModel)]="selectedValues[0]"
+      #name="ngModel" [required]="required">
+      <ng-template ng-option-tmp let-item="item">  
+        <span [title]="item.value">{{item.value}}</span>
+      </ng-template>
+      <!-- <ng-template class="pt-2" *ngIf="footerRequired" ng-footer-tmp>
+      <p>Add Custom</p>
+              <input [maxlength]="footerMaxLength" [(ngModel)]="footerVal"  placeholder="" autocomplete="off"[required]="required"
+              #itemref  class=" form-control form-control-lg "  
+                />
+             <div class="pt-2">
+             
+     <lib-nova-button type="button" (onClick)="onfooterVal(footerVal,footerid)" [label]="'save'"></lib-nova-button>
+    </div>
+    </ng-template> -->
+  </ng-select>
+<!--    
+    <div *ngIf="shortContent"  class="message custom-popover">
+   
+    <i style="color: grey;"
+    class="pl-1 fa fa-info-circle pt-1 pr-1" aria-hidden="true"
+    type="button" popoverClass="popover-class input-popover"
+    [ngbPopover]="shortContent" triggers="click" placement="top"
+    #p1="ngbPopover"></i></div> -->
+ 
+    </div>
+    <div class="row "  style="min-height: 25px;">
+      <div class="col validation-general error " *ngIf="(isSubmitted &&  ( name.invalid )) || (isSubmitted && validationMessage) ">
+        <div *ngIf="name.touched || name.errors">
+          <div *ngIf="validationMessage">{{validationMessage}}</div>
+          <div *ngIf="!validationMessage"> Select the {{fieldLabel}}</div>
+           
+        </div>
+      </div>
+    </div>
+    <!-- <div class="row" style="min-height: 25px;">
+      <div class="col validation-general error " *ngIf="isSubmitted &&  ( name.invalid )" >
+        {{validationMessage}}
+     
+          </div>
+        </div> -->
+
+  </app-iw-input-group>
+  
+  
+  
+  

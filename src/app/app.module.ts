@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -21,6 +21,8 @@ import { HttpLayerService } from '../services/http-layer.service';
 import { IwCarouselComponent } from './components/iw-carousel/iw-carousel.component';
 import { AdminComponent } from './pages/admin/admin.component';
 import { MobileSignupModule } from './pages/mobile-signup/mobile-signup.module';
+import { NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
+import { ToasterModule } from './components/toaster/toaster.module';
 
 @NgModule({
   declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent],
@@ -35,12 +37,14 @@ import { MobileSignupModule } from './pages/mobile-signup/mobile-signup.module';
     SlickCarouselModule,
     CarouselModule,
  HomeModule,
- MobileSignupModule
+ MobileSignupModule,
+ NgbToastModule,
+ ToasterModule
  
 
    
   ],
-  providers:[LoaderServiceService,HttpLayerService],
+  providers:[   { provide: LocationStrategy, useClass: PathLocationStrategy }, LoaderServiceService,HttpLayerService],
   bootstrap: [AppComponent] 
 
 })

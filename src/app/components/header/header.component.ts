@@ -25,7 +25,8 @@ export class HeaderComponent {
     {image: '../../../assets/images/architect.svg'},
     {image: '../../../assets/images/int_designer.svg'},
   ];
- onLogin(){
+ onLogin(event:any){
+  event.preventDefault();
     this.router.navigate(['/mobile-signin/signin'])
  }
   onSlideRangeChange(indexes: number[]|void): void {
@@ -74,7 +75,7 @@ selectedCityName:any;
 @ViewChild('searchInput') searchInput!: ElementRef;
   ngOnInit(): void {
     
-    this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
+     this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
    
   }
   @HostListener('document:click', ['$event'])

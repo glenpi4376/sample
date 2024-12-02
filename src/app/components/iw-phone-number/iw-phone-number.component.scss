@@ -59,4 +59,27 @@ input[type=number] {
     position: relative;
     z-index: 2;
   }
-  
+  /* Style for input element when focused */
+input:focus {
+  border-color: orange !important;  /* Change border color to orange */
+  outline: none !important; /* Remove the default blue outline */
+  box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5) !important;  /* Optional: Add a glowing effect */
+  font-size: 0.9rem;  /* Make the font size smaller on focus */
+  line-height: 1.5;  /* Adjust the line height if needed, but keep the height the same */
+}
+
+/* Default style for the input */
+input {
+  font-size: 1rem;  /* Default font size */
+  line-height: 1.5;  /* Maintain consistent line-height */
+  height: 50px;  /* Set the height explicitly */
+  padding: 10px;  /* Adjust padding to avoid shrinking the input field */
+  border: 1px solid #ccc;  /* Default border */
+  border-radius: 4px;  /* Optional: Rounded corners */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, font-size 0.3s ease;
+}
+
+/* Apply consistent styling when input is not focused */
+input:not(:focus) {
+  font-size: 1rem;  /* Keep the font size normal when not focused */
+}

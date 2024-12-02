@@ -53,6 +53,7 @@ export class AddMobileComponent {
     });
   }
   ngOnInit(): void {
+    debugger;
     this.startCountdown();
     this.startCountdown1();
   }
@@ -104,6 +105,7 @@ let payLoad: any = {};
 
 
         if (response.token) {
+          response.otpValidForTimeInSeconds
           console.log(response)
           localStorage.setItem('access_token',response.token)
           localStorage.setItem('user_id',this.userId)
@@ -117,6 +119,39 @@ let payLoad: any = {};
     alert("code not valid")
   }
   }
+
+  onInput(event: any, index: number): void {
+    const inputValue = event.target.value;
+
+    // Ensure only one digit is entered
+    if (inputValue.length > 1) {
+      event.target.value = inputValue.slice(0, 1); // Keep only the first digit
+    }
+
+    // Move to the next input field when the user types
+    if (inputValue && index < 3) {
+      const nextInput = document.querySelector(`#code${index + 2}`) as HTMLInputElement;
+      if (nextInput) {
+        nextInput.focus();
+      }
+    }
+  }
+  onKeydown(event: KeyboardEvent, index: number): void {
+    // If the backspace key is pressed, allow the value to be deleted
+    if (event.key === 'Backspace') {
+      // Prevent backspace behavior to avoid navigating away
+      event.preventDefault();
+
+      const currentInput = document.querySelector(`#code${index + 1}`) as HTMLInputElement;
+
+      // Allow the user to delete the value in the current input field
+      if (currentInput && currentInput.value.length === 1) {
+        currentInput.value = '';  // Delete the current value
+      }
+    }
+  }
+
+
   getMobileOtp(mobileNo:any) {
     try {
 
@@ -152,7 +187,8 @@ let payLoad: any = {};
           this.userId=response.userId;
           this.userExists=response.userExists;
           this.userType=response.userType;
-          this.timeLeft=parseInt(response.otpValidForTimeInSeconds)
+          this.timeLeft=response.otpValidForTimeInSeconds;
+          this.startCountdown1();
           this.onshowOTP();
         } 
       })
@@ -181,7 +217,9 @@ let payLoad: any = {};
       inputElement.value = inputElement.value.slice(0, 1); // Limit input length to 1 character
     }
   }
-
+gotoHome(){
+  this.router.navigate(['/home/all-category']);
+}
   startCountdown(): void {
     this.interval = setInterval(() => {
       if (this.counter > 0) {

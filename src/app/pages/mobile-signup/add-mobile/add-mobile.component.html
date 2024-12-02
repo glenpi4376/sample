@@ -1,16 +1,14 @@
 
   	
   	<div class="frame-parent h-100">
-    		<div class="row h-100 px-5 py-5">
+    		<div class="row h-100 px-5 py-4">
    <!-- Image column: on large screens (md and above) it will be on the left, on small screens it will be at the bottom -->
-   <!-- <div class="col-12 col-md-7 order-2 order-md-1 h-100"> -->
-    <div class="col-12 col-md-7  h-100">
+   <div class="col-12 col-md-7 order-2 order-md-1 h-100">
        <img class="w-100 h-100" alt="Image" src="../../../../assets/images/signin.png">
    </div>
 
    <!-- Text and Textbox column: on large screens it will be on the right, on small screens it will be on the top -->
-   <!-- <div class="col-12 col-md-5 order-1 order-md-2 px-5 py-2"> -->
-    <div class="col-12 col-md-5  px-5 py-2">
+   <div class="col-12 col-md-5 order-1 order-md-2 px-0 px-md-5 py-2">
        <div class="frame-wrapper">
            <div class="menu-parent">
                <img  src="../../../../assets/images/web-logo.png" alt="Logo">
@@ -20,28 +18,29 @@
                    <div class="frame-container">
                        <div class="frame-div">
                            <div class="mobile-input">
+                            <div class="row pt-5 mt-5"><div class="col pt-3"> <span (click)="gotoHome()"><img class="mr-3 d-inline-block"  src="../../../../assets/images/back.svg" alt="back-arrow"><p class="label-text-bold d-inline-block ml-2">Go Back</p></span></div></div>
                                <div class="login-wrapper">
-                                   <div class="login pt-5 mt-4">Sign up/Login</div>
+                                   <div class="login  ">Sign up/Login</div>
                                </div>
-                               <div class="title-wrapper">
+                               <div class="title-wrapper pb-2">
                                    <b class="title">Let's get started</b>
                                </div>
                            </div>
-                           <div class="your-journey-to-your-perfect-f-wrapper">
-                               <div class="login">Connect with professionals, manage projects, and bring your vision to life—all in one place!</div>
+                           <div class="subtitle">
+                               <div >Connect with professionals, manage projects, and bring your vision to life—all in one place!</div>
                            </div>
                        </div>
                    </div>
                    </div>
-                   <div class="pt-5 mt-2 pb-2">
-                           <div class="login pb-2">
+                   <div class="pt-5  ">
+                           <div class="label-text ">
                                <span>Mobile Number</span>
                            </div>
-                       <app-iw-phone-number formControlName="mobileNo" ngDefaultControl [required]="true" [isSubmitted]="isMobileSubmitted" [className]="'textbox-signup'" [placeholder]="'Enter Mobile Number'" [id]="'phoneNumber'"  [iconName]="'fas fa-phone'" [fieldlabel]="'Phone Number'" [required]="true" [isSubmitted]="isSubmitted">
+                       <app-iw-phone-number formControlName="mobileNo" ngDefaultControl [required]="true" [isSubmitted]="isMobileSubmitted" [className]="'textbox-signup'" [placeholder]="'Enter Mobile Number'" [id]="'phoneNumber'"  [iconName]="'fas fa-phone'" [fieldlabel]="'Mobile Number'" [required]="true" [isSubmitted]="isSubmitted">
                        </app-iw-phone-number>
                    </div>
                    <div class="mobile-input-wrapper py-4">
-                       <app-iw-button [type]="'submit'" [buttonWidth]="'w-100'" [beforeImg]="''" [buttonLabel]="'Continue'" [buttonThickness]="'thick-button'"></app-iw-button>
+                       <app-iw-button [type]="'submit'" [buttonWidth]="'w-100'" [beforeImg]="''" [buttonLabel]="'Continue'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
                    </div>
                   </form>
                </div>
@@ -53,51 +52,47 @@
                    <div class="frame-container pt-5 mt-5">
                        <div class="frame-div">
                            <div class="mobile-input">
+                            <div class="row"><div class="col"> <span (click)="gotoHome()"><img class="mr-3 d-inline-block"  src="../../../../assets/images/back.svg" alt="back-arrow"><p class="label-text-bold d-inline-block pl-2">Go Back</p></span> </div></div>
+                           
                                <div class="py-4">
                                    <b class="title">Enter OTP</b>
                                </div>
                            </div>
-                           <div class="your-journey-to-your-perfect-f-wrapper">
-                               <div class="login">Please enter the 4-digit OTP sent to your registered mobile number</div>
+                           <div class="subtitle pb-5">
+                               <div >Please enter the 4-digit OTP sent to your registered mobile number</div>
                            </div>
                        </div>
                    </div>
-                   <div class="pt-4">
-                     <!-- HTML Code -->
-<div class="row d-flex">
-   <div class="col-2">
-      <input id="code1" formControlName="code1" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
-      type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="limitInputLength($event)" />
+                   <div class="row d-flex">
+                    <div class="col-2">
+                      <input id="code1" formControlName="code1" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
+                        type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="onInput($event, 0)" (keydown)="onKeydown($event, 0)" />
+                    </div>
+                    <div class="col-2">
+                      <input id="code2" formControlName="code2" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
+                        type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="onInput($event, 1)" (keydown)="onKeydown($event, 1)" />
+                    </div>
+                    <div class="col-2">
+                      <input id="code3" formControlName="code3" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
+                        type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="onInput($event, 2)" (keydown)="onKeydown($event, 2)" />
+                    </div>
+                    <div class="col-2">
+                      <input id="code4" formControlName="code4" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
+                        type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="onInput($event, 3)" (keydown)="onKeydown($event, 3)" />
+                    </div>
+                  </div>
                   
-   </div>
-   <div class="col-2">
-      <input id="code2" formControlName="code2" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
-      type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="limitInputLength($event)" />
-
-   </div>
-   <div class="col-2">
-      <input id="code3" formControlName="code3"  pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
-      type="number" class="form-control form-control-lg d-inline-block mr-4" (input)="limitInputLength($event)" />
-
-   </div>
-   <div class="col-2">
-      <input id="code4" formControlName="code4" pattern="^[0-9]{1}$" minlength="1" maxlength="1" autocomplete="off" [required]="true"
-      type="number" class="form-control form-control-lg d-inline-block mr-4"  (input)="limitInputLength($event)" />
-
-   </div>
-</div>
-
-                   </div>
-
-                   <div class="row pt-3">
-                       <div class="col danger">Resend OTP</div>
+                  
+                  
+                   <div class="row py-3 ">
+                       <div class="col resend-otp" (click)="onMobileNoSubmit()">Resend OTP</div>
                    </div>
                    <div class="row">
-                       <div class="col danger">Time Left:   <span>{{ minutes < 10 ? '0' + minutes : minutes }}:</span>
+                       <div class="col time-counter">Time Left:   <span>{{ minutes < 10 ? '0' + minutes : minutes }}:</span>
                         <span>{{ seconds < 10 ? '0' + seconds : seconds }}</span></div>
                    </div>
                    <div class="mobile-input-wrapper py-4">
-                       <app-iw-button [type]="'submit'" [buttonWidth]="'w-100'" [beforeImg]="''" [buttonLabel]="'Continue'" [buttonThickness]="'thick-button'"></app-iw-button>
+                       <app-iw-button [type]="'submit'" [buttonWidth]="'w-100'" [beforeImg]="''" [buttonLabel]="'Continue'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
                    </div>
                    </div></form>
                </div>

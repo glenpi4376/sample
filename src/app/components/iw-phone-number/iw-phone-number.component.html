@@ -1,61 +1,58 @@
 <app-iw-input-group [label]="label" [required]="required" [validationMessage]="validationMessage">
-    <div  class="input-group mb-4">
-      <div *ngIf="iconName" class="icon-container">
-        <i class="{{iconName}} "></i>
-      </div>
-      <!-- <div class="input-wrapper">
-        <div class="palceholder">
-          <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="text">{{placeholder}}</label>
-          <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible" class="star">*</span>
-        </div>
-        <input id="{{id}}" name="{{name}}" pattern="{{regex}}" minlength="2" maxlength="2" autocomplete="off" [required]="required"
-          #itemref type="{{type}}" class="form-control form-control-lg {{className}}" [(ngModel)]="model" #name="ngModel"
-          (focus)="hideplaceholder()" (blur)="showplaceholder()" />
-      </div> -->
-      <div class="row">
-        <div class="col-3"> <div class="">
-        
-      
-        <input id="code" name="code"  pattern="^[0-9]{2}$"   minlength="2" maxlength="2" autocomplete="off" [required]="true" 
-          #itemcoderef type="{{type}}" class="form-control form-control-lg {{className}}" [(ngModel)]="countryCodeModel" #countryCodeModel ="ngModel"
-          (focus)="codehideplaceholder()" (blur)="codeshowplaceholder()"  (input)="limitInputLength($event)" />
-      </div></div>
-      <div class="col-9">   <div class="input-wrapper">
-        
-        <!-- <div class="palceholder">
-          <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="text">{{placeholder}}</label>
-          <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible" class="star">*</span>
-        </div> -->
-        <input id="{{id}}" name="{{name}}" pattern="{{regex}}" minlength="{{minlength}}" maxlength="{{maxlength}}" autocomplete="off" [placeholder]="placeholder" [required]="required"
-          #itemref type="{{type}}" class="form-control form-control-lg {{className}}" [(ngModel)]="model" #name="ngModel"
-          (focus)="hideplaceholder()" (blur)="showplaceholder()" />
-      </div></div></div>
-     
-   
-    </div>
+  <div class="input-group mb-4">
     <div class="row">
-      <div class="col">
-      <div class=" validation error " *ngIf="isSubmitted &&  ( countryCodeModel.invalid )  ">
-     
-        <div *ngIf="countryCodeModel.touched || countryCodeModel.errors">Please enter a valid country code</div>
+      <!-- Country Code Dropdown -->
+      <div class="col-3">
+   
+      
+      
+      
       </div>
-      <div class=" validation error " *ngIf="isSubmitted &&  ( name.invalid )  ">
-        <div *ngIf="!( countryCodeModel.errors)">
-        <div *ngIf="name.touched || name.errors">
-  
-          <span *ngIf="name.errors?.['minlength']">
-            {{fieldlabel}} should be {{minlengthstring}} charcters
-          </span>
-          <span *ngIf="name.errors?.['maxlength']">
-            {{fieldlabel}} should be less than {{minlengthstring}} charcters
-          </span>
-          <span *ngIf="!name.errors?.['pattern'] && !name.errors?.['minlength'] && !name.errors?.['maxlength']">
-            Please enter the {{fieldlabel}}
-          </span>
-        </div>
-        </div>
-      </div>
+
+      <!-- Phone Number Input -->
+      
+    </div>
+
+  </div>
+</app-iw-input-group>
+<app-iw-input-group [label]="label" [required]="required" [validationMessage]="validationMessage" >
+  <div class="row"><div class="col-2">
+    <app-iw-multi-select [isMultiple]="false" [selectedValues]="selectedVal" [optionValues]="countryCodes"></app-iw-multi-select>
+  </div>
+<div class="col-9 pl-2 ">
+<div class="input-group mb-4 d-flex justify-content-end">
+  <div *ngIf="iconName" class="icon-container">
+    <i class="{{iconName}} "></i>
+  </div>
+  <div class="input-wrapper {{fullWidth}}">
+    <div *ngIf="!model" class="palceholder">
+      <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="text">{{placeholder}}</label>
+      <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible && showStar" class="star">*</span>
+    </div>
+    <input id="{{id}}" name="{{name}}" pattern="{{regex}}" minlength="{{minlength}}" autocomplete="off" [required]="required"
+      #itemref type="{{type}}" class="form-control form-control-lg {{className}}" [(ngModel)]="model" #name="ngModel"
+      (focus)="hideplaceholder()" (blur)="showplaceholder()" />
+      <span *ngIf="passwordIcon" toggle="#password-eye" (click)="togglePassword()"
+      class="{{passwordIcon}} password-icon toggle-password"></span>
+  </div>
+</div>
+</div> 
+</div>
+ <!-- {{name.invalid}}
+ {{name.errors}} -->
+  <div class="row">
+    <div class="col {{validation}} error " *ngIf="isSubmitted &&  ( name.invalid )  ">
+      <div *ngIf="name.touched || name.errors">
+        <span *ngIf="name.errors?.['pattern']  ">
+          Please enter a valid {{fieldlabel}}!!!
+        </span>
+        <span *ngIf="name.errors?.['minlength']">
+          {{fieldlabel}} should be {{minlengthstring}} charcters
+        </span>
+        <span *ngIf="!name.errors?.['pattern'] && !name.errors?.['minlength']  ">
+          Please enter the {{fieldlabel}}
+        </span>
       </div>
     </div>
-  </app-iw-input-group>
-  
+  </div>
+</app-iw-input-group>

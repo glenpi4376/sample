@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, TemplateRef } from '@angular/core';
 import { CarouselModule } from 'ngx-bootstrap/carousel/carousel.module';
 import { CarouselComponent } from 'ngx-owl-carousel-o';
 import { IwCarouselModule } from '../../../components/iw-carousel/iw-carousel.module';
@@ -7,6 +7,8 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
 import { Router } from '@angular/router';
 import { CategoryServiceService } from '../../../services/categoryService/category-service.service';
 import { CategoryComponent } from '../category/category.component';
+import { ToasterService } from '../../../components/toaster/toaster.service';
+import { ToastrService } from '../../../components/toastr/toastr.service';
 
 @Component({
   selector: 'app-home-all-category',
@@ -17,11 +19,19 @@ import { CategoryComponent } from '../category/category.component';
 })
 export class HomeAllCategoryComponent {
   categorySelected='';
+  template!: TemplateRef<any>;
+linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev'
   @Input() categorygroupedDetails : any[]=[];
-  constructor(private router: Router, private http: CommonServiceLayerService,private categoryListService: CategoryServiceService) {
+  constructor(private router: Router,private toastr:ToastrService, private http: CommonServiceLayerService,private categoryListService: CategoryServiceService,private toastService:ToasterService) {
 
   }
   ngOnInit(): void {
+    debugger;
+    this.toastr.toast('error','Error','hi',true)
+    //in button
+   // this.copyLink()
+//  this.shareLinkOnWhatsApp();
+
     this.categorygroupedDetails= this.categoryListService.getCategory()
     // const categoryList=this.categoryListService.getCategory()
     // if(!categoryList.length)
@@ -31,6 +41,54 @@ export class HomeAllCategoryComponent {
     //   this.categorygroupedDetails=this.categoryListService.getCategory()
     // }
 
+  }
+  showSuccess(template: TemplateRef<any>) {
+    // Pass the TemplateRef as the first argument, and the options (classname, delay) as the second argument
+    this.toastService.show(template, {
+      classname: 'bg-success text-light',
+      delay: 10000,
+    });
+  }
+
+  showTextToast() {
+    // Pass a string message and options (classname, delay) as the second argument
+    this.toastService.show('This is a success message', {
+      classname: 'bg-info text-dark',
+      delay: 3000,
+    });
+  }
+  linkToCopy: string = 'https://example.com';
+
+  // Function to copy the link to the clipboard
+  copyLink() {
+    // Use Clipboard API to copy the link
+    navigator.clipboard.writeText(this.linkToCopy)
+      .then(() => {
+        alert('Link copied to clipboard!');
+      })
+      .catch((err) => {
+        console.error('Error copying link: ', err);
+      });
+  }
+  shareLinkOnWhatsApp() {
+    // Encode the message and link
+    const message = encodeURIComponent("Check this out: " + this.linkToShare);
+
+    // Detect if the user is on mobile or desktop
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    let url: string;
+
+    if (isMobile) {
+      // Mobile: Use the wa.me URL for opening the WhatsApp app
+      url = `https://wa.me/?text=${message}`;
+    } else {
+      // Desktop: Use the web.whatsapp.com URL for WhatsApp Web
+      url = `https://web.whatsapp.com/send?text=${message}`;
+    }
+
+    // Open the appropriate WhatsApp URL in a new tab
+    window.open(url, '_blank');
   }
   getCategoryDetails() {
     try {
