@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +11,18 @@ import { RouterOutlet } from '@angular/router';
 })
 export class AppComponent {
   title = 'inweaver-ui';
+  constructor(private router: Router){
+    
+    console.log(localStorage.getItem('access_token'))
+    if(!localStorage.getItem('access_token')){
+    this.router.navigate(['/home']);
+    }
+  }
+  ngOnInit() {
+    
+    if (!localStorage.getItem('access_token')) {
+      localStorage.setItem('access_token', 'false');
+      this.router.navigateByUrl('/home');
+    }
+  }
 }

@@ -23,9 +23,10 @@ import { AdminComponent } from './pages/admin/admin.component';
 import { MobileSignupModule } from './pages/mobile-signup/mobile-signup.module';
 import { NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
 import { ToasterModule } from './components/toaster/toaster.module';
+import { CardListComponent } from './pages/home/card-list/card-list.component';
 
 @NgModule({
-  declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent],
+  declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent,CardListComponent],
   imports: [
     CommonModule,
     BrowserModule,

@@ -96,20 +96,36 @@ export class HomeComponent {
   public selectedSearchItem = null;
   menuVisible = false;
   selectedCityName: any;
-
+searchLabel=''
   categorygroupedDetails: any[]=[];
   @ViewChild('collapseMenu') collapseMenu!: ElementRef;
   @ViewChild('searchInput') searchInput!: ElementRef;
   isSmallScreen = false;
   ngOnInit(): void {
+    
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
     this.getCategoryDetails();
+    console.log(localStorage.getItem('access_token'))
+    if(localStorage.getItem('access_token')){
     this.isLoggedin=(localStorage.getItem('access_token')=='true')?true:false;
+    }else{
+      this.isLoggedin=false
+    }
  
 
   }
-  getObjectKeys(obj: any): string[] {
-    return Object.keys(obj);
+  getObjectKeys(obj: any){
+
+    console.log(obj)
+    const keys = this.categorygroupedDetails
+  .filter(obj => {
+    const value = Object.values(obj)[0];  // Get the value of the first (and only) key
+    return Array.isArray(value) && value.length > 0;  // Check if it's a non-empty array
+  })
+  .map(obj => Object.keys(obj)[0]); 
+ this.searchLabel=keys[0]+','+keys[1]+'...'
+ console.log( keys)
+
   }
   carouselOptions: OwlOptions = {
 
@@ -284,6 +300,8 @@ export class HomeComponent {
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
           console.log("HOME",this.categorygroupedDetails)
+          const keys=this.getObjectKeys(this.categorygroupedDetails)
+          console.log(keys)
         } 
       })
     } catch (error) { console.error(error) }

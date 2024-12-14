@@ -1,0 +1,524 @@
+
+$bg-color: #F4E4D8;
+$item-bg-color: #FBF6F2;
+$icon-color: #9B785B;
+$font-family: 'Poppins', sans-serif;
+$font-color: black;
+$gap: 10px;
+
+
+/* Custom Container with responsive padding */
+.custom-container {
+    padding-right: 100px;
+    padding-left: 100px;
+  }
+  
+  /* Reduce padding for medium screens (tablets) */
+  @media (max-width: 992px) {
+    .custom-container {
+      padding-right: 50px;
+      padding-left: 50px;
+    }
+  }
+  
+  /* Further reduce padding for small screens (phones) */
+  @media (max-width: 576px) {
+    .custom-container {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+  }
+  .card-title{
+  flex: 1 1 0;
+  color: $font-color;
+  font-size: 24px;
+  font-family: $font-family;
+  font-weight: 500;
+  line-height: 38px;
+  word-wrap: break-word;
+}
+ /* Custom Container with responsive padding */
+.custom-container {
+    padding-right: 100px;
+    padding-left: 100px;
+  }
+  
+  /* Reduce padding for medium screens (tablets) */
+  @media (max-width: 992px) {
+    .custom-container {
+      padding-right: 50px;
+      padding-left: 50px;
+    }
+  }
+  
+  /* Further reduce padding for small screens (phones) */
+  // @media (max-width: 576px) {
+  //   .custom-container {
+  //     padding-right: 20px;
+  //     padding-left: 20px;
+  //   }
+  // }
+   .head-title {
+      flex: 1 1 0;
+      color: $font-color;
+      font-size: 28px;
+      font-family: $font-family;
+      font-weight: 500;
+      line-height: 38px;
+      word-wrap: break-word;
+  }
+  /* Card styles */
+  .card {
+    width: 300px;  /* Fixed width for the card */
+    height: 400px; /* Fixed height for the card */
+    margin-bottom: 20px; /* Space between cards */
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  /* Card header styling */
+  .card-header {
+    position: relative;
+    background: #7D7D7D;
+    height: 169px;
+    
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    width: 100%; /* Full width */
+  }
+  
+  .carousel-image {
+    width: 100%; /* Ensure the image takes up full width of the parent */
+    height: 169px; /* Ensure the image takes up full height */
+    object-fit: cover; /* Ensure the image covers the full space without distortion */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    opacity: 1;
+  }
+  /* Adjust the image opacity */
+.carousel-image {
+  width: 100%; /* Ensure the image takes up full width of the parent */
+  height: 169px; /* Ensure the image takes up full height */
+  object-fit: cover; /* Ensure the image covers the full space without distortion */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  // opacity: 0.5; /* Lighten the image */
+  transition: opacity 0.3s ease; /* Optional: Add smooth transition effect */
+}
+
+/* Optional: Add a dark overlay on the image */
+.carousel-image-wrapper {
+  position: relative;
+}
+
+.carousel-image-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.5); /* White overlay with 50% opacity */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  z-index: 1;
+}
+
+/* Ensure the image stays under the overlay */
+.carousel-image {
+  z-index: 0;
+}
+
+  
+  /* Card body styling */
+  .card-body1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    
+    gap: 10px;
+    background: white;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Icon section styling */
+  .icon-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  /* Circle icon styling */
+  .icon-section .circle {
+    width: 10px;
+    height: 10px;
+    background: #DBA980;
+    border-radius: 50%;
+    opacity: 0.30;
+  }
+  
+  /* Title section styling */
+  .title-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 24px;
+    font-weight: 500;
+    word-wrap: break-word;
+  }
+  
+  /* Description section styling */
+  .description-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    color: black;
+    font-size: 16px;
+    font-weight: 400;
+    word-wrap: break-word;
+  }
+  
+  /* Responsive grid for cards */
+  @media (min-width: 1200px) {
+    .card-col {
+      flex: 0 0 23%; /* 4 cards per row, each takes up 23% */
+    }
+  }
+  
+  @media (max-width: 992px) {
+    .card-col {
+      flex: 0 0 48%; /* 2 cards per row, each takes up 48% */
+    }
+  }
+  
+  @media (max-width: 740px) {
+    .card-col {
+      flex: 0 0 100%; /* 1 card per row, each takes up 100% */
+      display: flex;
+      justify-content: center;
+    }
+  }
+  
+  /* Center the row if there is only one card in the row */
+  .row-single-card {
+    display: flex;
+    justify-content: center; /* Horizontally center the card */
+    align-items: center; /* Vertically center the card */
+  }
+  //------------------------------carousel----------------------------------
+  .custom-container {
+    width: 100%;  /* Ensure full width of the parent div */
+    margin: 0 auto;
+    overflow: hidden; /* Hide overflow */
+  }
+  
+  .owl-carousel-o {
+    width: 100% !important;  /* Full width */
+    height: 100% !important; /* Full height */
+}
+
+// .owl-carousel-o .item {
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     font-size: 20px;
+//     font-weight: bold;
+//     color: white;
+//     position: relative;
+//     height: 100%;  /* Ensure the item stretches to fill the carousel */
+// }
+  
+  .owl-nav {
+    display: none !important;  /* This will hide the previous/next buttons */
+  }
+  
+  .card-header {
+    position: relative;
+    width: 100%;  /* Full width */
+     /* Full height */
+    background: #7D7D7D;
+   
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.title-container {
+  width: 100%;
+  height: 100%;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-content {
+  flex: 1 1 0;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+ 
+
+  
+
+  .icon-container {
+      width: 51px;
+      height: 50px;
+      position: relative;
+
+      &::before, &::after {
+          content: '';
+          position: absolute;
+         
+          opacity: 0.15;
+      }
+
+      &::before {
+          width: 38.25px;
+          height: 37.50px;
+          left: 6.38px;
+          top: 6.25px;
+      }
+
+      &::after {
+          width: 41.44px;
+          height: 40.62px;
+          left: 4.78px;
+          top: 4.69px;
+      }
+  }
+
+ 
+
+}
+  // .card-body {
+  //   padding: 20px;
+  //   background-color: #f9f9f9;
+  // }
+  .owl-carousel .owl-stage {
+    display: flex;
+}
+/* Make sure the carousel item is positioned relative to allow absolute positioning of the dots */
+.owl-carousel-o .item {
+  position: relative; /* This is required for the dots to be positioned over the item */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  height: 100%;  /* Ensure the item stretches to fill the carousel */
+}
+/* Custom Container */
+.custom-container {
+  width: 100%;  /* Ensure full width */
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden; /* Hide overflow */
+}
+
+/* Positioning of Custom Dots and Navigation */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  padding: 0 20px;
+}
+
+.carousel-nav .prev,
+.carousel-nav .next {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.carousel-nav .prev:hover,
+.carousel-nav .next:hover {
+  color: #f1f1f1;
+}
+
+// .custom-dots {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   position: relative;
+//   flex-grow: 1; /* To center the dots between the buttons */
+// }
+
+// .owl-carousel-o .owl-dots {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   margin: 0;
+// }
+// .owl-dots {
+//   text-align: center;
+// }
+
+// .owl-dots .owl-dot {
+//   display: inline-block;
+//   margin: 0 5px;
+// }
+
+/* Ensure the owl-stage-outer is set to relative positioning */
+/* Ensure the owl-stage-outer is set to relative positioning */
+/* Increase specificity to ensure styles are applied */
+.owl-carousel .owl-stage-outer {
+  position: relative !important; /* Ensure relative positioning is applied */
+  overflow: hidden !important; /* Hide any overflow */
+}
+
+.owl-carousel .owl-dots {
+  position: absolute !important;  /* Position dots inside owl-stage-outer */
+  bottom: 10px !important;  /* Adjust bottom position */
+  left: 50% !important;  /* Center horizontally */
+  transform: translateX(-50%) !important;  /* Centering */
+  z-index: 10 !important;  /* Make sure dots are above carousel content */
+  display: block !important;  /* Ensure dots container is visible */
+  width: auto !important;  /* Adjust width */
+}
+
+.star:last-child {
+    margin-right: 0;
+}
+.star:before {
+    content:'\2605';
+}
+.star.on {
+    color: gold;
+}
+.star.half:after {
+    content:'\2605';
+    color: gold;
+    position: absolute;
+    margin-left: -20px;
+    width: 10px;
+    overflow: hidden;
+}
+.star {
+  font-size: x-large;
+  width: 20px;
+  display: inline-block;
+  color: #EED7C5;
+}
+
+  .card-content {
+      align-self: stretch;
+      padding: 10px 10px 30px;
+      background: white;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      .title {
+            align-self: stretch;
+            padding: 5px 10px;
+            font-size: 24px;
+            font-family: Poppins, sans-serif;
+            font-weight: 500;
+            color: black;
+            word-wrap: break-word;
+            text-align: left !important;
+        }
+
+      .icons {
+          align-self: stretch;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          gap: 10px;
+          padding: 5px;
+
+          .icon {
+              position: relative;
+              width: 28px;
+              height: 28px;
+
+              .icon-background {
+                  width: 21px;
+                  height: 21px;
+                  position: absolute;
+                  left: 3.5px;
+                  top: 3.5px;
+                  background: #9B785B;
+                  opacity: 0.2;
+              }
+
+              .icon-border {
+                  width: 21px;
+                  height: 21px;
+                  position: absolute;
+                  left: 3.5px;
+                  top: 3.5px;
+                  border: 1.5px solid #9B785B;
+              }
+          }
+      }
+
+      .title {
+          align-self: stretch;
+          padding: 5px 10px;
+          font-size: 24px;
+          font-family: Poppins, sans-serif;
+          font-weight: 500;
+          color: black;
+          word-wrap: break-word;
+          text-align: left !important;
+      }
+      .rating{
+        font-size: 20px !important;
+        font-weight: 200 !important;
+      }
+
+      .projects {
+          align-self: stretch;
+          padding: 5px 20px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .project {
+              width: 24px;
+              height: 22.8px;
+              background: #EED7C5;
+              border-radius: 1px;
+          }
+
+          .count {
+              color: black;
+              font-size: 16px;
+              font-family: Poppins, sans-serif;
+              font-weight: 400;
+          }
+      }
+
+      .location,
+      .projects-executed {
+          align-self: stretch;
+          padding: 0px 20px;
+          color: black;
+          font-size: 16px;
+          font-family: Poppins, sans-serif;
+          font-weight: 400;
+          word-wrap: break-word;
+      }
+  }

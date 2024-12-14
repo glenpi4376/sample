@@ -26,12 +26,12 @@
             <div class="search-box">
                 <div class="search-field input-container" (click)="onsearchclick()">
                     <div class="search-label" (click)=" toggleInput()" *ngIf="!showCategorySearch">
-                        Search for
+                        Search
                     </div>
-                    <div class="search-placeholder" (click)="$event.stopPropagation(); toggleInput()"
+                    <!-- <div class="search-placeholder" (click)="$event.stopPropagation(); toggleInput()"
                         *ngIf="!showCategorySearch">
-                        Interior designer, architects...
-                    </div>
+                        {{searchLabel}}
+                    </div> -->
                     <!-- Conditionally rendered input field -->
                     <ng-select *ngIf="isInputVisible" type="text" class="search-input" (blur)="isInputVisible = false"
                         [items]="cities3" bindLabel="name" bindValue="name" placeholder=""

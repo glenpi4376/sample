@@ -9,11 +9,12 @@ import { CategoryServiceService } from '../../../services/categoryService/catego
 import { CategoryComponent } from '../category/category.component';
 import { ToasterService } from '../../../components/toaster/toaster.service';
 import { ToastrService } from '../../../components/toastr/toastr.service';
+import { CardListComponent } from '../card-list/card-list.component';
 
 @Component({
   selector: 'app-home-all-category',
   standalone: true,
-  imports: [IwCarouselModule,CommonModule,CategoryComponent],
+  imports: [IwCarouselModule,CommonModule,CategoryComponent,CardListComponent],
   templateUrl: './home-all-category.component.html',
   styleUrl: './home-all-category.component.scss'
 })
@@ -26,7 +27,7 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
 
   }
   ngOnInit(): void {
-    debugger;
+    
     this.toastr.toast('error','Error','hi',true)
     //in button
    // this.copyLink()

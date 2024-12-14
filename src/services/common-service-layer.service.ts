@@ -59,8 +59,11 @@ export class CommonServiceLayerService {
 
 
   public logout(): void {
+    
     localStorage.clear();
     sessionStorage.clear();
-    this.router.navigate(['/home']);
-  }
+    this.router.navigateByUrl('/home', { skipLocationChange: true }).then(() => {
+      this.router.navigate(['/home']);
+  
+  })}
 }

@@ -104,7 +104,7 @@ minlengthstring:any;
 @Input() maxlength = 10;
 ngOnInit(): void {
   this.iconname = this.iconName;
-  debugger;
+  
   this.countryCodeModel=this.countryCodes[0].value;
 }
 limitInputLength(event: Event): void {

@@ -18,17 +18,14 @@ export class CategoryComponent {
   @Input() categorygroupedDetails:any[]=[];
   @ViewChild('owlCar') owlCar!: any;
   displayList:any[]=[];
-  categoryList: any = [{
+  categoryList: any = []
+  categoryFullList: any = [{
     id: 1,
     icon: "../../../assets/images/int_designer.svg",
     name: "Interior Designers"
   },
-  {
-    id: 2,
-    icon: "../../../assets/images/architect.svg",
-    name: "Architects"
-  },
-  {
+  
+ {
     id: 3,
     icon: "../../../assets/images/project_manager.svg",
     name: "Project Managers"
@@ -36,7 +33,7 @@ export class CategoryComponent {
   {
     id: 4,
     icon: "../../../assets/images/cost_ctn.svg",
-    name: "Cost Consultants"
+    name: "Turnkey Contractors"
   },
   {
     id: 4,
@@ -74,7 +71,8 @@ export class CategoryComponent {
     }
   };
   isDisplayCategory=false;
-  isSmallScreen: boolean = window.innerWidth < 900;
+  innerwidth=window.innerWidth
+  isSmallScreen: boolean = window.innerWidth < 750;
   activeSlides!: SlidesOutputData;
   categoryChunks: any[] = [];
   // Method to get the number of items based on screen size
@@ -146,14 +144,19 @@ export class CategoryComponent {
     return Array.isArray(value) && value.length > 0;  // Check if it's a non-empty array
   })
   .map(obj => Object.keys(obj)[0]); 
+ 
  console.log( keys)
-
-    this.categoryList.forEach((item:any)=>{
-      console.log(item.name)
-      console.log(keys)
-      console.log(keys.includes(item.name))
-      if(keys.includes(item.name))
-      {this.displayList.push(item)}})
+this.categoryFullList.forEach((data:any)=>{
+  if (keys.includes(data.name)){
+    this.categoryList.push(data)
+  }
+})
+    // this.categoryList.forEach((item:any)=>{
+    //   console.log(item.name)
+    //   console.log(keys)
+    //   console.log(keys.includes(item.name))
+    //   if(keys.includes(item.name))
+    //   {this.displayList.push(item)}})
       console.log(this.displayList)
       this.isDisplayCategory=true;
 

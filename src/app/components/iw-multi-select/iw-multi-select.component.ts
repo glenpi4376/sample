@@ -212,7 +212,7 @@ this.footerValue=event
   }
   resetSearchTerm(selectComp: any): void {
     // Reset the search term when the dropdown loses focus
-    debugger;
+    
     selectComp.searchTerm = '';
     this.blurValChangeEvent.emit('');
   }

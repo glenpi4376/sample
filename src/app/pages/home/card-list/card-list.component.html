@@ -1,0 +1,250 @@
+
+<div class="custom-container">
+  <div class="div" >
+    <div class="title-container">
+      <div class="title-content">
+          <div class="head-title">Top {{heading}} for you</div>
+       
+        </div>
+  </div>
+  <div class="row  ">
+    <!-- Card 1 -->
+    <div class="col card-col d-flex" [ngClass] *ngFor="let item of carouselList">
+      <div class="card">
+        <div class="card-header p-0">
+          <owl-carousel-o style="position:relative" [options]="carouselOptions" #owlCar>
+            <ng-template *ngFor="let slideimg of item.imagesForCards" carouselSlide>
+              <div class="item">
+                <img [src]="slideimg" alt="slide image" class="carousel-image" />
+              </div>
+            </ng-template>
+          </owl-carousel-o>
+          <!-- <owl-carousel-o style="position:relative" [options]="carouselOptions" #owlCar >
+              <ng-template syle="height:200px ;position:relative" carouselSlide>
+                <div class="item" style="background-color: #FF5733;height:169px">Slide 1</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #33FF57;height:169px">Slide 2</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #3357FF;height:169px">Slide 3</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #FF33A1;height:169px">Slide 4</div>
+              </ng-template>
+            </owl-carousel-o> -->
+            <div >
+         
+              <a class="btn " style="position: absolute; left: 5%; top: 65%; z-index: 900;" (click)="owlCar.prev()">   <img src="../../../assets/images/left-arrow.svg" alt="left arrow"></a>
+              <a class="btn " style="position: absolute; right: 2%; top: 65%; z-index: 900;" (click)="owlCar.next()"><img src="../../../assets/images/right-arrow.svg" alt="right arrow"></a>
+      
+            </div>
+           
+            
+          
+        </div>
+        <div class="card-body1">
+          <div class="content">
+            <div class="card-content">
+                <div class="icons" style="display: flex; justify-content: flex-end;">
+                    <!-- Like and Share Icons -->
+                    <div class="icon-border" style="margin-right: 10px;">
+                      <img [src]="'../../../assets/images/Save.png'" alt="save" class="icon">
+                    </div>
+                 
+                  </div>
+                <div class="title">
+                  <div>{{ item.cardTitle }}</div>
+                  <!-- {{item.starRating}} -->
+                  <div class="star-rating">
+                    <span *ngFor="let star of getStarRating(item.starRating)">
+                      <!-- Full star -->
+                       <!-- {{star}} -->
+                      <span *ngIf="star === 'full'" class="star on"></span>
+                  
+                      <!-- Half star -->
+                      <span *ngIf="star === 'half'" class="star half"></span>
+                  
+                      <!-- Empty star -->
+                      <i *ngIf="star === 'empty'" class="far fa-star"></i>
+                      <span *ngIf="star === 'empty'" class="star"></span>
+                  
+                    </span> <span class="rating">({{((item.starRating/100) *5).toFixed(2)}})</span>
+                  </div></div>
+                <!-- <div class="projects">
+                </div> -->
+             <div class="location">Location - </div> 
+                <!-- <div class="location">Location - {{ item.location.area }}</div> -->
+                <div class="projects-executed">No. of projects executed - {{ item.projectsExecutedViaApp }}</div>
+                <!-- <div>{{item.ranking}}</div> -->
+            </div>
+        </div>
+
+         
+
+        </div>
+      </div>
+    </div>
+
+  
+
+  </div>
+</div>
+</div>
+
+
+
+
+
+<!-- <div class="custom-container">
+    <div class="title">Top {{heading}} for you</div>
+    <div class="row  ">
+      <div class="col card-col d-flex   ">
+        <div class="card">
+          <div class="card-header p-0">
+            <owl-carousel-o style="position:relative" [options]="carouselOptions" #owlCar>
+                <ng-template syle="height:200px ;position:relative" carouselSlide>
+                  <div class="item" style="background-color: #FF5733;height:169px">Slide 1</div>
+                </ng-template>
+                <ng-template carouselSlide>
+                  <div class="item" style="background-color: #33FF57;height:169px">Slide 2</div>
+                </ng-template>
+                <ng-template carouselSlide>
+                  <div class="item" style="background-color: #3357FF;height:169px">Slide 3</div>
+                </ng-template>
+                <ng-template carouselSlide>
+                  <div class="item" style="background-color: #FF33A1;height:169px">Slide 4</div>
+                </ng-template>
+              </owl-carousel-o>
+              <div >
+           
+                <a class="btn " style="position: absolute; left: 5%; top: 65%; z-index: 900;" (click)="owlCar.prev()">   <img src="../../../assets/images/left-arrow.svg" alt="left arrow"></a>
+                <a class="btn " style="position: absolute; right: 2%; top: 65%; z-index: 900;" (click)="owlCar.next()"><img src="../../../assets/images/right-arrow.svg" alt="right arrow"></a>
+        
+              </div>
+             
+              
+            
+          </div>
+          <div class="card-body">
+            <div class="icon-section">
+            </div>
+            <div class="title-section">
+              Best Architect
+            </div>
+
+            <div class="description-section">
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <span>(0)</span>
+            </div>
+
+            <div class="description-section">
+              Location - Hennur
+            </div>
+
+            <div class="description-section">
+              No. of projects executed - 10
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col card-col d-flex  ">
+        <div class="card">
+          <div class="card-header p-0">
+            <owl-carousel-o [options]="carouselOptions" #owlCar>
+              <ng-template syle="height:200px" carouselSlide>
+                <div class="item" style="background-color: #FF5733;height:169px">Slide 1</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #33FF57;height:169px">Slide 2</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #3357FF;height:169px">Slide 3</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #FF33A1;height:169px">Slide 4</div>
+              </ng-template>
+            </owl-carousel-o>
+          </div>
+          <div class="card-body">
+            <div class="icon-section">
+            </div>
+
+            <div class="title-section">
+              Best Architect
+            </div>
+
+            <div class="description-section">
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <span>(0)</span>
+            </div>
+
+            <div class="description-section">
+              Location - Hennur
+            </div>
+
+            <div class="description-section">
+              No. of projects executed - 10
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col card-col d-flex  ">
+        <div class="card">
+          <div class="card-header p-0">
+            <owl-carousel-o [options]="carouselOptions" #owlCar>
+              <ng-template syle="height:200px" carouselSlide>
+                <div class="item" style="background-color: #FF5733;height:169px">Slide 1</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #33FF57;height:169px">Slide 2</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #3357FF;height:169px">Slide 3</div>
+              </ng-template>
+              <ng-template carouselSlide>
+                <div class="item" style="background-color: #FF33A1;height:169px">Slide 4</div>
+              </ng-template>
+            </owl-carousel-o>
+          </div>
+          <div class="card-body">
+            <div class="icon-section">
+            </div>
+
+            <div class="title-section">
+              Best Architect
+            </div>
+
+            <div class="description-section">
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <div class="circle" style="opacity: 0.3;"></div>
+              <span>(0)</span>
+            </div>
+
+            <div class="description-section">
+              Location - Hennur
+            </div>
+
+            <div class="description-section">
+              No. of projects executed - 10
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+
+    </div>
+  </div> -->

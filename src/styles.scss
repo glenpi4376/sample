@@ -54,3 +54,24 @@ p{
     border-color: red;
     box-shadow: inset 0 1px 1px rgba(0,0,0,0.075), 0 0 0 3px rgba(0,126,255,0.1);
 }
+.owl-carousel {
+    .owl-stage-outer {
+      position: relative !important;
+      overflow: hidden !important;
+    }
+  
+    // Position the dots container inside the owl-stage-outer
+    .owl-dots {
+      position: absolute !important;
+      bottom: 10px !important; // Adjust bottom position as needed
+      left: 50% !important;
+      transform: translateX(-50%) !important; // Center dots horizontally
+      z-index: 10 !important; // Ensure dots are on top of slides
+      display: block !important; // Ensure the dots container is visible
+    }
+  
+    // Style individual dots using ::before pseudo-element
+    .owl-dots .owl-dot {
+      position: relative !important; // Required for ::before
+      display: inline-block !important; 
+    }}

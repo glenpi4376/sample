@@ -3,6 +3,7 @@ import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { CommonServiceLayerService } from '../../../services/common-service-layer.service';
 
 @Component({
   selector: 'app-header',
@@ -64,7 +65,7 @@ export class HeaderComponent {
   searchItems = [{ name: 'Interior Designers' }, { name: 'Architects' }];
   locationItems = [{ name: 'New York' }, { name: 'Los Angeles' }];
   showFav=true;
-  constructor(private router: Router) {
+  constructor(private router: Router,private commonService:CommonServiceLayerService) {
 
   }
 public selectedLocation={ id: 1, name: 'Bangalore' };
@@ -162,4 +163,16 @@ selectedCityName:any;
     }
     return result;
   }
+  onLogout(){
+    
+    this.commonService.logout();
+    this.isLoggedin = false;
+
+  // Optional: Trigger UI update if necessary
+  // For example, reset selected values like the search term or location
+  this.selectedSearchItem = null;
+  this.selectedLocation = { id: 1, name: 'Bangalore' };
+  this.router.navigate(['/home'])
+  }
+ 
 }

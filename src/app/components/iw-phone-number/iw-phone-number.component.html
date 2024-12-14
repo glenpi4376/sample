@@ -47,7 +47,7 @@
           Please enter a valid {{fieldlabel}}!!!
         </span>
         <span *ngIf="name.errors?.['minlength']">
-          {{fieldlabel}} should be {{minlengthstring}} charcters
+          {{fieldlabel}} should be {{minlength}} digits
         </span>
         <span *ngIf="!name.errors?.['pattern'] && !name.errors?.['minlength']  ">
           Please enter the {{fieldlabel}}

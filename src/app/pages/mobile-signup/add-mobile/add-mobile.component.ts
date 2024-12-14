@@ -53,7 +53,7 @@ export class AddMobileComponent {
     });
   }
   ngOnInit(): void {
-    debugger;
+    
     this.startCountdown();
     this.startCountdown1();
   }
