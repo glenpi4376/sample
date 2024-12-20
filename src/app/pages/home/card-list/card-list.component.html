@@ -9,7 +9,7 @@
   </div>
   <div class="row  ">
     <!-- Card 1 -->
-    <div class="col card-col d-flex" [ngClass] *ngFor="let item of carouselList">
+    <div class="col card-col d-flex" [ngClass] *ngFor="let item of visibleCards">
       <div class="card">
         <div class="card-header p-0">
           <owl-carousel-o style="position:relative" [options]="carouselOptions" #owlCar>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import { Detail } from '../../../interface';
 import { CarouselModule, OwlOptions, SlidesOutputData } from 'ngx-owl-carousel-o';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -25,6 +25,7 @@ import { IwModalPopupComponent } from '../../../iw-modal-popup/iw-modal-popup.co
   styleUrl: './card-list.component.scss'
 })
 export class CardListComponent {
+  visibleCards: any[] = [];
   apiData: PhotosApi[]=[ {
     "albumId": 1,
     "id": '1',
@@ -59,9 +60,22 @@ export class CardListComponent {
 
 };
 constructor(private readonly http: HttpClient,private modalService: NgbModal){}
+cardLimit: number = 4;
+
+// Method to dynamically get the card limit based on screen size
+getCardLimit(): number {
+  if (window.innerWidth <= 576) {
+    return 1; // For small screens, show 1 card
+  } else if (window.innerWidth <= 992) {
+    return 2; // For medium screens, show 2 cards
+  } else {
+    return 4; // For large screens, show 4 cards
+  }
+}
 limit: number = 4; 
  ngOnInit(): void {
   console.log(this.carouselList)
+  this.updateVisibleCards();
 this.fetch()
  }
  fetch() {
@@ -77,6 +91,17 @@ onViewAll(category:any){
 
   this.categorySelectedEvent.emit(category);
 }
+  // Update the visible cards based on the screen size
+  updateVisibleCards(): void {
+    const limit = this.getCardLimit();
+    this.visibleCards = this.carouselList.slice(0, limit);
+  }
+
+  // Listen for window resize to update the visible cards
+  @HostListener('window:resize', ['$event'])
+  onResize(event:any) {
+    this.updateVisibleCards();
+  }
 getStarRating(percentage: number): (string)[] {
   const starRating = (percentage / 100) * 5; // Convert percentage to 5-star scale
   const integerPart = Math.floor(starRating); // Full stars
