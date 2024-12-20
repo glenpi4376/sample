@@ -7,6 +7,9 @@ import { StarRatingModule } from 'angular-star-rating';
 import { CommonModule } from '@angular/common';
 import { throwError } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { IwModalPopupComponent } from '../../../iw-modal-popup/iw-modal-popup.component';
  interface PhotosApi {
   albumId?: number;
   id: string;
@@ -17,7 +20,7 @@ import { HttpClient } from '@angular/common/http';
 @Component({
   selector: 'app-card-list',
   standalone: true,
-  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule,StarRatingModule],
+  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule,StarRatingModule,IwButtonComponent,IwModalPopupComponent],
   templateUrl: './card-list.component.html',
   styleUrl: './card-list.component.scss'
 })
@@ -55,7 +58,7 @@ export class CardListComponent {
     autoHeight: true,
 
 };
-constructor(private readonly http: HttpClient){}
+constructor(private readonly http: HttpClient,private modalService: NgbModal){}
 limit: number = 4; 
  ngOnInit(): void {
   console.log(this.carouselList)
@@ -70,7 +73,10 @@ this.fetch()
     (err:any) => throwError(err)
   );
 }
+onViewAll(category:any){
 
+  this.categorySelectedEvent.emit(category);
+}
 getStarRating(percentage: number): (string)[] {
   const starRating = (percentage / 100) * 5; // Convert percentage to 5-star scale
   const integerPart = Math.floor(starRating); // Full stars
@@ -147,5 +153,9 @@ updateActiveDot(activeIndex: number) {
 updateDotColorOnNavigation(owl: any) {
   const activeIndex = owl.items().index(owl.current()); // Get the active slide index after navigation
   this.updateActiveDot(activeIndex);
+}
+open() {
+  const modalRef = this.modalService.open(IwModalPopupComponent);
+
 }
 }

@@ -15,6 +15,7 @@ $gap: 10px;
   
   /* Reduce padding for medium screens (tablets) */
   @media (max-width: 992px) {
+    
     .custom-container {
       padding-right: 50px;
       padding-left: 50px;
@@ -186,16 +187,16 @@ $gap: 10px;
   /* Responsive grid for cards */
   @media (min-width: 1200px) {
     .card-col {
-      flex: 0 0 23%; /* 4 cards per row, each takes up 23% */
+      flex: 0 0 25%; /* 4 cards per row, each takes up 23% */
     }
   }
   
   @media (max-width: 992px) {
     .card-col {
-      flex: 0 0 48%; /* 2 cards per row, each takes up 48% */
+      flex: 0 0 45%; /* 2 cards per row, each takes up 48% */
     }
   }
-  
+
   @media (max-width: 740px) {
     .card-col {
       flex: 0 0 100%; /* 1 card per row, each takes up 100% */
@@ -203,7 +204,9 @@ $gap: 10px;
       justify-content: center;
     }
   }
-  
+  .mobile-input-wrapper {
+    padding: 12px 10px;
+}
   /* Center the row if there is only one card in the row */
   .row-single-card {
     display: flex;

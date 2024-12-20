@@ -38,7 +38,7 @@ export class CategoryComponent {
   {
     id: 4,
     icon: "../../../assets/images/legal_ctn.svg",
-    name: "Legal Consultants"
+    name: "Consultants"
   },
   ]
   showsmallview = false;

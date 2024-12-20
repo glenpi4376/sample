@@ -1,0 +1,17 @@
+.modal-dialog {
+    min-height: 400px !important; /* Or any height you want */
+    max-height: 80vh !important; /* To ensure it doesn't overflow vertically */
+  }
+  /* Custom CSS for ensuring modal height and appearance */
+.modal-dialog {
+  max-width: 90%; /* Ensure modal doesn't stretch too wide on smaller screens */
+}
+
+.modal-body {
+  max-height: 80vh !important; /* Ensure modal body doesn't exceed 80% of the viewport height */
+  overflow-y: auto; /* Make the body scrollable if content exceeds */
+}
+#myModal.modal-content
+{
+    min-height:500px;
+}

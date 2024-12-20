@@ -1,3 +1,8 @@
+
+body {
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    font-family: 'Poppins', sans-serif;
+}
 .button-label {
     position: relative;
     font-weight: 500;
@@ -45,6 +50,23 @@
     width:15rem;
     border-radius: 30px;
     border: 2px solid #48332e;
+    box-sizing: border-box;
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 30px;
+
+        height:40px;
+       
+    
+}
+.brown-thin-button {
+    width:15rem;
+    border-radius: 30px;
+    background-color: #48332E;
+    box-sizing: border-box;
+   color: #FBF6F2;
     box-sizing: border-box;
    
     display: flex;

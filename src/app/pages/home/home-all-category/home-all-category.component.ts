@@ -19,6 +19,29 @@ import { CardListComponent } from '../card-list/card-list.component';
   styleUrl: './home-all-category.component.scss'
 })
 export class HomeAllCategoryComponent {
+  categoryFullList: any = [{
+    id: 1,
+    icon: "../../../assets/images/int_designer.svg",
+    name: "Interior Designers"
+  },
+  
+ {
+    id: 3,
+    icon: "../../../assets/images/project_manager.svg",
+    name: "Project Managers"
+  },
+  {
+    id: 4,
+    icon: "../../../assets/images/cost_ctn.svg",
+    name: "Turnkey Contractors"
+  },
+  {
+    id: 4,
+    icon: "../../../assets/images/legal_ctn.svg",
+    name: "Consultants"
+  },
+  ]
+  sortedCategory:any[]=[];
   categorySelected='';
   template!: TemplateRef<any>;
 linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev'
@@ -34,6 +57,57 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
 //  this.shareLinkOnWhatsApp();
 
     this.categorygroupedDetails= this.categoryListService.getCategory()
+    console.log(this.categorygroupedDetails)
+    // categoryFullList: any[] = [
+    //   {
+    //     id: 1,
+    //     icon: "../../../assets/images/int_designer.svg",
+    //     name: "Interior Designers"
+    //   },
+    //   {
+    //     id: 3,
+    //     icon: "../../../assets/images/project_manager.svg",
+    //     name: "Project Managers"
+    //   },
+    //   {
+    //     id: 4,
+    //     icon: "../../../assets/images/cost_ctn.svg",
+    //     name: "Turnkey Contractors"
+    //   },
+    //   {
+    //     id: 4,
+    //     icon: "../../../assets/images/legal_ctn.svg",
+    //     name: "Consultants"
+    //   }
+    // ];
+    
+ 
+ 
+    
+    // Iterate through the categoryFullList to maintain the o
+ 
+    
+   
+    
+    // Iterate through the categoryFullList to maintain the order
+    this.categoryFullList.forEach((category:any) => {
+      // Find the matching object in categorygroupedDetails
+      const group = this.categorygroupedDetails.find(group => {
+        const groupName = Object.keys(group)[0]; // Extract the key (name)
+        return groupName === category.name; // Check if name matches
+      });
+    
+      // Only push to sortedList if a match was found
+    let val:any=(Object.values(group))[0]
+      if (val.length>0) {
+        debugger;
+        this.sortedCategory.push(group);
+      }
+    });
+    
+    console.log(this.sortedCategory);
+    
+    
     // const categoryList=this.categoryListService.getCategory()
     // if(!categoryList.length)
     // {
