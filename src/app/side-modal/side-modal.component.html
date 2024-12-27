@@ -1,0 +1,15 @@
+<!-- <button (click)="toggleModal()">Open Modal</button> -->
+
+<!-- Overlay appears when modal is visible -->
+<div *ngIf="isModalVisible" class="overlay" (click)="toggleModal()"></div>
+
+<!-- Modal container slides in with the show class -->
+<div class="modal-container" [ngClass]="{'show': isModalVisible}" >
+  <div class="modal-content" >
+
+      <ng-content></ng-content>
+  
+     
+      
+  </div>
+</div>

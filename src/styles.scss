@@ -75,3 +75,26 @@ p{
       position: relative !important; // Required for ::before
       display: inline-block !important; 
     }}
+    .modal-header .btn-close {
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: #000; /* Close button color */
+      cursor: pointer;
+    }
+    
+    .modal-header .btn-close:hover {
+      color: #007bff; /* Change color on hover */
+    }
+    .close {
+      float: right;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1;
+      color: #b11b1b;
+      text-shadow: 0 1px 0 #fff;
+      border: none;
+      background-color: green;
+      // filter: alpha(opacity=20);
+      // opacity: .2;
+    }

@@ -10,7 +10,7 @@
       [closeOnSelect]="false"  [clearable]="false" (clear)="clearValue()" (change)="selectedValue($event)"  [(ngModel)]="selectedValues[0]"
       #name="ngModel" [required]="required">
       <ng-template ng-option-tmp let-item="item">  
-        <span [title]="item.value">{{item.value}}</span>
+        <span style="font-size: 25px;" [title]="item.value">{{item.value}}</span>
       </ng-template>
       <!-- <ng-template class="pt-2" *ngIf="footerRequired" ng-footer-tmp>
       <p>Add Custom</p>

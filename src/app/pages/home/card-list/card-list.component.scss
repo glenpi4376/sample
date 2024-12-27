@@ -1,4 +1,3 @@
-
 $bg-color: #F4E4D8;
 $item-bg-color: #FBF6F2;
 $icon-color: #9B785B;
@@ -9,27 +8,28 @@ $gap: 10px;
 
 /* Custom Container with responsive padding */
 .custom-container {
-    padding-right: 100px;
-    padding-left: 100px;
+  padding-right: 100px;
+  padding-left: 100px;
+}
+
+/* Reduce padding for medium screens (tablets) */
+@media (max-width: 992px) {
+
+  .custom-container {
+    padding-right: 50px;
+    padding-left: 50px;
   }
-  
-  /* Reduce padding for medium screens (tablets) */
-  @media (max-width: 992px) {
-    
-    .custom-container {
-      padding-right: 50px;
-      padding-left: 50px;
-    }
+}
+
+/* Further reduce padding for small screens (phones) */
+@media (max-width: 576px) {
+  .custom-container {
+    padding-right: 20px;
+    padding-left: 20px;
   }
-  
-  /* Further reduce padding for small screens (phones) */
-  @media (max-width: 576px) {
-    .custom-container {
-      padding-right: 20px;
-      padding-left: 20px;
-    }
-  }
-  .card-title{
+}
+
+.card-title {
   flex: 1 1 0;
   color: $font-color;
   font-size: 24px;
@@ -38,73 +38,87 @@ $gap: 10px;
   line-height: 38px;
   word-wrap: break-word;
 }
- /* Custom Container with responsive padding */
+
+/* Custom Container with responsive padding */
 .custom-container {
-    padding-right: 100px;
-    padding-left: 100px;
+  padding-right: 100px;
+  padding-left: 100px;
+}
+
+/* Reduce padding for medium screens (tablets) */
+@media (max-width: 992px) {
+  .custom-container {
+    padding-right: 50px;
+    padding-left: 50px;
   }
-  
-  /* Reduce padding for medium screens (tablets) */
-  @media (max-width: 992px) {
-    .custom-container {
-      padding-right: 50px;
-      padding-left: 50px;
-    }
-  }
-  
-  /* Further reduce padding for small screens (phones) */
-  // @media (max-width: 576px) {
-  //   .custom-container {
-  //     padding-right: 20px;
-  //     padding-left: 20px;
-  //   }
-  // }
-   .head-title {
-      flex: 1 1 0;
-      color: $font-color;
-      font-size: 28px;
-      font-family: $font-family;
-      font-weight: 500;
-      line-height: 38px;
-      word-wrap: break-word;
-  }
-  /* Card styles */
-  .card {
-    width: 300px;  /* Fixed width for the card */
-    height: 400px; /* Fixed height for the card */
-    margin-bottom: 20px; /* Space between cards */
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  
-  /* Card header styling */
-  .card-header {
-    position: relative;
-    background: #7D7D7D;
-    height: 169px;
-    
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    width: 100%; /* Full width */
-  }
-  
-  .carousel-image {
-    width: 100%; /* Ensure the image takes up full width of the parent */
-    height: 169px; /* Ensure the image takes up full height */
-    object-fit: cover; /* Ensure the image covers the full space without distortion */
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    opacity: 1;
-  }
-  /* Adjust the image opacity */
+}
+
+/* Further reduce padding for small screens (phones) */
+// @media (max-width: 576px) {
+//   .custom-container {
+//     padding-right: 20px;
+//     padding-left: 20px;
+//   }
+// }
+.head-title {
+  flex: 1 1 0;
+  color: $font-color;
+  font-size: 28px;
+  font-family: $font-family;
+  font-weight: 500;
+  line-height: 38px;
+  word-wrap: break-word;
+}
+
+/* Card styles */
+.card {
+  width: 300px;
+  /* Fixed width for the card */
+  height: 400px;
+  /* Fixed height for the card */
+  margin-bottom: 20px;
+  /* Space between cards */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Card header styling */
+.card-header {
+  position: relative;
+  background: #7D7D7D;
+  height: 169px;
+
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  width: 100%;
+  /* Full width */
+}
+
 .carousel-image {
-  width: 100%; /* Ensure the image takes up full width of the parent */
-  height: 169px; /* Ensure the image takes up full height */
-  object-fit: cover; /* Ensure the image covers the full space without distortion */
+  width: 100%;
+  /* Ensure the image takes up full width of the parent */
+  height: 169px;
+  /* Ensure the image takes up full height */
+  object-fit: cover;
+  /* Ensure the image covers the full space without distortion */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  opacity: 1;
+}
+
+/* Adjust the image opacity */
+.carousel-image {
+  width: 100%;
+  /* Ensure the image takes up full width of the parent */
+  height: 169px;
+  /* Ensure the image takes up full height */
+  object-fit: cover;
+  /* Ensure the image covers the full space without distortion */
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   // opacity: 0.5; /* Lighten the image */
-  transition: opacity 0.3s ease; /* Optional: Add smooth transition effect */
+  transition: opacity 0.3s ease;
+  /* Optional: Add smooth transition effect */
 }
 
 /* Optional: Add a dark overlay on the image */
@@ -119,7 +133,8 @@ $gap: 10px;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.5); /* White overlay with 50% opacity */
+  background: rgba(255, 255, 255, 0.5);
+  /* White overlay with 50% opacity */
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   z-index: 1;
@@ -130,99 +145,111 @@ $gap: 10px;
   z-index: 0;
 }
 
-  
-  /* Card body styling */
-  .card-body1 {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    
-    gap: 10px;
-    background: white;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    font-family: 'Poppins', sans-serif;
+
+/* Card body styling */
+.card-body1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  gap: 10px;
+  background: white;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Icon section styling */
+.icon-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Circle icon styling */
+.icon-section .circle {
+  width: 10px;
+  height: 10px;
+  background: #DBA980;
+  border-radius: 50%;
+  opacity: 0.30;
+}
+
+/* Title section styling */
+.title-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: black;
+  font-size: 24px;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+
+/* Description section styling */
+.description-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  color: black;
+  font-size: 16px;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+/* Responsive grid for cards */
+@media (min-width: 1200px) {
+  .card-col {
+    flex: 0 0 25%;
+    /* 4 cards per row, each takes up 23% */
   }
-  
-  /* Icon section styling */
-  .icon-section {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
+}
+
+@media (max-width: 992px) {
+  .card-col {
+    flex: 0 0 45%;
+    /* 2 cards per row, each takes up 48% */
   }
-  
-  /* Circle icon styling */
-  .icon-section .circle {
-    width: 10px;
-    height: 10px;
-    background: #DBA980;
-    border-radius: 50%;
-    opacity: 0.30;
-  }
-  
-  /* Title section styling */
-  .title-section {
+}
+
+@media (max-width: 740px) {
+  .card-col {
+    flex: 0 0 100%;
+    /* 1 card per row, each takes up 100% */
     display: flex;
     justify-content: center;
-    align-items: center;
-    color: black;
-    font-size: 24px;
-    font-weight: 500;
-    word-wrap: break-word;
   }
-  
-  /* Description section styling */
-  .description-section {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-    color: black;
-    font-size: 16px;
-    font-weight: 400;
-    word-wrap: break-word;
-  }
-  
-  /* Responsive grid for cards */
-  @media (min-width: 1200px) {
-    .card-col {
-      flex: 0 0 25%; /* 4 cards per row, each takes up 23% */
-    }
-  }
-  
-  @media (max-width: 992px) {
-    .card-col {
-      flex: 0 0 45%; /* 2 cards per row, each takes up 48% */
-    }
-  }
-
-  @media (max-width: 740px) {
-    .card-col {
-      flex: 0 0 100%; /* 1 card per row, each takes up 100% */
-      display: flex;
-      justify-content: center;
-    }
-  }
-  .mobile-input-wrapper {
-    padding: 12px 10px;
 }
-  /* Center the row if there is only one card in the row */
-  .row-single-card {
-    display: flex;
-    justify-content: center; /* Horizontally center the card */
-    align-items: center; /* Vertically center the card */
-  }
-  //------------------------------carousel----------------------------------
-  .custom-container {
-    width: 100%;  /* Ensure full width of the parent div */
-    margin: 0 auto;
-    overflow: hidden; /* Hide overflow */
-  }
-  
-  .owl-carousel-o {
-    width: 100% !important;  /* Full width */
-    height: 100% !important; /* Full height */
+
+.mobile-input-wrapper {
+  padding: 12px 10px;
+}
+
+/* Center the row if there is only one card in the row */
+.row-single-card {
+  display: flex;
+  justify-content: center;
+  /* Horizontally center the card */
+  align-items: center;
+  /* Vertically center the card */
+}
+
+//------------------------------carousel----------------------------------
+.custom-container {
+  width: 100%;
+  /* Ensure full width of the parent div */
+  margin: 0 auto;
+  overflow: hidden;
+  /* Hide overflow */
+}
+
+.owl-carousel-o {
+  width: 100% !important;
+  /* Full width */
+  height: 100% !important;
+  /* Full height */
 }
 
 // .owl-carousel-o .item {
@@ -235,19 +262,21 @@ $gap: 10px;
 //     position: relative;
 //     height: 100%;  /* Ensure the item stretches to fill the carousel */
 // }
-  
-  .owl-nav {
-    display: none !important;  /* This will hide the previous/next buttons */
-  }
-  
-  .card-header {
-    position: relative;
-    width: 100%;  /* Full width */
-     /* Full height */
-    background: #7D7D7D;
-   
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+
+.owl-nav {
+  display: none !important;
+  /* This will hide the previous/next buttons */
+}
+
+.card-header {
+  position: relative;
+  width: 100%;
+  /* Full width */
+  /* Full height */
+  background: #7D7D7D;
+
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
 }
 
 .title-container {
@@ -269,64 +298,72 @@ $gap: 10px;
   align-items: center;
   gap: 10px;
 
- 
 
-  
+
+
 
   .icon-container {
-      width: 51px;
-      height: 50px;
-      position: relative;
+    width: 51px;
+    height: 50px;
+    position: relative;
 
-      &::before, &::after {
-          content: '';
-          position: absolute;
-         
-          opacity: 0.15;
-      }
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
 
-      &::before {
-          width: 38.25px;
-          height: 37.50px;
-          left: 6.38px;
-          top: 6.25px;
-      }
+      opacity: 0.15;
+    }
 
-      &::after {
-          width: 41.44px;
-          height: 40.62px;
-          left: 4.78px;
-          top: 4.69px;
-      }
+    &::before {
+      width: 38.25px;
+      height: 37.50px;
+      left: 6.38px;
+      top: 6.25px;
+    }
+
+    &::after {
+      width: 41.44px;
+      height: 40.62px;
+      left: 4.78px;
+      top: 4.69px;
+    }
   }
 
- 
+
 
 }
-  // .card-body {
-  //   padding: 20px;
-  //   background-color: #f9f9f9;
-  // }
-  .owl-carousel .owl-stage {
-    display: flex;
+
+// .card-body {
+//   padding: 20px;
+//   background-color: #f9f9f9;
+// }
+.owl-carousel .owl-stage {
+  display: flex;
 }
+
 /* Make sure the carousel item is positioned relative to allow absolute positioning of the dots */
 .owl-carousel-o .item {
-  position: relative; /* This is required for the dots to be positioned over the item */
+  position: relative;
+  /* This is required for the dots to be positioned over the item */
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 20px;
   font-weight: bold;
   color: white;
-  height: 100%;  /* Ensure the item stretches to fill the carousel */
+  height: 100%;
+  /* Ensure the item stretches to fill the carousel */
 }
+
 /* Custom Container */
 .custom-container {
-  width: 100%;  /* Ensure full width */
+  width: 100%;
+  /* Ensure full width */
   margin: 0 auto;
   position: relative;
-  overflow: hidden; /* Hide overflow */
+  overflow: hidden;
+  /* Hide overflow */
 }
 
 /* Positioning of Custom Dots and Navigation */
@@ -385,37 +422,50 @@ $gap: 10px;
 /* Ensure the owl-stage-outer is set to relative positioning */
 /* Increase specificity to ensure styles are applied */
 .owl-carousel .owl-stage-outer {
-  position: relative !important; /* Ensure relative positioning is applied */
-  overflow: hidden !important; /* Hide any overflow */
+  position: relative !important;
+  /* Ensure relative positioning is applied */
+  overflow: hidden !important;
+  /* Hide any overflow */
 }
 
 .owl-carousel .owl-dots {
-  position: absolute !important;  /* Position dots inside owl-stage-outer */
-  bottom: 10px !important;  /* Adjust bottom position */
-  left: 50% !important;  /* Center horizontally */
-  transform: translateX(-50%) !important;  /* Centering */
-  z-index: 10 !important;  /* Make sure dots are above carousel content */
-  display: block !important;  /* Ensure dots container is visible */
-  width: auto !important;  /* Adjust width */
+  position: absolute !important;
+  /* Position dots inside owl-stage-outer */
+  bottom: 10px !important;
+  /* Adjust bottom position */
+  left: 50% !important;
+  /* Center horizontally */
+  transform: translateX(-50%) !important;
+  /* Centering */
+  z-index: 10 !important;
+  /* Make sure dots are above carousel content */
+  display: block !important;
+  /* Ensure dots container is visible */
+  width: auto !important;
+  /* Adjust width */
 }
 
 .star:last-child {
-    margin-right: 0;
+  margin-right: 0;
 }
+
 .star:before {
-    content:'\2605';
+  content: '\2605';
 }
+
 .star.on {
-    color: gold;
+  color: gold;
 }
+
 .star.half:after {
-    content:'\2605';
-    color: gold;
-    position: absolute;
-    margin-left: -20px;
-    width: 10px;
-    overflow: hidden;
+  content: '\2605';
+  color: gold;
+  position: absolute;
+  margin-left: -20px;
+  width: 10px;
+  overflow: hidden;
 }
+
 .star {
   font-size: x-large;
   width: 20px;
@@ -423,105 +473,210 @@ $gap: 10px;
   color: #EED7C5;
 }
 
-  .card-content {
-      align-self: stretch;
-      padding: 10px 10px 30px;
-      background: white;
-      border-top-left-radius: 10px;
-      border-top-right-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      .title {
-            align-self: stretch;
-            padding: 5px 10px;
-            font-size: 24px;
-            font-family: Poppins, sans-serif;
-            font-weight: 500;
-            color: black;
-            word-wrap: break-word;
-            text-align: left !important;
-        }
+.card-content {
+  align-self: stretch;
+  padding: 10px 10px 30px;
+  background: white;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 
-      .icons {
-          align-self: stretch;
-          display: flex;
-          justify-content: flex-start;
-          align-items: center;
-          gap: 10px;
-          padding: 5px;
-
-          .icon {
-              position: relative;
-              width: 28px;
-              height: 28px;
-
-              .icon-background {
-                  width: 21px;
-                  height: 21px;
-                  position: absolute;
-                  left: 3.5px;
-                  top: 3.5px;
-                  background: #9B785B;
-                  opacity: 0.2;
-              }
-
-              .icon-border {
-                  width: 21px;
-                  height: 21px;
-                  position: absolute;
-                  left: 3.5px;
-                  top: 3.5px;
-                  border: 1.5px solid #9B785B;
-              }
-          }
-      }
-
-      .title {
-          align-self: stretch;
-          padding: 5px 10px;
-          font-size: 24px;
-          font-family: Poppins, sans-serif;
-          font-weight: 500;
-          color: black;
-          word-wrap: break-word;
-          text-align: left !important;
-      }
-      .rating{
-        font-size: 20px !important;
-        font-weight: 200 !important;
-      }
-
-      .projects {
-          align-self: stretch;
-          padding: 5px 20px;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-
-          .project {
-              width: 24px;
-              height: 22.8px;
-              background: #EED7C5;
-              border-radius: 1px;
-          }
-
-          .count {
-              color: black;
-              font-size: 16px;
-              font-family: Poppins, sans-serif;
-              font-weight: 400;
-          }
-      }
-
-      .location,
-      .projects-executed {
-          align-self: stretch;
-          padding: 0px 20px;
-          color: black;
-          font-size: 16px;
-          font-family: Poppins, sans-serif;
-          font-weight: 400;
-          word-wrap: break-word;
-      }
+  .title {
+    align-self: stretch;
+    padding: 5px 10px;
+    font-size: 24px;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    color: black;
+    word-wrap: break-word;
+    text-align: left !important;
   }
+
+  .icons {
+    align-self: stretch;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+
+    .icon {
+      position: relative;
+      width: 28px;
+      height: 28px;
+
+      .icon-background {
+        width: 21px;
+        height: 21px;
+        position: absolute;
+        left: 3.5px;
+        top: 3.5px;
+        background: #9B785B;
+        opacity: 0.2;
+      }
+
+      .icon-border {
+        width: 21px;
+        height: 21px;
+        position: absolute;
+        left: 3.5px;
+        top: 3.5px;
+        border: 1.5px solid #9B785B;
+      }
+    }
+  }
+
+  .title {
+    align-self: stretch;
+    padding: 5px 10px;
+    font-size: 24px;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    color: black;
+    word-wrap: break-word;
+    text-align: left !important;
+  }
+
+  .rating {
+    font-size: 20px !important;
+    font-weight: 200 !important;
+  }
+
+  .projects {
+    align-self: stretch;
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .project {
+      width: 24px;
+      height: 22.8px;
+      background: #EED7C5;
+      border-radius: 1px;
+    }
+
+    .count {
+      color: black;
+      font-size: 16px;
+      font-family: Poppins, sans-serif;
+      font-weight: 400;
+    }
+  }
+
+  .location,
+  .projects-executed {
+    align-self: stretch;
+    padding: 0px 20px;
+    color: black;
+    font-size: 16px;
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    word-wrap: break-word;
+  }
+}
+
+/* Initially hide the entire .round-background (both background and image) */
+.round-background {
+  width: 30px;
+  /* Set the width of the container */
+  height: 30px;
+  /* Set the height of the container */
+  background-color: #f0f0f0;
+  /* Set the grey background color */
+  border-radius: 50%;
+  /* This makes the background round */
+  display: flex;
+  justify-content: center;
+  /* Center the image horizontally */
+  align-items: center;
+  /* Center the image vertically */
+  opacity: 0;
+  /* Hide the background and image */
+  transition: opacity 0.3s ease;
+  /* Smooth transition for showing */
+}
+
+/* Initially hide the image inside the container */
+.round-background img {
+  opacity: 0;
+  /* Makes the image invisible */
+  transition: opacity 0.3s ease;
+  /* Smooth transition for showing the image */
+}
+
+/* Show the background and image when hovering the parent button */
+.btn:hover .round-background {
+  opacity: 1;
+  /* Make both the background and the image visible */
+}
+
+.btn:hover .round-background img {
+  opacity: 1;
+  /* Make the image visible */
+}
+.popup-content{
+  color: black;
+  font-family: Poppins;
+  .popup-title-xs {
+font-size: 12px;
+font-weight: 400;
+  }
+.popup-title {
+  // Login or Sign Up
+  position: relative;
+
+  text-align: center;
+
+}
+.popup-body-bold{
+
+ font-size: 18px;
+
+ font-weight: 500;
+}
+.popup-body-bolder{
+ font-size: 26px;
+ font-weight: 700;
+}
+.popup-body-light{
+font-size: 16px;
+font-weight: 400;
+}
+.popup-body-small{
+ font-size: 14px;
+ font-weight: 400;
+}
+}
+.popup-content1{
+  color: black;
+  font-family: Poppins;
+.popup-title {
+  // Login or Sign Up
+  position: relative;
+
+  text-align: center;
+
+  font-weight: 500;
+}
+.popup-body-bold{
+
+ font-size: 24px;
+
+ font-weight: 500;
+}
+.popup-body-bolder{
+ font-size: 28px;
+ font-weight: 700;
+}
+.popup-body-light{
+font-size: 20px;
+font-weight: 400;
+}
+.popup-body-small{
+ font-size: 16px;
+ font-weight: 400;
+}
+}

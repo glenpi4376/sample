@@ -3,7 +3,7 @@
     <owl-carousel-o [options]="carouselOptions" #owlCar>
         <ng-container class="position:relative" *ngFor="let category of categoryList">
             <ng-template carouselSlide>
-                <div class="category-card d-flex align-items-center">
+                <div class="category-card d-flex align-items-center" (click)="onViewAll(category.name)">
                     <div class="card-body d-flex align-items-center">
                         <div class="icon-container">
                             <img [src]="category.icon" alt="{{ category.name }} icon" class="icon" />
@@ -22,10 +22,10 @@
 
 <!-- Desktop Categories -->
 
-<div class="category-container" *ngIf="!isSmallScreen">
+<div class="category-container" *ngIf="!isSmallScreen" >
     <div class="category-row1" >
-        <div class="category-card" *ngFor="let category of categoryList">
-            <div class="icon-container">
+        <div class="category-card" (click)="onViewAll(category.name)" *ngFor="let category of categoryList">
+            <div class="icon-container" (click)="onViewAll(category.name)">
                 <img [src]="category.icon" alt="{{ category.name }} icon" class="icon" />
             </div>
             <div class="text-container1">

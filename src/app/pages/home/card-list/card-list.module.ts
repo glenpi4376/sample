@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardListComponent } from './card-list.component';
+import { FormsModule } from '@angular/forms';
 
 
 
@@ -8,7 +9,8 @@ import { CardListComponent } from './card-list.component';
   exports: [CardListComponent],
   imports: [
     CommonModule,
-    CardListComponent
+    CardListComponent,
+    FormsModule
 
   ]
 })

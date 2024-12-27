@@ -1,6 +1,6 @@
 import { Component, HostListener, Input, input, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CarouselModule, OwlOptions, SlidesOutputData } from 'ngx-owl-carousel-o';
 import { CommonModule } from '@angular/common';
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -32,12 +32,12 @@ export class CategoryComponent {
   },
   {
     id: 4,
-    icon: "../../../assets/images/cost_ctn.svg",
+    icon: "../../../assets/images/Turnkey.png",
     name: "Turnkey Contractors"
   },
   {
     id: 4,
-    icon: "../../../assets/images/legal_ctn.svg",
+    icon: "../../../assets/images/consultants.svg",
     name: "Consultants"
   },
   ]
@@ -76,6 +76,8 @@ export class CategoryComponent {
   activeSlides!: SlidesOutputData;
   categoryChunks: any[] = [];
   // Method to get the number of items based on screen size
+  constructor(private router: Router){
+    }
   getNewItemCount(): number {
     const width = window.innerWidth;
     if (width < 600) {
@@ -174,4 +176,9 @@ this.categoryFullList.forEach((data:any)=>{
     this.activeSlides = data;
     console.log(this.activeSlides);
   }
+  onViewAll(category:any){
+    
+    console.log(category)
+    this.router.navigateByUrl('/home/single-category/' +   category);
+      }
 }

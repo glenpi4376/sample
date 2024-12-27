@@ -1,6 +1,93 @@
 
 <div class="custom-container">
   <div class="div" >
+    <app-side-modal [isModalVisible]="isModalVisible" (openModal)="toggleModal()">
+      <div class="popup-content">
+        <div class="w-100" style="border-bottom: 1px black solid;" >
+       
+          <div class="popup-title pb-2" >Login or Sign Up</div>
+        
+            <div style="position: absolute;left:20px;top:5px">
+              <img (click)="toggleModal()" src="../../../assets/images/Close.svg" alt="Close">
+                <!-- <div style="width: 36px; height: 36px; opacity: 0.15; background: #9B785B"></div> -->
+            </div>
+  
+          </div>
+        
+          <div class="row popup-body-bold"><div class="col pt-5 mt-2">To save this vendor, you'll need to Sign Up and create a project. Begin by Signing Up and creating your project so you can easily add this architect and start building your dream space.</div></div>
+          <div class="row popup-body-light py-3"><div class="col">Sign up</div></div>
+          <div class="row popup-body-bolder"><div class="col">Let’s get started</div></div>
+          <div class="row popup-body-light"><div class="col opup-body-small">If you’re new to Inweaver, Sign up and connect with top professionals.</div></div>
+          
+          <form [formGroup]="mobilevalidationForm" (ngSubmit)="onOTPSubmit()">
+          <div class="pt-5  ">
+            
+            <div class="label-text ">
+                <span>Mobile Number</span>
+            </div>
+            <div class="row"><div class="col">
+        <app-iw-phone-number formControlName="mobileNo" ngDefaultControl [required]="true" [isSubmitted]="isMobileSubmitted" [className]="'textbox-signup'" [placeholder]="'Enter Mobile Number'" [id]="'phoneNumber'"  [iconName]="'fas fa-phone'" [fieldlabel]="'Mobile Number'" [required]="true" [isSubmitted]="isSubmitted">
+        </app-iw-phone-number>
+      </div>
+      </div>
+      <div class="w-100">
+        <div class="d-flex flex-column align-items-center justify-content-center">
+          
+          <!-- First Row: Button -->
+          <div class="row pt-4">
+            <div class="col pt-5 mt-2 d-flex justify-content-center">
+              <app-iw-button  
+                [type]="'submit'"  
+                [beforeImg]="''" 
+                [buttonLabel]="'Continue'" 
+                [buttonThickness]="'brown-thick-button'">
+              </app-iw-button>
+            </div>
+          </div>
+          
+          <!-- Second Row: Text -->
+          <div class="row">
+            <div class="col d-flex justify-content-center">
+              <div class="popup-title-xs pt-2">
+                We’ll text you to confirm your number
+              </div>
+            </div>
+          </div>
+      
+        </div>
+      </div>
+      
+    </div>
+    </form>
+        </div>
+     <!-- <div class="popup-content1">
+      <div class="w-100" style="border-bottom: 1px black solid;" >
+     
+        <div class="popup-title pb-2" >Login or Sign Up</div>
+      
+          <div style="position: absolute;left:20px;top:5px">
+            <img (click)="toggleModal()" src="../../../assets/images/Close.svg" alt="Close">
+          </div>
+
+        </div>
+      
+        <div class="row popup-body-bold"><div class="col pt-4">To save this vendor, you'll need to Sign Up and create a project. Begin by Signing Up and creating your project so you can easily add this architect and start building your dream space.</div></div>
+        <div class="row popup-body-light py-3"><div class="col">Sign up</div></div>
+        <div class="row popup-body-bolder"><div class="col">Let’s get started</div></div>
+        <div class="row popup-body-light"><div class="col opup-body-small">If you’re new to Inweaver, Sign up and connect with top professionals.</div></div>
+        
+        <form [formGroup]="mobilevalidationForm" (ngSubmit)="onOTPSubmit()">
+        <div class="pt-5  ">
+          
+          <div class="label-text ">
+              <span>Mobile Number</span>
+          </div>
+      <app-iw-phone-number formControlName="mobileNo" ngDefaultControl [required]="true" [isSubmitted]="isMobileSubmitted" [className]="'textbox-signup'" [placeholder]="'Enter Mobile Number'" [id]="'phoneNumber'"  [iconName]="'fas fa-phone'" [fieldlabel]="'Mobile Number'" [required]="true" [isSubmitted]="isSubmitted">
+      </app-iw-phone-number>
+  </div>
+  </form>
+      </div> -->
+    </app-side-modal>
     <div class="title-container">
       <div class="title-content">
           <div class="head-title">Top {{heading}} for you</div>
@@ -35,8 +122,18 @@
             </owl-carousel-o> -->
             <div >
          
-              <a class="btn " style="position: absolute; left: 5%; top: 65%; z-index: 900;" (click)="owlCar.prev()">   <img src="../../../assets/images/left-arrow.svg" alt="left arrow"></a>
-              <a class="btn " style="position: absolute; right: 2%; top: 65%; z-index: 900;" (click)="owlCar.next()"><img src="../../../assets/images/right-arrow.svg" alt="right arrow"></a>
+              <a class="btn " style="position: absolute; left: 8%; top: 70%; z-index: 900;" (click)="owlCar.prev()"> 
+                 <div class="round-background">
+                <img src="../../../assets/images/carousel-lt-arrow.svg" alt="Image">
+              </div>
+               <!-- <img src="../../../assets/images/carousel-lt-arrow.svg" style="background-color:pink"alt="left arrow"> -->
+              </a>
+              <a class="btn " style="position: absolute; right: 8%; top: 70%; z-index: 900;" (click)="owlCar.next()">
+                <div class="round-background">
+                  <img src="../../../assets/images/carousel-rt-arrow.png" alt="Image">
+                </div>
+                <!-- <img src="../../../assets/images/carousel-lt-arrow.svg" alt="right arrow"> -->
+              </a>
       
             </div>
            
@@ -49,7 +146,7 @@
                 <div class="icons" style="display: flex; justify-content: flex-end;">
                     <!-- Like and Share Icons -->
                     <div class="icon-border" style="margin-right: 10px;">
-                      <img [src]="'../../../assets/images/Save.png'" alt="save" class="icon">
+                      <img (click)="onsaveClick(item)" [src]="'../../../assets/images/Save.png'" alt="save" class="icon">
                     </div>
                  
                   </div>

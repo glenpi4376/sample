@@ -22,6 +22,7 @@ ng-select .ng-select-container {
   
   /* Change the input border color to orange on focus */
   ng-select:focus .ng-select-container {
+    font-size: 16px !important;
     border-color: orange !important; /* Border color changes to orange */
     box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5) !important; /* Optional: Soft orange glow */
   }
@@ -114,6 +115,7 @@ ng-select.ng-select-invalid.ng-select-focused .ng-select-container {
     font-weight: normal;
     color: rgb(190, 187, 187);
     margin-right: 5px;
+    font-size:16px;
     font-family:Verdana, Geneva, Tahoma, sans-serif;
   }
   .position{

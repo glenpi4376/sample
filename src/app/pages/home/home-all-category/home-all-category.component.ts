@@ -100,7 +100,7 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
       // Only push to sortedList if a match was found
     let val:any=(Object.values(group))[0]
       if (val.length>0) {
-        debugger;
+        
         this.sortedCategory.push(group);
       }
     });

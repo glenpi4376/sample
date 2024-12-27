@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, Input, Output, ViewChild } from 
 import { Detail } from '../../../interface';
 import { CarouselModule, OwlOptions, SlidesOutputData } from 'ngx-owl-carousel-o';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StarRatingModule } from 'angular-star-rating';
 import { CommonModule } from '@angular/common';
 import { throwError } from 'rxjs';
@@ -10,6 +10,8 @@ import { HttpClient } from '@angular/common/http';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IwModalPopupComponent } from '../../../iw-modal-popup/iw-modal-popup.component';
+import { SideModalComponent } from '../../../side-modal/side-modal.component';
+import { IwPhoneNumberComponent } from '../../../components/iw-phone-number/iw-phone-number.component';
  interface PhotosApi {
   albumId?: number;
   id: string;
@@ -20,12 +22,16 @@ import { IwModalPopupComponent } from '../../../iw-modal-popup/iw-modal-popup.co
 @Component({
   selector: 'app-card-list',
   standalone: true,
-  imports: [CommonModule, NgSelectModule, FormsModule, CarouselModule,StarRatingModule,IwButtonComponent,IwModalPopupComponent],
+  imports: [SideModalComponent,FormsModule ,ReactiveFormsModule ,IwPhoneNumberComponent,CommonModule, NgSelectModule, FormsModule, CarouselModule,StarRatingModule,IwButtonComponent,IwModalPopupComponent],
   templateUrl: './card-list.component.html',
   styleUrl: './card-list.component.scss'
 })
 export class CardListComponent {
   visibleCards: any[] = [];
+  isMobileSubmitted=false;
+  isSubmitted=false;
+  isfiltervisible=false;
+  isModalVisible=false;
   apiData: PhotosApi[]=[ {
     "albumId": 1,
     "id": '1',
@@ -59,10 +65,18 @@ export class CardListComponent {
     autoHeight: true,
 
 };
-constructor(private readonly http: HttpClient,private modalService: NgbModal){}
+  mobilevalidationForm!: FormGroup;
+constructor(private readonly http: HttpClient,private modalService: NgbModal,    private formBuilder: FormBuilder,){}
 cardLimit: number = 4;
 
 // Method to dynamically get the card limit based on screen size
+toggleModal() {
+  this.isModalVisible = !this.isModalVisible;
+}
+onsaveClick(item:any){
+  
+  this.isModalVisible=!this.isModalVisible
+}
 getCardLimit(): number {
   if (window.innerWidth <= 576) {
     return 1; // For small screens, show 1 card
@@ -77,7 +91,11 @@ limit: number = 4;
   console.log(this.carouselList)
   this.updateVisibleCards();
 this.fetch()
+  this.mobilevalidationForm = this.formBuilder.group({
+      mobileNo: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
+    });
  }
+ onOTPSubmit(){}
  fetch() {
   const api = `https://jsonplaceholder.typicode.com/albums/1/photos?_start=0&_limit=${this.limit}`;
   const http$ = this.http.get<PhotosApi>(api);

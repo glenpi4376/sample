@@ -21,7 +21,7 @@ import { HttpLayerService } from '../services/http-layer.service';
 import { IwCarouselComponent } from './components/iw-carousel/iw-carousel.component';
 import { AdminComponent } from './pages/admin/admin.component';
 import { MobileSignupModule } from './pages/mobile-signup/mobile-signup.module';
-import { NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule, NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
 import { ToasterModule } from './components/toaster/toaster.module';
 import { CardListComponent } from './pages/home/card-list/card-list.component';
 
@@ -29,6 +29,7 @@ import { CardListComponent } from './pages/home/card-list/card-list.component';
   declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent,CardListComponent],
   imports: [
     CommonModule,
+    FormsModule,
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
@@ -40,7 +41,8 @@ import { CardListComponent } from './pages/home/card-list/card-list.component';
  HomeModule,
  MobileSignupModule,
  NgbToastModule,
- ToasterModule
+ ToasterModule,
+ NgbModule
  
 
    
