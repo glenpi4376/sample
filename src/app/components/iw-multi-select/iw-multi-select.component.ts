@@ -23,7 +23,7 @@ interface Options {
 
 export class IwMultiSelectComponent implements OnInit {
  
-
+  @Input() disabled=true;
   @Input() dropdownPosition: any;
   @ViewChild('name')
   selectElement!: ElementRef;
@@ -168,8 +168,9 @@ this.isdescrEnabled=true;
 let datalist=value.currentValue
           if(Object.keys(value.currentValue).length>0)
           {
+            
           this.optionValue=value.currentValue;
-          this.selectedValues.push(this.optionValue[0].value)
+          // this.selectedValues.push(this.optionValue[0].value)
           }else{
             this.optionValue=[];
           }

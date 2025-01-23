@@ -9,7 +9,7 @@ import { throwError } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { IwModalPopupComponent } from '../../../iw-modal-popup/iw-modal-popup.component';
+import { IwModalPopupComponent } from '../../../components/iw-modal-popup/iw-modal-popup.component';
 import { SideModalComponent } from '../../../side-modal/side-modal.component';
 import { IwPhoneNumberComponent } from '../../../components/iw-phone-number/iw-phone-number.component';
  interface PhotosApi {
@@ -27,6 +27,8 @@ import { IwPhoneNumberComponent } from '../../../components/iw-phone-number/iw-p
   styleUrl: './card-list.component.scss'
 })
 export class CardListComponent {
+  showViewAll=true;
+  shoAllcard=false;
   visibleCards: any[] = [];
   isMobileSubmitted=false;
   isSubmitted=false;

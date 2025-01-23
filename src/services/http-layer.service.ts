@@ -3,7 +3,7 @@ import { ApiBaseUrl } from '../environments/environment';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { catchError, EMPTY, finalize, Observable, throwError } from 'rxjs';
 import { RequestPayLoadFormat } from './common-service-layer.service';
-import { Config } from '../app/config/config';
+import { Config } from '../app/pages/admin/config/config';
 
 @Injectable({
   providedIn: 'root'
@@ -99,6 +99,60 @@ public currentRequest: any;
           // Hide the loader after the request completes
      
 }}
+postFile(url:any, request: RequestPayLoadFormat): Observable<any> {
+  /**
+   * With header 'Content-Type': 'multipart/form-data' file was not getting in BE
+   */
+  // const headerJson = {
+  //     Accept: 'application/json',
+  // };
+  let headerJson: any = request.options ? request.options : {
+      Accept: 'application/json'
+  };
+  // headerJson = { ...headerJson, ...this.getUserInfo() }
+  headerJson = { ...headerJson}
+  // if (this.session.api.local.get(Config.ID_TOKEN)) {
+  //     headerJson.idtoken = this.session.api.local.get(Config.ID_TOKEN);
+  // }
+  // if (this.session.api.local.get(Config.ACCESS_TOKEN)) {
+  //     headerJson.accesstoken = this.session.api.local.get(Config.ACCESS_TOKEN);
+  // }
+  // if (this.session.api.local.get(Config.USER_IDENTIFIER)) {
+  //     headerJson.userid = this.session.api.local.get(Config.USER_IDENTIFIER);
+  // }
+  // if (this.session.api.local.get(Config.USER_ROLE)) {
+  //     headerJson.roleid = this.session.api.local.get(Config.USER_ROLE);
+  // }
+  // if (this.session.api.local.get(Config.PAGE_ID)) {
+  //     headerJson.pageid = this.session.api.local.get(Config.PAGE_ID);
+  // }
+  // const headersConfig = new HttpHeaders(headerJson);
+  // const paramsConfig = request.params ?
+  //     new HttpParams({ fromObject: JSON.parse(JSON.stringify(request.params)) }) : undefined;
+  // const requestOptions = {
+  //     headers: headersConfig,
+  //     params: paramsConfig
+  // };
+  const headerOptions = { headers: new HttpHeaders(headerJson) };
+  try {
+      
+      if (request.loader) {
+          // this.showLoader();
+      }
+      if (request.payLoad) {
+          request.formData.set('metaData', JSON.stringify(request.payLoad));
+      }
+      // request.formData.set('userName', localStorage.getItem('UserName'));
+      // request.formData.set('userId', localStorage.getItem('UserId'));
+      return this.handleResponse(this.http.post(
+          url, request.formData, headerOptions), request, url).pipe(finalize(() => {
+          }));
+  } catch (error) {
+      console.log(error);
+      return EMPTY;
+      // throw 500;
+  }
+}
 post(url: string, request: RequestPayLoadFormat): Observable<any> {
   // Convert request payload to JSON and make a copy of the request
   request = JSON.parse(JSON.stringify(request));

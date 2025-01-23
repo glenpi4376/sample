@@ -19,7 +19,10 @@
         // API endpoints
         public static API: any = {
           // ===== LOGIN START ============================
-          GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
+          GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
+          GET_COUNTRY: Config.BASE_POINT_API + 'Config/Location/Country/List',
+          GET_STATE: Config.BASE_POINT_API + 'Config/Location/State/List/',
+          GET_CITY: Config.BASE_POINT_API + 'Config/Location/City/List/',
         //  GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
          GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'authenticate',
           VERIFY_OTP: Config.BASE_POINT_API + 'verify',

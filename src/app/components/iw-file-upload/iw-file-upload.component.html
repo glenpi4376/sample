@@ -1,0 +1,90 @@
+
+
+    <div class="file-input-wrapper ">
+      <div class="palceholder w-100"> <label for="item" class="margin-left w-100 label-position">
+          <i *ngIf="showDelete" class="fas fa-times px-1 mt-2 delete-icon"
+            (click)="deleteFile()"></i>
+          <div>
+            <div *ngIf="fileSelected" class="file-progress  delete-icon mb-2" style="position:absolute;"
+              attr.data-percentage={{percentage}}>
+              <span class="file-progress-left">
+                <span class="file-progress-bar"></span>
+              </span>
+              <span class="file-progress-right">
+                <span class="file-progress-bar"></span>
+              </span>
+            </div>
+          </div>
+        </label>
+      </div>
+    
+      <input *ngIf="!isDirectory" class="form-control padding"  type="file" (change)="onValueChange($event)" [(ngModel)]="model" [accept]="acceptedFiles"
+        #name="ngModel">
+        <input *ngIf="isDirectory" 
+        type="file"
+        name="folder"
+        id="folder"
+        class="form-control padding"
+        webkitdirectory
+        (change)="selectDirectory(directory.files)"
+        #directory
+      />
+    </div>
+    <div class="row pt-4">
+      <div class="col validation-general error " *ngIf="noFile ">
+  
+          Please upload the file
+  
+      </div>
+    </div>
+  
+<!-- 
+   <lib-nova-input-group [popContent]="popContent" [popTitle]="popTitle" [label]="label" [required]="required"  [size]="size">
+
+    <div class="file-input-wrapper position">
+        <div *ngIf="!model" class="palceholder">
+          <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="placeholder-text">{{placeholder}}</label>
+     
+          <div>
+       
+          
+          </div>
+          <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible && showStar" class="star">*</span>
+        </div>
+        <div *ngIf="model" class="palceholder">
+          <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="grey-label">{{placeholder}}</label>
+     
+          <div>
+          
+         
+          </div>
+          <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible && showStar" class="star">*</span>
+        </div>
+     <div class="row">
+      <div class="col-7 ">  <input [disabled]="disabled" autocomplete="off"  class="form-control padding file-upload-container" id="file"  type="text" (focus)="onfocus($event)" (blur)="showplaceholder($event)" (click) ="onclick()"   [(ngModel)]="model"
+      #itemref="ngModel">
+      <input id='fileid' [accept]='acceptType' #fileid (change)="fileClick($event)" type='file' hidden/></div>
+  
+      <div class="col-3 pl-0"> 
+        <lib-nova-button (click)="onclick()"   id='buttonid' [type]="'button'" [label]="'Upload'" [label]="'Upload'" [type]="'button'"
+      [btnSize]="'btn-small'" [className]="'primary w-100'">
+    </lib-nova-button>
+
+    </div>
+    <div class="col-2 pl-0"><lib-nova-button  class="pl-0" id='cross' [type]="'button'" [label]="' Clear'"  [type]="'button'"
+      [btnSize]="'btn-small'" [className]="'primary w-100'" (click)="resetFile()">
+    </lib-nova-button></div></div>
+    
+
+      
+      </div>
+   <div class="row" style="min-height: 25px;">
+    <div class="col validation-general error " *ngIf="validationMessage && isSubmitted">
+      {{validationMessage}}
+    
+        </div>
+      </div>
+      <div class="message">Only .csv, .txt and .xlsx files can be uploaded.File size must be less than 250mb</div>
+  
+
+ </lib-nova-input-group> -->

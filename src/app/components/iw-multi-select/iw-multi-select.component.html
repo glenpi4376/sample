@@ -4,13 +4,13 @@
       <label (click)="hideplaceholder()" *ngIf="placeholdervisible" for="item" class="placeholder-text">{{placeholder}}</label>
       <span (click)="hideplaceholder()" *ngIf="required && placeholdervisible && showStar" class="star">*</span>
     </div>
-    <ng-select [disabled]="true"   #selectComp   [hideSelected]="true" (blur)="resetSearchTerm(selectComp)"
+    <ng-select  [disabled]="disabled"   #selectComp   [hideSelected]="true" (blur)="resetSearchTerm(selectComp)"
     [closeOnSelect]="false"     #selectcomp  class="focus-visible-only position  {{maxwidthClass}} " name="{{name}}" [items]="optionValue" style="overflow: visible" bindLabel="value" bindValue="value"
       [multiple]="isMultiple"    
       [closeOnSelect]="false"  [clearable]="false" (clear)="clearValue()" (change)="selectedValue($event)"  [(ngModel)]="selectedValues[0]"
       #name="ngModel" [required]="required">
       <ng-template ng-option-tmp let-item="item">  
-        <span style="font-size: 25px;" [title]="item.value">{{item.value}}</span>
+        <span  [title]="item.value">{{item.value}}</span>
       </ng-template>
       <!-- <ng-template class="pt-2" *ngIf="footerRequired" ng-footer-tmp>
       <p>Add Custom</p>

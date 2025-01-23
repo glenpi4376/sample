@@ -3,6 +3,7 @@ ng-select.ng-select-focused,
 ng-select:focus {
   outline: none !important; /* Remove default blue outline */
   box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5) !important; /* Optional: Add soft orange shadow */
+  border-radius: 8px !important;  
 }
 
 /* Reduce border thickness and add border radius */
@@ -50,7 +51,7 @@ ng-select .ng-select-container {
 }
   
 /* Set a fixed width for ng-select */
-ng-select {
+.smallWidth {
     width: 80px !important; /* Set the fixed width to your desired value */
   }
   

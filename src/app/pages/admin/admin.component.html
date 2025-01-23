@@ -1,14 +1,24 @@
-<div class="main-container">
-    <div class="star-rating">
+<div class="admin-container">
+   <app-header></app-header>
+   <div class="pt-5">
+  <app-iw-tab  [dataTarget]="'admin'" [tabs]="tabs" (selectedTabName)="selectedTab($event)">
+    <app-add-location *ngIf="selectedTabId==4"></app-add-location>
+    <app-add-project *ngIf="selectedTabId==1"></app-add-project>
+    <app-config *ngIf="selectedTabId==3"></app-config>
+  <app-add-stakeholder *ngIf="selectedTabId==2"></app-add-stakeholder>
+   
+  </app-iw-tab>
+</div>
+    <!-- <div class="star-rating">
         {{getStarRating(percentage)}}
         <span *ngFor="let star of getStarRating(percentage)">
-          <!-- Full star -->
+    
           <span *ngIf="star === 'full'" class="star on"></span>
       
-          <!-- Half star -->
+    
           <span *ngIf="star === 'half'" class="star half"></span>
       
-          <!-- Empty star -->
+     
           <i *ngIf="star === 'empty'" class="far fa-star"></i>
           <span *ngIf="star === 'empty'" class="star"></span>
         </span>
@@ -18,19 +28,21 @@
         <span class="star half"></span>
         <span class="star"></span>
        
-       </div>
+       </div> -->
 </div>
-{{getStarRating(percentage)}}
+<div>
+
+</div>
+
+<!-- {{getStarRating(percentage)}}
 <div class="star-rating">
     {{getStarRating(percentage)}}
     <span *ngFor="let star of getStarRating(percentage)">
-      <!-- Full star -->
+  
       <i *ngIf="star === 'full'" class="fas fa-star"></i>
   
-      <!-- Half star -->
       <i *ngIf="star === 'half'" class="fas fa-star-half-alt"></i>
   
-      <!-- Empty star -->
       <i *ngIf="star === 'empty'" class="far fa-star"></i>
     </span>
-  </div>
+  </div> -->

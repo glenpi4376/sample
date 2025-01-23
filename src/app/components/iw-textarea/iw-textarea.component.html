@@ -1,0 +1,13 @@
+
+    <textarea [ngModel]="model" class="form-control {{className}}" [required]="required" placeholder="{{placeholder}}"
+      rows="{{row}}" cols="10" [(ngModel)]="model" #name="ngModel">
+  </textarea>
+    <br>
+    <div class="row pt-1">
+      <div class="col validation-general error " *ngIf="isSubmitted &&  ( name.invalid )  ">
+        <div *ngIf="name.touched || name.errors">
+            Please enter the {{fieldLabel}}
+        </div>
+      </div>
+    </div>
+  

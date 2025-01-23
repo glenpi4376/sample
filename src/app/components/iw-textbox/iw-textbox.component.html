@@ -1,1 +1,60 @@
-<p>iw-textbox works!</p>
+
+  <div class="input-group mb-4">
+    <div *ngIf="iconName" class="icon-container">
+      <i [ngClass]="iconName"></i> <!-- Use [ngClass] for dynamic class binding -->
+    </div>
+
+    <div class="input-wrapper {{fullWidth}}">
+      <div *ngIf="!model" class="palceholder">
+        <label 
+          (click)="hideplaceholder()" 
+          *ngIf="placeholdervisible" 
+          for="item" 
+          class="text">
+          {{placeholder}}
+        </label>
+        <span 
+          (click)="hideplaceholder()" 
+          *ngIf="required && placeholdervisible && showStar" 
+          class="star">*</span>
+      </div>
+
+      <input 
+        id="{{id}}" 
+        name="{{name}}" 
+        [pattern]="regex" 
+        [minlength]="minlength" 
+        autocomplete="off" 
+        [required]="required"
+        #itemref 
+        [type]="type" 
+        class="form-control form-control-lg {{className}}" 
+        [(ngModel)]="model" 
+        #name="ngModel"
+        (focus)="hideplaceholder()" 
+        (blur)="showplaceholder($event)" />
+
+      <span 
+        *ngIf="passwordIcon" 
+        toggle="#password-eye" 
+        (click)="togglePassword()" 
+        class="{{passwordIcon}} password-icon toggle-password"></span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col {{validation}} error" *ngIf="isSubmitted && name.invalid">
+      <div *ngIf="name.touched || name.errors">
+        <span *ngIf="name.errors?.['pattern']">
+          Please enter a valid {{fieldlabel}}!
+        </span>
+        <span *ngIf="name.errors?.['minlength']">
+          {{fieldlabel}} should be {{minlengthstring}} characters.
+        </span>
+        <span *ngIf="!name.errors?.['pattern'] && !name.errors?.['minlength'] ">
+          Please enter the {{fieldlabel}}.
+        </span>
+      </div>
+    </div>
+  </div>
+

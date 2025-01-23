@@ -1,13 +1,16 @@
 @import "../../../assets/scss/variables";
 
-.main-container {
+.admin-container {
 
     width: 100%;
     // padding-left: 5%;
     height: 100vh !important;
     background-color: $secondary;
     overflow-x: hidden;
-    padding:10%;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+ 
 
 }
 .star {

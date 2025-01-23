@@ -1,0 +1,11 @@
+
+<div class="d-flex justify-content-center">
+    <ul class=" nav w-75 tab ">
+      <li class=" nav-item d-flex flex-row col p-1  w-100" *ngFor="let tab of tabs">
+        <a class="nav-link w-100  text-center {{tab.active}} underline" (click)="selectedTab(tab)" data-target="{{dataTarget}}"><span><i
+              class="{{tab.icon}} mr-2"></i><strong>{{tab.text}}</strong></span></a>
+      </li>
+    </ul>
+    </div>
+    <ng-content></ng-content>
+    

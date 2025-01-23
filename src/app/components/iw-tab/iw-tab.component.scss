@@ -1,0 +1,18 @@
+.tab {
+   
+    .active {
+        background-color: #8C674A;
+      color: rgb(220, 222, 214);
+    }
+    .inactive {
+        background-color: #8C674A;
+      color: rgb(220, 222, 214);;
+      opacity: 0.5;
+    }
+    .underline {
+      border-bottom-width: 1.5px;
+      border-bottom-style: solid;
+      border-bottom-color: rgb(220, 222, 214);;
+    }
+  }
+  
