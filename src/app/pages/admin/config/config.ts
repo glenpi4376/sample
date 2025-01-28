@@ -23,6 +23,7 @@
           GET_COUNTRY: Config.BASE_POINT_API + 'Config/Location/Country/List',
           GET_STATE: Config.BASE_POINT_API + 'Config/Location/State/List/',
           GET_CITY: Config.BASE_POINT_API + 'Config/Location/City/List/',
+          GET_SERVICE_PROVIDER: Config.BASE_POINT_API + 'StakeHolderType/Get',
         //  GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
          GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'authenticate',
           VERIFY_OTP: Config.BASE_POINT_API + 'verify',

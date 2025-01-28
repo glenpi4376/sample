@@ -247,15 +247,16 @@ searchLabel=''
   getCategoryDetails() {
     try {
 
+      
       let payLoad: any = {};
-       payLoad.id = 'd2094168-ebc4-448b-9a76-8c643a7d2130';
-      // payLoad.id = '1';
-      payLoad.city = "Bangalore",
-        payLoad.countye_Code = "91",
-        payLoad.country_Name = "India",
-        payLoad.state = "Karnataka",
-        payLoad.Area = "Some Nagar",
-        payLoad.zip_Code = "123456"
+      payLoad={cityDetails:{id:"f72bad7b-7568-4f4d-a225-f97827e8ab71"}}
+      //  payLoad.id = 'd2094168-ebc4-448b-9a76-8c643a7d2130';
+      // payLoad.city = "Bangalore",
+      //   payLoad.countye_Code = "91",
+      //   payLoad.country_Name = "India",
+      //   payLoad.state = "Karnataka",
+      //   payLoad.Area = "Some Nagar",
+      //   payLoad.zip_Code = "123456"
 
 
       const request: RequestPayLoadFormat = {

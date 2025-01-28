@@ -22,7 +22,7 @@ selectedState:Array<any> = [];
 selectedCity:Array<any> = [];
 selectedCountry:Array<any> = [];
 rolesType=[
-{ value: 'Admin', id: 'Admin' },
+// { value: 'Admin', id: 'Admin' },
 { value: 'Service Provider', id: 'Service Provider' },
 ];
 AdminRoles=[
@@ -31,6 +31,8 @@ AdminRoles=[
   { value: 'Finance Admin', id: 'Finance Admin' },
   { value: 'Account Manager', id: 'Account Manager' },
 ];
+selectedFeatured:Array<any> = [];
+featuredList=[{value:'Yes',id:'Yes'},{value:'No',id:'No'}]
 serviceProviderRoles=[
   { value: 'Interior Designers', id: 'Interior Designers' },
   { value: 'Turnkey Contractors', id: 'Turnkey Contractors' },
@@ -42,9 +44,7 @@ serviceProviderRoles=[
 countryList:Array<any> = [];;
 stateList:Array<any> = [];;
 cityList:Array<any> = [];;
-roles:any[]=[
-  
-  ];
+roles:Array<any> = [];
 selectedRoleType: Array<any> = [];
 selectedRole: Array<any> = [];
 files: File[] = [];  // Store the dropped files
@@ -72,6 +72,7 @@ gstReg:[''],
 factoryLicence :[''],
 locationPin:[''],
 tagLine:[''],
+tagLineDesc:[''],
 usp:[''],
 description:[''],
 showReelLink:[''],
@@ -179,7 +180,8 @@ addProjects(){
   return proj;
 }
 projectImages(projIndex:number):FormArray{
-
+const ctrl=this.projects().at(projIndex).get('imageArray') as FormArray
+console.log(ctrl.controls)
   return this.projects().at(projIndex).get('imageArray') as FormArray;
 }
 private addProjImageGroup(image:any):FormGroup{
@@ -190,20 +192,7 @@ return this.fb.group({
 selectedFiles: File[] = []; // Array to store selected files
 
 // Handle multiple file selection and append new files
-onFilesSelected(event: Event,projIndex:any): void {
-  const input = event.target as HTMLInputElement;
-  if (input.files) {
-    // Append new files to the existing array
-    this.selectedFiles = [...this.selectedFiles, ...Array.from(input.files)];
-    console.log('Updated selected files:', this.selectedFiles);
-    this.selectedFiles.forEach((img)=>{
-      console.log(img.name)
-      console.log(img)
-      this.addprojImage(projIndex,img.name)
-    })
-    console.log(this.projectForm)
-  }
-}
+
 
 getImages(projIndex: number): FormArray {
   return (this.projects().at(projIndex) as FormGroup).get('imageArray') as FormArray;
@@ -211,13 +200,54 @@ getImages(projIndex: number): FormArray {
 addprojImage(projIndex:any,image:any){
 this.projectImages(projIndex).push(this.addProjImageGroup(image))
 }
-addImage(projindex:any,image:any){
-this.addprojImage(projindex,image) 
+updateProjectImag(projIndex:any,imageIndex:any,image:any){
+  this.projectImages(projIndex).at(imageIndex).patchValue({ image: image });
+
+}
+addImage(projIndex: number) {
+  const project = this.projects().at(projIndex); // Get the specific project FormGroup
+  const imageArray = project.get('imageArray') as FormArray; // Access imageArray FormArray
+
+  // Add a new FormGroup to imageArray
+  imageArray.push(
+    this.fb.group({
+      image: [''], // Ensure the 'image' control exists here
+    })
+  );
+}
+addnewproj(){
+  this.addProjectsArray()
+
+}
+onFilesSelected(event: any,projIndex:any,imageIndex:any): void {
+  
+  const input = event.target as HTMLInputElement;
+  if (input.files) {
+    // Append new files to the existing array
+    // this.selectedFiles = [...this.selectedFiles, ...Array.from(input.files)];
+    this.selectedFiles.push(event.target.files[0])
+    console.log('Updated selected files:', this.selectedFiles);
+    this.selectedFiles.forEach((img)=>{
+      console.log(event.target.files[0])
+      console.log(img)
+      this.updateProjectImag(projIndex,imageIndex,event.target.files[0])
+      // this.addprojImage(projIndex,event.target.files[0])
+    })
+    console.log(this.projectForm)
+  }
 }
 onFormSubmit(): void {
   console.log(this.projectForm.value);
   try{
   let payload= new FormData();
+  let projectList:any=[];
+  let project={}
+  this.projects().controls.forEach((elt)=>{
+    console.log(elt.value)
+    project={projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:elt.value.featured}
+    projectList.push(project)
+  })
+
   let data={
     stakeholderType:this.projectForm.controls['stakeholderType'].value,
     companyName:this.projectForm.controls['companyName'].value,
@@ -234,26 +264,26 @@ pinCode:this.projectForm.controls['pinCode'].value,
 email:this.projectForm.controls['email'].value,
 websiteURL:this.projectForm.controls['websiteURL'].value,
 
-locationPin:[''],
-tagLine:[''],
-usp:[''],
-description:[''],
-showReelLink:[''],
-bannerImage1:[''],
-bannerImage2:[''],
-whychooseus1:[''],
-whychooseus2:[''],
-whychooseus3:[''],
-whychooseus4:[''],
-whychooseus5:[''],
-processAndApproach1:[''],
-processAndApproach2:[''],
-processAndApproach3:[''],
-processAndApproach4:[''],
-processAndApproach5:[''],
-processAndApproach6:[''],
-processAndApproach7:[''],
-processAndApproach8:[''],
+locationPin:this.projectForm.controls['locationPin'].value,
+tagLine:this.projectForm.controls['tagLine'].value,
+tagLineDesc:this.projectForm.controls['tagLineDesc'].value,
+usp:this.projectForm.controls['usp'].value,
+showReelLink:this.projectForm.controls['showReelLink'].value,
+
+whychooseus1:this.projectForm.controls['whychooseus1'].value,
+whychooseus2:this.projectForm.controls['whychooseus2'].value,
+whychooseus3:this.projectForm.controls['whychooseus3'].value,
+whychooseus4:this.projectForm.controls['whychooseus4'].value,
+whychooseus5:this.projectForm.controls['whychooseus5'].value,
+processAndApproach1:this.projectForm.controls['processAndApproach1'].value,
+processAndApproach2:this.projectForm.controls['processAndApproach2'].value,
+processAndApproach3:this.projectForm.controls['processAndApproach3'].value,
+processAndApproach4:this.projectForm.controls['processAndApproach4'].value,
+processAndApproach5:this.projectForm.controls['processAndApproach5'].value,
+processAndApproach6:this.projectForm.controls['processAndApproach6'].value,
+processAndApproach7:this.projectForm.controls['processAndApproach7'].value,
+processAndApproach8:this.projectForm.controls['processAndApproach8'].value,
+projects:projectList
 
   }
   payload.append('data_json',JSON.stringify(data))
@@ -261,7 +291,31 @@ processAndApproach8:[''],
   payload.append('regDoc',this.projectForm.controls['regDoc'].value)
   payload.append('gstReg',this.projectForm.controls['gstReg'].value)
   payload.append('factoryLicence',this.projectForm.controls['factoryLicence'].value)
+  payload.append('bannerImage1',this.projectForm.controls['bannerImage1'].value)
+  payload.append('bannerImage2',this.projectForm.controls['bannerImage2'].value)
+  let i = 0; // Project index
   
+
+  
+
+  this.projects().controls.forEach((proj)=>{
+
+    console.log(proj.value)
+    projectList.push(project)
+    let j=0
+    console.log(this.getImages(i))
+    this.getImages(i).controls.forEach((img)=>{
+      const imageArray = this.projects().at(i).get('imageArray')?.value; // Get the entire array
+const imageAtIndexJ = imageArray[j];
+console.log(imageAtIndexJ)
+console.log(JSON.stringify(imageAtIndexJ))
+    payload.append('project-'+i+'-'+j,imageAtIndexJ.image)
+   j++;
+  })
+  projectList=[];
+  i++
+  })
+
   for (const [key, value] of (payload as any).entries()) {
     console.log(`${key}:`, value);
   }
@@ -294,31 +348,12 @@ console.log(request)
       })
       
       this.countryList=listData;
-      console.log(this.countryList)
-      // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-      // console.log(ArchitectList)
-      // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-      // console.log(groupList)
-      // let categorydict : { [key: string]: any[] } = {};
-      // groupList.forEach((data)=>{
-      //  categorydict[data] = [];
-      // })
-      // const apiResponse=response;
-      // apiResponse.forEach((item)=>{
-      //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-      //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-      //   }
-      // })
-      // console.log(categorydict)
   
     } 
   })
 } catch (error) { console.error(error) }
 }
-addnewproj(){
-  this.addProjectsArray()
 
-}
 getCountry() {
   try {
 
@@ -498,6 +533,45 @@ console.log(request)
     })
   } catch (error) { console.error(error) }
 }
+getServiceProvider() {
+  try {
+
+    let payLoad: any = {};
+
+
+
+    const request: RequestPayLoadFormat = {
+
+      api: 'GET_SERVICE_PROVIDER',
+
+      method: 'post',
+
+      type: 'API',
+
+      loader: true,
+
+      payLoad: payLoad,
+
+      hideErrorMessage: false
+    };
+
+console.log(request)
+
+    this.http.API_REQUEST(request).subscribe((response: any) => {
+
+
+      if (response) {
+        console.log(response)
+        let listData:any[]=[]
+        response.forEach((data:any)=>{
+         listData.push({value:data.stakeHolderType,id:data.id})
+        })
+        
+        this.roles=listData;
+      } 
+    })
+  } catch (error) { console.error(error) }
+}
 removeProject(index: number): void {
   this.projects().removeAt(index);
 }
@@ -515,7 +589,7 @@ this.roles=this.AdminRoles;
   }
   else if(this.selectedRoleType[0]=="Service Provider")
   {
-    this.roles=this.serviceProviderRoles;
+    this.getServiceProvider();
   }
 }
 selectedCountryEvent(country:any){
@@ -533,6 +607,13 @@ selectedCityEvent(city:any)
 console.log(city)
 this.projectForm.patchValue({city:city})
 this.getCity(city)
+}
+
+selectedFeaturedEvent(event:any,projectIndex:any){
+  
+  this.projects().at(projectIndex).patchValue({featured:event.value})
+  console.log(this.projects)
+  
 }
 
 onFileUpload(event:any,type:any){
