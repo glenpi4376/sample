@@ -298,23 +298,23 @@ projects:projectList
 
   
 
-  this.projects().controls.forEach((proj)=>{
+//   this.projects().controls.forEach((proj)=>{
 
-    console.log(proj.value)
-    projectList.push(project)
-    let j=0
-    console.log(this.getImages(i))
-    this.getImages(i).controls.forEach((img)=>{
-      const imageArray = this.projects().at(i).get('imageArray')?.value; // Get the entire array
-const imageAtIndexJ = imageArray[j];
-console.log(imageAtIndexJ)
-console.log(JSON.stringify(imageAtIndexJ))
-    payload.append('project-'+i+'-'+j,imageAtIndexJ.image)
-   j++;
-  })
-  projectList=[];
-  i++
-  })
+//     console.log(proj.value)
+//     projectList.push(project)
+//     let j=0
+//     console.log(this.getImages(i))
+//     this.getImages(i).controls.forEach((img)=>{
+//       const imageArray = this.projects().at(i).get('imageArray')?.value; // Get the entire array
+// const imageAtIndexJ = imageArray[j];
+// console.log(imageAtIndexJ)
+// console.log(JSON.stringify(imageAtIndexJ))
+//     payload.append('project-'+i+'-'+j,imageAtIndexJ.image)
+//    j++;
+//   })
+//   projectList=[];
+//   i++
+//   })
 
   for (const [key, value] of (payload as any).entries()) {
     console.log(`${key}:`, value);
