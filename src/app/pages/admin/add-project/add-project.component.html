@@ -1,4 +1,21 @@
 
+<button type="button" class="btn btn-primary" id="liveToastBtn"  (click)=showToaster()>Show live toast</button>
+
+<div style="z-index: 1001;"  class="position-fixed  right-0 p-3" style="z-index: 1001; right: 0; top: 0;">
+  <div style="background-color: rgb(217, 120, 120);" id="liveToast" class="toast {{toasterClass}}" role="alert" aria-live="assertive" aria-atomic="true" data-delay="2000">
+    <div class="toast-header d-flex justify-content-between">
+    
+      <strong class="mr-auto">Error</strong>
+      <!-- <small>11 mins ago</small> -->
+      <button (click)="closeToaster()" type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="toast-body">
+      <strong>Please fill the mandatory fields</strong>
+    </div>
+  </div>
+</div>
 <form [formGroup]="projectForm" novalidate (ngSubmit)="onFormSubmit() ">
     <div class="row pt-5 mt-5 px-5 mx-3 container-with-border">
         <div class="col">
@@ -50,15 +67,15 @@
                             >
                           </app-iw-file-upload>
                             </div></div>
-                        <div class="row"><div class="col-4 bold-label">Company Registration Document</div><div class="col-8"><app-iw-file-upload ngDefaultControl (selectedFile)="onFileUpload($event,'regDoc')"  formControlName="regDoc"   
+                        <div class="row"><div class="col-4 bold-label">Company Registration Document</div><div class="col-8"><app-iw-file-upload ngDefaultControl [acceptedFiles]="'.pdf'" (selectedFile)="onFileUpload($event,'regDoc')"  formControlName="regDoc"   
                             [value]="" ngDefaultControl [required]="true"
                             >
                           </app-iw-file-upload>
                             </div></div>
-                            <div class="row"><div class="col-4 bold-label">GST Registration number</div><div class="col-8"><app-iw-file-upload  ngDefaultControl (selectedFile)="onFileUpload($event,'gstReg')"  formControlName="gstReg"
+                            <div class="row"><div class="col-4 bold-label">GST Registration number</div><div class="col-8"><app-iw-file-upload  [acceptedFiles]="'.pdf'" ngDefaultControl (selectedFile)="onFileUpload($event,'gstReg')"  formControlName="gstReg"
                                 [value]="" ngDefaultControl [required]="true"
                                 ></app-iw-file-upload></div></div>
-                                <div class="row"><div class="col-4 bold-label">Factory licence</div><div class="col-8"><app-iw-file-upload  formControlName="factoryLicence"   (selectedFile)="onFileUpload($event,'factoryLicence')"
+                                <div class="row"><div class="col-4 bold-label">Factory licence</div><div class="col-8"><app-iw-file-upload  [acceptedFiles]="'.pdf'" formControlName="factoryLicence"   (selectedFile)="onFileUpload($event,'factoryLicence')"
                                     [value]="" ngDefaultControl [required]="true"
                                     ></app-iw-file-upload></div></div>
                                     <div class="row"><div class="col-4 bold-label">Location Pin</div><div class="col-8"><app-iw-textbox ngDefaultControl formControlName="locationPin"    [required]="true" [className]="'textbox-signup'"
@@ -321,8 +338,53 @@
 </div>
 </div>
 </div>
+<div class="row pt-5 mt-5 px-5 mx-3 container-with-border">
+    <div class="col">
+        <div class="row"><div class="col box-header">Card Images</div></div>
+        <div class="row"><div class="col">
+        <div class="row"><div class="col-4 bold-label">Image 1</div><div class="col-8"><app-iw-file-upload  formControlName="cardImage1"  (selectedFile)="onFileUpload($event,'cardImage1')"
+            [value]="" ngDefaultControl [required]="true"
+            ></app-iw-file-upload></div></div>
+     
+        <div class="row"><div class="col-4 bold-label">Image 2</div><div class="col-8"><app-iw-file-upload  formControlName="cardImage2"  (selectedFile)="onFileUpload($event,'cardImage2')"
+            [value]="" ngDefaultControl [required]="true"
+            ></app-iw-file-upload></div></div>
+    
+            <div class="row"><div class="col-4 bold-label">Image 3</div><div class="col-8"><app-iw-file-upload  formControlName="cardImage3"  (selectedFile)="onFileUpload($event,'cardImage3')"
+                [value]="" ngDefaultControl [required]="true"
+                ></app-iw-file-upload></div></div>
+            
+                                  
+         
+                                 
+                                        
+                        
+                
+    </div>
+    <div class="col">
+        <div class="row"><div class="col-4 bold-label">Image 4</div><div class="col-8"><app-iw-file-upload  formControlName="cardImage4"  (selectedFile)="onFileUpload($event,'cardImage5')"
+            [value]="" ngDefaultControl [required]="true"
+            ></app-iw-file-upload></div></div>
+            <div class="row"><div class="col-4 bold-label">Image 5</div><div class="col-8"><app-iw-file-upload  formControlName="cardImage5"  (selectedFile)="onFileUpload($event,'cardImage5')"
+                [value]="" ngDefaultControl [required]="true"
+                ></app-iw-file-upload></div></div>
+ 
+              
+                    
+                           
+                  
+                                                
+                           
+                             
+                                             
+
+    </div>
+</div></div>
+</div>
 </div> 
-<app-iw-button class="pb-5"  [type]="'submit'"  [beforeImg]="''" [buttonLabel]="'Submit'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
+<div class="d-flex justify-content-center">
+<app-iw-button class="py-4 pl-5 ml-3"  [type]="'submit'"  [beforeImg]="''" [buttonLabel]="'Submit'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
+</div>
 </form>
 <!-- <div>
     <p>Select folder</p>

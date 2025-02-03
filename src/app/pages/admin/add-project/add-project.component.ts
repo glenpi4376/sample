@@ -21,6 +21,7 @@ isSubmitted=false;
 selectedState:Array<any> = [];
 selectedCity:Array<any> = [];
 selectedCountry:Array<any> = [];
+toasterClass="hide"
 rolesType=[
 // { value: 'Admin', id: 'Admin' },
 { value: 'Service Provider', id: 'Service Provider' },
@@ -91,6 +92,12 @@ processAndApproach5:[''],
 processAndApproach6:[''],
 processAndApproach7:[''],
 processAndApproach8:[''],
+cardImage1:[''],
+cardImage2:[''],
+cardImage3:[''],
+cardImage4:[''],
+cardImage5:[''],
+
         projects:this.fb.array([]),
 
       })}
@@ -237,6 +244,8 @@ onFilesSelected(event: any,projIndex:any,imageIndex:any): void {
   }
 }
 onFormSubmit(): void {
+  this.isSubmitted=true;
+  if(!this.projectForm.invalid){
   console.log(this.projectForm.value);
   try{
   let payload= new FormData();
@@ -293,6 +302,11 @@ projects:projectList
   payload.append('factoryLicence',this.projectForm.controls['factoryLicence'].value)
   payload.append('bannerImage1',this.projectForm.controls['bannerImage1'].value)
   payload.append('bannerImage2',this.projectForm.controls['bannerImage2'].value)
+  payload.append('cardImage1',this.projectForm.controls['cardImage1'].value)
+  payload.append('cardImage2',this.projectForm.controls['cardImage2'].value)
+  payload.append('cardImage3',this.projectForm.controls['cardImage3'].value)
+  payload.append('cardImage4',this.projectForm.controls['cardImage4'].value)
+  payload.append('cardImage5',this.projectForm.controls['cardImage5'].value)
   let i = 0; // Project index
   
 
@@ -352,6 +366,7 @@ console.log(request)
     } 
   })
 } catch (error) { console.error(error) }
+}
 }
 
 getCountry() {
@@ -626,5 +641,11 @@ onFileUpload(event:any,type:any){
 
 }
 
+}
+showToaster(){
+  this.toasterClass="show"
+}
+closeToaster(){
+  this.toasterClass="hide" 
 }
 }
