@@ -244,8 +244,9 @@ onFilesSelected(event: any,projIndex:any,imageIndex:any): void {
   }
 }
 onFormSubmit(): void {
+  
   this.isSubmitted=true;
-  if(!this.projectForm.invalid){
+  // if(!this.projectForm.invalid){
   console.log(this.projectForm.value);
   try{
   let payload= new FormData();
@@ -256,9 +257,157 @@ onFormSubmit(): void {
     project={projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:elt.value.featured}
     projectList.push(project)
   })
+  let usp:any=[];  usp= [...usp, this.projectForm.controls['whychooseus1'].value, this.projectForm.controls['whychooseus2'].value,this.projectForm.controls['whychooseus3'].value,this.projectForm.controls['whychooseus4'].value];
+let processAndApproaches:any=[];
+processAndApproaches=[...processAndApproaches,   {
+  title: this.projectForm.controls['processAndApproach1'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach2'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach3'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach4'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach5'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach6'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach7'].value,
+  description: "string"
+},
+{
+  title: this.projectForm.controls['processAndApproach8'].value,
+  description: "string"
+},
+]
+ let data1={
+  stakeHolderTypeId: "bc9daefd-b5d4-4f4f-b37c-c316073acd8a" ,
+  gsT_reg_number: "string",
+  estd_year: 0,
+  websiteLink: "string",
+  personOfContact: "string",
+  anualTurnover: 0,
+  signUpDate: "2025-01-13T11:21:21.167Z",
+  endDate: "2025-01-13T11:21:21.167Z",
+  verified: true,
+  remarks: "string",
+  starRating: 0,
+  protfolioInfo: {
+      tagLine: "Revolutionary Visionary",
+      description: "Changing the tide of Imbuibement",
+      uniqueSellingPropositions: [
+          "string"
+      ],
+      processAndApproaches: [
+          {
+              title: "string",
+              description: "string"
+          }
+      ],
+      servicesOffered: [
+          "string"
+      ]
+  },
+  // rankingParameters: {
+  //     subscriptionPlan: 1,
+  //     classification: 1,
+  //     responses: [
+  //         {
+  //             "responsetimeInMinutes": 0
+  //         }
+  //     ],
+  //     projectsExecutedViaApp: 0,
+  //     valueOfProjectsExecutedViaApp: 0
+  // },
+  projects: [
+      {
+          images: [
+          ],
+          projectValue: 0,
+          projectTitle: "string",
+          projectRating: 0,
+          projectDescription: "string",
+          executedViaApp: true,
+          featured: true
+      },
+{
+          images: [
+          ],
+          projectValue: 0,
+          projectTitle: "string",
+          projectRating: 0,
+          projectDescription: "string",
+          executedViaApp: true,
+          featured: true
+      }
+  ],
+  imagesForCards: [
+      
+  ],
+  ranking: 0,
+ 
+  budgets: [
+      {
+          rate: 0,
+          currency: "string"
+      }
+  ],
+  projectType: "string",
 
+
+  cardTitle: "string",
+  areaDetails: [
+      {
+          locationId: "string",
+          areaName: "string",
+          zipCode: "string"
+      }
+  ],
+  name: this.projectForm.controls['contactPerson'].value,
+  email: this.projectForm.controls['email'].value,
+  phone: this.projectForm.controls['mobileNumber'].value,
+  locations: [
+      {
+          countryDetails: {
+              id: "eac94330-bae4-4f57-a2c9-e4f6717cd965",
+              countryCode: "IN",
+              name: "India",
+              currency: "INR",
+              currencySymbol: "₹"
+          },
+          regionDetails: {
+              id: "c30088d8-04a2-46af-8170-49f9bf5dc30d",
+              countryId: "eac94330-bae4-4f57-a2c9-e4f6717cd965",
+              name: "Karnataka"
+          },
+          cityDetails: {
+              id: "f72bad7b-7568-4f4d-a225-f97827e8ab71",
+              regionId: "c30088d8-04a2-46af-8170-49f9bf5dc30d",
+              name: "Banglore"
+          },
+          defaultLocation: true
+      }
+  ],
+ 
+  address1: "string",
+  address2: "string",
+  address3: "string",
+  address4: "string"
+}
   let data={
-    stakeholderType:this.projectForm.controls['stakeholderType'].value,
+    stakeHolderTypeId:this.projectForm.controls['stakeholderType'].value,
     companyName:this.projectForm.controls['companyName'].value,
 contactPerson:this.projectForm.controls['contactPerson'].value,
 landPhone:this.projectForm.controls['landPhone'].value,
@@ -271,12 +420,16 @@ area:this.projectForm.controls['area'].value,
 establishedYear:this.projectForm.controls['establishedYear'].value,
 pinCode:this.projectForm.controls['pinCode'].value,
 email:this.projectForm.controls['email'].value,
-websiteURL:this.projectForm.controls['websiteURL'].value,
+websiteLink:this.projectForm.controls['websiteURL'].value,
 
 locationPin:this.projectForm.controls['locationPin'].value,
-tagLine:this.projectForm.controls['tagLine'].value,
-tagLineDesc:this.projectForm.controls['tagLineDesc'].value,
-usp:this.projectForm.controls['usp'].value,
+protfolioInfo: {
+  tagLine: this.projectForm.controls['tagLine'].value,
+  description: this.projectForm.controls['tagLineDesc'].value,
+  uniqueSellingPropositions: usp,
+  servicesOffered: [
+    "string"
+]},
 showReelLink:this.projectForm.controls['showReelLink'].value,
 
 whychooseus1:this.projectForm.controls['whychooseus1'].value,
@@ -295,7 +448,7 @@ processAndApproach8:this.projectForm.controls['processAndApproach8'].value,
 projects:projectList
 
   }
-  payload.append('data_json',JSON.stringify(data))
+  payload.append('stakeHolderDetails',JSON.stringify(data1))
   payload.append('companyLogo',this.projectForm.controls['companyLogo'].value)
   payload.append('regDoc',this.projectForm.controls['regDoc'].value)
   payload.append('gstReg',this.projectForm.controls['gstReg'].value)
@@ -336,7 +489,7 @@ projects:projectList
   
   const request: RequestPayLoadFormat = {
 
-    api: 'GET_COUNTRY',
+    api: 'ADD_STAKEHOLDER',
 
     method: 'postFile',
 
@@ -366,7 +519,7 @@ console.log(request)
     } 
   })
 } catch (error) { console.error(error) }
-}
+// }
 }
 
 getCountry() {
@@ -594,6 +747,7 @@ selectedRoleEvent(event:any){
   
   this.selectedRole=[(event)];
   console.log(this.selectedRole)
+  this.projectForm.patchValue({stakeHolderType:event.id})
 }
 selectedRoleTypeEvent(event:any){
   

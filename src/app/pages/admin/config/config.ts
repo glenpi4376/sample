@@ -21,6 +21,7 @@
           // ===== LOGIN START ============================
           GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
           GET_COUNTRY: Config.BASE_POINT_API + 'Config/Location/Country/List',
+          ADD_STAKEHOLDER: Config.BASE_POINT_API + 'StakeHolder/AddFile',
           GET_STATE: Config.BASE_POINT_API + 'Config/Location/State/List/',
           GET_CITY: Config.BASE_POINT_API + 'Config/Location/City/List/',
           GET_SERVICE_PROVIDER: Config.BASE_POINT_API + 'StakeHolderType/Get',

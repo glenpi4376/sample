@@ -1,5 +1,5 @@
 
-<button type="button" class="btn btn-primary" id="liveToastBtn"  (click)=showToaster()>Show live toast</button>
+<!-- <button type="button" class="btn btn-primary" id="liveToastBtn"  (click)=showToaster()>Show live toast</button> -->
 
 <div style="z-index: 1001;"  class="position-fixed  right-0 p-3" style="z-index: 1001; right: 0; top: 0;">
   <div style="background-color: rgb(217, 120, 120);" id="liveToast" class="toast {{toasterClass}}" role="alert" aria-live="assertive" aria-atomic="true" data-delay="2000">
@@ -266,7 +266,7 @@
         <div class="row">
             <div class="col-2 "><div class="d-inline box-header">Project Images </div> </div>
             <div class="col-2  ">
-                <app-iw-button class="d-inline" (click)="addImage(projIndex)" [type]="'submit'"  [beforeImg]="''" [buttonLabel]="'Add Image'" [buttonThickness]="'brown-thick-button'"></app-iw-button> 
+                <app-iw-button class="d-inline" (click)="addImage(projIndex)" [type]="'button'"  [beforeImg]="''" [buttonLabel]="'Add Image'" [buttonThickness]="'brown-thick-button'"></app-iw-button> 
             </div><div class="col">    <div>
                 <!-- File Upload Button -->
                 <!-- <app-iw-button class="pb-5" (click)="fileInput.click()" [type]="'button'"  [beforeImg]="''" [buttonLabel]="'Select Files'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
