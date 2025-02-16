@@ -92,6 +92,14 @@ processAndApproach5:[''],
 processAndApproach6:[''],
 processAndApproach7:[''],
 processAndApproach8:[''],
+processAndApproachDesc1:[''],
+processAndApproachDesc2:[''],
+processAndApproachDesc3:[''],
+processAndApproachDesc4:[''],
+processAndApproachDesc5:[''],
+processAndApproachDesc6:[''],
+processAndApproachDesc7:[''],
+processAndApproachDesc8:[''],
 cardImage1:[''],
 cardImage2:[''],
 cardImage3:[''],
@@ -259,62 +267,90 @@ onFormSubmit(): void {
   })
   let usp:any=[];  usp= [...usp, this.projectForm.controls['whychooseus1'].value, this.projectForm.controls['whychooseus2'].value,this.projectForm.controls['whychooseus3'].value,this.projectForm.controls['whychooseus4'].value];
 let processAndApproaches:any=[];
-processAndApproaches=[...processAndApproaches,   {
-  title: this.projectForm.controls['processAndApproach1'].value,
-  description: "string"
-},
-{
-  title: this.projectForm.controls['processAndApproach2'].value,
-  description: "string"
-},
-{
-  title: this.projectForm.controls['processAndApproach3'].value,
-  description: "string"
-},
-{
-  title: this.projectForm.controls['processAndApproach4'].value,
-  description: "string"
-},
-{
-  title: this.projectForm.controls['processAndApproach5'].value,
-  description: "string"
-},
-{
-  title: this.projectForm.controls['processAndApproach6'].value,
-  description: "string"
+// processAndApproaches=[...processAndApproaches,   {
+//   title: this.projectForm.controls['processAndApproach1'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach2'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach3'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach4'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach5'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach6'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach7'].value,
+//   description: "string"
+// },
+// {
+//   title: this.projectForm.controls['processAndApproach8'].value,
+//   description: "string"
+// },
+// ]
+
+console.log(this.projectForm.controls['country'].value.id)
+ let data1={
+  stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
+  gsT_reg_number: "string",
+  estd_year: 0,
+  websiteLink: this.projectForm.controls['websiteURL'].value,
+  personOfContact: this.projectForm.controls['contactPerson'].value,
+  anualTurnover: 0,
+  // signUpDate: "2025-01-13T11:21:21.167Z",
+  // endDate: "2025-01-13T11:21:21.167Z",
+  // verified: true,
+  // remarks: "string",
+  // starRating: 0,
+  protfolioInfo: {
+      tagLine: this.projectForm.controls['tagLine'].value,
+      description: this.projectForm.controls['tagLineDesc'].value,
+      uniqueSellingPropositions: usp,
+      processAndApproaches: [
+          {
+              title: this.projectForm.controls['processAndApproach1'].value,
+              description: this.projectForm.controls['processAndApproachDesc1'].value
+          },
+          {
+            title: this.projectForm.controls['processAndApproach2'].value,
+            description: this.projectForm.controls['processAndApproachDesc2'].value
+        },
+        {
+          title: this.projectForm.controls['processAndApproach3'].value,
+          description: this.projectForm.controls['processAndApproachDesc3'].value
+      },
+      {
+        title: this.projectForm.controls['processAndApproach4'].value,
+        description: this.projectForm.controls['processAndApproachDesc4'].value
+    },
+    {
+      title: this.projectForm.controls['processAndApproach5'].value,
+      description: this.projectForm.controls['processAndApproachDesc5'].value
+  },
+  {
+    title: this.projectForm.controls['processAndApproach6'].value,
+    description: this.projectForm.controls['processAndApproachDesc6'].value
 },
 {
   title: this.projectForm.controls['processAndApproach7'].value,
-  description: "string"
+  description: this.projectForm.controls['processAndApproachDesc7'].value
 },
 {
   title: this.projectForm.controls['processAndApproach8'].value,
-  description: "string"
+  description: this.projectForm.controls['processAndApproachDesc8'].value
 },
-]
- let data1={
-  stakeHolderTypeId: "bc9daefd-b5d4-4f4f-b37c-c316073acd8a" ,
-  gsT_reg_number: "string",
-  estd_year: 0,
-  websiteLink: "string",
-  personOfContact: "string",
-  anualTurnover: 0,
-  signUpDate: "2025-01-13T11:21:21.167Z",
-  endDate: "2025-01-13T11:21:21.167Z",
-  verified: true,
-  remarks: "string",
-  starRating: 0,
-  protfolioInfo: {
-      tagLine: "Revolutionary Visionary",
-      description: "Changing the tide of Imbuibement",
-      uniqueSellingPropositions: [
-          "string"
-      ],
-      processAndApproaches: [
-          {
-              title: "string",
-              description: "string"
-          }
       ],
       servicesOffered: [
           "string"
@@ -353,49 +389,50 @@ processAndApproaches=[...processAndApproaches,   {
           featured: true
       }
   ],
-  imagesForCards: [
+  // imagesForCards: [
       
-  ],
-  ranking: 0,
+  // ],
+  // ranking: 0,
  
-  budgets: [
-      {
-          rate: 0,
-          currency: "string"
-      }
-  ],
+  // budgets: [
+  //     {
+  //         rate: 0,
+  //         currency: "string"
+  //     }
+  // ],
   projectType: "string",
 
 
-  cardTitle: "string",
+  cardTitle: this.projectForm.controls['tagLine'].value,
   areaDetails: [
       {
-          locationId: "string",
-          areaName: "string",
-          zipCode: "string"
+          locationId: this.projectForm.controls['city'].value.id,
+          areaName: this.projectForm.controls['area'].value,
+          zipCode: this.projectForm.controls['pinCode'].value
       }
   ],
-  name: this.projectForm.controls['contactPerson'].value,
+  name: this.projectForm.controls['companyName'].value,
   email: this.projectForm.controls['email'].value,
   phone: this.projectForm.controls['mobileNumber'].value,
+  
   locations: [
       {
           countryDetails: {
-              id: "eac94330-bae4-4f57-a2c9-e4f6717cd965",
-              countryCode: "IN",
-              name: "India",
-              currency: "INR",
-              currencySymbol: "₹"
+              id: (this.projectForm.controls['country'].value.id).id,
+              countryCode: this.projectForm.controls['country'].value.id.countryCode,
+              name: this.projectForm.controls['country'].value.id.name,
+              currency: this.projectForm.controls['country'].value.id.currency,
+              currencySymbol:this.projectForm.controls['country'].value.id.currencySymbol
           },
           regionDetails: {
-              id: "c30088d8-04a2-46af-8170-49f9bf5dc30d",
-              countryId: "eac94330-bae4-4f57-a2c9-e4f6717cd965",
-              name: "Karnataka"
+              id: this.projectForm.controls['state'].value.id,
+              countryId: this.projectForm.controls['country'].value.id.id,
+              name: this.projectForm.controls['state'].value.name
           },
           cityDetails: {
-              id: "f72bad7b-7568-4f4d-a225-f97827e8ab71",
-              regionId: "c30088d8-04a2-46af-8170-49f9bf5dc30d",
-              name: "Banglore"
+              id: this.projectForm.controls['state'].value.id,
+              regionId: this.projectForm.controls['city'].value.id,
+              name: this.projectForm.controls['city'].value.name
           },
           defaultLocation: true
       }
@@ -553,7 +590,7 @@ console.log(request)
         console.log(response)
         let listData:any[]=[]
         response.forEach((data:any)=>{
-         listData.push({value:data.name,id:data.id})
+         listData.push({value:data.name,id:data})
         })
         
         this.countryList=listData;
@@ -647,7 +684,7 @@ getState(country:any) {
 
 
     const request: RequestPayLoadFormat = {
-      loadURL: 'https://inweaver-dev-function.azurewebsites.net/api/Config/Location/Region/List/' + country.id,
+      loadURL: 'https://inweaver-dev-function.azurewebsites.net/api/Config/Location/Region/List/' + country.id.id,
 
       method: 'post',
       //  paramVal:country.id,
@@ -747,7 +784,8 @@ selectedRoleEvent(event:any){
   
   this.selectedRole=[(event)];
   console.log(this.selectedRole)
-  this.projectForm.patchValue({stakeHolderType:event.id})
+  this.projectForm.patchValue({stakeholderType:event.id})
+  console.log(this.projectForm)
 }
 selectedRoleTypeEvent(event:any){
   

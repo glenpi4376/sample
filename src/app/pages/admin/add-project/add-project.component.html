@@ -129,57 +129,12 @@
             [placeholder]="'Enter Your tagline'"  [fieldlabel]="'tagline'" 
             [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
             </app-iw-textbox></div></div>
-     
+            <div class="row"><div class="col-4 bold-label">Description</div><div class="col-8"><app-iw-textbox  formControlName="tagLineDesc" ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                [placeholder]="'Enter Descrition'"  [fieldlabel]="'Descrition'" 
+                [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                </app-iw-textbox></div></div>
         <div class="row"><div class="col-4 bold-label">Unique selling proportion</div><div class="col-8"><app-iw-textbox   ngDefaultControl [required]="true" [className]="'textbox-signup'"
             [placeholder]="'Enter Your USP'"  [fieldlabel]="'USP'" formControlName="usp"
-            [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-            </app-iw-textbox></div></div>
-    
-            <div class="row"><div class="col-4 bold-label">Banner Image 1</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage1"  (selectedFile)="onFileUpload($event,'bannerImage1')"
-                [value]="" ngDefaultControl [required]="true"
-                ></app-iw-file-upload></div></div>
-                <div class="row"><div class="col-4 bold-label">Our Process and approach</div><div class="col-8"><app-iw-textbox formControlName="processAndApproach1"  (selectedFile)="onFileUpload($event,'bannerImage2')"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                    [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                    [id]="'processAndApproach1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                    </app-iw-textbox></div></div>
-                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox  ngDefaultControl formControlName="processAndApproach2"
-                         [required]="true" [className]="'textbox-signup'"
-                        [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                        [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                        </app-iw-textbox></div></div>
-                        <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach3"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                            [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                            [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                            </app-iw-textbox></div></div>
-                            <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach4"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                                [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                                </app-iw-textbox></div></div>
-                                <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach5"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                                    [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                    [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                                    </app-iw-textbox></div></div>
-                                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach6"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                                        [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                        [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                                        </app-iw-textbox></div></div>
-                                        <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach7"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                                            [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                            [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                                            </app-iw-textbox></div></div>
-                                            <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach8"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                                                [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                                [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                                                </app-iw-textbox></div></div>
-         
-                                 
-                                        
-                        
-                
-    </div>
-    <div class="col">
-        <div class="row"><div class="col-4 bold-label">Description</div><div class="col-8"><app-iw-textbox  formControlName="tagLineDesc" ngDefaultControl [required]="true" [className]="'textbox-signup'"
-            [placeholder]="'Enter Descrition'"  [fieldlabel]="'Descrition'" 
             [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
             </app-iw-textbox></div></div>
             <div class="row"><div class="col-4 bold-label">Show Reel Link</div><div class="col-8"><app-iw-textbox formControlName="showReelLink"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
@@ -187,9 +142,77 @@
                 [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                 </app-iw-textbox></div></div>
  
-                <div class="row"><div class="col-4 bold-label">Banner Image 1 </div><div class="col-8"><app-iw-file-upload    formControlName="bannerImage2" (selectedFile)="onFileUpload($event,'bannerImage2')"
-                    [value]="" ngDefaultControl [required]="true"
-                    ></app-iw-file-upload></div></div>
+            <div class="row"><div class="col-4 bold-label">Banner Image 1</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage1"  (selectedFile)="onFileUpload($event,'bannerImage1')"
+                [value]="" ngDefaultControl [required]="true"
+                ></app-iw-file-upload></div></div>
+                
+          
+                <div class="row"><div class="col-4 bold-label">Our Process and approach</div><div class="col-8"><app-iw-textbox formControlName="processAndApproach1"  (selectedFile)="onFileUpload($event,'bannerImage2')"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                    [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                    [id]="'processAndApproach1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                    </app-iw-textbox></div></div>
+                    <div class="row">
+                        <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                      </div>
+                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox  ngDefaultControl formControlName="processAndApproach2"
+                         [required]="true" [className]="'textbox-signup'"
+                        [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                        [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                        </app-iw-textbox></div></div>
+                        <div class="row">
+                            <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                          </div>
+                        <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach3"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                            [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                            [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                            </app-iw-textbox></div></div>
+                            <div class="row">
+                                <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                              </div>
+                            <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach4"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                                [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                </app-iw-textbox></div></div>
+                                <div class="row">
+                                    <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                                  </div>
+                                <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach5"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                    [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                                    [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                    </app-iw-textbox></div></div>
+                                    <div class="row">
+                                        <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                                      </div>
+                                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach6"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                        [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                                        [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                        </app-iw-textbox></div></div>
+                                        <div class="row">
+                                            <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                                          </div>
+                                        <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach7"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                            [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                                            [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                            </app-iw-textbox></div></div>
+                                            <div class="row">
+                                                <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                                              </div>
+                                            <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach8"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                                [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                                                [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                                </app-iw-textbox></div></div>
+                                                <div class="row">
+                                                    <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
+                                                  </div>
+         
+                                 
+                                        
+                        
+                
+    </div>
+    <div class="col">
+      
+       
                     <div class="row"><div class="col-4 bold-label">Why Choose us </div><div class="col-8"><app-iw-textbox formControlName="whychooseus1"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
                         [placeholder]="'Enter why choose us'"  [fieldlabel]="'Why choose us'" 
                         [id]="'whychooseus1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
@@ -206,10 +229,41 @@
                                     [placeholder]="'Enter why choose us'"  [fieldlabel]="'Why choose us'" 
                                     [id]="'whychooseus2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                     </app-iw-textbox></div></div>
-                                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="whychooseus5"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                                        [placeholder]="'Enter why choose us'"  [fieldlabel]="'Why choose us'" 
-                                        [id]="'whychooseus2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                                        </app-iw-textbox></div></div>
+                                    <div class="row"><div class="col-4 bold-label">Banner Image 2</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage2"  (selectedFile)="onFileUpload($event,'bannerImage2')"
+                                        [value]="" ngDefaultControl [required]="true"
+                                        ></app-iw-file-upload></div></div>
+                                        <div class="row"><div class="col-4 bold-label">Description </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc1"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                            [placeholder]="'Enter the process and approach description'" 
+                                            [id]="'email'" [isSubmitted]="isSubmitted">
+                                            </app-iw-textarea></div></div>
+                                            <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc2"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                [placeholder]="'Enter the process and approach description'" 
+                                                [id]="'email'" [isSubmitted]="isSubmitted">
+                                                </app-iw-textarea></div></div>
+                                                <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc3"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                    [placeholder]="'Enter the process and approach description'" 
+                                                    [id]="'email'" [isSubmitted]="isSubmitted">
+                                                    </app-iw-textarea></div></div>
+                                                    <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc4"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                        [placeholder]="'Enter the process and approach description'" 
+                                                        [id]="'email'" [isSubmitted]="isSubmitted">
+                                                        </app-iw-textarea></div></div>
+                                                        <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc5"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                            [placeholder]="'Enter the process and approach description'" 
+                                                            [id]="'email'" [isSubmitted]="isSubmitted">
+                                                            </app-iw-textarea></div></div>
+                                                            <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc6"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                                [placeholder]="'Enter the process and approach description'" 
+                                                                [id]="'email'" [isSubmitted]="isSubmitted">
+                                                                </app-iw-textarea></div></div>
+                                                                <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc7"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                                    [placeholder]="'Enter the process and approach description'" 
+                                                                    [id]="'email'" [isSubmitted]="isSubmitted">
+                                                                    </app-iw-textarea></div></div>
+                                                                    <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc8"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                                        [placeholder]="'Enter the process and approach description'" 
+                                                                        [id]="'email'" [isSubmitted]="isSubmitted">
+                                                                        </app-iw-textarea></div></div>
                   
                                                 
                            
