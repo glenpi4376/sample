@@ -293,7 +293,7 @@ processAndApproaches=[...processAndApproaches,   {
 },
 ]
  let data1={
-  stakeHolderTypeId: "bc9daefd-b5d4-4f4f-b37c-c316073acd8a" ,
+  stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
   gsT_reg_number: "string",
   estd_year: 0,
   websiteLink: "string",
@@ -747,7 +747,8 @@ selectedRoleEvent(event:any){
   
   this.selectedRole=[(event)];
   console.log(this.selectedRole)
-  this.projectForm.patchValue({stakeHolderType:event.id})
+  this.projectForm.patchValue({stakeholderType:event.id})
+  console.log(this.projectForm)
 }
 selectedRoleTypeEvent(event:any){
   

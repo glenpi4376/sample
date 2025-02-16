@@ -91,10 +91,7 @@ $gap: 10px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   width: 100%;
-  /* Full width */
-}
-
-.carousel-image {
+  z-index: 0;
   width: 100%;
   /* Ensure the image takes up full width of the parent */
   height: 169px;
@@ -104,22 +101,10 @@ $gap: 10px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   opacity: 1;
+  /* Full width */
 }
 
-/* Adjust the image opacity */
-.carousel-image {
-  width: 100%;
-  /* Ensure the image takes up full width of the parent */
-  height: 169px;
-  /* Ensure the image takes up full height */
-  object-fit: cover;
-  /* Ensure the image covers the full space without distortion */
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  // opacity: 0.5; /* Lighten the image */
-  transition: opacity 0.3s ease;
-  /* Optional: Add smooth transition effect */
-}
+
 
 /* Optional: Add a dark overlay on the image */
 .carousel-image-wrapper {
@@ -200,7 +185,7 @@ $gap: 10px;
 }
 
 /* Responsive grid for cards */
-@media (min-width: 1200px) {
+@media (min-width: 1100px) {
   .card-col {
     flex: 0 0 25%;
     /* 4 cards per row, each takes up 23% */
@@ -462,13 +447,13 @@ $gap: 10px;
   color: gold;
   position: absolute;
   margin-left: -20px;
-  width: 10px;
+  width: 25px;
   overflow: hidden;
 }
 
 .star {
   font-size: x-large;
-  width: 20px;
+  width: 25px;
   display: inline-block;
   color: #EED7C5;
 }
@@ -540,7 +525,7 @@ $gap: 10px;
   }
 
   .rating {
-    font-size: 20px !important;
+    font-size: 70% !important;
     font-weight: 200 !important;
   }
 
@@ -600,6 +585,11 @@ $gap: 10px;
 }
 
 /* Initially hide the image inside the container */
+.carousel-image:hover .round-background {
+  opacity: 0;
+  /* Make both the background and the image visible */
+
+}
 .round-background img {
   opacity: 0;
   /* Makes the image invisible */
