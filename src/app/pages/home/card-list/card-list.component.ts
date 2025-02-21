@@ -114,6 +114,7 @@ onViewAll(category:any){
   // Update the visible cards based on the screen size
   updateVisibleCards(): void {
     const limit = this.getCardLimit();
+    
     this.visibleCards = this.carouselList.slice(0, limit);
   }
 
