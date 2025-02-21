@@ -126,6 +126,19 @@ $gap: 10px;
   border-top-right-radius: 10px;
   z-index: 1;
 }
+.carousel-image {
+  width: 100%;
+  /* Ensure the image takes up full width of the parent */
+  height: 169px;
+  /* Ensure the image takes up full height */
+  object-fit: cover;
+  /* Ensure the image covers the full space without distortion */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  // opacity: 0.5; /* Lighten the image */
+  transition: opacity 0.3s ease;
+  /* Optional: Add smooth transition effect */
+}
 
 /* Ensure the image stays under the overlay */
 .carousel-image {
