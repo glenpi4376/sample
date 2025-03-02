@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IwTextboxComponent } from '../../../components/iw-textbox/iw-textbox.component';
 import { CommonModule } from '@angular/common';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { IwMultiSelectComponent } from '../../../components/iw-multi-select/iw-multi-select.component';
 import { IwTextareaComponent } from '../../../components/iw-textarea/iw-textarea.component';
@@ -12,12 +12,13 @@ interface country{value:any,id:any}
 @Component({
   selector: 'app-add-project',
   standalone: true,
-  imports: [IwTextboxComponent,CommonModule,ReactiveFormsModule,IwButtonComponent,IwMultiSelectComponent,IwTextareaComponent,IwFileUploadComponent],
+  imports: [IwTextboxComponent,CommonModule,ReactiveFormsModule,FormsModule,IwButtonComponent,IwMultiSelectComponent,IwTextareaComponent,IwFileUploadComponent],
   templateUrl: './add-project.component.html',
   styleUrl: './add-project.component.scss'
 })
 export class AddProjectComponent {
 isSubmitted=false;
+selectedCheckboxes: any[] = [];
 selectedState:Array<any> = [];
 selectedCity:Array<any> = [];
 selectedCountry:Array<any> = [];
@@ -34,6 +35,7 @@ AdminRoles=[
 ];
 selectedFeatured:Array<any> = [];
 featuredList=[{value:'Yes',id:'Yes'},{value:'No',id:'No'}]
+projTypeList=[{value:'Contemporary',id:'Contemporary'},{value:'Traditional',id:'Traditional'}]
 serviceProviderRoles=[
   { value: 'Interior Designers', id: 'Interior Designers' },
   { value: 'Turnkey Contractors', id: 'Turnkey Contractors' },
@@ -51,13 +53,35 @@ selectedRole: Array<any> = [];
 files: File[] = [];  // Store the dropped files
 isDragging: boolean = false;  // Track if the file is being dragged over the drop zone
 projectForm: FormGroup
+servieslist = [
+  {
+    id: 1,
+    title: 'service1',
+    checked: true,
+  },
+  {
+    id: 2,
+    title: 'service2',
+    checked: false,
+  },
+  {
+    id: 3,
+    title: 'service3',
+    checked: true,
+  },
+  {
+    id: 4,
+    title: 'service4',
+    checked: false,
+  },
+]
 constructor(private fb: FormBuilder,private http: CommonServiceLayerService) {
       this.projectForm = this.fb.group({
         stakeholderType:['',Validators.required],
         companyName:['',Validators.required],
 contactPerson:[''],
-landPhone:[''],
-mobileNumber:[''],
+mobile1:[''],
+mobile2:[''],
 address:[''],
 country:[''],
 state:[''],
@@ -72,6 +96,9 @@ regDoc:[''],
 gstReg:[''],
 factoryLicence :[''],
 locationPin:[''],
+services: this.fb.array([]),
+annualTover:[''],
+gstNo:[''],
 tagLine:[''],
 tagLineDesc:[''],
 usp:[''],
@@ -182,11 +209,13 @@ addProjects(){
   const proj= this.fb.group({
     // projectTitle: ['',Validators.required],
     projectTitle: [''],
+    projectType: [''],
     projectValue:  [''],
     projectRating: [''],
     projectDescription:  [''],
     executedViaApp: [''],
     featured:  [''],
+    projType:[''],
     imageArray: this.fb.array([
     
     ])
@@ -232,7 +261,42 @@ addImage(projIndex: number) {
 }
 addnewproj(){
   this.addProjectsArray()
+  this.initializecheckbox()
 
+}
+initializecheckbox() {
+  const servicesArray = this.projectForm.get('services') as FormArray;
+  this.checkboxes.forEach(cb => {
+    servicesArray.push(this.createCheckboxGroup(cb));
+  });
+}
+get services(): FormArray {
+  return this.projectForm.get('services') as FormArray;
+}
+patchservicesCheckboxValues(updatedValues: any[]) {
+  updatedValues.forEach(updatedCheckbox => {
+    const index = this.services.controls.findIndex(ctrl => ctrl.value.id === updatedCheckbox.id);
+    if (index !== -1) {
+      this.services.at(index).patchValue(updatedCheckbox);
+    }
+  });
+  console.log(this.projectForm)
+}
+// Create a FormGroup for each checkbox
+getSelectedCheckboxes() {
+  const selectedServices = this.services.value
+    .filter((service: any) => service.selected) // Get only selected checkboxes
+    .map((service: any) => ({ id: service.id, value: service.label })); // Extract only id and label
+
+  console.log(selectedServices); // Log the filtered array
+  return selectedServices;
+}
+createCheckboxGroup(checkbox: any) {
+  return this.fb.group({
+    id: [checkbox.id],
+    label: [checkbox.label],
+    selected: [checkbox.selected]
+  });
 }
 onFilesSelected(event: any,projIndex:any,imageIndex:any): void {
   
@@ -262,7 +326,9 @@ onFormSubmit(): void {
   let project={}
   this.projects().controls.forEach((elt)=>{
     console.log(elt.value)
-    project={projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:elt.value.featured}
+   // project={ images:[],executedViaApp:true,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
+    
+   project={ images:[],executedViaApp:true,projectValue:0,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
     projectList.push(project)
   })
   let usp:any=[];  usp= [...usp, this.projectForm.controls['whychooseus1'].value, this.projectForm.controls['whychooseus2'].value,this.projectForm.controls['whychooseus3'].value,this.projectForm.controls['whychooseus4'].value];
@@ -304,16 +370,15 @@ let processAndApproaches:any=[];
 console.log(this.projectForm.controls['country'].value.id)
  let data1={
   stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
-  gsT_reg_number: "string",
-  estd_year: 0,
+  companyName:this.projectForm.controls['companyName'].value,
+  gsT_reg_number: this.projectForm.controls['gstNo'].value,
+  cardTitle: this.projectForm.controls['tagLine'].value,
+  estd_year: parseInt(this.projectForm.controls['establishedYear'].value),
+  mobileNumber2:this.projectForm.controls['mobile2'].value,
+mobileNumber1:this.projectForm.controls['mobile1'].value,
   websiteLink: this.projectForm.controls['websiteURL'].value,
   personOfContact: this.projectForm.controls['contactPerson'].value,
-  anualTurnover: 0,
-  // signUpDate: "2025-01-13T11:21:21.167Z",
-  // endDate: "2025-01-13T11:21:21.167Z",
-  // verified: true,
-  // remarks: "string",
-  // starRating: 0,
+  anualTurnover: parseInt(this.projectForm.controls['annualTover'].value),
   protfolioInfo: {
       tagLine: this.projectForm.controls['tagLine'].value,
       description: this.projectForm.controls['tagLineDesc'].value,
@@ -352,43 +417,9 @@ console.log(this.projectForm.controls['country'].value.id)
   description: this.projectForm.controls['processAndApproachDesc8'].value
 },
       ],
-      servicesOffered: [
-          "string"
-      ]
-  },
-  // rankingParameters: {
-  //     subscriptionPlan: 1,
-  //     classification: 1,
-  //     responses: [
-  //         {
-  //             "responsetimeInMinutes": 0
-  //         }
-  //     ],
-  //     projectsExecutedViaApp: 0,
-  //     valueOfProjectsExecutedViaApp: 0
-  // },
-  projects: [
-      {
-          images: [
-          ],
-          projectValue: 0,
-          projectTitle: "string",
-          projectRating: 0,
-          projectDescription: "string",
-          executedViaApp: true,
-          featured: true
+      // servicesOffered: this.getSelectedCheckboxes()
       },
-{
-          images: [
-          ],
-          projectValue: 0,
-          projectTitle: "string",
-          projectRating: 0,
-          projectDescription: "string",
-          executedViaApp: true,
-          featured: true
-      }
-  ],
+  projects: projectList,
   // imagesForCards: [
       
   // ],
@@ -403,17 +434,16 @@ console.log(this.projectForm.controls['country'].value.id)
   projectType: "string",
 
 
-  cardTitle: this.projectForm.controls['tagLine'].value,
   areaDetails: [
       {
-          locationId: this.projectForm.controls['city'].value.id,
+          locationId: this.projectForm.controls['locationPin'].value,
           areaName: this.projectForm.controls['area'].value,
           zipCode: this.projectForm.controls['pinCode'].value
       }
   ],
   name: this.projectForm.controls['companyName'].value,
   email: this.projectForm.controls['email'].value,
-  phone: this.projectForm.controls['mobileNumber'].value,
+
   
   locations: [
       {
@@ -438,18 +468,18 @@ console.log(this.projectForm.controls['country'].value.id)
       }
   ],
  
-  address1: "string",
-  address2: "string",
-  address3: "string",
-  address4: "string"
+  address1:this.projectForm.controls['address'].value,
+  address2:"string",
+  address3:"string",
+  address4:"string"
 }
   let data={
     stakeHolderTypeId:this.projectForm.controls['stakeholderType'].value,
     companyName:this.projectForm.controls['companyName'].value,
 contactPerson:this.projectForm.controls['contactPerson'].value,
-landPhone:this.projectForm.controls['landPhone'].value,
-mobileNumber:this.projectForm.controls['mobileNumber'].value,
-address:this.projectForm.controls['address'].value,
+landPhone:this.projectForm.controls['mobile1'].value,
+mobileNumber:this.projectForm.controls['mobile2'].value,
+address1:this.projectForm.controls['address'].value,
 country:this.projectForm.controls['country'].value.id,
 state:this.projectForm.controls['state'].value.id,
 city:this.projectForm.controls['city'].value.id,
@@ -460,13 +490,13 @@ email:this.projectForm.controls['email'].value,
 websiteLink:this.projectForm.controls['websiteURL'].value,
 
 locationPin:this.projectForm.controls['locationPin'].value,
+anual_Turnover:this.projectForm.controls['annualTover'].value,
+gsT_reg_number:this.projectForm.controls['gstNo'].value,
 protfolioInfo: {
   tagLine: this.projectForm.controls['tagLine'].value,
   description: this.projectForm.controls['tagLineDesc'].value,
   uniqueSellingPropositions: usp,
-  servicesOffered: [
-    "string"
-]},
+  servicesOffered: this.getSelectedCheckboxes()},
 showReelLink:this.projectForm.controls['showReelLink'].value,
 
 whychooseus1:this.projectForm.controls['whychooseus1'].value,
@@ -822,6 +852,9 @@ selectedFeaturedEvent(event:any,projectIndex:any){
   console.log(this.projects)
   
 }
+selectedProjTypeEvent(event:any,projectIndex:any){
+  this.projects().at(projectIndex).patchValue({projType:event.value})
+}
 
 onFileUpload(event:any,type:any){
   
@@ -840,4 +873,24 @@ showToaster(){
 closeToaster(){
   this.toasterClass="hide" 
 }
+ischecked: boolean = false
+  checkAllTrades: boolean = false
+  checkboxes = [
+    { id:1,label: 'Commercial Spaces', selected: false },
+    { id:2,label: 'Residential Interior Design', selected: false },
+  ];
+
+  toggleCheckboxAll(event:any) {
+    const checked = event.target.checked;
+    this.checkboxes.forEach(item => item.selected = checked);
+  }
+
+  singleCheckbox(event: Event, checkbox: any) {
+    checkbox.selected = (event.target as HTMLInputElement).checked;
+    
+    // Get the labels of all selected checkboxes
+    this.selectedCheckboxes =  [...this.checkboxes];
+    this.patchservicesCheckboxValues(  this.selectedCheckboxes)
+    console.log(this.selectedCheckboxes); // Output checked labels
+  }
 }

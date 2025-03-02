@@ -252,16 +252,7 @@ $gap: 10px;
   /* Full height */
 }
 
-// .owl-carousel-o .item {
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-//     font-size: 20px;
-//     font-weight: bold;
-//     color: white;
-//     position: relative;
-//     height: 100%;  /* Ensure the item stretches to fill the carousel */
-// }
+ 
 
 .owl-nav {
   display: none !important;
@@ -395,32 +386,7 @@ $gap: 10px;
   color: #f1f1f1;
 }
 
-// .custom-dots {
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   position: relative;
-//   flex-grow: 1; /* To center the dots between the buttons */
-// }
 
-// .owl-carousel-o .owl-dots {
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   margin: 0;
-// }
-// .owl-dots {
-//   text-align: center;
-// }
-
-// .owl-dots .owl-dot {
-//   display: inline-block;
-//   margin: 0 5px;
-// }
-
-/* Ensure the owl-stage-outer is set to relative positioning */
-/* Ensure the owl-stage-outer is set to relative positioning */
-/* Increase specificity to ensure styles are applied */
 .owl-carousel .owl-stage-outer {
   position: relative !important;
   /* Ensure relative positioning is applied */
