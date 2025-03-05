@@ -157,6 +157,7 @@ let payLoad: any = {};
 
       let payLoad: any = {};
       payLoad.phoneNumber = mobileNo;
+      payLoad.loginMethod="mobile"
 
 
 
