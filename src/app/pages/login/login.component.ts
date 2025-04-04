@@ -13,9 +13,11 @@ import { Navigation } from 'swiper/modules';
 })
 export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   swiper!: Swiper;
+  phMaxval=0;
+  selectedCountryCodeVal:any=''
   dropdownVisible=false;
- // countryCode: '+91' | '+971' | string = '+91';
- 
+  countryCode:any;
+ countryCodes:any[]=[{code:'+91',codeNumbers:10},{code:'+971',codeNumbers:12}]
   phoneNumber = '';
   otpValue = ['', '', '', ''];
   otpValid = false;
@@ -27,16 +29,18 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   // Country Code and Phone Number Validation
   @ViewChild('countryCodeRef') countryCodeRef!: ElementRef;
   @ViewChild('dropdownRef') dropdownRef!: ElementRef;
-   countryCode = document.querySelector('.country-code');
+  // countryCode = document.querySelector('.country-code');
    dropdown = document.querySelector('.drop-down');
    phoneNumberInput = document.querySelector('.phone-number');
+   mobileNumber:any;
    phoneNumberLoginButton = document.querySelector('.login-mobile-continue-button');
    signUpText = document.querySelector('.signup-login-text');
    OTPWrapper = document.querySelector('.Enter-OTP-wrapper');
+   countryValidation1:any[] = [
+   { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
+    {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
+   ]
   countryValidation: {
-    '+91': { minLength: number; maxLength: number; errorMessage: string };
-    '+971': { minLength: number; maxLength: number; errorMessage: string };
-    default: { minLength: number; maxLength: number; errorMessage: string };
   } = {
     '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' },
     '+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)' },
@@ -51,6 +55,7 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef) {}
 
   ngOnInit(): void {
+    this.getValidationData("+91")
     // Initialization logic here
   }
 
@@ -71,7 +76,9 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
    
 
 }
-
+get countryValidationKeys(): string[] {
+  return this.countryValidation1.flatMap(obj => Object.keys(obj));
+}
  
     ngOnDestroy(): void {
       if (this.swiper) {
@@ -95,27 +102,59 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
       this.documentClickListener = null;
     }
   }
-
-
+  getValidationData(key: string,type?:any): any {
+    debugger;
+  
+    this.selectedCountryCodeVal=key;
+    if(type=="click"){
+      this.mobileNumber=""
+    }
+    
+    const countryCode = this.countryValidation1.find(obj => obj[key]);
+    if(countryCode){
+      this.phMaxval=countryCode[key].maxLength
+      if(countryCode[key].minLength != countryCode[key].maxLength ){
+        countryCode[key].errorMessage= "Please enter a valid "+countryCode[key].minLength+" digit mobile number"
+    }else{
+      countryCode[key].errorMessage="Please enter a valid mobile number  ( "+countryCode[key].minLength+" digits)"+countryCode[key].maxLength
+    }
+  }
+    else{
+      countryCode[key].errorMessage=null
+    }
+    this.countryCode=countryCode
+    return countryCode; 
+  }// Return values if key exists, else return null
+  
   // Phone Number Validation
-  // onPhoneNumberInputChange(): void {
-  //  // const validationRules = this.countryValidation[this.countryCode as keyof typeof this.countryValidation] || this.countryValidation['default'];
+  onInputChange(): void {
+    debugger;
+    console.log(this.countryCode)
+    console.log(Object.keys(this.countryCode))
+    let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
+    if (!validation) return;
+    let key = Object.keys(validation)[0]
+    validation=validation[key]
+    let mobileStr = String(this.mobileNumber);
+    if (mobileStr.length > validation.maxLength) {
+      debugger
+      this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
+     // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
+      this.phoneNumberLoginButtonDisabled = true;
+    }
 
-  //   if (this.phoneNumber.length > validationRules.maxLength) {
-  //     this.phoneNumber = this.phoneNumber.slice(0, validationRules.maxLength);
-  //   }
-
-  //   if (this.phoneNumber.length >= validationRules.minLength) {
-  //     this.phoneNumberLoginButtonDisabled = false;
-  //   } else {
-  //     this.phoneNumberLoginButtonDisabled = true;
-  //   }
-  // }
+    if ((mobileStr.length) >= validation.minLength) {
+      this.phoneNumberLoginButtonDisabled = false;
+    } else {
+      this.phoneNumberLoginButtonDisabled = true;
+    }
+  }
 
   // Country Code Dropdown Toggle
   toggleDropdown(event:any): void {
     debugger;
    // this.dropdownRef.nativeElement.classList.toggle('show');
+   
    event?.stopPropagation();
     this.dropdownVisible = !this.dropdownVisible;
   }

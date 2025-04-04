@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
-import { IwPhoneNumberComponent } from '../../../components/iw-phone-number/iw-phone-number.component';
-import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { CommonModule } from '@angular/common';
+import { Component, ElementRef, OnInit, ViewChild, AfterViewInit, OnDestroy, ChangeDetectorRef, HostListener } from '@angular/core';
+
+import Swiper from 'swiper';
+import { Navigation } from 'swiper/modules';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
@@ -9,228 +10,246 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
 @Component({
   selector: 'app-add-mobile',
   standalone: true,
-  imports: [IwPhoneNumberComponent, IwButtonComponent, CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './add-mobile.component.html',
   styleUrls: ['./add-mobile.component.scss']
 })
-export class AddMobileComponent {
-  isSubmitted = false;
-  showOtpPage = false;
-  otp:any;
-  userId:any;
-  userExists:Boolean=false;
-  userType:string=''
-  type = 1;
-  // Initialize these as empty strings
-  codeModel1: string = ''; 
-  codeModel2: string = '';
-  codeModel3: string = '';
-  codeModel4: string = '';
+export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
+  swiper!: Swiper;
+  phMaxval=0;
+  selectedCountryCodeVal:any=''
+  dropdownVisible=false;
+  countryCode:any;
+ countryCodes:any[]=[{code:'+91',codeNumbers:10},{code:'+971',codeNumbers:12}]
+  phoneNumber = '';
+  otpValue = ['', '', '', ''];
+  otpValid = false;
+  isPhoneNumberValid = false;
+  phoneNumberLoginButtonDisabled = true;
+  timerDisplay = 'time left: 0:00';
+  timerInterval: any;
+  resendOtpDisabled = false;
+  // Country Code and Phone Number Validation
+  @ViewChild('countryCodeRef') countryCodeRef!: ElementRef;
+  @ViewChild('dropdownRef') dropdownRef!: ElementRef;
+  // countryCode = document.querySelector('.country-code');
+   dropdown = document.querySelector('.drop-down');
+   phoneNumberInput = document.querySelector('.phone-number');
+   mobileNumber:any;
+   phoneNumberLoginButton = document.querySelector('.login-mobile-continue-button');
+   signUpText = document.querySelector('.signup-login-text');
+   OTPWrapper = document.querySelector('.Enter-OTP-wrapper');
+   countryValidation1:any[] = [
+   { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
+    {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
+   ]
+  countryValidation: {
+  } = {
+    '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' },
+    '+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)' },
+    'default': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid mobile number' }
+  };
 
-  counter: number = 160;
-  timeLeft: number = 0; // 2 minutes in seconds
-  minutes: number = 0;
-  seconds: number = 0;
-  private interval: any;
-  mobilevalidationForm: FormGroup;
-  otpvalidationForm: FormGroup;
-  isMobileSubmitted=false;
+  // @ViewChild('country-code') countryCodeRef!: ElementRef;
+  // @ViewChild('dropdownRef') dropdownRef!: ElementRef;
 
-  constructor(
-    private formBuilder: FormBuilder,
-    private activatedRoute: ActivatedRoute,
-    private http: CommonServiceLayerService,
-    private router: Router
-  ) {
-    this.mobilevalidationForm = this.formBuilder.group({
-      mobileNo: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
-    });
-    this.otpvalidationForm = this.formBuilder.group({
-      code1: ['', [Validators.required]],
-      code2: ['', [Validators.required]],
-      code3: ['', [Validators.required]],
-      code4: ['', [Validators.required]],
-    });
-  }
+  private documentClickListener: (() => void) | null = null;
+
+  constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef,private router: Router) {}
+
   ngOnInit(): void {
-    
-    this.startCountdown();
-    this.startCountdown1();
+    this.getValidationData("+91")
+    // Initialization logic here
   }
-  onMobileNoSubmit(){
-    
-    this.isMobileSubmitted=true;
-    if(!this.mobilevalidationForm.invalid)
-    {
-    this.getMobileOtp(this.mobilevalidationForm.value.mobileNo)
+
+  ngAfterViewInit(): void {
+    if (document.querySelector('.mySwiper')) {  // Ensure element exists
+      this.swiper = new Swiper('.mySwiper', {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        modules: [Navigation],
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        loop: true,
+        autoplay: {
+          delay: 3000,
+        },
+      });
     }
-  
-  
-  }
-  onOTPSubmit(){
-    
-    console.log(this.otpvalidationForm)
-    if(!this.otpvalidationForm.invalid){
-    console.log(this.otpvalidationForm)
-    try {
-this.otp=(this.otpvalidationForm.value.code1).toString()+(this.otpvalidationForm.value.code2).toString()+(this.otpvalidationForm.value.code3).toString()+(this.otpvalidationForm.value.code4).toString();
-console.log(this.otp)     
-let payLoad: any = {};
-      payLoad.userId = this.userId;
-      payLoad.userType = this.userType;
-      payLoad.userExists = this.userExists;
-      payLoad.phoneNumber=this.mobilevalidationForm.value.mobileNo
-      payLoad.otp = this.otp;
-      payLoad.email=""
+    // this.swiper = new Swiper('.mySwiper', {
+    //   slidesPerView: 1,
+    //   spaceBetween: 10,
+    //   modules: [Navigation], // ✅ Properly enable Navigation
+    //   navigation: {
+    //     nextEl: '.swiper-button-next',
+    //     prevEl: '.swiper-button-prev',
+    //   },
+    //   loop: true,
+    //   autoplay: {
+    //     delay: 3000,
+    //   },
+    // });
+   
 
-
-
-      const request: RequestPayLoadFormat = {
-
-        api: 'VERIFY_OTP',
-
-        method: 'post',
-
-        type: 'API',
-
-        loader: true,
-
-        payLoad: payLoad,
-
-        hideErrorMessage: false
-      };
-
-
-
-      this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-        if (response.token) {
-          response.otpValidForTimeInSeconds
-          console.log(response)
-          localStorage.setItem('access_token',response.token)
-          localStorage.setItem('user_id',this.userId)
-          localStorage.setItem('user_type',this.userType)
-          localStorage.setItem('isLoggedin','true')
-         this.router.navigate(['/home/all-category']);
-        } 
-      })
-    } catch (error) { console.error(error) }
-  }else{
-    alert("code not valid")
-  }
-  }
-
-  onInput(event: any, index: number): void {
-    const inputValue = event.target.value;
-
-    // Ensure only one digit is entered
-    if (inputValue.length > 1) {
-      event.target.value = inputValue.slice(0, 1); // Keep only the first digit
-    }
-
-    // Move to the next input field when the user types
-    if (inputValue && index < 3) {
-      const nextInput = document.querySelector(`#code${index + 2}`) as HTMLInputElement;
-      if (nextInput) {
-        nextInput.focus();
-      }
-    }
-  }
-  onKeydown(event: KeyboardEvent, index: number): void {
-    // If the backspace key is pressed, allow the value to be deleted
-    if (event.key === 'Backspace') {
-      // Prevent backspace behavior to avoid navigating away
-      event.preventDefault();
-
-      const currentInput = document.querySelector(`#code${index + 1}`) as HTMLInputElement;
-
-      // Allow the user to delete the value in the current input field
-      if (currentInput && currentInput.value.length === 1) {
-        currentInput.value = '';  // Delete the current value
-      }
-    }
-  }
-
-
-  getMobileOtp(mobileNo:any) {
-    try {
-
-      let payLoad: any = {};
-      payLoad.phoneNumber = mobileNo;
-      payLoad.loginMethod="mobile"
-      payLoad.email=""
-
-
-
-
-      const request: RequestPayLoadFormat = {
-
-        api: 'GET_USERID_SEND_OTP',
-
-        method: 'post',
-
-        type: 'API',
-
-        loader: true,
-
-        payLoad: payLoad,
-
-        hideErrorMessage: false
-      };
-
-
-
-      this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-        if (response) {
-          console.log(response)
-          
-          // this.otp=;
-          this.userId=response.userId;
-          this.userExists=response.userExists;
-          this.userType=response.userType;
-          this.timeLeft=response.otpValidForTimeInSeconds;
-          this.startCountdown1();
-          this.onshowOTP();
-        } 
-      })
-    } catch (error) { console.error(error) }
-
-  }
-  startCountdown1(): void {
-    this.interval = setInterval(() => {
-      if (this.timeLeft > 0) {
-        this.timeLeft--; // Decrement time in seconds
-        this.minutes = Math.floor(this.timeLeft / 60);
-        this.seconds = this.timeLeft % 60;
-      } else {
-        clearInterval(this.interval); // Stop countdown when time reaches 0
-      }
-    }, 1000);
-  }
-
-  onshowOTP() {
-    this.showOtpPage = true;
-  }
-
-  limitInputLength(event: Event): void {
-    const inputElement = event.target as HTMLInputElement;
-    if (inputElement.value.length > 1) {
-      inputElement.value = inputElement.value.slice(0, 1); // Limit input length to 1 character
-    }
-  }
-gotoHome(){
-  this.router.navigate(['/home/all-category']);
 }
-  startCountdown(): void {
-    this.interval = setInterval(() => {
-      if (this.counter > 0) {
-        this.counter--;
-      } else {
-        clearInterval(this.interval); // Stop countdown when it reaches 0
-      }
-    }, 1000);
+get countryValidationKeys(): string[] {
+  return this.countryValidation1.flatMap(obj => Object.keys(obj));
+}
+ngOnDestroy(): void {
+  // if (this.swiper && typeof this.swiper.destroy === 'function') {
+    this.swiper.destroy(true, true);
+  // }
+}
+
+  
+
+  private removeDocumentClickListener(): void {
+    if (this.documentClickListener) {
+      // Need to get the actual listener function to remove it
+      const listener = () => {
+        // const countryCodeElement = this.countryCodeRef.nativeElement;
+        // const dropdownElement = this.dropdownRef.nativeElement;
+        document.removeEventListener('click', listener); // Remove itself
+        // if (dropdownElement && !countryCodeElement.contains(event?.target as Node) && !dropdownElement.contains(event?.target as Node) && dropdownElement.classList.contains('show')) {
+        //   dropdownElement.classList.remove('show');
+        // }
+      };
+      document.removeEventListener('click', listener);
+      this.documentClickListener = null;
+    }
+  }
+  getValidationData(key: string,type?:any): any {
+    debugger;
+  
+    this.selectedCountryCodeVal=key;
+    if(type=="click"){
+      this.mobileNumber=""
+    }
+    
+    const countryCode = this.countryValidation1.find(obj => obj[key]);
+    if(countryCode){
+      this.phMaxval=countryCode[key].maxLength
+      if(countryCode[key].minLength != countryCode[key].maxLength ){
+        countryCode[key].errorMessage= "Please enter a valid "+countryCode[key].minLength+" digit mobile number"
+    }else{
+      countryCode[key].errorMessage="Please enter a valid mobile number  ( "+countryCode[key].minLength+" digits)"+countryCode[key].maxLength
+    }
+  }
+    else{
+      countryCode[key].errorMessage=null
+    }
+    this.countryCode=countryCode
+    return countryCode; 
+  }// Return values if key exists, else return null
+  
+  // Phone Number Validation
+  onInputChange(): void {
+    debugger;
+    console.log(this.countryCode)
+    console.log(Object.keys(this.countryCode))
+    let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
+    if (!validation) return;
+    let key = Object.keys(validation)[0]
+    validation=validation[key]
+    let mobileStr = String(this.mobileNumber);
+    if (mobileStr.length > validation.maxLength) {
+      debugger
+      this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
+     // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
+      this.phoneNumberLoginButtonDisabled = true;
+    }
+
+    if ((mobileStr.length) >= validation.minLength) {
+      this.phoneNumberLoginButtonDisabled = false;
+    } else {
+      this.phoneNumberLoginButtonDisabled = true;
+    }
+  }
+
+  // Country Code Dropdown Toggle
+  toggleDropdown(event:any): void {
+    debugger;
+   // this.dropdownRef.nativeElement.classList.toggle('show');
+   
+   event?.stopPropagation();
+    this.dropdownVisible = !this.dropdownVisible;
+  }
+
+  // onCountryCodeSelect(selectedCode: '+91' | '+971' | string): void {
+  //   this.countryCode = selectedCode;
+  //   this.phoneNumber = '';
+  //   this.phoneNumberLoginButtonDisabled = true;
+  //   this.dropdownRef.nativeElement.classList.remove('show'); // Close dropdown after selection
+  // }
+
+  // Phone Number Login Button Click
+  onPhoneNumberLoginClick(): void {
+    // ...
+  }
+
+  // OTP Input Logic
+  onOtpInputChange(index: number): void {
+    // ...
+  }
+
+  onOtpInputFocus(index: number): void {
+    // ...
+  }
+
+  // OTP Timer Logic
+  startOtpTimer(): void {
+    // ...
+  }
+
+  // Resend OTP
+  resendOtp(): void {
+    // ...
+  }
+
+  // Email Validation
+  onEmailInputChange(email: string): void {
+    // ...
+  }
+
+  // Toggle Div Visibility based on Radio Selection
+  toggleDivs(selectedValue: string): void {
+    // ...
+  }
+
+  // toggleDropdown(): void {
+  //  // this.dropdownVisible = !this.dropdownVisible;
+  // }
+
+  // Select a country code
+  selectCountryCode(code: string): void {
+    debugger;
+    // this.selectedCountryCode = code;
+    // this. toggleDropdown()  // Close the dropdown after selection
+    this.dropdownVisible = !this.dropdownVisible;
+     this.cdRef.detectChanges(); 
+     
+  }
+  @HostListener('document:click', ['$event'])
+  clickOutside(event: Event): void {
+    if (this.dropdownVisible ) {
+      this.dropdownVisible = !this.dropdownVisible; // Close dropdown if clicked outside
+      this.cdRef.detectChanges(); 
+    }
+  }
+  allowOnlyNumbers(event: KeyboardEvent): boolean {
+    const charCode = event.which ? event.which : event.keyCode;
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+      return false;
+    }
+    return true;
+  }
+  onOTPNav()
+  {
+    if(!this.phoneNumberLoginButtonDisabled){
+      this.router.navigateByUrl('/mobile-signin/otp-verification')
+    }
   }
 }

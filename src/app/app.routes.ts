@@ -15,9 +15,9 @@ export const appRoutes: Routes = [
         import('./pages/home/home.module').then(
           (m) => m.HomeModule
         )},
-        // {path: 'mobile-signin', loadChildren: () =>
-        //   import('./pages/mobile-signup/mobile-signup.module').then(
-        //     (m) => m.MobileSignupModule
-        //   )},
+        {path: 'mobile-signin', loadChildren: () =>
+          import('./pages/mobile-signup/mobile-signup.module').then(
+            (m) => m.MobileSignupModule
+          )},
      { path: '', redirectTo: '/home/all-category', pathMatch: 'full' }
 ];

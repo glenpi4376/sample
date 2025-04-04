@@ -12,15 +12,15 @@
 @import "assets/scss/variables";
 @font-face {
     font-family: 'Regular';
-    src: url("../src/assets/fonts/Poppins-Regular.ttf");
+    src: url('/assets/fonts/Poppins-Regular.ttf') format('truetype');
 }
 @font-face {
     font-family: 'Bold';
-    src: url("../src/assets/fonts/Poppins-Bold.ttf");
+    src: url('/assets/fonts/Poppins-Bold.ttf') format('truetype');
 }
 @font-face {
     font-family: 'Medium';
-    src: url("../src/assets/fonts/Poppins-Medium.ttf");
+    src: url("/assets/fonts/Poppins-Medium.ttf");
 }
 input[type="number"] {
     border: 2px solid #b5b5b5; /* Gray border */
@@ -101,3 +101,18 @@ p{
       // filter: alpha(opacity=20);
       // opacity: .2;
     }
+    // body {
+    //   font-family: 'Poppins', sans-serif;
+    // }
+    body, p, .header-primary {
+      font-family: 'Regular', sans-serif;
+  }
+  
+  .primary-bold {
+      font-family: 'Bold', sans-serif;
+  }
+  
+  .medium-text {
+      font-family: 'Medium', sans-serif;
+  }
+  

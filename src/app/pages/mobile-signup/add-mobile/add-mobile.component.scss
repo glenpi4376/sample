@@ -1,107 +1,307 @@
-/* Example Custom CSS */
-@media (max-width: 768px) and (min-width: 576px) {
-    .mobile-input-wrapper {
-        padding: 12px 10px;
-    }
-
-    .col-12 {
-        padding: 5px;
-    }
-
-
-}
-.login{
-  // Sign up/ Login
-color: black;
-font-size: 20px;
-font-family: Poppins;
-font-weight: 400;
-word-wrap: break-word
-}
-.title{
-    color: black;
-font-size: 20px;
-font-family: Poppins;
-font-weight: 700;
-line-height: 38px;
-word-wrap: break-word
-}
-.resend-otp{
-  color: black;
-font-size: 16px;
-font-family: Poppins;
-font-weight: 400;
-text-decoration: underline;
-word-wrap: break-word
-}
-.label-text-bold{
-  color: black;
-font-size: 16px;
-font-family: Poppins;
-font-weight: 500;
-word-wrap: break-word
-}
-.time-counter{
-  color: #D25A40;
-font-size: 16px;
-font-family: Poppins;
-font-weight: 400;
-word-wrap: break-word
-}
-.subtitle{
- // Connect with professionals, manage projects, and bring your vision to life—all in one place!
-color: black;
-font-size: 16px;
-font-family: Poppins;
-font-weight: 400;
-word-wrap: break-word
-}
-.label-text{
-  // Connect with professionals, manage projects, and bring your vision to life—all in one place!
-color: black;
-font-size: 16px;
-font-family: Poppins;
-font-weight: 400;
-word-wrap: break-word
-}
-input[type="number"] {
-    border: 2px solid #b5b5b5; /* Gray border */
-  }
-  
-  /* Change border to orange when the input is focused */
-  input[type="number"]:focus {
-    border-color: orange !important; /* Ensure border-color change takes precedence */
-    outline: none !important; /* Remove default blue outline */
-    box-shadow: none;
-  }
-  input:focus, .form-control:focus {
-    outline: none;          /* Remove the default outline */
-    border-color: orange !important; /* Optional: Change the border color to orange */
-  }
-.danger {
-    font-size: 14px;
-    color:red;
-}
-input.form-control {
-    text-align: center;
-    font-size: 1.5rem; /* Make it a bit larger if needed */
-    padding-left: 0;
-    padding-right: 0;
-    width:50px;
-  }
-  /* Hide number input arrows in WebKit-based browsers (Chrome, Safari) */
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+@import "../../../../assets/scss/variables";
+body {
+   background: rgba(251, 246, 242, 1);
+   font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+   font-size: 14px;
+   margin: 0;
+   padding: 0;
+   height: 100vh;
+   font-family: "Poppins", sans-serif;
+ }
+ 
+/* MOBILE VIEW */
+.btn-form .btn-secondary:disabled{
+ width: 100%;
+ padding: 12px 0;
+ border-radius: 20px;
+ border: none;
+ opacity: 50%;
+ background-color: rgba(219, 219, 219, 1);
+ color: rgba(181, 181, 181, 1);
+ cursor: not-allowed !important;
+ transition: all 0.2s ease;
+ font-size: 14px;
 }
 
-/* Hide number input arrows in Firefox */
-input[type="number"] {
-  -moz-appearance: textfield;
+.btn-form .btn-secondary {
+ background-color: #48332E;
+ border: none;
+ color: rgb(255, 255, 255);
+ font-size: 14px;
+ transition: all 0.2s ease;
+ border-radius: 20px;
+ padding: 12px 0;
+
+}
+@media only screen and (max-width: 768px) {
+ .slider-sec
+{
+   display: flex;
+   flex-direction: column;
+   width: 100%;
+ }
+ .w-60{
+   width: 100%!important;
+ }
+ .login-section {
+   width: 100%!important;
+   max-width: 450px !important;
+   margin: auto;
+   margin-top: 0;
+   margin-bottom: 0;
+}
+.spacer-top{
+ padding-top: 2em;
+}
 }
 
-/* Optional: To hide the input field's arrow on Edge and IE */
-input[type="number"]::-ms-clear {
-  display: none;
+.back-btn{
+   text-decoration:none;
+   color:#212529;
+}
+.w-60{
+ width: 60%;
+}
+ p{
+   margin-bottom: 0;
+ }
+.fs-20{
+ font-size: 20px;
+}
+.fs-16{
+ font-size: 16px;
+}
+
+.swiper-outer-wrapper{
+ width: 100% !important;
+}
+ .swiper {
+   width: 100%;
+   height: 100%;
+   border-radius: 13px;
+   overflow: hidden;
+   position: relative;
+ }
+
+ .swiper-slide {
+   text-align: center;
+   font-size: 18px;
+   background: #fff;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+ }
+
+ .swiper-wrapper img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+ }
+ .chevron-prev-wrapper{
+   z-index: 10;
+   position: absolute;
+   bottom: 3rem;
+   right: 8rem;
+ }
+ .chevron-next-wrapper{
+   z-index: 10;
+   position: absolute;
+   bottom: 3rem;
+   right: 2rem;
+ }
+
+ .carousel-section{
+   width: 60% !important;
+ }
+
+ .login-section{
+   width: 40%;
+   max-width: 450px !important;
+   margin: auto;
+   margin-top: 0;
+   margin-bottom: 0;
+ }
+ .login-type-container input[type="radio"]{
+   display: none;
+ }
+
+   .login-type-container .login-type-label{
+     background-color: transparent;
+     padding: 7px 20px;
+     border: 2px solid rgba(219, 219, 219, 1);
+     border-radius: 20px;
+     color: rgba(181, 181, 181, 1);
+     font-weight: 500;
+     transition: all 0.25s ease-in-out;
+     cursor: pointer;
+   }
+
+   .login-type-container input[type="radio"]:checked + label{
+     background-color: rgba(72, 51, 46, 1);
+     color: white;
+     border-color: rgba(72, 51, 46, 1);
+   }
+
+ .drop-down{
+   max-height: 0;
+   visibility: hidden;
+   overflow: hidden;
+   background-color: rgba(251, 246, 242, 1);
+   border: none;
+   padding: 0px;
+   border-radius: 8px;
+   transition: all 0.3s ease;
+   position: absolute;
+   top: 45px;
+   border: 2px solid transparent;
+   z-index: 99;
+ }
+
+ .drop-down.active{
+   height: auto;
+   visibility: visible;
+   max-height: fit-content;
+   border: 2px solid gray;
+   width: 70px;
+ }
+
+ .drop-down-value{
+   padding: 8px 11px;
+ }
+
+ .drop-down-value:hover{
+   cursor: pointer;
+   background-color: rgb(214, 214, 214);
+ }
+
+ .country-code{
+   padding: 10px 10px;
+   border: 2px solid gray;
+   border-radius: 8px;
+   cursor: pointer;
+ }
+
+ .country-code.active{
+   border: 2px solid rgba(219, 169, 128, 1) !important;
+ }
+
+ .phone-number{
+   padding: 10px;
+   border-radius: 8px;
+   border: 2px solid gray;
+ }
+
+ .phone-number:focus-visible{
+   border-color: rgba(219, 169, 128, 1) !important;
+   outline: none;
+ }
+ .phone-number.has-value{
+   border-color: rgba(219, 169, 128, 1) !important;
+   outline: none;
+ }
+
+ input::-webkit-outer-spin-button,
+ input::-webkit-inner-spin-button {
+   -webkit-appearance: none;
+   margin: 0;
+ }
+ 
+ /* Firefox */
+ input[type=number] {
+   -moz-appearance: textfield;
+ }
+
+.login-mobile-continue-button, .otp-continue-button{
+ width: 100%;
+ padding: 12px 0;
+ border-radius: 20px;
+ border: none;
+ opacity: 50%;
+ background-color: rgba(219, 219, 219, 1);
+ color: #B5B5B5;
+ cursor: not-allowed !important;
+ transition: all 0.2s ease;
+}
+
+.login-mobile-continue-button.active, .otp-continue-button.active{
+ opacity: 100%;
+ background-color: rgba(72, 51, 46, 1);
+ color: rgba(251, 246, 242, 1);
+ cursor: pointer !important;
+}
+
+.login-mobile-continue-button1{
+ width: 100%;
+ padding: 12px 0;
+ border-radius: 20px;
+ border: none;
+ opacity: 50%;
+ background-color: rgba(219, 219, 219, 1);
+ color: rgba(181, 181, 181, 1);
+ cursor: not-allowed !important;
+ transition: all 0.2s ease;
+}
+
+.login-mobile-continue-button1.active{
+ opacity: 100%;
+ background-color: rgba(72, 51, 46, 1);
+ color: rgba(251, 246, 242, 1);
+ cursor: pointer !important;
+}
+
+/* OTP Begins */
+
+.number-input-wrapper {
+ gap: 24px;
+ justify-content: center;
+ margin: 20px 0 0 0;
+}
+
+.number-input-wrapper input {
+ width: 50px;
+ height: 50px;
+ text-align: center;
+ font-size: 24px;
+ border: 2px solid #ddd;
+ border-radius: 8px;
+ background-color: #fff;
+ transition: all 0.3s ease;
+}
+
+.number-input-wrapper input:focus {
+ border-color: rgba(219, 169, 128, 1);
+ outline: none;
+ box-shadow: 0 0 5px rgba(219, 169, 128, 0.5);
+}
+
+.number-input-wrapper input.filled {
+ border-color: rgba(219, 169, 128, 1);
+}
+
+.number-input-wrapper input::-webkit-outer-spin-button,
+.number-input-wrapper input::-webkit-inner-spin-button {
+ -webkit-appearance: none;
+ margin: 0;
+}
+
+.number-input-wrapper input[type=number] {
+ -moz-appearance: textfield;
+}
+
+.Resend-OTP{
+ text-decoration: underline;
+ color: rgba(210, 90, 64, 1);
+ cursor: pointer;
+ width: max-content;
+}
+
+.hidden {
+ display: none;
+}
+
+@media (min-width:1200px) {
+ .swiper-outer-wrapper{
+   width: 60% !important;
+ }
 }

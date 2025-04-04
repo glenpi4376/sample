@@ -49,7 +49,7 @@
                 <!-- Country Code drop down -->
              
                 <div class="position-relative">
-                  <p #countryCodeRef class="country-code d-flex" (click)="toggleDropdown($event)" >+91 
+                  <p #countryCodeRef class="country-code d-flex" (click)="toggleDropdown($event)" >{{selectedCountryCodeVal}}
                     <img 
                       src="./assets/images/arrow-down.svg" 
                       alt="" style="width:15px;height: 13px; margin-top: 4px;" 
@@ -57,21 +57,35 @@
                       role="button" 
                       aria-disabled="false"> 
                   </p>
-                
-                  <div  class="drop-down" [class.active]="dropdownVisible" >
+  
+
+                  <!-- <div  class="drop-down" [class.active]="dropdownVisible" >
                     <p class="drop-down-value" (click)="selectCountryCode('+91')">+91</p>
                     <p class="drop-down-value"(click)="selectCountryCode('+971')">+971</p>
+                  </div> -->
+                  
+                  <div class="drop-down" [class.active]="dropdownVisible">
+                    
+                        <p class="drop-down-value" (click)="getValidationData(key,'click')" *ngFor="let key of countryValidationKeys">
+                          {{ key }}
+                        </p>
+                 
                   </div>
                 </div>
+                
+               
                 <!-- Number -->
                 <div class="flex-grow-1">
-
-                  <input class="phone-number w-100" placeholder="Enter Mobile Number" type="number">
+{{mobileNumber}}
+                  <input class="phone-number w-100" placeholder="Enter Mobile Number" type="text"
+                  
+                  inputmode="numeric"  [attr.maxlength]="phMaxval"  [(ngModel)]="mobileNumber"
+                  (ngModelChange)="onInputChange()">
                 </div>
               </div>
               <div class="btn-form">
                 <div class="input-field">
-                  <a href="otp-new.html"><button class="login-mobile-continue-button">Continue</button></a>
+                  <a href="otp-new.html"><button class="login-mobile-continue-button" [class.active]="!phoneNumberLoginButtonDisabled">Continue</button></a>
                 </div>
               </div>
             </div>
