@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnInit, ViewChild, AfterViewInit, OnDestroy, ChangeDetectorRef, HostListener } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, AfterViewInit, OnDestroy, ChangeDetectorRef, HostListener, QueryList, ViewChildren } from '@angular/core';
 
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
@@ -16,13 +16,15 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
 })
 export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
   swiper!: Swiper;
+  isEmailselected=false;
+  email:any;
   phMaxval=0;
   selectedCountryCodeVal:any=''
   dropdownVisible=false;
   countryCode:any;
  countryCodes:any[]=[{code:'+91',codeNumbers:10},{code:'+971',codeNumbers:12}]
   phoneNumber = '';
-  otpValue = ['', '', '', ''];
+  
   otpValid = false;
   isPhoneNumberValid = false;
   phoneNumberLoginButtonDisabled = true;
@@ -36,6 +38,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
    dropdown = document.querySelector('.drop-down');
    phoneNumberInput = document.querySelector('.phone-number');
    mobileNumber:any;
+   otp: string[] = ['', '', '', ''];
    phoneNumberLoginButton = document.querySelector('.login-mobile-continue-button');
    signUpText = document.querySelector('.signup-login-text');
    OTPWrapper = document.querySelector('.Enter-OTP-wrapper');
@@ -61,6 +64,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
     this.getValidationData("+91")
     // Initialization logic here
   }
+ 
 
   ngAfterViewInit(): void {
     if (document.querySelector('.mySwiper')) {  // Ensure element exists
@@ -98,9 +102,9 @@ get countryValidationKeys(): string[] {
   return this.countryValidation1.flatMap(obj => Object.keys(obj));
 }
 ngOnDestroy(): void {
-  // if (this.swiper && typeof this.swiper.destroy === 'function') {
+   if (this.swiper && typeof this.swiper.destroy === 'function') {
     this.swiper.destroy(true, true);
-  // }
+   }
 }
 
   
@@ -121,7 +125,7 @@ ngOnDestroy(): void {
     }
   }
   getValidationData(key: string,type?:any): any {
-    debugger;
+
   
     this.selectedCountryCodeVal=key;
     if(type=="click"){
@@ -146,7 +150,7 @@ ngOnDestroy(): void {
   
   // Phone Number Validation
   onInputChange(): void {
-    debugger;
+
     console.log(this.countryCode)
     console.log(Object.keys(this.countryCode))
     let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
@@ -155,7 +159,7 @@ ngOnDestroy(): void {
     validation=validation[key]
     let mobileStr = String(this.mobileNumber);
     if (mobileStr.length > validation.maxLength) {
-      debugger
+  
       this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
      // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
       this.phoneNumberLoginButtonDisabled = true;
@@ -170,7 +174,7 @@ ngOnDestroy(): void {
 
   // Country Code Dropdown Toggle
   toggleDropdown(event:any): void {
-    debugger;
+ 
    // this.dropdownRef.nativeElement.classList.toggle('show');
    
    event?.stopPropagation();
@@ -215,7 +219,12 @@ ngOnDestroy(): void {
 
   // Toggle Div Visibility based on Radio Selection
   toggleDivs(selectedValue: string): void {
-    // ...
+ 
+   if(selectedValue=="email"){
+    this.isEmailselected=true
+   }else{
+    this.isEmailselected=false
+   }
   }
 
   // toggleDropdown(): void {
@@ -224,7 +233,7 @@ ngOnDestroy(): void {
 
   // Select a country code
   selectCountryCode(code: string): void {
-    debugger;
+   
     // this.selectedCountryCode = code;
     // this. toggleDropdown()  // Close the dropdown after selection
     this.dropdownVisible = !this.dropdownVisible;
@@ -249,7 +258,9 @@ ngOnDestroy(): void {
   onOTPNav()
   {
     if(!this.phoneNumberLoginButtonDisabled){
-      this.router.navigateByUrl('/mobile-signin/otp-verification')
+      this.router.navigate(['/mobile-signin/otp-verification'], {
+        queryParams: { type: 'mobile', value: this.mobileNumber,countryCode:this.selectedCountryCodeVal }
+      });
     }
   }
 }
