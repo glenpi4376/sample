@@ -9,15 +9,15 @@
 @import '@ng-select/ng-select/themes/default.theme.css';
 // @import 'swiper/swiper-bundle.min.css';
 
-@import "assets/scss/variables";
+// @import "assets/scss/variables";
 @font-face {
     font-family: 'Regular';
     src: url('/assets/fonts/Poppins-Regular.ttf') format('truetype');
 }
-@font-face {
-    font-family: 'Bold';
-    src: url('/assets/fonts/Poppins-Bold.ttf') format('truetype');
-}
+// @font-face {
+//     font-family: 'Bold';
+//     src: url('/assets/fonts/Poppins-Bold.ttf') format('truetype');
+// }
 @font-face {
     font-family: 'Medium';
     src: url("/assets/fonts/Poppins-Medium.ttf");
@@ -32,9 +32,14 @@ input[type="number"] {
     outline: none !important; /* Remove default blue outline */
     box-shadow: none;
   }
-p{
-    font-family:'Regular'
-}
+//   body{
+//      font-family:'Regular' !important;
+    
+//   }
+// p{
+//     font-family:'Regular' !important;
+    
+// }
 .header-primary{
     font-family:'Regular';
     color:$primary;

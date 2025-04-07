@@ -85,7 +85,8 @@
               </div>
               <div class="btn-form">
                 <div class="input-field">
-                  <a ><button class="login-mobile-continue-button" (click)="onOTPNav()" [class.active]="!phoneNumberLoginButtonDisabled">Continue</button></a>
+                  <a ><button class="login-mobile-continue-button" (click)="onLogin('mobile')"
+                 [class.active]="!phoneNumberLoginButtonDisabled">Continue</button></a>
                 </div>
               </div>
             </div>
@@ -94,7 +95,7 @@
               <form #emailForm="ngForm">
                 <div class="d-flex gap-3 mb-4 email-section form-group input-field">
                   <div class="flex-grow-1">
-                    <label for="form_email1" class="left-po mb-2">Email Id</label>
+                    <p for="form_email1" class="left-po mb-2">Email Id</p>
                     <input 
                       class="phone-number w-100" 
                       placeholder="Enter your Email" 
@@ -117,7 +118,7 @@
                       class="btn btn-secondary form-control form-control-lg"
                       type="submit"
                       id="send"
-                      (click)="onOTPNav()"
+                      (click)="onLogin('email')"
                       [disabled]="emailForm.invalid">
                       Continue
                     </button>

@@ -12,6 +12,9 @@ body {
     cursor: default !important;
   pointer-events: none;
   }
+  .resend-container {
+    min-height: 2rem; /* Adjust based on actual size */
+  }
   .hidden{
     visibility:hidden
   }

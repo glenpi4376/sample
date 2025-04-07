@@ -58,14 +58,76 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
 
   private documentClickListener: (() => void) | null = null;
 
-  constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef,private router: Router) {}
-
+  constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef,private router: Router,private http: CommonServiceLayerService,) {}
+  userId:any;
+  userExists:any;
+ userType:any;
+  timeLeft:any
   ngOnInit(): void {
     this.getValidationData("+91")
     // Initialization logic here
   }
  
 
+
+  onLogin(type:any) {
+    try {
+
+      let payLoad: any = {};
+      if(type=="email"){
+        payLoad.phoneNumber = "";
+          payLoad.email=this.email
+      }
+      else{ payLoad.phoneNumber = this.mobileNumber;
+          payLoad.email=""
+      }
+     
+      payLoad.loginMethod=type
+    
+
+
+
+
+      const request: RequestPayLoadFormat = {
+
+        api: 'GET_USERID_SEND_OTP',
+
+        method: 'post',
+
+        type: 'API',
+
+        loader: true,
+
+        payLoad: payLoad,
+
+        hideErrorMessage: false
+      };
+
+
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+
+
+        if (response) {
+          
+          console.log(response)
+          
+          // this.otp=;
+          
+          localStorage.setItem('user_id',response.userId)
+          localStorage.setItem('user_type',response.userType)
+          this.userId=response.userId;
+          this.userExists=response.userExists;
+          this.userType=response.userType;
+          this.timeLeft=response.otpValidForTimeInSeconds;
+          this.onOTPNav()
+          // this.startCountdown1();
+          // this.onshowOTP();
+        } 
+      })
+    } catch (error) { console.error(error) }
+
+  }
   ngAfterViewInit(): void {
     if (document.querySelector('.mySwiper')) {  // Ensure element exists
       this.swiper = new Swiper('.mySwiper', {
@@ -257,10 +319,10 @@ ngOnDestroy(): void {
   }
   onOTPNav()
   {
-    if(!this.phoneNumberLoginButtonDisabled){
+   
       this.router.navigate(['/mobile-signin/otp-verification'], {
-        queryParams: { type: 'mobile', value: this.mobileNumber,countryCode:this.selectedCountryCodeVal }
+        queryParams: { type: this.isEmailselected?"email":"mobile", value: this.isEmailselected?this.email:this.mobileNumber,countryCode:this.selectedCountryCodeVal,userExist:this.userExists }
       });
-    }
+    
   }
 }

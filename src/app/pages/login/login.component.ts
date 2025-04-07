@@ -103,7 +103,7 @@ get countryValidationKeys(): string[] {
     }
   }
   getValidationData(key: string,type?:any): any {
-    debugger;
+    
   
     this.selectedCountryCodeVal=key;
     if(type=="click"){
@@ -128,7 +128,7 @@ get countryValidationKeys(): string[] {
   
   // Phone Number Validation
   onInputChange(): void {
-    debugger;
+    
     console.log(this.countryCode)
     console.log(Object.keys(this.countryCode))
     let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
@@ -137,7 +137,7 @@ get countryValidationKeys(): string[] {
     validation=validation[key]
     let mobileStr = String(this.mobileNumber);
     if (mobileStr.length > validation.maxLength) {
-      debugger
+      
       this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
      // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
       this.phoneNumberLoginButtonDisabled = true;
@@ -152,7 +152,7 @@ get countryValidationKeys(): string[] {
 
   // Country Code Dropdown Toggle
   toggleDropdown(event:any): void {
-    debugger;
+    
    // this.dropdownRef.nativeElement.classList.toggle('show');
    
    event?.stopPropagation();
@@ -206,7 +206,7 @@ get countryValidationKeys(): string[] {
 
   // Select a country code
   selectCountryCode(code: string): void {
-    debugger;
+    
     // this.selectedCountryCode = code;
     // this. toggleDropdown()  // Close the dropdown after selection
     this.dropdownVisible = !this.dropdownVisible;
