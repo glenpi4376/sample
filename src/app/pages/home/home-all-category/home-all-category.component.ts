@@ -10,6 +10,8 @@ import { CategoryComponent } from '../category/category.component';
 import { ToasterService } from '../../../components/toaster/toaster.service';
 import { ToastrService } from '../../../components/toastr/toastr.service';
 import { CardListComponent } from '../card-list/card-list.component';
+import Swiper from 'swiper';
+import { Navigation,Pagination } from 'swiper/modules';
 
 @Component({
   selector: 'app-home-all-category',
@@ -19,6 +21,7 @@ import { CardListComponent } from '../card-list/card-list.component';
   styleUrl: './home-all-category.component.scss'
 })
 export class HomeAllCategoryComponent {
+  swiper!: Swiper;
   categoryFullList: any = [{
     id: 1,
     icon: "../../../assets/images/int_designer.svg",
@@ -116,6 +119,31 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
     //   this.categorygroupedDetails=this.categoryListService.getCategory()
     // }
 
+  }
+  ngAfterViewInit(): void {
+    const swipers = document.querySelectorAll('.mySwiper');
+    swipers.forEach((swiperEl) => {
+        new Swiper(swiperEl as HTMLElement, {
+            slidesPerView: 1,
+            spaceBetween: 10,
+            modules: [Navigation, Pagination],
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                type: 'bullets',
+                bulletClass: 'swiper-pagination-bullet',
+                bulletActiveClass: 'swiper-pagination-bullet-active'
+            },
+            loop: true,
+            autoplay: {
+                delay: 3000,
+            },
+        });
+    });
   }
   showSuccess(template: TemplateRef<any>) {
     // Pass the TemplateRef as the first argument, and the options (classname, delay) as the second argument

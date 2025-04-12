@@ -1,70 +1,131 @@
-<div class="home-container">
-    <app-header></app-header>
-    <div class="mobile-view d-lg-none">
-        <div class="search-container">
-            <div class="search-box">
-                <div class="search-field">
-                    <div class="search-label">
-                        <div class="label-text">Search for</div>
-                    </div>
-                    <div class="search-placeholder">
-                        <div class="placeholder-text">Interior designer. Location</div>
-                    </div>
+<div class="px-2 px-xl-4 px-xxl-5">
+ 
+    <nav class="d-flex justify-content-between align-items-center px-3 px-md-4 px-lg-5 py-2">
+        <div>
+            <img src="./assets/images/logo.svg" class="logo" alt="inweaver logo">
+        </div>
+        <div class="d-block d-xl-none mobile-menu-opener mobile-menu-hamburger" (click)="openSideOverlay('mobile-menu')">
+            <img src="./assets/images/homepage/mobile-menu.svg" alt="">
+        </div>
+        <div class="align-items-center gap-5 d-none d-xl-flex">
+            <div class="d-flex me-5 gap-5">
+                <p class="mb-0 text-base fw-medium hover-pointer">My Favorites</p>
+                <p class="mb-0 text-base fw-medium hover-pointer">My Projects</p>
+                <p class="mb-0 text-base fw-medium hover-pointer">Browse Categories</p>
+            </div>
+            <div class="d-flex gap-5 ">
+                <div class="d-flex align-items-center gap-2 hover-pointer">
+                    <img src="./assets/images/homepage/location.png" alt="">
+                    <p class="mb-0 text-base fw-medium ">Bangalore</p>
                 </div>
-                <div class="search-button">
-
-                    <div class="button-background">
-                        <img src="../../../assets/images/Search.svg" alt="Search Icon">
-
-                    </div>
+                <div class="d-flex align-items-center gap-2 hover-pointer">
+                    <p class="mb-0 text-base fw-medium ">Login</p>
+                    <img src="./assets/images/homepage/login-logo.png" class="img-fluid hover-pointer" alt="">
                 </div>
             </div>
         </div>
- </div>
-    <div class="lg-view d-none d-lg-block">
-        <div class="search-container ">
-            <div class="search-box">
-                <div class="search-field input-container" (click)="onsearchclick()">
-                    <div class="search-label" (click)=" toggleInput()" *ngIf="!showCategorySearch">
-                        Search
-                    </div>
-                    <!-- <div class="search-placeholder" (click)="$event.stopPropagation(); toggleInput()"
-                        *ngIf="!showCategorySearch">
-                        {{searchLabel}}
-                    </div> -->
-                    <!-- Conditionally rendered input field -->
-                    <ng-select *ngIf="isInputVisible" type="text" class="search-input" (blur)="isInputVisible = false"
-                        [items]="cities3" bindLabel="name" bindValue="name" placeholder=""
-                        [(ngModel)]="selectedCityName">
-                        <ng-template ng-label-tmp let-item="item">
-                            <img height="15" width="15" [src]="item.avatar" />
-                            <b>{{ item.name }}</b>
-                        </ng-template>
-                        <ng-template ng-option-tmp let-item="item">
-                            <img height="15" width="15" [src]="item.avatar" />
-                            <b>{{ item.name }}</b>
-                        </ng-template>
-                    </ng-select>
-                    <input *ngIf="isInputVisible" type="text" #searchInput [(ngModel)]="searchQuery"
-                        (blur)="isInputVisible = false" />
-                </div>
+    </nav>
+  
+  </div>
 
-                <div class="location-field">
-                    <div class="location-label">Bangalore</div>
-                </div>
-
-                <div class="search-button">
-                    <div class="button-background">
-                        <img src="../../../assets/images/Search.svg" alt="Search Icon">
-                    </div>
-                </div>
-            </div>
+  <!-- <div class="mobile-menu" [class.show]="isMenuOpen">
+    <div class="w-100 d-flex justify-content-end px-4 mt-4 pt-md-3">
+        <div class="mobile-menu-hamburger" (click)="toggleMobileMenu()">
+            <img src="./assets/images/homepage/mobile-menu.svg" alt="">
         </div>
     </div>
-  <div class="main-container" >
-    <div *ngIf="dataLoaded">
+    <ul>
+        <li>My Favorites</li>
+        <li>My Projects</li>
+        <li>Browse Categories</li>
+        <li>Login</li>
+    </ul>
+</div> -->
 
-        <router-outlet></router-outlet>
+<!-- <div class="body-overlay" [class.active]="isMenuOpen" (click)="toggleMobileMenu()"></div> -->
+<!-- <aside class="mobile-menu">
+    <div class="w-100 d-flex justify-content-end px-4 mt-4 pt-md-3">
+        <div class="mobile-menu-hamburger" (click)="closeAllSidebars()">
+            <img src="./assets/images/homepage/mobile-menu.svg" alt="">
         </div>
     </div>
+    <ul class="list-unstyled p-4">
+        <li class="py-3 border-bottom">My Favorites</li>
+        <li class="py-3 border-bottom">My Projects</li>
+        <li class="py-3 border-bottom">Browse Categories</li>
+        <li class="py-3">Login</li>
+    </ul>
+</aside> -->
+
+<!-- Add the overlay div explicitly -->
+<div class="body-overlay"></div>
+
+<div class="body-overlay" [class.active]="isMenuOpen" (click)="closeAllSidebars()"></div>
+
+<div class="mobile-menu" [class.show]="isMenuOpen">
+    <div class="w-100 d-flex justify-content-end px-4 mt-4 pt-md-3">
+        <div class="mobile-menu-hamburger" (click)="closeAllSidebars()">
+            <img src="./assets/images/homepage/mobile-menu.svg" alt="">
+        </div>
+    </div>
+    <ul>
+        <li><a href="#" class="text-decoration-none text-base">My Favorites</a></li>
+        <li><a href="#" class="text-decoration-none text-base">My Connections</a></li>
+        <li><a href="#" class="text-decoration-none text-base">Browse Categories</a></li>
+        <li>
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-base">
+                <span>Bangalore</span>
+                <img src="./assets/images/homepage/location.png" style="height: 25px; width: 25px;" class="img-fluid" alt="">
+            </a>
+        </li>
+        <li>
+            <a href="./login.html" class="d-flex align-items-center gap-2 text-decoration-none text-base">
+                <span>Login</span>
+                <img src="./assets/images/homepage/login-logo.png" style="height: 25px; width: 25px;" class="img-fluid" alt="">
+            </a>
+        </li>
+    </ul>
 </div>
+
+<!-- Add overlay div -->
+<div class="body-overlay" [class.active]="isMenuOpen" (click)="closeAllSidebars()"></div>
+
+<router-outlet></router-outlet>
+<!-- <div class="mobile-menu">
+    <div class="w-100 d-flex justify-content-end px-4 mt-4 pt-md-3">
+        <div class="mobile-menu-hamburger" >
+            <img src="./assets/images/homepage/mobile-menu.svg" alt="">
+        </div>
+    </div>
+    <ul>
+        <li><a href="#" class="text-decoration-none text-base ">My Favorites</a> </li>
+        <li><a href="#" class="text-decoration-none text-base ">My Connections</a> </li>
+        <li><a href="#" class="text-decoration-none text-base ">Browse Categories</a></li>
+        <li > <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-base"><span>Bangalore</span> <img src="./assets/images/homepage/location.png" style="height: 25px; width: 25px;" class="img-fluid" alt=""></a> </li>
+        <li> <a href="./login.html" class="d-flex align-items-center gap-2 text-decoration-none text-base"><span>Login</span> <img src="./assets/images/homepage/login-logo.png" style="height: 25px; width: 25px;" class="img-fluid" alt=""></a> </li>
+    </ul>
+    </div>    -->
+    
+    <!-- Modal -->
+     <!-- Logout Modal -->
+    <div class="modal fade logout-modal" id="loginModal" data-bs-backdrop="static" data-bs-keyboard="false"
+    tabindex="-1" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg ">
+    <div class="modal-content ">
+        <div class="modal-body bg-base3 rounded-4">
+            <button type="button" class="logoutCloseBtn bg-transparent border-0 float-end" data-bs-dismiss="modal" aria-label="Close"><img src="./assets/images/view-all-contractors/close-btn.svg" alt=""></button>
+            <p class="fs-24-16 text-black fw-medium text-center mt-5">Please Login to Access this feature
+            </p>
+    
+            <div class="d-flex justify-content-center gap-3 my-1 my-lg-4">
+                <button
+                    class=" border-chocolate rounded-1 bg-transparent py-2 px-3 px-md-4 fs-16-14 fw-medium text-base"
+                    data-bs-dismiss="modal">Cancel</button>
+                <a href="./login.html"
+                    class="border-chocolate text-decoration-none rounded-1 text-base py-2 px-3 px-md-4 fs-16-14 fw-medium"
+                    >Login</a>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>

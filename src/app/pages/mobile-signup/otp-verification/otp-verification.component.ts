@@ -21,8 +21,9 @@ export class OtpVerificationComponent {
   timerMessage: string = '';
   otp: string[] = ['', '', '', ''];
   isOtpValid: boolean = false;
-  timer: number = 30;
+  timer: number = 120;
   interval: any;
+  timeLeft: any;
   isResendDisabled: boolean = true;
    type :any;
        value : any;
@@ -77,7 +78,7 @@ export class OtpVerificationComponent {
     if (this.interval) {
       clearInterval(this.interval);
     }
-    this.timer = 30;
+    this.timer = 120;
     this.isResendDisabled = true;
     this.timerMessage = '';
 
@@ -95,8 +96,9 @@ export class OtpVerificationComponent {
 
   onResendOtp(): void {
    
-    this.isSubmitted=true;
+    this.isSubmitted=false;
     if (!this.isResendDisabled) {
+      this.resendOtp()
       // this.validateOtp();
       //this.isOTPSubmitDisabled=false;
       this.startTimer();
@@ -140,9 +142,67 @@ OnOTPSubmit(){
   //   this.validateOtp();
   //   }
 }
+  resendOtp() {
+    try {
+
+      let payLoad: any = {};
+      if(this.type=="email"){
+        payLoad.phoneNumber = "";
+          payLoad.email=this.value
+      }
+      else{ payLoad.phoneNumber = this.value;
+          payLoad.email=""
+      }
+     
+      payLoad.loginMethod=this.type
+    
+
+
+
+
+      const request: RequestPayLoadFormat = {
+
+        api: 'GET_USERID_SEND_OTP',
+
+        method: 'post',
+
+        type: 'API',
+
+        loader: true,
+
+        payLoad: payLoad,
+
+        hideErrorMessage: false
+      };
+
+
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+
+
+        if (response) {
+          
+          console.log(response)
+          
+          // this.otp=;
+          
+          localStorage.setItem('user_id',response.userId)
+          localStorage.setItem('user_type',response.userType)
+         
+          this.userExist=response.userExists;
+          this.type=response.userType;
+          this.timeLeft=response.otpValidForTimeInSeconds;
+        
+          // this.startCountdown1();
+          // this.onshowOTP();
+        } 
+      })
+    } catch (error) { console.error(error) }
+
+  }
   onPaste(event: ClipboardEvent): void {
     event.preventDefault();
-    const pastedData = event.clipboardData?.getData('text') || '';
+    const pastedData = event.clipboardData?.getData('text').trim() || '';
   
     if (/^\d+$/.test(pastedData) && pastedData.length === this.otp.length) {
       const digits = pastedData.split('');

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -34,11 +34,11 @@ interface GroupedDetails {
   styleUrl: './home.component.scss'
 })
 
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   categorySelected='';
   isShowAll=true;
   @ViewChild('owlCar') owlCar!: any;
-
+  isMenuOpen = false;
 
   itemsPerSlide = 2.5;
   singleSlideOffset = true;
@@ -111,8 +111,7 @@ searchLabel=''
     }else{
       this.isLoggedin=false
     }
- 
-
+    this.initializeSidebarFunctionality();
   }
   getObjectKeys(obj: any){
 
@@ -126,6 +125,18 @@ searchLabel=''
  this.searchLabel=keys[0]+','+keys[1]+'...'
  console.log( keys)
 
+  }
+  toggleMobileMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+    // Toggle the body-overlay and no-scroll classes
+    const bodyOverlay = document.querySelector('.body-overlay');
+    if (this.isMenuOpen) {
+      document.body.classList.add('no-scroll');
+      bodyOverlay?.classList.add('active');
+    } else {
+      document.body.classList.remove('no-scroll');
+      bodyOverlay?.classList.remove('active');
+    }
   }
   carouselOptions: OwlOptions = {
 
@@ -175,7 +186,7 @@ searchLabel=''
   items = [{ name: "a", id: 1 }]
   showCategorySearch = false;
   selectedItem: any;
-  isMenuOpen = false;
+
   categoryChunks: any[] = [];
   isInputVisible = false; // To toggle input visibility
   searchQuery = ''; // To hold the search query
@@ -371,5 +382,51 @@ searchLabel=''
 console.log(category)
 this.isShowAll=false;
 this.categorySelected=category;
+  }
+
+  private initializeSidebarFunctionality(): void {
+    // Add click event listener to overlay
+    const overlay = document.querySelector('.body-overlay');
+    if (overlay) {
+      overlay.addEventListener('click', () => this.closeAllSidebars());
+    }
+
+    // Add click event listener to document for outside clicks
+    document.addEventListener('click', (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      
+      // Ignore clicks on overlay
+      if (target.classList.contains('body-overlay')) return;
+
+      // Ignore clicks on toggle buttons
+      if (this.isToggleButtonClick(target)) return;
+
+      // Close sidebars if click is outside
+      if (!this.isInsideSidebar(target)) {
+        this.closeAllSidebars();
+      }
+    });
+  }
+
+  openSideOverlay(sidebarId: string) {
+    this.isMenuOpen = true;
+    document.body.classList.add('no-scroll');
+  }
+
+  closeAllSidebars() {
+    this.isMenuOpen = false;
+    document.body.classList.remove('no-scroll');
+  }
+
+  private isToggleButtonClick(target: HTMLElement): boolean {
+    const toggleButtons = document.querySelectorAll(
+      '.mobile-menu-opener, .filter-opener, .mobile-menu-hamburger, .filter-close'
+    );
+    return Array.from(toggleButtons).some(btn => btn.contains(target));
+  }
+
+  private isInsideSidebar(target: HTMLElement): boolean {
+    const sidebars = document.querySelectorAll('.mobile-menu, .filter');
+    return Array.from(sidebars).some(sidebar => sidebar.contains(target));
   }
 }

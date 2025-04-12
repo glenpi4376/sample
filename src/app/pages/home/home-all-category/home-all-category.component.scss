@@ -1,0 +1,190 @@
+
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+:root{
+    --clr-base: rgba(155, 120, 91, 1);
+    --clr-base2: rgba(244, 228, 216, 1);
+    --clr-base3:rgba(251, 246, 242, 1);
+    --clr-dark-brown: rgba(72, 51, 46, 1);
+    --clr-gray :rgb(226, 222, 219);
+  }
+  
+  /* search */
+  .search-input:focus{
+      outline: none ;
+  }
+  
+  
+  @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    
+    .save-animation {
+      animation: pulse 0.5s ease-in-out;
+    }
+    
+    .unsave-animation {
+      animation: pulse 0.5s ease-in-out;
+    }
+    
+    .hover-pointer {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    
+    .hover-pointer:hover {
+      cursor: pointer;
+    }
+  
+    /* Swiper customizations */
+  
+    
+    /* Save/Saved animations */
+    @keyframes saveAnimation {
+      0% { transform: scale(0.5); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes unsaveAnimation {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    .save-animation {
+      animation: saveAnimation 0.5s ease-in-out forwards;
+    }
+    
+    .unsave-animation {
+      animation: unsaveAnimation 0.4s ease-in-out forwards;
+    }
+    
+    .rating-star {
+      transition: transform 0.2s ease;
+    }
+    
+    .rating-star:hover {
+      transform: scale(1.2);
+    }
+    .city-dropdown-selector::after{
+      content: none;
+    }
+  
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      text-indent: 1px;
+      text-overflow: '';
+      outline: none;
+    }
+    
+    select::-ms-expand {
+      display: none;
+    }
+  
+    .categories{
+      transition: all 0.3s ease;
+    }
+    .categories:hover{
+      background-color: rgba(231, 197, 170, 1) !important;
+    }
+    /*Mobile Menu*/
+    
+    .contractor-categories-wrapper > div {
+      transition: all 0.3s ease-in-out;
+    }
+    .contractor-categories-wrapper > div:hover {
+      background-color: rgba(231, 197, 170, 1);
+    }
+    /* Media Queries */
+  
+    @media (min-width:768px) and (max-width:1230px) {
+      .cards-wrapper{
+          display: flex;
+          justify-content: start;
+      }
+      .card{
+      min-width: auto;
+      max-width: 300px !important;
+  }
+    }
+  
+    @media (max-width:380px){
+      .contractor-categories-wrapper{
+        font-size: 10px;
+      }
+    }
+    .swiper {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 15px;
+        border-radius: 8px;
+      }
+      
+      
+      
+      /* Style for the pagination bullets (dots) */
+      .swiper-pagination {
+        position: absolute;
+        bottom: 12px !important;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        z-index: 10;
+      }
+      
+      .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        margin: 0 4px;
+        background-color: rgba(219, 169, 128, 1);
+        opacity: 0.7;
+        border-radius: 50%;
+        display: inline-block;
+        transition: all 0.3s;
+      }
+      
+      .swiper-pagination-bullet-active {
+        background-color: rgba(219, 169, 128, 1);
+        opacity: 1;
+        width: 10px;
+        height: 10px;
+      }
+      
+      /* Style for navigation arrows */
+      .swiper-button-next, 
+      .swiper-button-prev {
+        position: absolute;
+        top: auto !important;
+        bottom: 8px !important;
+        width: 30px !important;
+        height: 30px !important;
+        z-index: 10;
+        cursor: pointer;
+        color: rgba(155, 120, 91, 1) !important;
+        background-color: rgba(255, 255, 255, 0.555);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .swiper-button-next {
+        right: 25% !important;
+      }
+      
+      .swiper-button-prev {
+        left: 25% !important;
+      }
+      
+      .swiper-button-next:after,
+      .swiper-button-prev:after {
+        font-size: 14px !important;
+        font-weight: bold;
+      }
+      
+      

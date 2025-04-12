@@ -51,5 +51,15 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.2.2"
+  },
+  "architect": {
+    "build": {
+      "options": {
+        "styles": [
+          "node_modules/bootstrap/dist/css/bootstrap-utilities.css",
+          "src/styles.scss"
+        ]
+      }
+    }
   }
 }

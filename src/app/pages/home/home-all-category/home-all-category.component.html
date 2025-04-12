@@ -1,15 +1,526 @@
-
-
- <app-category [categorygroupedDetails]="sortedCategory"></app-category>
-<div *ngFor="let data of sortedCategory">
-          
-    <div *ngFor="let key of getObjectKeys(data)">
-      
-        <div *ngIf="data[key].length">
-          <app-card-list  (categorySelectedEvent)="onViewAll($event)" [heading]="key" [carouselList]="data[key]"></app-card-list>
-          <!-- <lib-iw-carousel (categorySelectedEvent)="onViewAll($event)" [heading]="key" [carouselList]="data[key]"> </lib-iw-carousel> -->
-       
-        </div>
-      </div>
- 
+<section class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row gap-3 gap-md-4 bg-base2 py-3 overflow-scroll px-3 px-md-0"
+style="scrollbar-width: none;">
+<div class="d-flex align-items-center gap-3 bg-base3 py-2 px-3 rounded-1 hover-pointer">
+    <img src="./assets/images/homepage/Turnkey.svg" alt="">
+    <p class="mb-0 fw-normal">Turnkey <br>
+        Contractors</p>
 </div>
+<div class="d-flex align-items-center gap-3 bg-base3 py-2 px-3 rounded-1 hover-pointer">
+    <img src="./assets/images/homepage/interior-design.svg" alt="">
+    <p class="mb-0 fw-normal">Interior <br> Designers</p>
+</div>
+<div class="d-flex align-items-center gap-3 bg-base3 py-2 px-3 rounded-1 hover-pointer">
+    <img src="./assets/images/homepage/consultants.svg" alt="">
+    <p class="mb-0 fw-normal">Expert <br> Consultants  </p>
+</div>
+</section>
+<!-- cards -->
+<section class="bg-base3 px-0 px-xl-5">
+<!-- Turnkey Contractors -->
+<div class="px-0 px-xl-4 px-xxl-5">
+    <h3 class="text-black fw-medium ps-4 ps-xl-0 ps-xl-1 pt-5 pb-3 py-xl-5">Top Turnkey contractors for you</h3>
+    <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 overflow-scroll">
+        <!-- Card 1 -->
+        <div class="card turnkey-cards d-flex flex-column col border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" style="font-weight: 500;" aria-valuetext="architect-1">Architect 1</h5>
+                    <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
+                            <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
+                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(1.5)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card turnkey-cards d-flex flex-column col border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="architect-2">Architect 2</h5>
+                    <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card turnkey-cards d-flex flex-column col  border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="architect-3">Architect 3</h5>
+                    <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card turnkey-cards d-flex flex-column col  border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="architect-4">Architect 4</h5>
+                    <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-center py-4">
+        <a href="./all-turnkey-contractors.html" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none">View All</a>
+    </div>
+</div>
+<!-- Interior Designers -->
+<div class="px-0 px-xl-4 px-xxl-5">
+    <h3 class="text-black fw-medium ps-4 ps-xl-0 ps-xl-1 pt-5 pb-3 py-xl-5">Top Interior designers for you</h3>
+    <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 overflow-scroll">
+        <!-- Card 1 -->
+        <div class="card interior-cards d-flex flex-column col border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="interior-1">Interior Designer 1</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card interior-cards d-flex flex-column col border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="interior-2">Interior Designer 2</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card interior-cards d-flex flex-column col  border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="interior-3">Interior Designer 3</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card interior-cards d-flex flex-column col  border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="interior-4">Interior Designer 4</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-center py-4">
+        <button class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white">View All</button>
+    </div>
+</div>
+<!-- Consultants -->
+<div class="px-0 px-xl-4 px-xxl-5">
+    <h3 class="text-black fw-medium ps-4 ps-xl-0 ps-xl-1 pt-5 pb-3 py-xl-5">Top Consultants for you</h3>
+    <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 overflow-scroll">
+        <!-- Card 1 -->
+        <div class="card consultants-cards d-flex flex-column col border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="consultant-1">Consultant 1</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card consultants-cards d-flex flex-column col border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="consultant-2">Consultant 2</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card consultants-cards d-flex flex-column col  border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="consultant-3">Consultant 3</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card consultants-cards d-flex flex-column col  border-0 rounded-3">
+            <div class="bg-gray rounded-top-3">
+                <div class="swiper mySwiper" style="height: 11rem;">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">Slide 1</div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- Add pagination div for bullets -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Update navigation buttons position -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="p-3 pb-4">
+                <div class="d-flex justify-content-end">
+                    <img src="./assets/images/homepage/Save.svg" data-bs-toggle="modal" data-bs-target="#loginModal" alt="" class="img-save d-block hover-pointer">
+                    <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                </div>
+                <div>
+                    <h5 class="my-2" aria-valuetext="consultant-4">Consultant 4</h5>
+                                                <div class="d-flex gap-2 align-items-center mb-1">
+                        <div class="d-flex flex-nowrap gap-1 ">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
+                        </div>
+                        <p class="fw-normal mb-0 font h6">(0)</p>
+                    </div>
+                    <p class="mb-05 fw-normal text">Location - Hennur</p>
+                    <p class="mb-05">No. of projects executed <span>-10</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-center py-4">
+        <button class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white">View All</button>
+    </div>
+</div>
+</section>
