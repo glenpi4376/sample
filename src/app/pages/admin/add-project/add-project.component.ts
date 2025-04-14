@@ -478,8 +478,8 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
               name: this.projectForm.controls['state'].value.name
           },
           cityDetails: {
-              id: this.projectForm.controls['state'].value.id,
-              regionId: this.projectForm.controls['city'].value.id,
+              id: this.projectForm.controls['city'].value.id,
+              regionId: this.projectForm.controls['state'].value.id,
               name: this.projectForm.controls['city'].value.name
           },
           defaultLocation: true
