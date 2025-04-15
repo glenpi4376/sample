@@ -195,9 +195,33 @@ body{
     z-index: 1002;
 }
 
-.mobile-menu.show {
-    right: 0;
+
+/* Media query adjustments */
+@media (max-width: 991px) {
+  .mobile-menu {
+      width: 250px; /* Keep the same width */
+      right: -250px;
+  }
+  
+  .mobile-menu.show {
+      right: 0 !important;
+  }
 }
+
+/* Shared styles for both breakpoints */
+@media (max-width: 767px) {
+  .fs-28-20 {
+      font-size: 20px;
+  }
+  .fs-20-16 {
+      font-size: 16px;
+  }
+  .mobile-menu {
+      right: -90vw;
+      width: 90vw;
+  }
+}
+
 
 .mobile-menu ul {
     list-style: none;
@@ -230,7 +254,7 @@ body.no-scroll {
 }
 
 /* Media query adjustments */
-@media (min-width: 768px) and (max-width: 1400px) {
+@media  (max-width: 1400px) {
     .mobile-menu {
         right: -350px;
         width: 350px;
