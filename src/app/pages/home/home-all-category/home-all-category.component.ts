@@ -121,30 +121,26 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
 
   }
   ngAfterViewInit(): void {
-    const swipers = document.querySelectorAll('.mySwiper');
-    swipers.forEach((swiperEl) => {
-        new Swiper(swiperEl as HTMLElement, {
-            slidesPerView: 1,
-            spaceBetween: 10,
-            modules: [Navigation, Pagination],
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-                type: 'bullets',
-                bulletClass: 'swiper-pagination-bullet',
-                bulletActiveClass: 'swiper-pagination-bullet-active'
-            },
-            loop: true,
-            autoplay: {
-                delay: 3000,
-            },
-        });
+    this.swiper = new Swiper('.mySwiper', {
+      slidesPerView: 1,
+      spaceBetween: 10,
+      modules: [Navigation], // ✅ Properly enable Navigation
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      pagination: {  // Add pagination configuration
+        el: '.swiper-pagination',
+        clickable: true
+      },
+      loop: true,
+      autoplay: {
+        delay: 3000,
+      },
     });
-  }
+   
+
+}
   showSuccess(template: TemplateRef<any>) {
     // Pass the TemplateRef as the first argument, and the options (classname, delay) as the second argument
     this.toastService.show(template, {
