@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild, AfterViewInit, OnDestroy, ChangeDetectorRef, HostListener, QueryList, ViewChildren } from '@angular/core';
+import { Renderer2 } from '@angular/core';
 
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
@@ -33,6 +34,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
   resendOtpDisabled = false;
   // Country Code and Phone Number Validation
   @ViewChild('countryCodeRef') countryCodeRef!: ElementRef;
+  @ViewChild('countryCodeelt') countryCodeElt!: ElementRef;
   @ViewChild('dropdownRef') dropdownRef!: ElementRef;
   // countryCode = document.querySelector('.country-code');
    dropdown = document.querySelector('.drop-down');
@@ -58,7 +60,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
 
   private documentClickListener: (() => void) | null = null;
 
-  constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef,private router: Router,private http: CommonServiceLayerService,) {}
+  constructor(private cdRef: ChangeDetectorRef,private renderer: Renderer2,private eRef: ElementRef,private router: Router,private http: CommonServiceLayerService,) {}
   userId:any;
   userExists:any;
  userType:any;
@@ -129,9 +131,10 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
 
   }
   ngAfterViewInit(): void {
+ 
     if (document.querySelector('.mySwiper')) {  // Ensure element exists
       this.swiper = new Swiper('.mySwiper', {
-        slidesPerView: 1,
+        slidesPerView: 'auto',
         spaceBetween: 10,
         modules: [Navigation],
         navigation: {
@@ -187,8 +190,9 @@ ngOnDestroy(): void {
     }
   }
   getValidationData(key: string,type?:any): any {
-
   
+  
+
     this.selectedCountryCodeVal=key;
     if(type=="click"){
       this.mobileNumber=""
@@ -196,6 +200,9 @@ ngOnDestroy(): void {
     
     const countryCode = this.countryValidation1.find(obj => obj[key]);
     if(countryCode){
+      if (this.countryCodeElt && this.countryCodeElt.nativeElement) {
+        this.countryCodeElt.nativeElement.classList.add('active');
+      }
       this.phMaxval=countryCode[key].maxLength
       if(countryCode[key].minLength != countryCode[key].maxLength ){
         countryCode[key].errorMessage= "Please enter a valid "+countryCode[key].minLength+" digit mobile number"
@@ -231,6 +238,9 @@ ngOnDestroy(): void {
       this.phoneNumberLoginButtonDisabled = false;
     } else {
       this.phoneNumberLoginButtonDisabled = true;
+      // if (this.countryCodeElt && this.countryCodeElt.nativeElement) {
+      //   this.countryCodeElt.nativeElement.classList.add('active');
+      // }
     }
   }
 
@@ -238,7 +248,7 @@ ngOnDestroy(): void {
   toggleDropdown(event:any): void {
  
    // this.dropdownRef.nativeElement.classList.toggle('show');
-   
+
    event?.stopPropagation();
     this.dropdownVisible = !this.dropdownVisible;
   }

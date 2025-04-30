@@ -23,6 +23,8 @@ import { Navigation,Pagination } from 'swiper/modules';
 })
 export class HomeAllCategoryComponent {
   swiper!: Swiper;
+    turnkeyContractors: any[] = []
+
   categoryFullList: any = [{
     id: 1,
     icon: "../../../assets/images/int_designer.svg",
@@ -54,14 +56,14 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
 
   }
   ngOnInit(): void {
-    
+    this.getCategoryDetails();
     this.toastr.toast('error','Error','hi',true)
     //in button
    // this.copyLink()
 //  this.shareLinkOnWhatsApp();
 
-    this.categorygroupedDetails= this.categoryListService.getCategory()
-    console.log(this.categorygroupedDetails)
+    // this.categorygroupedDetails= this.categoryListService.getCategory()
+    // console.log(this.categorygroupedDetails)
     // categoryFullList: any[] = [
     //   {
     //     id: 1,
@@ -124,26 +126,27 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
   ngAfterViewInit(): void {
     const swipers = document.querySelectorAll('.mySwiper');
     swipers.forEach((swiperEl) => {
-        new Swiper(swiperEl as HTMLElement, {
-            slidesPerView: 1,
-            spaceBetween: 10,
-            modules: [Navigation, Pagination],
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-                type: 'bullets',
-                bulletClass: 'swiper-pagination-bullet',
-                bulletActiveClass: 'swiper-pagination-bullet-active'
-            },
-            loop: true,
-            autoplay: {
-                delay: 3000,
-            },
-        });
+      new Swiper(swiperEl as HTMLElement, {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        modules: [Navigation, Pagination],
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+          type: 'bullets',
+          bulletClass: 'swiper-pagination-bullet',
+          bulletActiveClass: 'swiper-pagination-bullet-active'
+        },
+        loop: true,
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false
+        },
+      });
     });
   }
   showSuccess(template: TemplateRef<any>) {
@@ -198,14 +201,7 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
     try {
 
       let payLoad: any = {};
-      payLoad.id = '1';
-
-      payLoad.city = "Bangalore",
-        payLoad.countye_Code = "91",
-        payLoad.country_Name = "India",
-        payLoad.state = "Karnataka",
-        payLoad.Area = "Some Nagar",
-        payLoad.zip_Code = "123456"
+      payLoad={cityDetails:{id:"f72bad7b-7568-4f4d-a225-f97827e8ab71"}}
 
 
       const request: RequestPayLoadFormat = {
@@ -248,6 +244,25 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
           this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
+          
+          this.categoryFullList.forEach((category:any) => {
+            // Find the matching object in categorygroupedDetails
+            const group = this.categorygroupedDetails.find(group => {
+              const groupName = Object.keys(group)[0]; // Extract the key (name)
+              return groupName === category.name; // Check if name matches
+            });
+          
+            // Only push to sortedList if a match was found
+          let val:any=(Object.values(group))[0]
+            if (val.length>0) {
+              
+              this.sortedCategory.push(group);
+            }
+          });
+       
+            // Only return keys that have a non-empty array
+          
+          // console.log(this.sortedCategory);
         } 
       })
     } catch (error) { console.error(error) }
@@ -260,4 +275,14 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
       getObjectKeys(obj: any): string[] {
         return Object.keys(obj);
       }
+
+
+        
+       
+            // Only return keys that have a non-empty array
+          
+          // console.log(this.sortedCategory);
+   
+  
+  
 }

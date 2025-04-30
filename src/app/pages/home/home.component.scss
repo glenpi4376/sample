@@ -5,13 +5,20 @@
     --clr-dark-brown: rgba(72, 51, 46, 1);
     --clr-gray :rgb(226, 222, 219);
   }
-  
+  .fw-medium {
+    font-weight: 500 !important;
+}
   /* search */
   .search-input:focus{
       outline: none ;
   }
-  
-  
+  .home-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+  }
+ 
   @keyframes pulse {
       0% { transform: scale(1); }
       50% { transform: scale(1.2); }

@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
+import Swiper from 'swiper';
+import { Navigation } from 'swiper/modules';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
@@ -29,6 +31,7 @@ export class OtpVerificationComponent {
        value : any;
        countryCode :any;
        userExist:any;
+  swiper: Swiper | undefined;
 
   ngOnInit(): void {
     this.startTimer();
@@ -127,7 +130,7 @@ export class OtpVerificationComponent {
     }
     this.otp[index] = input;
     const isFullyFilled = this.otp.every(digit => /^\d$/.test(digit));
-    
+    debugger;
     if(isFullyFilled){
 
       this.validateOtp() 
@@ -229,9 +232,24 @@ OnOTPSubmit(){
     this.otperrorMsg = document.querySelector('.otp-invalid-message') as HTMLElement;
     
     this.otpContinueBtn?.setAttribute("disabled", "true");
+      if (document.querySelector('.mySwiper')) {  // Ensure element exists
+          this.swiper = new Swiper('.mySwiper', {
+            slidesPerView: 'auto',
+            spaceBetween: 10,
+            modules: [Navigation],
+            navigation: {
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev',
+            },
+            loop: true,
+            autoplay: {
+              delay: 3000,
+            },
+          });
+        }
   }
   validateOtp(){
-  
+  debugger;
    
     try {
 console.log(this.otp)     
@@ -288,10 +306,22 @@ this.isSubmitted=true;
           localStorage.setItem('isLoggedin','true')
         //  this.router.navigate(['/home/all-category']);
         } else{
+         
           this.isOtpValid = false;
+          const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+  
+          inputs.forEach(input => input.classList.add('border-danger'));
         }
-      })
-    } catch (error) {    this.isOtpValid = false; console.error(error) }
+      }, (error: any) => {     this.isOtpValid = false;
+        const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+
+        inputs.forEach(input => input.classList.add('border-danger')); })
+    } catch (error) {  
+    
+      this.isOtpValid = false; 
+      const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+  
+      inputs.forEach(input => input.classList.add('border-danger'));console.error(error) }
   
   }
 }

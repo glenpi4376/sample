@@ -10,6 +10,15 @@
 // @import 'swiper/swiper-bundle.min.css';
 
 @import './assets/scss/variables';
+:root {
+  --clr-base: rgba(155, 120, 91, 1);
+  --clr-base2: rgba(244, 228, 216, 1);
+  --clr-base3: rgba(251, 246, 242, 1);
+  --clr-base4: rgba(254, 240, 237, 1);
+  --clr-dark-brown: rgba(72, 51, 46, 1);
+  --clr-gray: rgb(226, 222, 219);
+  --clr-chocolate: rgba(91, 48, 0, 1);
+}
 @font-face {
     font-family: 'Regular';
     src: url('/assets/fonts/Poppins-Regular.ttf') format('truetype');
@@ -21,6 +30,69 @@
 @font-face {
     font-family: 'Medium';
     src: url("/assets/fonts/Poppins-Medium.ttf");
+}
+/* In global styles */
+body {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+body{
+  font-size: 14px !important;
+}
+.bg-base2 {
+  background-color: var(--clr-base2);
+}
+.fw-medium {
+  font-weight: 500 !important;
+}
+.bg-base3 {
+  background-color: var(--clr-base3);
+}
+.bg-gray {
+  background-color: var(--clr-gray);
+}
+.bg-darkbrown {
+  background-color: var(--clr-dark-brown);
+}
+.bg-chocolate {
+  background-color: var(--clr-chocolate);
+}
+
+.border-darkbrown {
+  border: 2px solid rgba(72, 51, 46, 1) !important;
+}
+.hover-btn-dark-brown,
+.hover-btn-dark-light,
+.view-all-btn {
+  transition: all 0.2s ease-in-out;
+}
+.hover-btn-dark-brown:hover {
+  background-color: var(--clr-dark-brown) !important;
+  border-color: var(--clr-dark-brown) !important;
+  color: white;
+}
+
+.hover-btn-dark-light:hover {
+  background-color: white !important;
+  border-color: var(--clr-dark-brown) !important;
+  color: var(--clr-dark-brown) !important;
+}
+.hover-btn-black:hover {
+  background-color: black !important;
+  border-color: black !important;
+  color: white;
+  transition: all 0.25s ease;
+}
+
+/* Text */
+.text-base {
+  color: var(--clr-base);
+}
+.text-base4 {
+  color: var(--clr-base4);
+}
+.mb-05 {
+  margin-bottom: 3px;
 }
 input[type="number"] {
     border: 2px solid #b5b5b5; /* Gray border */
@@ -280,12 +352,35 @@ body.no-scroll {
 /* Swiper */
 .swiper {
   position: relative;
-  overflow: hidden;
-  margin-bottom: 15px;
-  border-radius: 8px;
+  width: 100%;     /* Full width */
+  height: 100vh;   /* Full viewport height or any specific height */
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;    /* Ensure the slide fills the container */
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: auto;    /* Maintain aspect ratio */
+  object-fit: contain; /* Ensures the full image fits without cutting off */
 }
 
 
+.header-link {
+  border-bottom: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+.header-link:hover {
+  border-bottom: 4px solid rgba(210, 90, 64, 1);
+  transition: all 0.4s ease;
+}
+.header-link:hover p {
+  color: rgba(92, 71, 54, 1) !important;
+}
 
 /* Style for the pagination bullets (dots) */
 .swiper-pagination {
@@ -326,7 +421,7 @@ body.no-scroll {
   z-index: 10;
   cursor: pointer;
   color: rgba(155, 120, 91, 1) !important;
-  background-color: rgba(255, 255, 255, 0.555);
+  // background-color: rgba(255, 255, 255, 0.555);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -346,7 +441,9 @@ body.no-scroll {
   font-size: 14px !important;
   font-weight: bold;
 }
-
+.fs-16{
+  font-size: 16px !important;
+}
 
   .fs-28-20{
     font-size: 28px;
@@ -496,4 +593,30 @@ h5, .h5 {
 // You can also use Bootstrap's font-weight utility class
 .fw-medium {
     font-weight: 500 !important;
+}
+.fs-16-10{
+  font-size: 10px !important;
+}
+.footer-logo{
+  max-width: 250px;
+}
+.footer-logo{
+  max-width: 150px !important;
+}
+.fw-medium {
+  font-weight: 500 !important;
+}
+.header-link{
+  transition: all 0.15s ease;
+  border-radius: 3px;
+}
+.header-link:hover{
+  // background-color: rgba(231, 197, 170, 1) !important;
+  color: rgba(92, 71, 54, 1) !important;
+}
+.header-link:hover p {
+  color: rgba(92, 71, 54, 1) !important;
+}
+.view-all-btn:hover{
+background-color: black !important;
 }

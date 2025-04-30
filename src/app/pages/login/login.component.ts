@@ -16,8 +16,8 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   phMaxval=0;
   selectedCountryCodeVal:any=''
   dropdownVisible=false;
-  countryCode:any;
- countryCodes:any[]=[{code:'+91',codeNumbers:10},{code:'+971',codeNumbers:12}]
+  countryCode1:any;
+ countryCodes:any[]=[{code:'+92',codeNumbers:10},{code:'+972',codeNumbers:12}]
   phoneNumber = '';
   otpValue = ['', '', '', ''];
   otpValid = false;
@@ -27,23 +27,24 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   timerInterval: any;
   resendOtpDisabled = false;
   // Country Code and Phone Number Validation
-  @ViewChild('countryCodeRef') countryCodeRef!: ElementRef;
+  @ViewChild('countryCodeRef') countryCodeElement!: ElementRef;
   @ViewChild('dropdownRef') dropdownRef!: ElementRef;
-  // countryCode = document.querySelector('.country-code');
+   countryCode = document.querySelector('.country-code');
+   phoneNumberLoginButton = document.querySelector('.login-mobile-continue-button');
+   mobileWrapper = document.querySelector('.mobile-wrapper');
    dropdown = document.querySelector('.drop-down');
    phoneNumberInput = document.querySelector('.phone-number');
    mobileNumber:any;
-   phoneNumberLoginButton = document.querySelector('.login-mobile-continue-button');
-   signUpText = document.querySelector('.signup-login-text');
+    signUpText = document.querySelector('.signup-login-text');
    OTPWrapper = document.querySelector('.Enter-OTP-wrapper');
    countryValidation1:any[] = [
    { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
-    {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
+    {'+972': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
    ]
   countryValidation: {
   } = {
     '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' },
-    '+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)' },
+    '+972': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)' },
     'default': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid mobile number' }
   };
 
@@ -55,15 +56,44 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef) {}
 
   ngOnInit(): void {
-    this.getValidationData("+91")
-    // Initialization logic here
+    this.getValidationData("+91");
+  
+    document.querySelectorAll('.drop-down-value').forEach((item) => {
+      item.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const selectedCode = target?.textContent?.trim() || '';
+  
+        if (this.countryCode) {
+          this.countryCode.textContent = selectedCode;
+          this.countryCode.classList.add('active');
+        }
+  
+        this.dropdown?.classList.remove('active');
+  
+        // Correct typing for phoneNumberInput
+        const inputElement = this.phoneNumberInput as HTMLInputElement;
+        if (inputElement) {
+          inputElement.value = '';
+        }
+  
+        // Correct typing for phoneNumberLoginButton
+        const buttonElement = this.phoneNumberLoginButton as HTMLButtonElement;
+        if (buttonElement) {
+          buttonElement.disabled = true;
+          buttonElement.classList.remove('active');
+        }
+      });
+    });
+    
   }
+  
+  
+ 
 
   ngAfterViewInit(): void {
-    this.swiper = new Swiper('.mySwiper', {
+    const swiper = new Swiper('.mySwiper', {
       slidesPerView: 1,
       spaceBetween: 10,
-      modules: [Navigation], // ✅ Properly enable Navigation
       navigation: {
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev',
@@ -72,7 +102,9 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
       autoplay: {
         delay: 3000,
       },
+      autoHeight: true,  // Automatically adjust height based on the slide's content
     });
+    
    
 
 }
@@ -130,8 +162,8 @@ get countryValidationKeys(): string[] {
   onInputChange(): void {
     
     console.log(this.countryCode)
-    console.log(Object.keys(this.countryCode))
-    let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
+    console.log(Object.keys(this.countryCode1))
+    let validation = this.getValidationData(String(Object.keys(this.countryCode1)[0]));
     if (!validation) return;
     let key = Object.keys(validation)[0]
     validation=validation[key]
@@ -206,10 +238,11 @@ get countryValidationKeys(): string[] {
 
   // Select a country code
   selectCountryCode(code: string): void {
-    
+    debugger;
     // this.selectedCountryCode = code;
     // this. toggleDropdown()  // Close the dropdown after selection
     this.dropdownVisible = !this.dropdownVisible;
+    this.countryCodeElement.nativeElement.classList.add('active');
      this.cdRef.detectChanges(); 
      
   }

@@ -5,10 +5,12 @@ import { HomeAllCategoryComponent } from './home-all-category/home-all-category.
 import { HomeSingleCategoryComponent } from './home-single-category/home-single-category.component';
 import { TestComponent } from '../../test/test.component';
 import { MobileSignupComponent } from '../mobile-signup/mobile-signup.component';
+import { TestHomeComponent } from './test-home/test-home.component';
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
       { path: '', redirectTo: 'all-category', pathMatch: 'full' },
+      {path: 'test-home', component: TestHomeComponent},
       {path: 'single-category/:category', component: HomeSingleCategoryComponent},
       {path: 'all-category', component: HomeAllCategoryComponent}]
   },
