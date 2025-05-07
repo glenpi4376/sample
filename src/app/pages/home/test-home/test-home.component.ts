@@ -257,7 +257,7 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
         return Object.keys(obj);
       }
       openSideOverlay(sidebarId: string) {
-        debugger;
+        
         const sidebar = document.querySelector(`.${sidebarId}`);
         const body = document.body;
         if (!sidebar) return;

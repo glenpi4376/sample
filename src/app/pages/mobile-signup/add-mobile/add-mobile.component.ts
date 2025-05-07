@@ -141,7 +141,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
           nextEl: '.swiper-button-next',
           prevEl: '.swiper-button-prev',
         },
-        loop: true,
+        loop: false,
         autoplay: {
           delay: 3000,
         },

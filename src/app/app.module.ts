@@ -6,7 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 
-import { appRoutes } from './app.routes';
+import { appRoutes as routes } from './app.routes';
 import { HomeComponent } from './pages/home/home.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 
@@ -34,7 +34,10 @@ import { CardListComponent } from './pages/home/card-list/card-list.component';
     BrowserAnimationsModule,
     HttpClientModule,
     ReactiveFormsModule,
-    FormsModule,
+    RouterModule.forRoot(routes, {
+      scrollPositionRestoration: 'enabled' // This enables scrolling to top
+    }),
+    
     NgSelectModule,
     SlickCarouselModule,
     CarouselModule,

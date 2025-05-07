@@ -77,25 +77,28 @@ export class OtpVerificationComponent {
 
 
 
-  startTimer(): void {
-    if (this.interval) {
-      clearInterval(this.interval);
-    }
-    this.timer = 120;
-    this.isResendDisabled = true;
-    this.timerMessage = '';
-
-    this.interval = setInterval(() => {
-      if (this.timer > 0) {
-        this.timer--;
-        this.timerMessage = `Time Left 0:${this.timer < 10 ? '0' + this.timer : this.timer}`;
-      } else {
-        this.isResendDisabled = false;
-        clearInterval(this.interval);
-        this.timerMessage = 'Time Expired';
-      }
-    }, 1000);
+startTimer(): void {
+  if (this.interval) {
+    clearInterval(this.interval);
   }
+  this.timer = 120;
+  this.isResendDisabled = true;
+  this.timerMessage = '';
+
+  this.interval = setInterval(() => {
+    if (this.timer > 0) {
+      this.timer--;
+
+      const minutes = Math.floor(this.timer / 60);
+      const seconds = this.timer % 60;
+      this.timerMessage = `Time Left ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+    } else {
+      this.isResendDisabled = false;
+      clearInterval(this.interval);
+      this.timerMessage = 'Time Expired';
+    }
+  }, 1000);
+}
 
   onResendOtp(): void {
    
@@ -130,7 +133,7 @@ export class OtpVerificationComponent {
     }
     this.otp[index] = input;
     const isFullyFilled = this.otp.every(digit => /^\d$/.test(digit));
-    debugger;
+    
     if(isFullyFilled){
 
       this.validateOtp() 
@@ -249,7 +252,7 @@ OnOTPSubmit(){
         }
   }
   validateOtp(){
-  debugger;
+  
    
     try {
 console.log(this.otp)     
