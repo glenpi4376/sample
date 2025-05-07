@@ -1,4 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
+import Swiper from 'swiper';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { CategoryServiceService } from '../../../services/categoryService/category-service.service';
@@ -47,6 +48,36 @@ console.log(typeof(item[this.category]))
   }
   })
 
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      const swipers = document.querySelectorAll('.mySwiper');
+  
+      swipers.forEach((swiperEl) => {
+        const paginationEl = swiperEl.querySelector('.swiper-pagination');
+        const nextEl = swiperEl.querySelector('.swiper-button-next');
+        const prevEl = swiperEl.querySelector('.swiper-button-prev');
+  
+        new Swiper(swiperEl as HTMLElement, {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          loop: true,
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false
+          },
+          navigation: {
+            nextEl: nextEl as HTMLElement,
+            prevEl: prevEl as HTMLElement
+          },
+          pagination: {
+            el: paginationEl as HTMLElement,
+            clickable: true
+          }
+        });
+      });
+    }, 300); // safer delay
   }
 closeModal(){}
   getStarRating(percentage: number): (string)[] {

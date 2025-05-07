@@ -25,11 +25,7 @@ export class HomeAllCategoryComponent {
   swiper!: Swiper;
     turnkeyContractors: any[] = []
 
-  categoryFullList: any = [{
-    id: 1,
-    icon: "../../../assets/images/int_designer.svg",
-    name: "Interior Designers"
-  },
+  categoryFullList: any = [
   
  {
     id: 3,
@@ -42,6 +38,11 @@ export class HomeAllCategoryComponent {
     name: "Turnkey Contractors"
   },
   {
+    id: 1,
+    icon: "../../../assets/images/int_designer.svg",
+    name: "Interior Designers"
+  },
+  {
     id: 4,
     icon: "../../../assets/images/legal_ctn.svg",
     name: "Consultants"
@@ -50,6 +51,7 @@ export class HomeAllCategoryComponent {
   sortedCategory:any[]=[];
   categorySelected='';
   template!: TemplateRef<any>;
+  isLoginOpen = false;
 linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev'
   @Input() categorygroupedDetails : any[]=[];
   constructor(private router: Router,private toastr:ToastrService, private http: CommonServiceLayerService,private categoryListService: CategoryServiceService,private toastService:ToasterService) {
@@ -96,22 +98,9 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
    
     
     // Iterate through the categoryFullList to maintain the order
-    this.categoryFullList.forEach((category:any) => {
-      // Find the matching object in categorygroupedDetails
-      const group = this.categorygroupedDetails.find(group => {
-        const groupName = Object.keys(group)[0]; // Extract the key (name)
-        return groupName === category.name; // Check if name matches
-      });
     
-      // Only push to sortedList if a match was found
-    let val:any=(Object.values(group))[0]
-      if (val.length>0) {
-        
-        this.sortedCategory.push(group);
-      }
-    });
+  
     
-    console.log(this.sortedCategory);
     
     
     // const categoryList=this.categoryListService.getCategory()
@@ -124,31 +113,48 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
 
   }
   ngAfterViewInit(): void {
-    const swipers = document.querySelectorAll('.mySwiper');
-    swipers.forEach((swiperEl) => {
-      new Swiper(swiperEl as HTMLElement, {
-        slidesPerView: 1,
-        spaceBetween: 10,
-        modules: [Navigation, Pagination],
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-        },
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true,
-          type: 'bullets',
-          bulletClass: 'swiper-pagination-bullet',
-          bulletActiveClass: 'swiper-pagination-bullet-active'
-        },
-        loop: true,
-        autoplay: {
-          delay: 3000,
-          disableOnInteraction: false
-        },
+    setTimeout(() => {
+      const swipers = document.querySelectorAll('.mySwiper');
+  
+      swipers.forEach((swiperEl) => {
+        const paginationEl = swiperEl.querySelector('.swiper-pagination');
+        const nextEl = swiperEl.querySelector('.swiper-button-next');
+        const prevEl = swiperEl.querySelector('.swiper-button-prev');
+  
+        new Swiper(swiperEl as HTMLElement, {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          loop: true,
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false
+          },
+          navigation: {
+            nextEl: nextEl as HTMLElement,
+            prevEl: prevEl as HTMLElement
+          },
+          pagination: {
+            el: paginationEl as HTMLElement,
+            clickable: true
+          }
+        });
       });
-    });
+    }, 300); // safer delay
   }
+  
+  
+  portfolioClick(val?:any){
+    
+    if(val){
+    this.isLoginOpen = true;
+  }
+  }
+  loginClose(){
+    this.isLoginOpen = false;
+  }
+loginClick(){
+  this.router.navigate(['/mobile-signin/signin']);
+}
   showSuccess(template: TemplateRef<any>) {
     // Pass the TemplateRef as the first argument, and the options (classname, delay) as the second argument
     this.toastService.show(template, {
@@ -232,7 +238,7 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
           // console.log(groupList)
           // let categorydict : { [key: string]: any[] } = {};
           // groupList.forEach((data)=>{
-          //  categorydict[data] = [];
+          //   categorydict[data] = [];
           // })
           // const apiResponse=response;
           // apiResponse.forEach((item)=>{
@@ -241,6 +247,7 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
           //   }
           // })
           // console.log(categorydict)
+          
           this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
@@ -263,7 +270,25 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
             // Only return keys that have a non-empty array
           
           // console.log(this.sortedCategory);
+          // this.categoryFullList.forEach((category:any) => {
+          //   // Find the matching object in categorygroupedDetails
+          //   const group = this.categorygroupedDetails.find(group => {
+          //     const groupName = Object.keys(group)[0]; // Extract the key (name)
+          //     return groupName === category.name; // Check if name matches
+          //   });
+          
+          //   // Only push to sortedList if a match was found
+          //   
+          // let val:any=(Object.values(group))[0]
+          //   if (val.length>0) {
+              
+          //     this.sortedCategory.push(group);
+          //   }
+          // });
+          
+          console.log(this.sortedCategory);
         } 
+        
       })
     } catch (error) { console.error(error) }
   }

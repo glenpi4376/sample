@@ -238,7 +238,7 @@ get countryValidationKeys(): string[] {
 
   // Select a country code
   selectCountryCode(code: string): void {
-    debugger;
+    
     // this.selectedCountryCode = code;
     // this. toggleDropdown()  // Close the dropdown after selection
     this.dropdownVisible = !this.dropdownVisible;

@@ -126,6 +126,11 @@ searchLabel=''
  console.log( keys)
 
   }
+  goto(page:any) {
+    if(page=='login'){
+    this.router.navigate(['/mobile-signin/signin']);
+    }
+  }
   toggleMobileMenu() {
     this.isMenuOpen = !this.isMenuOpen;
     // Toggle the body-overlay and no-scroll classes

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -12,11 +12,16 @@ import { Router, RouterOutlet } from '@angular/router';
 export class AppComponent {
   title = 'inweaver-ui';
   constructor(private router: Router){
-    
+  
     console.log(localStorage.getItem('access_token'))
     if(!localStorage.getItem('access_token')){
     this.router.navigate(['/home']);
     }
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        window.scrollTo(0, 0); // Scroll to top
+      }
+    });
   }
   ngOnInit() {
     
