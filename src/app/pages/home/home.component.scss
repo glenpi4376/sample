@@ -12,6 +12,30 @@
   .search-input:focus{
       outline: none ;
   }
+  .position-relative{
+    position:relative
+  }
+  .my-account-dropdown {
+    background: rgba(255, 255, 0, 0.5) !important; /* yellow background to confirm */
+    display: block !important;
+    max-height: 500px !important;
+    overflow: visible !important;
+    position: absolute !important;
+    top: 100% !important;
+    z-index: 9999 !important;
+  }
+  
+  
+  
+  .my-account-dropdown.active {
+    max-height: 15rem; /* Allow space for dropdown items */
+  }
+  .my-account-dropdown > ul > li:hover{
+    background-color: antiquewhite;
+  }
+  // .my-account-dropdown.active{
+  //   height: 7rem !important;
+  // }
   .home-header {
     position: sticky;
     top: 0;

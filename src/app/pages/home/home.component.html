@@ -51,6 +51,20 @@
                     <p class="mb-0 text-base fw-medium ">Login</p>
                     <img src="./assets/images/homepage/login-logo.png" class="img-fluid hover-pointer" alt="">
                 </div>
+                <!-- <div (click)="myAccountClick()"
+     class="d-flex align-items-center gap-2 hover-pointer py-1 header-link position-relative my-account-dropdown-btn">
+    <p class="mb-0 text-base fw-medium">My Account</p>
+    <img src="./assets/images/arrow-down.svg" class="img-fluid hover-pointer" alt="">
+    
+    <div class="my-account-dropdown" [class.active]="ismyAcc">
+        <ul class="list-unstyled p-2">
+            <li class="p-1 ps-3 fs-16-14">Settings</li>
+            <li class="p-1 ps-3 fs-16-14">Help</li>
+            <li class="p-1 ps-3 fs-16-14">Logout</li>
+        </ul>
+    </div>
+</div> -->
+
             </div>
         </div>
     </nav>
@@ -86,7 +100,7 @@
 
 <div class="body-overlay" [class.active]="isMenuOpen" (click)="closeAllSidebars()"></div>
 
-<router-outlet></router-outlet>
+<router-outlet style="z-index:999"></router-outlet>
 <!-- <div class="mobile-menu">
     <div class="w-100 d-flex justify-content-end px-4 mt-4 pt-md-3">
         <div class="mobile-menu-hamburger" >

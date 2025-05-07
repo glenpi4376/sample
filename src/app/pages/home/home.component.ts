@@ -37,6 +37,7 @@ interface GroupedDetails {
 export class HomeComponent implements OnInit {
   categorySelected='';
   isShowAll=true;
+  ismyAcc=false
   @ViewChild('owlCar') owlCar!: any;
   isMenuOpen = false;
 
@@ -130,6 +131,11 @@ searchLabel=''
     if(page=='login'){
     this.router.navigate(['/mobile-signin/signin']);
     }
+  }
+  myAccountClick(){
+    this.ismyAcc = !this.ismyAcc;
+    // Toggle the body-overlay and no-scroll classes
+  
   }
   toggleMobileMenu() {
     this.isMenuOpen = !this.isMenuOpen;
