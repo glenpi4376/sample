@@ -37,6 +37,7 @@ interface GroupedDetails {
 export class HomeComponent implements OnInit {
   categorySelected='';
   isShowAll=true;
+  ismyAcc=false
   @ViewChild('owlCar') owlCar!: any;
   isMenuOpen = false;
 
@@ -102,15 +103,15 @@ searchLabel=''
   @ViewChild('searchInput') searchInput!: ElementRef;
   isSmallScreen = false;
   ngOnInit(): void {
-    
+    this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
     this.getCategoryDetails();
     console.log(localStorage.getItem('access_token'))
-    if(localStorage.getItem('access_token')){
-    this.isLoggedin=(localStorage.getItem('access_token')=='true')?true:false;
-    }else{
-      this.isLoggedin=false
-    }
+    // if(localStorage.getItem('access_token')){
+    // this.isLoggedin=(localStorage.getItem('access_token')=='true')?true:false;
+    // }else{
+    //   this.isLoggedin=false
+    // }
     this.initializeSidebarFunctionality();
   }
   getObjectKeys(obj: any){
@@ -130,6 +131,11 @@ searchLabel=''
     if(page=='login'){
     this.router.navigate(['/mobile-signin/signin']);
     }
+  }
+  myAccountClick(){
+    this.ismyAcc = !this.ismyAcc;
+    // Toggle the body-overlay and no-scroll classes
+  
   }
   toggleMobileMenu() {
     this.isMenuOpen = !this.isMenuOpen;

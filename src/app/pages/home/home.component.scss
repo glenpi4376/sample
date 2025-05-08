@@ -12,6 +12,46 @@
   .search-input:focus{
       outline: none ;
   }
+  .position-relative{
+    position:relative
+  }
+
+  
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+  }
+
+  @media (min-width: 1560px){
+    .header-container{
+      max-width: 1500px;
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+  .my-account-dropdown {
+    background: white !important; /* yellow background to confirm */
+    display: block !important;
+    max-height: 500px !important;
+    overflow: visible !important;
+    position: absolute !important;
+    top: 100% !important;
+    z-index: 9999 !important;
+  }
+  
+  
+  
+  .my-account-dropdown.active {
+    max-height: 15rem; /* Allow space for dropdown items */
+  }
+  .my-account-dropdown > ul > li:hover{
+    background-color: antiquewhite;
+  }
+  // .my-account-dropdown.active{
+  //   height: 7rem !important;
+  // }
   .home-header {
     position: sticky;
     top: 0;
