@@ -105,7 +105,7 @@ searchLabel=''
   ngOnInit(): void {
     this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
-    this.getCategoryDetails();
+    // this.getCategoryDetails();
     console.log(localStorage.getItem('access_token'))
     // if(localStorage.getItem('access_token')){
     // this.isLoggedin=(localStorage.getItem('access_token')=='true')?true:false;
