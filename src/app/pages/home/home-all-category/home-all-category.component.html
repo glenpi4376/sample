@@ -47,10 +47,10 @@
                       <div class="swiper-button-prev"></div>
                     </div>
                   </div>
-                  <div class="p-3 pb-4"     (click)="openSideOverlay(bodyTpl, footerTpl,j)">
+                  <div class="p-3 pb-4"    >
                     <div class="d-flex justify-content-end">
-                      <img src="./assets/images/homepage/Save.svg" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
-                      <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
+                      <img src="./assets/images/homepage/Save.svg"  (click)="openSideOverlay(bodyTpl, footerTpl,j)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
+                      <img src="./assets/images/homepage/Saved.svg"  (click)="openSideOverlay(bodyTpl, footerTpl,j)" class="img-saved d-none hover-pointer" alt="">
                     </div>
                     <div>
                       <h5 class="my-2" aria-valuetext="architect-1">{{ item.cardTitle }}</h5>

@@ -76,7 +76,7 @@ export class AppComponent {
   }
   
   // closeSideOverlay(): void {
-  //   debugger;
+  //   
   //   const overlayContent = document.querySelector('.overlay-content');
   //   if (overlayContent) {
   //     overlayContent.classList.remove('open');
