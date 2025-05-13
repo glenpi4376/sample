@@ -220,7 +220,7 @@ ngOnDestroy(): void {
   
   // Phone Number Validation
   onInputChange(): void {
-debugger;
+
     console.log(this.countryCode)
     console.log(Object.keys(this.countryCode))
     let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
@@ -229,7 +229,7 @@ debugger;
     validation=validation[key]
     let mobileStr = String(this.mobileNumber);
     if (mobileStr.length > validation.maxLength) {
-  debugger;
+  
       this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
      // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
       this.phoneNumberLoginButtonDisabled = true;

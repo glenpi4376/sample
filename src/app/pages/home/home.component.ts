@@ -142,7 +142,7 @@ searchLabel=''
 
 // @HostListener('document:click', ['$event'])
 // handleOutsideClick(event: MouseEvent): void {
-//   debugger;
+//   
 //   // const clickedInside = this.accountDropdownRef.nativeElement.contains(event.target);
 //   // if (!clickedInside) {
 //   //   this.ismyAcc = false;
