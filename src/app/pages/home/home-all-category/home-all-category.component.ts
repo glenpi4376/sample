@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, QueryList, TemplateRef, ViewChildren } from '@angular/core';
+import { Component, ElementRef, Input, QueryList, TemplateRef, ViewChildren, ChangeDetectorRef } from '@angular/core';
 import { CarouselModule } from 'ngx-bootstrap/carousel/carousel.module';
 import { CarouselComponent } from 'ngx-owl-carousel-o';
 import { IwCarouselModule } from '../../../components/iw-carousel/iw-carousel.module';
@@ -62,6 +62,7 @@ swiperInstances: Swiper[] = [];
     private categoryListService: CategoryServiceService,
     private toastService: ToasterService,
     private appComponent: AppComponent,
+    private cdr: ChangeDetectorRef,
     private overlayService: CommonServiceLayerService // Replace 'any' with the actual type if available
   ) {}
 
@@ -110,13 +111,17 @@ swiperInstances: Swiper[] = [];
     // }
   }
 
- ngAfterViewInit() {
+ngAfterViewInit() {
+  this.cdr.detectChanges();
   this.initSwipers();
 }
 
+private lastSwiperCount = 0;
+
 ngAfterViewChecked() {
-  // Detect if new swiper elements have rendered
-  if (this.swiperElements && this.swiperElements.length !== this.swiperInstances.length) {
+  const currentCount = this.swiperElements.length;
+  if (currentCount !== this.lastSwiperCount) {
+    this.lastSwiperCount = currentCount;
     this.initSwipers();
   }
 }
