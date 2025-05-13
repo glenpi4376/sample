@@ -36,7 +36,7 @@
                 <!-- <div  class="card turnkey-cards d-flex flex-column col border-0 rounded-3"> -->
                 <div *ngIf="i < 4" class="card turnkey-cards d-flex flex-column col border-0 rounded-3">
                   <div class="bg-gray rounded-top-3 home">
-                    <div class="swiper mySwiper">
+                    <div class="swiper mySwiper" #swiperRef>
                       <div class="swiper-wrapper">
                         <div class="swiper-slide" *ngFor="let image of item.imagesForCards">
                           <img [src]="image" alt="">

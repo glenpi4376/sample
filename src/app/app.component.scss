@@ -10,7 +10,7 @@
   display: flex;
   justify-content: flex-end;
   pointer-events: none;
-  opacity: 0;
+  opacity: 0 !important;
 
   // ✅ Enable scroll if content exceeds height
   overflow-y: auto;
@@ -20,7 +20,7 @@
   &.active {
     background-color: rgba(0, 0, 0, 0.5);
     pointer-events: auto;
-    opacity: 1;
+    opacity: 1 !important;
   }
 
   .overlay-content {

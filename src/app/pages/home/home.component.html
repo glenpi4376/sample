@@ -80,13 +80,13 @@
                 class="d-flex align-items-center gap-2 text-decoration-none text-base"><img
                     src="./assets/images/homepage/login-logo.png" style="height: 25px; width: 25px;"
                     class="img-fluid" alt=""><span>Login</span> </a> </li>
-                     <div *ngIf="!isLoggedin" class="accordion" id="accordionExample">
-                        <div class="accordion-item">
+                     <div *ngIf="!isLoggedin" class="accordion px-2" id="accordionExample" style="border-bottom: 1px solid black;">
+                        <div class="accordion-item custom-accordion">
                             <h2 class="accordion-header">
                                 <button class="accordion-button text-base fw-medium collapsed d-flex gap-2 flex-nowrap"
                                     type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
                                     aria-expanded="false" aria-controls="collapseOne">
-                                    <img src="./assets/images/Ellipse 27.png" alt=""> <span>Profile</span>
+                                    <img src="./assets/images/Ellipse 27.png" alt=""> <span class="text-decoration-none text-base">Profile</span>
                                 </button>
                             </h2>
                             <div id="collapseOne" class="accordion-collapse collapse"

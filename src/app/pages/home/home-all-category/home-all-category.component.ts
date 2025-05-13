@@ -1,4 +1,4 @@
-import { Component, Input, TemplateRef } from '@angular/core';
+import { Component, ElementRef, Input, QueryList, TemplateRef, ViewChildren } from '@angular/core';
 import { CarouselModule } from 'ngx-bootstrap/carousel/carousel.module';
 import { CarouselComponent } from 'ngx-owl-carousel-o';
 import { IwCarouselModule } from '../../../components/iw-carousel/iw-carousel.module';
@@ -23,6 +23,8 @@ import { AppComponent } from '../../../app.component';
 })
 export class HomeAllCategoryComponent {
   swiper!: Swiper;
+  @ViewChildren('swiperRef') swiperElements!: QueryList<ElementRef>;
+swiperInstances: Swiper[] = [];
   turnkeyContractors: any[] = [];
   categoryFullList: any = [
     {
@@ -108,35 +110,52 @@ export class HomeAllCategoryComponent {
     // }
   }
 
-  ngAfterViewInit(): void {
-    setTimeout(() => {
-      const swipers = document.querySelectorAll('.mySwiper');
-  
-      swipers.forEach((swiperEl) => {
-        const paginationEl = swiperEl.querySelector('.swiper-pagination');
-        const nextEl = swiperEl.querySelector('.swiper-button-next');
-        const prevEl = swiperEl.querySelector('.swiper-button-prev');
-  
-        new Swiper(swiperEl as HTMLElement, {
-          slidesPerView: 1,
-          spaceBetween: 10,
-          loop: true,
-          autoplay: {
-            delay: 3000,
-            disableOnInteraction: false
-          },
-          navigation: {
-            nextEl: nextEl as HTMLElement,
-            prevEl: prevEl as HTMLElement
-          },
-          pagination: {
-            el: paginationEl as HTMLElement,
-            clickable: true
-          }
-        });
-      });
-    }, 300); // safer delay
+ ngAfterViewInit() {
+  this.initSwipers();
+}
+
+ngAfterViewChecked() {
+  // Detect if new swiper elements have rendered
+  if (this.swiperElements && this.swiperElements.length !== this.swiperInstances.length) {
+    this.initSwipers();
   }
+}
+
+initSwipers() {
+  // Destroy any previous instances
+  this.swiperInstances.forEach(instance => instance.destroy(true, true));
+  this.swiperInstances = [];
+
+  setTimeout(() => {
+    this.swiperElements.forEach((swiperRef: ElementRef) => {
+      const el = swiperRef.nativeElement as HTMLElement;
+      const paginationEl = el.querySelector('.swiper-pagination');
+      const nextEl = el.querySelector('.swiper-button-next');
+      const prevEl = el.querySelector('.swiper-button-prev');
+
+      const instance = new Swiper(el, {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        loop: true,
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false
+        },
+        navigation: {
+          nextEl: nextEl as HTMLElement,
+          prevEl: prevEl as HTMLElement
+        },
+        pagination: {
+          el: paginationEl as HTMLElement,
+          clickable: true
+        }
+      });
+
+      this.swiperInstances.push(instance);
+    });
+  }, 100);
+}
+
   
   portfolioClick(val?:any){
     if(val){

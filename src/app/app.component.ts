@@ -67,6 +67,29 @@ export class AppComponent {
       this.isSideOverlayOpen = false;
       this.overlayContent = '';
       document.body.style.overflow = '';
+       const sideoverlayContent = document.querySelector('.side-overlay');
+    if (sideoverlayContent) {
+      sideoverlayContent.classList.remove('active');
+    }
     }, this.animationDuration);
+    
   }
+  
+  // closeSideOverlay(): void {
+  //   debugger;
+  //   const overlayContent = document.querySelector('.overlay-content');
+  //   if (overlayContent) {
+  //     overlayContent.classList.remove('open');
+  //   }
+  //   const sideoverlayContent = document.querySelector('.side-overlay');
+  //   if (sideoverlayContent) {
+  //     sideoverlayContent.classList.remove('active');
+  //   }
+  //   // Close the overlay after the animation duration
+  //   setTimeout(() => {
+  //     this.isSideOverlayOpen = false;
+  //     this.overlayContent = '';
+  //     document.body.style.overflow = '';
+  //   }, this.animationDuration);
+  // }
 }
