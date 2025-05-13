@@ -1,6 +1,8 @@
 import { Component, ViewChild, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
+import { ChangeDetectorRef } from '@angular/core';
+
 import { CommonServiceLayerService } from '../services/common-service-layer.service';
 
 @Component({
@@ -30,7 +32,7 @@ export class AppComponent {
       document.body.style.overflow = '';
     }, this.animationDuration);
   }
-  constructor(private router: Router, private overlayService: CommonServiceLayerService) {
+  constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService) {
   this.overlayService.header$.subscribe((tpl) => (this.headerTpl = tpl));
   this.overlayService.body$.subscribe((tpl) => (this.bodyTpl = tpl));
   this.overlayService.footer$.subscribe((tpl) => (this.footerTpl = tpl));
@@ -56,24 +58,24 @@ export class AppComponent {
     }, 0);
   }
 
-  closeSideOverlay(): void {
-    const overlayContent = document.querySelector('.overlay-content');
-    if (overlayContent) {
-      overlayContent.classList.remove('open');
-    }
+closeSideOverlay(): void {
+  this.isSideOverlayOpen = false; // This removes the 'active' class immediately
+  this.cdr.detectChanges();       // Force DOM update right now
 
-    // Close the overlay after the animation duration
-    setTimeout(() => {
-      this.isSideOverlayOpen = false;
-      this.overlayContent = '';
-      document.body.style.overflow = '';
-       const sideoverlayContent = document.querySelector('.side-overlay');
-    if (sideoverlayContent) {
-      sideoverlayContent.classList.remove('active');
-    }
-    }, this.animationDuration);
-    
+  const overlayContent = document.querySelector('.overlay-content');
+  if (overlayContent) {
+    overlayContent.classList.remove('open');
   }
+
+  setTimeout(() => {
+    this.overlayContent = '';
+    document.body.style.overflow = '';
+  }, this.animationDuration);
+}
+
+
+
+
   
   // closeSideOverlay(): void {
   //   
