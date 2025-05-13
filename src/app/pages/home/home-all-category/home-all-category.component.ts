@@ -268,7 +268,8 @@ export class HomeAllCategoryComponent {
     this.appComponent.openSideOverlay();
   // }
     }else{
-      this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
+      //api call
+     // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
     }
 }
   }

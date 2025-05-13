@@ -23,7 +23,7 @@
                     <p class="mb-0 text-base fw-medium ">Login</p>
                     <img src="./assets/images/homepage/login-logo.png" class="img-fluid hover-pointer" alt="">
                 </div>
-                <div *ngIf="!isLoggedin" (click)="myAccountClick($event)" #accountContainer
+                <div *ngIf="isLoggedin" (click)="myAccountClick($event)" #accountContainer
      class="d-flex align-items-center gap-2 hover-pointer py-1 header-link position-relative my-account-dropdown-btn">
     <!-- <p class="mb-0 text-base fw-medium">My Account</p>
     <img src="./assets/images/arrow-down.svg" class="img-fluid hover-pointer" alt="">
