@@ -27,7 +27,7 @@
 </section>
 <section class="bg-base3 px-0 px-xl-5">
     <!-- Turnkey Contractors -->
-    <div class="px-0 px-xxl-3" *ngFor="let category of sortedCategory">
+    <div class="px-0 px-xxl-3" *ngFor="let category of sortedCategory;let j = index">
         <ng-container *ngFor="let key of getObjectKeys(category)">
         <h3 class="text-black fw-medium ps-4 ps-xl-0 ps-xl-1 pt-5 pb-3 py-xl-5">Top {{ key }} for you</h3>
         <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 overflow-scroll">
@@ -47,7 +47,7 @@
                       <div class="swiper-button-prev"></div>
                     </div>
                   </div>
-                  <div class="p-3 pb-4"     (click)="portfolioClick(true)">
+                  <div class="p-3 pb-4"     (click)="openSideOverlay(bodyTpl, footerTpl,j)">
                     <div class="d-flex justify-content-end">
                       <img src="./assets/images/homepage/Save.svg" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
                       <img src="./assets/images/homepage/Saved.svg" class="img-saved d-none hover-pointer" alt="">
@@ -651,3 +651,50 @@
       </div>
   </div>
 </footer>
+<ng-template #bodyTpl>
+  <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+   <!-- <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+    <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+   <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+    <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+   <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+    <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+   <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+    <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+   <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p> -->
+</ng-template>
+
+<ng-template #footerTpl>
+  <div class="footer-btn-container">
+    <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto">
+      <a href="./login.html" class="text-white text-decoration-none">Continue</a>
+    </button>
+  </div>
+</ng-template>
+
+<!-- 
+<div class="d-flex justify-content-end mb-3">
+  <button class="btn btn-primary" (click)="openSideOverlay(bodyTpl, footerTpl)">
+    <i class="fas fa-bars me-2"></i>Open Side Panel
+  </button>
+</div> -->

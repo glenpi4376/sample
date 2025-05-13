@@ -1,0 +1,17 @@
+<div class="side-overlay" [class.active]="isOpen" (click)="close()">
+  <div class="overlay-content" (click)="$event.stopPropagation()">
+    <!-- Dynamic Header -->
+    <ng-container *ngTemplateOutlet="headerTemplate"></ng-container>
+
+    <!-- Dynamic Body -->
+    <ng-container *ngTemplateOutlet="bodyTemplate"></ng-container>
+
+    <!-- Dynamic Footer -->
+    <ng-container *ngTemplateOutlet="footerTemplate"></ng-container>
+
+    <!-- Close Button -->
+    <button (click)="close()" class="close-btn">
+      <i class="fas fa-times"></i> Close
+    </button>
+  </div>
+</div>

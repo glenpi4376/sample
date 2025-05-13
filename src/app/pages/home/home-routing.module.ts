@@ -6,13 +6,16 @@ import { HomeSingleCategoryComponent } from './home-single-category/home-single-
 import { TestComponent } from '../../test/test.component';
 import { MobileSignupComponent } from '../mobile-signup/mobile-signup.component';
 import { TestHomeComponent } from './test-home/test-home.component';
+import { PortfolioComponent } from './portfolio/portfolio.component';
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
       { path: '', redirectTo: 'all-category', pathMatch: 'full' },
       {path: 'test-home', component: TestHomeComponent},
       {path: 'single-category/:category', component: HomeSingleCategoryComponent},
-      {path: 'all-category', component: HomeAllCategoryComponent}]
+      {path: 'all-category', component: HomeAllCategoryComponent},
+       {path: 'portfolio', component: PortfolioComponent},
+    ]
   },
   {path: 'test', component: TestComponent}
 ];

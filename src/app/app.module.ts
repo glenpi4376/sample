@@ -24,9 +24,10 @@ import { MobileSignupModule } from './pages/mobile-signup/mobile-signup.module';
 import { NgbModule, NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
 import { ToasterModule } from './components/toaster/toaster.module';
 import { CardListComponent } from './pages/home/card-list/card-list.component';
+import { IwSideoverlayComponent } from './iw-sideoverlay/iw-sideoverlay.component';
 
 @NgModule({
-  declarations: [AppComponent,HomeComponent,TestComponent,CategoryComponent,IwCarouselComponent,AdminComponent,CardListComponent],
+  declarations: [AppComponent,HomeComponent,TestComponent,IwSideoverlayComponent,CategoryComponent,IwCarouselComponent,AdminComponent,CardListComponent],
   imports: [
     CommonModule,
     FormsModule,

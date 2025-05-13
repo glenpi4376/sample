@@ -20,10 +20,11 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
   isEmailselected=false;
   email:any;
   phMaxval=0;
+  outsideClick=false
   selectedCountryCodeVal:any=''
   dropdownVisible=false;
   countryCode:any;
- countryCodes:any[]=[{code:'+91',codeNumbers:10},{code:'+971',codeNumbers:12}]
+ countryCodes:any[]=[{code:'+91',codeNumbers:10}]
   phoneNumber = '';
   
   otpValid = false;
@@ -46,13 +47,13 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
    OTPWrapper = document.querySelector('.Enter-OTP-wrapper');
    countryValidation1:any[] = [
    { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
-    {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
+   // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
    ]
   countryValidation: {
   } = {
     '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' },
-    '+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)' },
-    'default': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid mobile number' }
+    // '+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)' },
+    // 'default': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid mobile number' }
   };
 
   // @ViewChild('country-code') countryCodeRef!: ElementRef;
@@ -219,7 +220,7 @@ ngOnDestroy(): void {
   
   // Phone Number Validation
   onInputChange(): void {
-
+debugger;
     console.log(this.countryCode)
     console.log(Object.keys(this.countryCode))
     let validation = this.getValidationData(String(Object.keys(this.countryCode)[0]));
@@ -228,13 +229,13 @@ ngOnDestroy(): void {
     validation=validation[key]
     let mobileStr = String(this.mobileNumber);
     if (mobileStr.length > validation.maxLength) {
-  
+  debugger;
       this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
      // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
       this.phoneNumberLoginButtonDisabled = true;
     }
 
-    if ((mobileStr.length) >= validation.minLength) {
+    if ((mobileStr.length) >= validation.minLength && mobileStr[0] !== "0") {
       this.phoneNumberLoginButtonDisabled = false;
     } else {
       this.phoneNumberLoginButtonDisabled = true;

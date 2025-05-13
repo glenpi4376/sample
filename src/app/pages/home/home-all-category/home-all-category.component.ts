@@ -1,4 +1,3 @@
-
 import { Component, Input, TemplateRef } from '@angular/core';
 import { CarouselModule } from 'ngx-bootstrap/carousel/carousel.module';
 import { CarouselComponent } from 'ngx-owl-carousel-o';
@@ -12,57 +11,65 @@ import { ToasterService } from '../../../components/toaster/toaster.service';
 import { ToastrService } from '../../../components/toastr/toastr.service';
 import { CardListComponent } from '../card-list/card-list.component';
 import Swiper from 'swiper';
-import { Navigation,Pagination } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
+import { AppComponent } from '../../../app.component';
 
 @Component({
   selector: 'app-home-all-category',
   standalone: true,
-  imports: [IwCarouselModule,CommonModule,CategoryComponent,CardListComponent],
+  imports: [IwCarouselModule, CommonModule, CategoryComponent, CardListComponent],
   templateUrl: './home-all-category.component.html',
   styleUrl: './home-all-category.component.scss'
 })
 export class HomeAllCategoryComponent {
   swiper!: Swiper;
-    turnkeyContractors: any[] = []
-
+  turnkeyContractors: any[] = [];
   categoryFullList: any = [
-  
- {
-    id: 3,
-    icon: "../../../assets/images/project_manager.svg",
-    name: "Project Managers"
-  },
-  {
-    id: 4,
-    icon: "../../../assets/images/cost_ctn.svg",
-    name: "Turnkey Contractors"
-  },
-  {
-    id: 1,
-    icon: "../../../assets/images/int_designer.svg",
-    name: "Interior Designers"
-  },
-  {
-    id: 4,
-    icon: "../../../assets/images/legal_ctn.svg",
-    name: "Consultants"
-  },
-  ]
-  sortedCategory:any[]=[];
-  categorySelected='';
+    {
+      id: 3,
+      icon: "../../../assets/images/project_manager.svg",
+      name: "Project Managers"
+    },
+    {
+      id: 4,
+      icon: "../../../assets/images/cost_ctn.svg",
+      name: "Turnkey Contractors"
+    },
+    {
+      id: 1,
+      icon: "../../../assets/images/int_designer.svg",
+      name: "Interior Designers"
+    },
+    {
+      id: 4,
+      icon: "../../../assets/images/legal_ctn.svg",
+      name: "Consultants"
+    }
+  ];
+  sortedCategory: any[] = [];
+  categorySelected = '';
   template!: TemplateRef<any>;
   isLoginOpen = false;
-linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev'
-  @Input() categorygroupedDetails : any[]=[];
-  constructor(private router: Router,private toastr:ToastrService, private http: CommonServiceLayerService,private categoryListService: CategoryServiceService,private toastService:ToasterService) {
+  linkToShare = 'https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev';
+  @Input() categorygroupedDetails: any[] = [];
 
-  }
+  constructor(
+    private router: Router,
+    private toastr: ToastrService,
+    private http: CommonServiceLayerService,
+    private categoryListService: CategoryServiceService,
+    private toastService: ToasterService,
+    private appComponent: AppComponent,
+    private overlayService: CommonServiceLayerService // Replace 'any' with the actual type if available
+  ) {}
+
   ngOnInit(): void {
     this.getCategoryDetails();
-    this.toastr.toast('error','Error','hi',true)
-    //in button
-   // this.copyLink()
-//  this.shareLinkOnWhatsApp();
+    this.toastr.toast('error', 'Error', 'hi', true);
+
+    // in button
+    // this.copyLink()
+    // this.shareLinkOnWhatsApp();
 
     // this.categorygroupedDetails= this.categoryListService.getCategory()
     // console.log(this.categorygroupedDetails)
@@ -89,19 +96,8 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
     //   }
     // ];
     
- 
- 
-    
     // Iterate through the categoryFullList to maintain the o
- 
-    
-   
-    
     // Iterate through the categoryFullList to maintain the order
-    
-  
-    
-    
     
     // const categoryList=this.categoryListService.getCategory()
     // if(!categoryList.length)
@@ -110,8 +106,8 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
     // }else{
     //   this.categorygroupedDetails=this.categoryListService.getCategory()
     // }
-
   }
+
   ngAfterViewInit(): void {
     setTimeout(() => {
       const swipers = document.querySelectorAll('.mySwiper');
@@ -142,19 +138,17 @@ linkToShare='https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?no
     }, 300); // safer delay
   }
   
-  
   portfolioClick(val?:any){
-    
     if(val){
-    this.isLoginOpen = true;
-  }
+      this.isLoginOpen = true;
+    }
   }
   loginClose(){
     this.isLoginOpen = false;
   }
-loginClick(){
-  this.router.navigate(['/mobile-signin/signin']);
-}
+  loginClick(){
+    this.router.navigate(['/mobile-signin/signin']);
+  }
   showSuccess(template: TemplateRef<any>) {
     // Pass the TemplateRef as the first argument, and the options (classname, delay) as the second argument
     this.toastService.show(template, {
@@ -205,49 +199,21 @@ loginClick(){
   }
   getCategoryDetails() {
     try {
-
       let payLoad: any = {};
       payLoad={cityDetails:{id:"f72bad7b-7568-4f4d-a225-f97827e8ab71"}}
 
-
       const request: RequestPayLoadFormat = {
-
         api: 'GET_CATEGORY_DETAILS',
-
         method: 'post',
-
         type: 'API',
-
         loader: true,
-
         payLoad: payLoad,
-
         hideErrorMessage: false
       };
 
-
-
       this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
         if (response) {
           console.log(response)
-          // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-          // console.log(ArchitectList)
-          // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-          // console.log(groupList)
-          // let categorydict : { [key: string]: any[] } = {};
-          // groupList.forEach((data)=>{
-          //   categorydict[data] = [];
-          // })
-          // const apiResponse=response;
-          // apiResponse.forEach((item)=>{
-          //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-          //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-          //   }
-          // })
-          // console.log(categorydict)
-          
           this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
@@ -260,35 +226,14 @@ loginClick(){
             });
           
             // Only push to sortedList if a match was found
-          let val:any=(Object.values(group))[0]
+            let val:any=(Object.values(group))[0]
             if (val.length>0) {
-              
               this.sortedCategory.push(group);
             }
           });
-       
-            // Only return keys that have a non-empty array
-          
-          // console.log(this.sortedCategory);
-          // this.categoryFullList.forEach((category:any) => {
-          //   // Find the matching object in categorygroupedDetails
-          //   const group = this.categorygroupedDetails.find(group => {
-          //     const groupName = Object.keys(group)[0]; // Extract the key (name)
-          //     return groupName === category.name; // Check if name matches
-          //   });
-          
-          //   // Only push to sortedList if a match was found
-          //   
-          // let val:any=(Object.values(group))[0]
-          //   if (val.length>0) {
-              
-          //     this.sortedCategory.push(group);
-          //   }
-          // });
           
           console.log(this.sortedCategory);
         } 
-        
       })
     } catch (error) { console.error(error) }
   }
@@ -296,18 +241,35 @@ loginClick(){
     console.log(category)
     this.categorySelected=category;
     this.router.navigateByUrl('/home/single-category/' +   this.categorySelected);
-      }
-      getObjectKeys(obj: any): string[] {
-        return Object.keys(obj);
-      }
+  }
+  getObjectKeys(obj: any): string[] {
+    return Object.keys(obj);
+  }
 
+ openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,index:any): void {
 
-        
-       
-            // Only return keys that have a non-empty array
-          
-          // console.log(this.sortedCategory);
-   
-  
-  
+  if(!(localStorage.getItem('isloggedIn')=='true')){
+
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+    });
+
+    // Let app.component handle actually displaying the overlay
+    document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+    const appRoot = document.querySelector('app-root') as any;
+    if (appRoot && appRoot.component) {
+      appRoot.component.openSideOverlay(); // If manually bootstrapped
+    } else {
+      // fallback via service if needed
+    }
+      // openSideOverlay(): void {
+    const content = ``;
+    this.appComponent.openSideOverlay();
+  // }
+    }else{
+      this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
+    }
 }
+  }
+

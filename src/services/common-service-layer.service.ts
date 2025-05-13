@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, TemplateRef } from '@angular/core';
 import { HttpLayerService } from './http-layer.service';
-import { EMPTY, map, Observable } from 'rxjs';
+import { BehaviorSubject, EMPTY, map, Observable, Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from '../app/components/toastr/toastr.service';
 import { Config } from '../app/pages/admin/config/config';
@@ -19,9 +19,15 @@ export class RequestPayLoadFormat{
   formData?:any;
   loadURL?:any;
 }
+interface OverlayContent {
+  header: TemplateRef<any>;
+  body: TemplateRef<any>;
+  footer?: TemplateRef<any>;
+}
 @Injectable({
   providedIn: 'root'
 })
+
 export class CommonServiceLayerService {
   constructor(
     private http: HttpLayerService,
@@ -29,7 +35,37 @@ export class CommonServiceLayerService {
    // public sharedService: SharedService,
     private toast: ToastrService
   ) {}
-  
+    private header = new Subject<TemplateRef<any>>();
+  private body = new Subject<TemplateRef<any>>();
+  private footer = new Subject<TemplateRef<any>>();
+
+  header$ = this.header.asObservable();
+  body$ = this.body.asObservable();
+  footer$ = this.footer.asObservable();
+
+  setOverlayTemplates({
+    header,
+    body,
+    footer,
+  }: {
+    header?: TemplateRef<any>;
+    body?: TemplateRef<any>;
+    footer?: TemplateRef<any>;
+  }) {
+    if (header) this.header.next(header);
+    if (body) this.body.next(body);
+    if (footer) this.footer.next(footer);
+  }
+  private contentSource = new BehaviorSubject<OverlayContent | null>(null);
+  content$ = this.contentSource.asObservable();
+
+  openOverlay(content: OverlayContent) {
+    this.contentSource.next(content);
+  }
+
+  closeOverlay() {
+    this.contentSource.next(null);
+  }
   API_REQUEST(request: RequestPayLoadFormat): Observable<any> {
     try {
       

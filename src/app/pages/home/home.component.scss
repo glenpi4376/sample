@@ -15,7 +15,9 @@
   .position-relative{
     position:relative
   }
-
+  .w-fit-content {
+    width: fit-content;
+}
   
   header {
     position: fixed;
@@ -31,25 +33,9 @@
       width: 100%;
     }
   }
-  .my-account-dropdown {
-    background: white !important; /* yellow background to confirm */
-    display: block !important;
-    max-height: 500px !important;
-    overflow: visible !important;
-    position: absolute !important;
-    top: 100% !important;
-    z-index: 9999 !important;
-  }
+ 
   
   
-  
-  .my-account-dropdown.active {
-    max-height: 15rem; /* Allow space for dropdown items */
-  }
-  .my-account-dropdown > ul > li:hover{
-    background-color: antiquewhite;
-  }
-  // .my-account-dropdown.active{
   //   height: 7rem !important;
   // }
   .home-header {

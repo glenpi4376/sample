@@ -34,16 +34,16 @@ p{
   font-family: 'Poppins', sans-serif !important;
 }
 .my-account-dropdown{
-  position: absolute;
-  top: 4.5rem;
-  height: 0;
-  overflow: hidden;
-  transition: all 0.3s ease;
-  background-color: white;
-  width: 8rem;
+  position: absolute !important;
+  top: 4.5rem !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  background-color: white !important;
+  width: 8rem !important;
 }
 .my-account-dropdown > ul > li:hover{
-  background-color: antiquewhite;
+  background-color: antiquewhite !important;
 }
 .my-account-dropdown.active{
   height: 7rem !important;
@@ -168,6 +168,9 @@ body{
 /* Text */
 .text-base{
     color: var(--clr-base);
+}
+.text-base3{
+  color: var(--clr-base3);
 }
 
 .mb-05{
@@ -588,7 +591,12 @@ body.no-scroll {
   justify-content: start;
   scrollbar-width: none;
 }
-
+.header-login-button{
+  transition: all 0.3s ease;
+}
+.header-login-button:hover{
+  background-color: rgb(97, 71, 49);
+}
 .header-link {
   border-bottom: 4px solid transparent;
   transition: all 0.3s ease;
@@ -819,7 +827,94 @@ body.no-scroll {
     background-color: black !important;
   }
 }
+@media (max-width: 767px) {
+  .cards-wrapper {
+    display: flex;
+    justify-content: start;
+  }
+  .logo {
+    height: 50px;
+    width: 170px;
+  }
+  .fs-35-24{
+    font-size: 24px;
+  }
+  .fs-26-20 {
+    font-size: 20px;
+  }
+  .fs-28-24 {
+    font-size: 24px;
+  }
+  .fs-28-20 {
+    font-size: 20px;
+  }
+  .fs-24-18 {
+    font-size: 18px;
+  }
+  .fs-24-16 {
+    font-size: 16px;
+  }
+  .fs-20-16 {
+    font-size: 16px;
+  }
+  .fs-20-18 {
+    font-size: 18px;
+  }
+  .fs-16-14 {
+    font-size: 14px;
+  }
+  .fs-16-10{
+    font-size: 10px !important;
+  }
+  .mobile-menu {
+    position: fixed;
+    top: 0px;
+    right: -90vw;
+    width: 90vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1001;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+  .filter, .not-logged-in, .connect-form  {
+    position: fixed;
+    top: 0px; 
+    right: -85vw;
+    width: 85vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+  }
+}
+.filter, .not-logged-in, .connect-form  {
+  position: fixed;
+  top: 0px; 
+  right: -500px;
+  width: 500px;
+  height: 100%;
+  background-color: white;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 1001;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+}
 
+
+.filter.show, .not-logged-in.show, .connect-form.show {
+  right: 0; 
+}
 @media (max-width: 767px) {
   .cards-wrapper {
     display: flex;
@@ -886,4 +981,24 @@ body.no-scroll {
 }
 .bg-base6 {
   background-color: var(--clr-base6) !important;
+}
+.overlay-footer {
+  display: flex;
+  justify-content: center; /* Horizontally center the button */
+  align-items: center; /* Vertically center if needed */
+  padding: 1rem;
+  border-top: 1px solid #eee;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+.footer-btn-container {
+  display: flex;
+  justify-content: center; /* Horizontally center */
+  width: 100%; /* Ensures the container takes up full width */
+}
+
+button.w-fit-content {
+  display: block; /* Make the button block-level */
 }

@@ -95,7 +95,7 @@ startTimer(): void {
     } else {
       this.isResendDisabled = false;
       clearInterval(this.interval);
-      this.timerMessage = 'Time Expired';
+      this.timerMessage = '';
     }
   }, 1000);
 }

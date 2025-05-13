@@ -81,7 +81,13 @@
                   
                   inputmode="numeric"  [attr.maxlength]="phMaxval"  [(ngModel)]="mobileNumber"
                   (ngModelChange)="onInputChange()" (keypress)="allowOnlyNumbers($event)">
+                            <div class="invalid-feedback d-block" *ngIf="phoneNumberLoginButtonDisabled && mobileNumber.length == 10">
+  Please enter a valid Mobile Number.
+</div>
+                  
                 </div>
+    
+
               </div>
               <div class="btn-form">
                 <div class="input-field">
@@ -95,7 +101,7 @@
               <form #emailForm="ngForm">
                 <div class="d-flex gap-3 mb-4 email-section form-group input-field">
                   <div class="flex-grow-1">
-                    <p for="form_email1" class="left-po mb-2">Email Id</p>
+                    <p for="form_email1" class="mb-2 fw-medium">Email Id</p>
                     <input 
                       class="phone-number w-100" 
                       placeholder="Enter your Email" 
@@ -111,8 +117,15 @@
                     </div>
                   </div>
                 </div>
-                
-                <div class="btn-form">
+                 <div class="btn-form">
+                <div class="input-field">
+                  <a ><button class="login-mobile-continue-button"  type="submit"
+                      id="send"
+                      (click)="onLogin('email')"
+                      [disabled]="emailForm.invalid">Continue</button></a>
+                </div>
+              </div>
+                <!-- <div class="btn-form">
                   <div class="input-field">
                     <button 
                       class="btn btn-secondary form-control form-control-lg"
@@ -123,7 +136,7 @@
                       Continue
                     </button>
                   </div>
-                </div>
+                </div> -->
               </form>
             </div>
             

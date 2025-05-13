@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, ViewChild, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, OnInit, TemplateRef, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgZone } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
@@ -13,6 +14,8 @@ import { OwlOptions } from 'ngx-owl-carousel-o';
 import { IwCarouselComponent } from '../../components/iw-carousel/iw-carousel.component';
 import { Detail } from '../../interface';
 import { CategoryServiceService } from '../../services/categoryService/category-service.service';
+import { AppComponent } from '../../app.component';
+
 interface category{
   id: string,
         name: string,
@@ -90,7 +93,7 @@ export class HomeComponent implements OnInit {
   searchItems = [{ name: 'Interior Designers' }, { name: 'Architects' }];
   locationItems = [{ name: 'New York' }, { name: 'Los Angeles' }];
   showFav = true;
-  constructor(private router: Router, private http: CommonServiceLayerService,private categoryListService:CategoryServiceService) {
+  constructor(private ngZone: NgZone,private elementRef: ElementRef,private router: Router,private cdRef: ChangeDetectorRef, private http: CommonServiceLayerService,private categoryListService:CategoryServiceService, private appComponent: AppComponent) {
 
   }
   public selectedLocation = { id: 1, name: 'Bangalore' };
@@ -102,7 +105,11 @@ searchLabel=''
   @ViewChild('collapseMenu') collapseMenu!: ElementRef;
   @ViewChild('searchInput') searchInput!: ElementRef;
   isSmallScreen = false;
+  @ViewChild('categoryPanelTemplate') categoryPanelTemplate!: TemplateRef<any>;
+@ViewChild('accountContainer', { static: false }) accountContainerRef!: ElementRef;
+
   ngOnInit(): void {
+        document.addEventListener('click', this.closeDropdownOnOutsideClick.bind(this));
     this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
     // this.getCategoryDetails();
@@ -132,8 +139,37 @@ searchLabel=''
     this.router.navigate(['/mobile-signin/signin']);
     }
   }
-  myAccountClick(){
+
+// @HostListener('document:click', ['$event'])
+// handleOutsideClick(event: MouseEvent): void {
+//   debugger;
+//   // const clickedInside = this.accountDropdownRef.nativeElement.contains(event.target);
+//   // if (!clickedInside) {
+//   //   this.ismyAcc = false;
+//   //   this.cdRef.detectChanges(); // trigger view update
+//   // }
+// }
+
+
+
+  // Clean up the event listener when the component is destroyed
+  ngOnDestroy(): void {
+  //  document.removeEventListener('click', this.onDocumentClick);
+    //  document.removeEventListener('click', this.closeDropdownOnOutsideClick.bind(this));
+  
+  }
+  myAccountClick(event: Event): void {
+    event.stopPropagation();
     this.ismyAcc = !this.ismyAcc;
+       const bodyOverlay = document.querySelector('.my-account-dropdown');
+      if (this.ismyAcc) {
+       
+      // document.body.classList.add('no-scroll');
+      bodyOverlay?.classList.add('active');
+    } else {
+      // document.body.classList.remove('no-scroll');
+      bodyOverlay?.classList.remove('active');
+    }
     // Toggle the body-overlay and no-scroll classes
   
   }
@@ -177,19 +213,43 @@ searchLabel=''
       },
     }
   };
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
+    closeDropdownOnOutsideClick(event: Event) {
+    const clickedInside = this.accountContainerRef?.nativeElement?.contains(event.target);
+    if (!clickedInside) {
+      this.ismyAcc = false;
+    }
+  }
+ 
+@HostListener('document:click', ['$event'])
+onDocumentClick(event: MouseEvent) {
+  this.ngZone.run(() => {
+    const targetElement = event.target as HTMLElement;
 
-    const clickedInside = (event.target as HTMLElement).closest('.input-container');
+    // Handle my-account dropdown outside click
+    if (this.accountContainerRef && !this.accountContainerRef.nativeElement.contains(targetElement)) {
+      this.ismyAcc = false;
+      const bodyOverlay = document.querySelector('.my-account-dropdown');
+      if (this.ismyAcc) {
+        // document.body.classList.add('no-scroll');
+        bodyOverlay?.classList.add('active');
+      } else {
+        // document.body.classList.remove('no-scroll');
+        bodyOverlay?.classList.remove('active');
+      }
+      this.cdRef.detectChanges(); // Trigger change detection if necessary
+    }
+
+    // Handle input field hide/show
+    const clickedInside = targetElement.closest('.input-container');
     if (!clickedInside && !this.searchQuery) {
       this.showCategorySearch = false;
       this.isInputVisible = false;
     } else {
-
       this.showCategorySearch = true;
       this.isInputVisible = true;
     }
-  }
+  });
+}
 
   categoryLists = [{ img: "", name: "architect1" }, { img: "", name: "architect2" }, { img: "", name: "architect3" }]
   cities3 = [
@@ -439,5 +499,18 @@ this.categorySelected=category;
   private isInsideSidebar(target: HTMLElement): boolean {
     const sidebars = document.querySelectorAll('.mobile-menu, .filter');
     return Array.from(sidebars).some(sidebar => sidebar.contains(target));
+  }
+
+  openCategoryPanel(): void {
+    const content = this.categoryPanelTemplate.elementRef.nativeElement.innerHTML;
+    this.appComponent.openSideOverlay(content);
+  }
+
+  closeSideOverlay(): void {
+    this.appComponent.closeSideOverlay();
+  }
+
+  openCategories(): void {
+    this.appComponent.openSideOverlay();
   }
 }
