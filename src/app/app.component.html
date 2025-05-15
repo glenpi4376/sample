@@ -1,48 +1,28 @@
-<router-outlet></router-outlet>
+<div class="app-wrapper">
+  <router-outlet></router-outlet>
 
-<div class="side-overlay" [class.active]="isSideOverlayOpen" (click)="closeSideOverlay()">
-  <div class="overlay-content" [class.open]="isSideOverlayOpen" (click)="$event.stopPropagation()">
-    
-  <!-- <div class="overlay-content" [class.open]="isSideOverlayOpen" (click)="$event.stopPropagation()">
-
-    <div class="overlay-header h-100">
-       <div class="d-flex flex-column justify-content-between h-100 px-3 pt-4 pb-5">
-             <div class="d-flex flex-column">
-                <div class="d-flex justify-content-between border-bottom border-1 border-black pb-3">
-                    <div></div>
-                    <p class="fs-20-18 mb-0 text-black fw-medium">Login or Sign Up</p>
-                    <img src="./assets/images/view-all-contractors/close-round.svg" alt="" class="hover-pointer side-overlay-close-btn" (click)="closeSideOverlay()">
-                </div>   <ng-container *ngIf="bodyTpl" [ngTemplateOutlet]="bodyTpl"></ng-container>
-
-               </div>
-                     <ng-container *ngIf="footerTpl" [ngTemplateOutlet]="footerTpl"></ng-container>
-
-          </div>
-  </div>
-</div> -->
-
-
- 
-  <div class="overlay-header px-3 pt-4 pb-3">
-    <div class="d-flex w-100 justify-content-between align-items-center border-bottom border-1 border-black pb-3">
-    
-      <p class="fs-20-18 mb-0 text-black fw-medium text-center flex-grow-1">{{headerTpl}}</p>
-      <img src="./assets/images/view-all-contractors/close-round.svg"
-           alt=""
-           class="hover-pointer side-overlay-close-btn"
-           (click)="closeSideOverlay()">
-    </div>
-  </div>
-
-  <div class="overlay-body px-2">
-    <ng-container *ngIf="bodyTpl" [ngTemplateOutlet]="bodyTpl"></ng-container>
-  </div>
-
-
-  <div class="overlay-footer">
-    <ng-container *ngIf="footerTpl" [ngTemplateOutlet]="footerTpl"></ng-container>
-  </div>
-
+  <div class="side-overlay" [class.active]="isSideOverlayOpen" (click)="closeSideOverlay()">
+    <div class="overlay-content" [class.open]="isSideOverlayOpen" (click)="$event.stopPropagation()">
+      
+      <div class="overlay-header px-3 pt-4 pb-3">
+      <div class="d-flex w-100 justify-content-between align-items-center border-bottom border-1 border-black pb-3 px-3">
+  <p class="fs-20-18 mb-0 text-black fw-medium flex-grow-1 text-start">{{headerTpl}}</p>
+  <img src="./assets/images/view-all-contractors/close-round.svg"
+       alt=""
+       class="hover-pointer side-overlay-close-btn"
+       (click)="closeSideOverlay()">
 </div>
 
+      </div>
 
+      <div class="overlay-body px-2">
+        <ng-container *ngIf="bodyTpl" [ngTemplateOutlet]="bodyTpl"></ng-container>
+      </div>
+
+      <div class="overlay-footer">
+        <ng-container *ngIf="footerTpl" [ngTemplateOutlet]="footerTpl"></ng-container>
+      </div>
+
+    </div>
+  </div>
+</div>

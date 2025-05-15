@@ -48,7 +48,7 @@ export class AppComponent {
   openSideOverlay(content: string = ''): void {
     this.overlayContent = content;
     this.isSideOverlayOpen = true;
-    document.body.style.overflow = 'hidden';
+     document.body.style.overflow = 'hidden';
 
     setTimeout(() => {
       const overlayContent = document.querySelector('.overlay-content');

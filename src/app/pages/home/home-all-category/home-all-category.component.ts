@@ -273,6 +273,7 @@ initSwipers() {
     this.overlayService.setOverlayTemplates({
       body,
       footer,
+      header
     });
 
     // Let app.component handle actually displaying the overlay
