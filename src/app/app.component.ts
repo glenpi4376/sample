@@ -17,7 +17,7 @@ export class AppComponent {
   isSideOverlayOpen = false;
   overlayContent = '';
   private animationDuration = 300;
-  headerTpl: TemplateRef<any> | null = null;
+  headerTpl: String | null = null;
   bodyTpl: TemplateRef<any> | null = null;
   footerTpl: TemplateRef<any> | null = null;
   isOverlayOpen = false;

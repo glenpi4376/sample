@@ -20,7 +20,7 @@ export class RequestPayLoadFormat{
   loadURL?:any;
 }
 interface OverlayContent {
-  header: TemplateRef<any>;
+  header: String;
   body: TemplateRef<any>;
   footer?: TemplateRef<any>;
 }
@@ -35,7 +35,7 @@ export class CommonServiceLayerService {
    // public sharedService: SharedService,
     private toast: ToastrService
   ) {}
-    private header = new Subject<TemplateRef<any>>();
+    private header = new Subject<String>();
   private body = new Subject<TemplateRef<any>>();
   private footer = new Subject<TemplateRef<any>>();
 
@@ -48,7 +48,7 @@ export class CommonServiceLayerService {
     body,
     footer,
   }: {
-    header?: TemplateRef<any>;
+    header?: String;
     body?: TemplateRef<any>;
     footer?: TemplateRef<any>;
   }) {

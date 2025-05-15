@@ -162,11 +162,7 @@ initSwipers() {
 }
 
   
-  portfolioClick(val?:any){
-    if(val){
-      this.isLoginOpen = true;
-    }
-  }
+ 
   loginClose(){
     this.isLoginOpen = false;
   }
@@ -270,7 +266,7 @@ initSwipers() {
     return Object.keys(obj);
   }
 
- openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,index:any): void {
+ openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
 
   if(!(localStorage.getItem('isloggedIn')=='true')){
 

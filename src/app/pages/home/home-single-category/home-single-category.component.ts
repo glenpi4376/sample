@@ -1,12 +1,14 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, TemplateRef } from '@angular/core';
 import Swiper from 'swiper';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
 import { CategoryServiceService } from '../../../services/categoryService/category-service.service';
 import { CommonModule } from '@angular/common';
-import { Detail } from '../../../interface';
+import { Detail } from '../../../interface';// Corrected the path
+import { AppComponent } from '../../../app.component'; // Adjust the path as needed
 import { TestComponent } from '../../../test/test.component';
 import { FilterComponent } from '../../../components/filter/filter.component';
+import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 
 @Component({
   selector: 'app-home-single-category',
@@ -21,8 +23,11 @@ export class HomeSingleCategoryComponent {
   categoryList:any;
   @ViewChild(TestComponent) rightModal!: TestComponent;
  constructor(private router: Router,
-    private activatedRoute: ActivatedRoute,private categoryListService:CategoryServiceService)
-{}  
+    private activatedRoute: ActivatedRoute,
+    private categoryListService: CategoryServiceService,
+        private overlayService: CommonServiceLayerService ,
+    private appComponent: AppComponent // Replace 'any' with the actual type of appComponent if known
+) {}  
 isModalVisible = false;
 onfilterClick(){
   this.isfiltervisible=!this.isfiltervisible
@@ -49,7 +54,33 @@ console.log(typeof(item[this.category]))
   })
 
   }
+ openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:string): void {
 
+  if(!(localStorage.getItem('isloggedIn')=='true')){
+
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header
+    });
+
+    // Let app.component handle actually displaying the overlay
+    document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+    const appRoot = document.querySelector('app-root') as any;
+    if (appRoot && appRoot.component) {
+      appRoot.component.openSideOverlay(); // If manually bootstrapped
+    } else {
+      // fallback via service if needed
+    }
+      // openSideOverlay(): void {
+    const content = ``;
+    this.appComponent.openSideOverlay();
+  // }
+    }else{
+      //api call
+     // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
+    }
+}
   ngAfterViewInit(): void {
     setTimeout(() => {
       const swipers = document.querySelectorAll('.mySwiper');
