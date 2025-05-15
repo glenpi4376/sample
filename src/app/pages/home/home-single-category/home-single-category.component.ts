@@ -81,6 +81,13 @@ console.log(typeof(item[this.category]))
      // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
     }
 }
+ goToHome() {
+   this.router.navigate(['/home/all-category']);
+  }
+  goToLogin(){
+
+    this.router.navigate(['mobile-signin/signin']);
+  }
   ngAfterViewInit(): void {
     setTimeout(() => {
       const swipers = document.querySelectorAll('.mySwiper');

@@ -275,6 +275,9 @@ onDocumentClick(event: MouseEvent) {
       this.currentIndex++;
     }
   }
+  goToHome() {
+   this.router.navigate(['/home/all-category']);
+  }
   toggleInput() {
 
     this.isInputVisible = !this.isInputVisible; // Toggle visibility

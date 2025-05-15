@@ -1,36 +1,9 @@
-<div>
-    <header class="px-1 px-xl-4 px-xxl-5 bg-white" style="position: sticky; top: 0; z-index: 999;">
-        <nav class="d-flex justify-content-between align-items-center px-3 px-md-4 px-lg-5 py-1">
-            <div>
-                <a href="./homepage.html"><img src="./assets/images/logo.svg" class="logo" alt="inweaver logo"></a>
-            </div>
-            <div class="d-block d-xl-none mobile-menu-hamburger mobile-menu-opener">
-                <img src="./assets/images/homepage/mobile-menu.svg" alt="">
-            </div>
-            <div class="align-items-center gap-5 d-none d-xl-flex">
-                <div class="d-flex me-5 gap-2 gap-xl-4">
-                    <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link">My Favorites</p>
-                    <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link">My Connections</p>
-                    <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link">Browse Categories</p>
-                </div>
-                <div class="d-flex gap-2 gap-xl-4 ">
-                    <div class="d-flex align-items-center gap-2 hover-pointer py-1  header-link">
-                        <img src="./assets/images/homepage/location.png" alt="">
-                        <p class="mb-0 text-base fw-medium ">Bangalore</p>
-                    </div>
-                    <div class="d-flex align-items-center gap-2 hover-pointer py-1  header-link">
-                        <p class="mb-0 text-base fw-medium ">Login</p>
-                        <img src="./assets/images/homepage/login-logo.png" class="img-fluid hover-pointer" alt="">
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-    </header>
+<div   style="padding-top:86px">
+   
     <div class="bg-base3">
         <div class="px-3 px-xl-4 px-xxl-5 py-2 border-bottom border-black border-2 ">
             <div class="px-3 px-md-4 px-lg-5">
-                <a href="./homepage.html"
+                <a (click)="goToHome()"
                     class="text-decoration-none d-flex flex-row align-items-center gap-1 hover-pointer w-fit-content">
                     <img src="./assets/images/arrow-left.svg" alt="">
                     <p class="text-black fw-medium mb-0 fs-20-18">Go Back</p>
@@ -1047,7 +1020,7 @@
                     class="d-flex align-items-center gap-2 text-decoration-none text-base"><img
                         src="./assets/images/homepage/location.png" style="height: 25px; width: 25px;" class="img-fluid"
                         alt=""><span>Bangalore</span> </a> </li>
-            <li class="border-1 border-bottom border-black px-4"> <a href="./login.html"
+            <li class="border-1 border-bottom border-black px-4"> <a (click)="goToHome()"
                     class="d-flex align-items-center gap-2 text-decoration-none  "><span class="bg-darkbrown text-base3 py-1 px-3 rounded-4">Login</span></a> </li>
         </ul>
     </div>
@@ -1325,7 +1298,7 @@
                 </div>
                 <p class="fs-20-16 fw-medium mt-4 px-4">To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!</p>
             </div>
-            <button class="w-fit-content px-4 py-2 bg-darkbrown  rounded-5 border-0 mx-auto"><a href="./login.html" class="text-white text-decoration-none">Continue</a></button>
+            <button class="w-fit-content px-4 py-2 bg-darkbrown  rounded-5 border-0 mx-auto"><a (click)="goToLogin()" class="text-white text-decoration-none">Continue</a></button>
         </div>
     </div>
     <!-- Footer -->

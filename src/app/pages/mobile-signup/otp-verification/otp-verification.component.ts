@@ -23,6 +23,7 @@ export class OtpVerificationComponent {
   timerMessage: string = '';
   otp: string[] = ['', '', '', ''];
   isOtpValid: boolean = false;
+  isOtpResponse=false;
   timer: number = 120;
   interval: any;
   timeLeft: any;
@@ -101,7 +102,7 @@ startTimer(): void {
 }
 
   onResendOtp(): void {
-   
+   this.isOtpResponse=false;
     this.isSubmitted=false;
     if (!this.isResendDisabled) {
       this.resendOtp()
@@ -295,7 +296,7 @@ this.isSubmitted=true;
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
 
-
+this.isOtpResponse=true;
         if (response.token) {
           
          
@@ -304,6 +305,9 @@ this.isSubmitted=true;
             this.isOTPSubmitDisabled=false;
           response.otpValidForTimeInSeconds
           console.log(response)
+           const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+  
+          inputs.forEach(input => input.classList.remove('border-danger'));
           localStorage.setItem('access_token',response.token)
           
           localStorage.setItem('isLoggedin','true')
@@ -320,7 +324,7 @@ this.isSubmitted=true;
 
         inputs.forEach(input => input.classList.add('border-danger')); })
     } catch (error) {  
-    
+    this.isOtpResponse=true;
       this.isOtpValid = false; 
       const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
   
