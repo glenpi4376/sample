@@ -8,7 +8,8 @@ import { Detail } from '../../../interface';// Corrected the path
 import { AppComponent } from '../../../app.component'; // Adjust the path as needed
 import { TestComponent } from '../../../test/test.component';
 import { FilterComponent } from '../../../components/filter/filter.component';
-import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
+//import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
+import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
 
 @Component({
   selector: 'app-home-single-category',
@@ -25,8 +26,9 @@ export class HomeSingleCategoryComponent {
  constructor(private router: Router,
     private activatedRoute: ActivatedRoute,
     private categoryListService: CategoryServiceService,
-        private overlayService: CommonServiceLayerService ,
-    private appComponent: AppComponent // Replace 'any' with the actual type of appComponent if known
+    private overlayService: CommonServiceLayerService ,
+    private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
+    private http: CommonServiceLayerService
 ) {}  
 isModalVisible = false;
 onfilterClick(){
@@ -38,21 +40,54 @@ toggleModal() {
   ngOnInit(): void {
   this.category = this.activatedRoute.snapshot.paramMap.get('category') ;
   console.log(this.category)
-  const categories=this.categoryListService.getCategory()
-  categories.forEach((item,key)=>{
-    console.log(item)
+  this.getCategoryList()
 
-    console.log(this.category)
-    if(item[this.category]){
-      this.categoryList=item[this.category]
-    console.log(item[this.category])
-    console.log(item[this.category].length)
-    if(item[this.category].length){
-console.log(typeof(item[this.category]))
-    }
   }
-  })
+  getCategoryList() {
+  try {
+      let payLoad: any = {};
+     // payLoad={cityDetails:{id:"f72bad7b-7568-4f4d-a225-f97827e8ab71"}}
+      let budget =[];
+      let zipCode='';
+      let experience = [];
+      let style = [];
+      let projectType = [];
+      let rating = 0;
 
+  payLoad={contractorId: "9d221e4b-724a-46cc-96e9-0f7d28a5e3d2",
+  budget: [
+    
+  ],
+  zipCode: "",
+  experience: [
+    
+  ],
+  style: [
+   
+  ],
+  projectType: [
+  
+  ],
+  rating: 0
+}
+
+      const request: RequestPayLoadFormat = {
+        api: 'GET_DASHBOARD_FILTER',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          console.log(response)
+        
+        } 
+      })
+    } catch (error) { console.error(error) }
+ 
   }
  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:string): void {
 

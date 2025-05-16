@@ -6,7 +6,7 @@ import { MobileSignupComponent } from './pages/mobile-signup/mobile-signup.compo
 import { LoginComponent } from './pages/login/login.component';
 
 export const appRoutes: Routes = [
-  
+
     { path: 'test', component:TestComponent },
     { path: 'admin', component:AdminComponent },
     { path: 'login', component:LoginComponent },

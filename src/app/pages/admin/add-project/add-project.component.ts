@@ -396,7 +396,7 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
   websiteLink: this.projectForm.controls['websiteURL'].value,
   personOfContact: this.projectForm.controls['contactPerson'].value,
   anualTurnover: parseInt(this.projectForm.controls['annualTover'].value),
-  projectType:this.projectForm.controls['projType'].value,
+  projectType:[this.projectForm.controls['projType'].value],
   protfolioInfo: {
       tagLine: this.projectForm.controls['tagLine'].value,
       description: this.projectForm.controls['tagLineDesc'].value,

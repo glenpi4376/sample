@@ -20,6 +20,7 @@
         public static API: any = {
           // ===== LOGIN START ============================
           GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
+           GET_DASHBOARD_FILTER: Config.BASE_POINT_API + 'Dashboard/Filter',
           GET_COUNTRY: Config.BASE_POINT_API + 'Config/Location/Country/List',
           GET_PROJECT_TYPE: Config.BASE_POINT_API +'Config/ProjectType/List',
           GET_SERVICES_OFFERED: Config.BASE_POINT_API +'Config/ServicesOffered/List',
