@@ -79,9 +79,9 @@
 
                   <input class="phone-number w-100" placeholder="Enter Mobile Number" type="text"
                   
-                  inputmode="numeric"  [attr.maxlength]="phMaxval"  [(ngModel)]="mobileNumber"
-                  (ngModelChange)="onInputChange()" (keypress)="allowOnlyNumbers($event)">
-                            <div class="invalid-feedback d-block" *ngIf="phoneNumberLoginButtonDisabled && mobileNumber?.length == 10">
+                  inputmode="numeric" #mobileNumberInput  [attr.maxlength]="phMaxval"  [(ngModel)]="mobileNumber"
+                  (ngModelChange)="onInputChange()" (keypress)="allowOnlyNumbers($event)" (keydown)="onKeyDown($event)">
+                            <div class="invalid-feedback d-block" *ngIf="(phoneNumberLoginButtonDisabled && mobileNumber?.length == 10) || (outsideFieldClick)">
   Please enter a valid Mobile Number.
 </div>
                   

@@ -26,7 +26,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
   countryCode:any;
  countryCodes:any[]=[{code:'+91',codeNumbers:10}]
   phoneNumber = '';
-  
+  outsideFieldClick = false;
   otpValid = false;
   isPhoneNumberValid = false;
   phoneNumberLoginButtonDisabled = true;
@@ -49,6 +49,8 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
    { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
    // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
    ]
+   lastKeyEvent: string = '';
+  isDeletePressed: boolean = false;
   countryValidation: {
   } = {
     '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' },
@@ -66,11 +68,11 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
   userExists:any;
  userType:any;
   timeLeft:any
+   @ViewChild('mobileNumberInput') mobileNumberInputRef!: ElementRef;
   ngOnInit(): void {
     this.getValidationData("+91")
     // Initialization logic here
   }
- 
 
 
   onLogin(type:any) {
@@ -219,7 +221,7 @@ ngOnDestroy(): void {
   }// Return values if key exists, else return null
   
   // Phone Number Validation
-  onInputChange(): void {
+  onInputChange() {
 
     console.log(this.countryCode)
     console.log(Object.keys(this.countryCode))
@@ -228,23 +230,41 @@ ngOnDestroy(): void {
     let key = Object.keys(validation)[0]
     validation=validation[key]
     let mobileStr = String(this.mobileNumber);
-    if (mobileStr.length > validation.maxLength) {
+    if(mobileStr){
+    if (mobileStr?.length > validation.maxLength) {
   
       this.mobileNumber = (mobileStr.slice(0, this.phMaxval), this.phMaxval);
      // this.mobileNumber = String(this.mobileNumber).slice(0, validation.maxLength); // Restrict input length
       this.phoneNumberLoginButtonDisabled = true;
     }
 
-    if ((mobileStr.length) >= validation.minLength && mobileStr[0] !== "0") {
+    if ((mobileStr?.length) >= validation.minLength && mobileStr[0] !== "0") {
       this.phoneNumberLoginButtonDisabled = false;
     } else {
+      if(!this.phoneNumberLoginButtonDisabled){
+        this.outsideFieldClick = true;
+      }
       this.phoneNumberLoginButtonDisabled = true;
       // if (this.countryCodeElt && this.countryCodeElt.nativeElement) {
       //   this.countryCodeElt.nativeElement.classList.add('active');
       // }
     }
   }
+  if(!this.phoneNumberLoginButtonDisabled){this.outsideFieldClick=false}
+    return this.phoneNumberLoginButtonDisabled;
+  
+  }
+   onKeyDown(event: KeyboardEvent) {
+    this.lastKeyEvent = event.key;
+    this.isDeletePressed = false; // Reset flag on each keydown
 
+    if (event.key === 'Backspace' || event.key === 'Delete') {
+      this.isDeletePressed = true;
+      console.log('Delete key pressed (keydown)');
+      this.onInputChange();
+      // You can perform actions here when the delete key is pressed
+    }
+  }
   // Country Code Dropdown Toggle
   toggleDropdown(event:any): void {
  
@@ -315,6 +335,23 @@ ngOnDestroy(): void {
   }
   @HostListener('document:click', ['$event'])
   clickOutside(event: Event): void {
+    
+        const clickedInsideMobileInput = this.mobileNumberInputRef.nativeElement.contains(event.target);
+
+    if (!clickedInsideMobileInput) {
+      console.log('Clicked outside the mobile number input!');
+      console.log(this.mobileNumber)
+      console.log(this.mobileNumber?.length)
+      if (this.mobileNumber===undefined || (this.mobileNumber?.length < 10) ) {
+        this.outsideFieldClick = true;
+      }else if(this.mobileNumber?.length ==10 && this.onInputChange()){
+        this.outsideFieldClick = true;
+      }
+      
+      // Your logic for clicks outside the input goes here
+    }else if(this.phoneNumberLoginButtonDisabled && this.outsideFieldClick){
+        this.outsideFieldClick = true;
+      }else{ this.outsideFieldClick = false; }
     if (this.dropdownVisible ) {
       this.dropdownVisible = !this.dropdownVisible; // Close dropdown if clicked outside
       this.cdRef.detectChanges(); 
