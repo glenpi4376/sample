@@ -102,8 +102,9 @@
                 <div class="d-flex gap-3 mb-4 email-section form-group input-field">
                   <div class="flex-grow-1">
                     <p for="form_email1" class="mb-2 fw-medium">Email Id</p>
-                    <input 
+                     <input 
                       class="phone-number w-100" 
+                      (blur)="onEmailBlur(emailField)"
                       placeholder="Enter your Email" 
                       type="email" 
                       id="email"
@@ -112,7 +113,7 @@
                       #emailField="ngModel"
                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" 
                       required>
-                    <div class="invalid-feedback" *ngIf="emailField.invalid && emailField.touched">
+                    <div class="invalid-feedback d-block"  *ngIf="(emailField.invalid && emailField.touched) || (emailField.invalid && outsideEmailClick)">
                       Please enter a valid Email Id.
                     </div>
                   </div>

@@ -27,6 +27,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
  countryCodes:any[]=[{code:'+91',codeNumbers:10}]
   phoneNumber = '';
   outsideFieldClick = false;
+   outsideEmailClick = false;
   otpValid = false;
   isPhoneNumberValid = false;
   phoneNumberLoginButtonDisabled = true;
@@ -333,23 +334,30 @@ ngOnDestroy(): void {
      this.cdRef.detectChanges(); 
      
   }
+  onEmailBlur(field: any) {
+    
+  this.outsideEmailClick = true;
+  }
   @HostListener('document:click', ['$event'])
   clickOutside(event: Event): void {
-    
-        const clickedInsideMobileInput = this.mobileNumberInputRef.nativeElement.contains(event.target);
+ 
+        const clickedInsideMobileInput = this.mobileNumberInputRef?.nativeElement.contains(event.target);
 
-    if (!clickedInsideMobileInput) {
+    if (!clickedInsideMobileInput && !this.isEmailselected) {
       console.log('Clicked outside the mobile number input!');
       console.log(this.mobileNumber)
       console.log(this.mobileNumber?.length)
       if (this.mobileNumber===undefined || (this.mobileNumber?.length < 10) ) {
+        
         this.outsideFieldClick = true;
       }else if(this.mobileNumber?.length ==10 && this.onInputChange()){
+         
         this.outsideFieldClick = true;
       }
       
       // Your logic for clicks outside the input goes here
     }else if(this.phoneNumberLoginButtonDisabled && this.outsideFieldClick){
+       
         this.outsideFieldClick = true;
       }else{ this.outsideFieldClick = false; }
     if (this.dropdownVisible ) {
