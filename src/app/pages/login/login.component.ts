@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild, AfterViewInit, OnDestroy, ChangeDetectorRef, HostListener } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
 @Component({
@@ -53,7 +54,7 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private documentClickListener: (() => void) | null = null;
 
-  constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef) {}
+  constructor(private cdRef: ChangeDetectorRef,private eRef: ElementRef,private router: Router) {}
 
   ngOnInit(): void {
     this.getValidationData("+91");
@@ -88,7 +89,9 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   
   
- 
+  goToHome() {
+   this.router.navigate(['/home/all-category']);
+  }
 
   ngAfterViewInit(): void {
     const swiper = new Swiper('.mySwiper', {

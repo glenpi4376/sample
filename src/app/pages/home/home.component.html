@@ -32,7 +32,7 @@
                             <ul class="list-unstyled p-2">
                                 <li class="p-1 ps-3 fs-16-14">Settings</li>
                                 <li class="p-1 ps-3 fs-16-14">Help</li>
-                                <li class="p-1 ps-3 fs-16-14">Logout</li>
+                                <li class="p-1 ps-3 fs-16-14" (click)="logout()">Logout</li>    
                             </ul>
                         </div>
                 
@@ -64,11 +64,11 @@
                 class="d-flex align-items-center gap-2 text-decoration-none text-base"><img
                     src="./assets/images/homepage/location.png" style="height: 25px; width: 25px;" class="img-fluid"
                     alt=""><span>Bangalore</span> </a> </li>
-        <li class="border-1 border-bottom border-black px-4"> <a (click)="goto('login')"
+        <li *ngIf="!isLoggedin" class="border-1 border-bottom border-black px-4"> <a (click)="goto('login')"
                 class="d-flex align-items-center gap-2 text-decoration-none text-base"><img
                     src="./assets/images/homepage/login-logo.png" style="height: 25px; width: 25px;"
                     class="img-fluid" alt=""><span>Login</span> </a> </li>
-                     <div *ngIf="!isLoggedin" class="accordion px-2" id="accordionExample" style="border-bottom: 1px solid black;">
+                     <div *ngIf="isLoggedin" class="accordion px-2" id="accordionExample" style="border-bottom: 1px solid black;">
                         <div class="accordion-item custom-accordion">
                             <h2 class="accordion-header">
                                 <button class="accordion-button text-base fw-medium collapsed d-flex gap-2 flex-nowrap"
@@ -83,7 +83,7 @@
                                     <ul class="py-0">
                                         <li class="text-base">Settings</li>
                                         <li class="text-base">Help</li>
-                                        <li class="text-base">Logout</li>
+                                        <li class="text-base" (click)="logout()">Logout</li>
                                     </ul>
                                 </div>
                             </div>

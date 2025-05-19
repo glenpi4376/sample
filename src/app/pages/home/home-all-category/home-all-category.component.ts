@@ -27,25 +27,24 @@ export class HomeAllCategoryComponent {
 swiperInstances: Swiper[] = [];
   turnkeyContractors: any[] = [];
   categoryFullList: any = [
+
     {
-      id: 3,
-      icon: "../../../assets/images/project_manager.svg",
-      name: "Project Managers"
+      id: null,
+      icon: "./assets/images/homepage/Turnkey.svg",
+      name: "Turnkey Contractors",
+      def:"Turnkey Contractors"
     },
     {
-      id: 4,
-      icon: "../../../assets/images/cost_ctn.svg",
-      name: "Turnkey Contractors"
+      id: null,
+      icon: "./assets/images/homepage/interior-design.svg",
+      name: "Interior Designers",
+      def:"Interior Designers"
     },
     {
-      id: 1,
-      icon: "../../../assets/images/int_designer.svg",
-      name: "Interior Designers"
-    },
-    {
-      id: 4,
-      icon: "../../../assets/images/legal_ctn.svg",
-      name: "Consultants"
+      id:null,
+      icon: "/assets/images/homepage/consultants.svg",
+      name: "Expert Consultants",
+      def:"Consultants"
     }
   ];
   sortedCategory: any[] = [];
@@ -239,15 +238,19 @@ initSwipers() {
           this.categoryListService.setCategory(this.categorygroupedDetails);
           
           this.categoryFullList.forEach((category:any) => {
+            let id=null
             // Find the matching object in categorygroupedDetails
             const group = this.categorygroupedDetails.find(group => {
               const groupName = Object.keys(group)[0]; // Extract the key (name)
+              
+              id=group[groupName][0]['stakeHolderTypeId'];
               return groupName === category.name; // Check if name matches
             });
           
             // Only push to sortedList if a match was found
             let val:any=(Object.values(group))[0]
             if (val.length>0) {
+category.id=id; 
               this.sortedCategory.push(group);
             }
           });
@@ -257,10 +260,17 @@ initSwipers() {
       })
     } catch (error) { console.error(error) }
   }
-  onViewAll(category:any){
-    console.log(category)
+  onViewAll(category:any,categoryId:any){
+    console.log(categoryId)
     this.categorySelected=category;
-    this.router.navigateByUrl('/home/single-category/' +   this.categorySelected);
+    // if(categoryId){
+  this.router.navigate(['/home/single-category'], {
+  queryParams: {
+    name:category,
+    id: categoryId
+  }
+});
+    // }
   }
   getObjectKeys(obj: any): string[] {
     return Object.keys(obj);

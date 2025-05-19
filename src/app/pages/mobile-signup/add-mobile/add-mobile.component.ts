@@ -334,6 +334,9 @@ ngOnDestroy(): void {
      this.cdRef.detectChanges(); 
      
   }
+   goToHome() {
+   this.router.navigate(['/home/all-category']);
+  }
   onEmailBlur(field: any) {
     
   this.outsideEmailClick = true;

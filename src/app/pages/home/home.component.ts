@@ -278,6 +278,9 @@ onDocumentClick(event: MouseEvent) {
   goToHome() {
    this.router.navigate(['/home/all-category']);
   }
+  logout() {
+    this.http.logout()
+  }
   toggleInput() {
 
     this.isInputVisible = !this.isInputVisible; // Toggle visibility

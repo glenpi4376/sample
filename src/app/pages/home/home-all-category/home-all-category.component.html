@@ -5,26 +5,22 @@
   <section
   class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row bg-base2 overflow-scroll px-md-0"
   style="scrollbar-width: none;padding-top:86px">
-  <a (click)="onViewAll('Turnkey Contractors')" class="text-decoration-none text-black">
+  <div *ngFor="let category of categoryFullList;">
+   
+  <a (click)="onViewAll(category.def,category.id)" class="text-decoration-none text-black">
       <div class="d-flex align-items-center gap-2 gap-md-3 bg-base3 rounded-1 hover-pointer">
 
-          <img src="./assets/images/homepage/Turnkey.svg" alt="">
-          <p class="mb-0 fw-normal">Turnkey <br>
-              Contractors</p>
+          <img [src]="category.icon" alt="">
+       <p class="mb-0 fw-normal">
+  <ng-container *ngIf="category.name.split(' ').length === 2; else normal">
+    {{category.name.split(' ')[0]}}<br>{{category.name.split(' ')[1]}}
+  </ng-container>
+  <ng-template #normal>{{category.name}}</ng-template>
+</p>
       </div>
   </a>
-  <a (click)="onViewAll('Interior Designer')" class="text-decoration-none text-black">
-      <div  class="d-flex align-items-center gap-2 gap-md-3 bg-base3 rounded-1 hover-pointer">
-          <img src="./assets/images/homepage/interior-design.svg" alt="">
-          <p class="mb-0 fw-normal">Interior <br> Designers</p>
-      </div>
-    </a>
-  <a  (click)="onViewAll('Consultants')" class="text-decoration-none text-black">
-      <div class="d-flex align-items-center gap-2 gap-md-3 bg-base3 rounded-1 hover-pointer">
-          <img src="./assets/images/homepage/consultants.svg" alt="">
-          <p class="mb-0 fw-normal">Expert <br> Consultants </p>
-      </div>
-  </a>
+  </div>
+
 </section>
 <section class="bg-base3 px-0 px-xl-5">
 
@@ -72,7 +68,8 @@
                         <p class="fw-normal mb-0 font h6">({{ item.starRating }})</p>
                       </div>
                       <p class="mb-05 fw-normal text">Location - {{ item.areaDetails[0].areaName }}</p>
-                      <p *ngIf="item.projectsExecutedViaApp!=0" class="mb-05">No. of projects executed <span>-{{ item.projectsExecutedViaApp }}</span></p>
+                      <!-- <p *ngIf="item.projectsExecutedViaApp!=0" class="mb-05">No. of projects executed <span>-{{ item.projectsExecutedViaApp }}</span></p>
+                    -->
                     </div>
                   </div>
                 </div>
@@ -81,10 +78,11 @@
          
            
         </div>
+
         <div class="d-flex justify-content-center py-4">
             <!-- <a (click)="onViewAll(key=='Expert Consultants' ? 'Consultants' : key)" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none view-all-btn">View
                 All</a> -->
-                  <a (click)="onViewAll(category[key][0].id)" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none view-all-btn">View
+                  <a (click)="onViewAll(key,category[key][0]['stakeHolderTypeId'])" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none view-all-btn">View
                 All</a>
         </div>
         </ng-container>
@@ -94,7 +92,7 @@
     <!-- ============================================================================================================= -->
 <!-- cards -->
 
-<div class="mobile-menu">
+<!-- <div class="mobile-menu">
   <div class="w-100 d-flex justify-content-end px-4 mt-4 pt-md-3">
       <div class="mobile-menu-hamburger" onclick="closeAllSidebars()">
           <img src="./assets/images/homepage/mobile-menu.svg" alt="">
@@ -126,7 +124,7 @@
       </div>
       <button class="w-fit-content px-4 py-2 bg-darkbrown  rounded-5 border-0 mx-auto" (click)="loginClick()"><a (click)="loginClick()" class="text-white text-decoration-none">Continue</a></button>
   </div>
-</div>
+</div> -->
 </div>
 <footer class="bg-chocolate px-1 px-xl-4 px-xxl-5 pt-4 pb-3 pt-md-5 pb-md-4">
   <div class="px-3 px-md-4">
@@ -189,8 +187,8 @@
 
 <ng-template #footerTpl>
   <div class="footer-btn-container">
-    <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto">
-      <a href="./login.html" class="text-white text-decoration-none">Continue</a>
+    <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto" (click)="loginClick()">
+      <a (click)="loginClick()" class="text-white text-decoration-none">Continue</a>
     </button>
   </div>
 </ng-template>

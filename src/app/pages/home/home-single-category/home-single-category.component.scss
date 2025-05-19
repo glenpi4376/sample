@@ -21,7 +21,51 @@
     height: 35px;
     width: 35px;
     background-size: cover;
+  }.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+  .swiper{
+    min-height: 169px !important;
+    max-height: 169px !important;
   }
+  .swiper-button-next,
+.swiper-button-prev {
+  background-color: rgb(237, 237, 237);
+}
+    
+    .contractor-categories-wrapper > a >div {
+      transition: all 0.3s ease-in-out;
+    }
+    .contractor-categories-wrapper > a>div:hover {
+      background-color: rgba(231, 197, 170, 1) !important;
+    }
+    .contractor-categories-wrapper div{
+      gap: 15px !important;
+      padding: 8px 10px;
+    }
+      
+    @media (max-width:380px){
+      .contractor-categories-wrapper{
+        font-size: 10px;
+        padding: 9px;
+      gap: 9px;
+  
+      }
+      .contractor-categories-wrapper div{
+        gap: 10px !important;
+        padding: 6px 8px;
+      }
+    }
+        
+    .contractor-categories-wrapper{
+      padding: 12px;
+      gap: 12px;
+    }
+.content {
+  flex: 1; /* This pushes the footer down */
+}
   .filter-accordion-btn:not(.collapsed)::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
