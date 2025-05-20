@@ -24,13 +24,13 @@
           GET_COUNTRY: Config.BASE_POINT_API + 'Config/Location/Country/List',
           GET_PROJECT_TYPE: Config.BASE_POINT_API +'Config/ProjectType/List',
           GET_SERVICES_OFFERED: Config.BASE_POINT_API +'Config/ServicesOffered/List',
-          ADD_STAKEHOLDER: Config.BASE_POINT_API + 'StakeHolder/AddFile',
+          ADD_STAKEHOLDER: Config.BASE_POINT_API + 'Admin/StakeHolder/Add',
           GET_STATE: Config.BASE_POINT_API + 'Config/Location/State/List/',
           GET_CITY: Config.BASE_POINT_API + 'Config/Location/City/List/',
-          GET_SERVICE_PROVIDER: Config.BASE_POINT_API + 'StakeHolderType/Get',
+          GET_SERVICE_PROVIDER: Config.BASE_POINT_API + 'Config/StakeHolderType/Get',
         //  GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
-         GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'authenticate',
-          VERIFY_OTP: Config.BASE_POINT_API + 'verify',
+         GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'generateOTP',
+          VERIFY_OTP: Config.BASE_POINT_API + 'login',
           // Add more endpoints as needed
         };
       

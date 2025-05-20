@@ -10,7 +10,12 @@ import { TestComponent } from '../../../test/test.component';
 import { FilterComponent } from '../../../components/filter/filter.component';
 //import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
-import { ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup, FormBuilder, FormArray, Validators } from '@angular/forms';
+interface AppliedFilter {
+  filterCategory: string;
+  filterId: string;
+  label: string;
+}
 @Component({
   selector: 'app-home-single-category',
   standalone: true,
@@ -19,6 +24,9 @@ import { ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
   styleUrl: './home-single-category.component.scss'
 })
 export class HomeSingleCategoryComponent {
+ pinCodeLength=6;
+
+    appliedFilters: AppliedFilter[] = [];
   isfiltervisible=false;
   swiperInstances: Swiper[] = [];
   totalcount=0
@@ -38,17 +46,80 @@ export class HomeSingleCategoryComponent {
     private http: CommonServiceLayerService,
      private cdr: ChangeDetectorRef,
      private fb: FormBuilder
-) {}  
+) {
+  
+}  
 isModalVisible = false;
+ getFilterLabel(category: string, id: string): string {
+    switch (category) {
+      case 'filter-project-type':
+      case 'filter-style':
+        return id.charAt(0).toUpperCase() + id.slice(1);
+      case 'filter-ratings':
+        
+        this.removeFilter({ filterCategory: 'filter-ratings', filterId: id, label: '' });
+        return `${id} star`;
+      case 'filter-budget':
+        switch (id) {
+          case '15to20': return '15-20 Lakhs';
+          case '21to25': return '21-25 Lakhs';
+          case '26to30': return '26-30 Lakhs';
+          case '31to35': return '31-35 Lakhs';
+          case '36to40': return '36-40 Lakhs';
+          case '41to45': return '41-45 Lakhs';
+          case '46to50': return '46-50 Lakhs';
+          case '50andabove': return '50+ Lakhs';
+        }
+        return id;
+      case 'filter-experience':
+        return id.replace('to', '-') + ' years';
+      case 'zipCode':
+        this.removeFilter({ filterCategory: 'zipCode', filterId: id, label: '' });
+        return `Pin Code: ${id}`;
+      default:
+        return id;
+    }
+  }
+
+  addFilter(category: string, id: string): void {
+    const exists = this.appliedFilters.some(f => f.filterCategory === category && f.filterId === id);
+    if (exists) return;
+
+    const label = this.getFilterLabel(category, id);
+    this.appliedFilters.push({ filterCategory: category, filterId: id, label });
+  }
+
+  removeFilter(filter: AppliedFilter): void {
+    this.appliedFilters = this.appliedFilters.filter(
+      f => !(f.filterCategory === filter.filterCategory && f.filterId === filter.filterId)
+    );
+  }
 onfilterClick(){
   this.isfiltervisible=!this.isfiltervisible
 }
 toggleModal() {
   this.isModalVisible = !this.isModalVisible;
 }
+setPinCodeValidator(): void {
+  const pinControl = this.filterForm.get('pinCode');
+
+  const optionalExactDigitPattern = new RegExp(`^\\d{${this.pinCodeLength}}$`);
+
+  pinControl?.setValidators([
+    Validators.pattern(optionalExactDigitPattern) // No required
+  ]);
+  pinControl?.updateValueAndValidity();
+}
+
+
   ngOnInit(): void {
-    
-      this.activatedRoute.queryParams.subscribe(params => {
+     this.filterForm = this.fb.group({
+      pinCode: [''],
+      projectTypes: [[]], // For checkboxes
+      ratings: [null],
+    });
+    this.setPinCodeValidator();
+    this.activatedRoute.queryParams.subscribe(params => {
    this.categoryName = params['name'];
    this.categoryId = params['id'];
 
@@ -57,26 +128,92 @@ toggleModal() {
 
   this.getCategoryList()
     }
-        this.filterForm = this.fb.group({
-      pinCode: [''],
-      projectTypes: this.fb.array([]), // For checkboxes
-      ratings: this.fb.array([]),
-    });
+       
 
   });
 
 
+  }
+   // Called when a checkbox is toggled
+  onCheckboxChange(event: any, formArrayName: string) {
+    
+    const checkArray: FormArray = this.filterForm.get(formArrayName) as FormArray;
+
+    if (event.target.checked) {
+      checkArray.push(this.fb.control(event.target.value));
+    } else {
+      const index = checkArray.controls.findIndex(x => x.value === event.target.value);
+      if (index !== -1) {
+        checkArray.removeAt(index);
+      }
+    }
+    this.filterForm.get('projectTypes')?.patchValue(checkArray.value);
+  }
+setRating(rating: number): void {
+  const currentRating = this.filterForm.get('ratings')?.value;
+  // Deselect if the same checkbox is clicked again
+  this.filterForm.get('ratings')?.setValue(currentRating === rating ? null : rating);
+}
+onFilterClear(){
+  this.filterForm.reset();
+  this.filterForm.get('ratings')?.patchValue([]);
+  this.filterForm.get('projectTypes')?.patchValue([]);
+  this.filterForm.get('pinCode')?.patchValue('');
+  
+  this.appliedFilters = []; // Clear existing filters
+  this.removeFilter({ filterCategory: 'filter-project-type', filterId: '', label: '' });
+  this.stakeholderCards.items = []; // Clear the existing items
+  this.continuationToken = null; // Reset the continuation token
+  this.totalcount=0;
+  this.getCategoryList();
+  this.closeAllSidebars();
+  this.isfiltervisible=false;
+}
+  onFilter() {
+    this.totalcount=0;
+    this.appliedFilters = []; // Clear existing filters
+    
+    if (this.filterForm.value?.projectTypes) {
+      
+      this.filterForm.value?.projectTypes.forEach((id: string) => {
+        this.addFilter('filter-project-type', id);
+      });
+    }
+    if (this.filterForm.value?.ratings) {
+      this.addFilter('filter-ratings', this.filterForm.value?.ratings);
+    }
+ const pinCodeControl = this.filterForm.get('pinCode');
+
+if (pinCodeControl?.value) {
+  
+  if (pinCodeControl.valid) {
+    this.addFilter('zipCode', pinCodeControl.value);
+  }
+}
+
+    console.log('Submitted Filters:', this.filterForm.value);
+    // You can emit or use the form data as needed
+    this.stakeholderCards.items = []; // Clear the existing items
+    this.continuationToken = null; // Reset the continuation token
+    this.getCategoryList()
+    this.closeAllSidebars();
+  }
+
+  closeAllSidebars() {
+    // implement sidebar close logic
   }
   getCategoryList() {
   try {
       let payLoad: any = {};
      // payLoad={cityDetails:{id:"f72bad7b-7568-4f4d-a225-f97827e8ab71"}}
       let budget =[];
-      let zipCode='';
+    
       let experience = [];
       let style = [];
-      let projectType = [];
-      let rating = 0;
+      
+      let projectType = this.filterForm.value?.projectTypes;
+      let rating = this.filterForm.value?.ratings>0?[this.filterForm.value?.ratings]:[];
+      let zipCode = (this.filterForm.value?.pinCode).toString();
 
   payLoad={
      StakeHolderTypeId: this.categoryId,
@@ -84,17 +221,15 @@ toggleModal() {
   budget: [
     
   ],
-  zipCode: "",
+  zipCode: zipCode,
   experience: [
     
   ],
   style: [
    
   ],
-  projectType: [
-  
-  ],
-  rating: 0,
+  projectType: projectType,
+  rating: rating,
   continuationToken:this.continuationToken
 }
 

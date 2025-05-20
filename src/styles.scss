@@ -755,37 +755,8 @@ body.no-scroll {
 .img-save{
   margin-bottom: 15px;
 }
-.filter, .not-logged-in  {
-  position: fixed;
-  top: 0px; 
-  right: -400px;
-  width: 400px;
-  height: 100%;
-  background-color: white;
-  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  z-index: 1001;
-  overflow-y: scroll;
-  scrollbar-width: none;
-  border-top-left-radius: 15px;
-  border-bottom-left-radius: 15px;
-}
 
 
-.filter.show, .not-logged-in.show {
-  right: 0; 
-}
-// .body-overlay {
-//   position: fixed;
-//   top: 0;
-//   left: 0;
-//   width: 100%;
-//   height: 100%;
-//   background-color: rgba(0, 0, 0, 0.5);
-//   z-index: 1000;
-//   display: none;
-//   transition: all 0.3s ease;
-// }
 
 .body-overlay.active {
   display: block;
@@ -879,42 +850,7 @@ body.no-scroll {
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
   }
-  .filter, .not-logged-in, .connect-form  {
-    position: fixed;
-    top: 0px; 
-    right: -85vw;
-    width: 85vw;
-    height: 100%;
-    background-color: white;
-    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    z-index: 1001;
-    overflow-y: scroll;
-    scrollbar-width: none;
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
-  }
-}
-.filter, .not-logged-in, .connect-form  {
-  position: fixed;
-  top: 0px; 
-  right: -500px;
-  width: 500px;
-  height: 100%;
-  background-color: white;
-  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  z-index: 1001;
-  overflow-y: scroll;
-  scrollbar-width: none;
-  border-top-left-radius: 15px;
-  border-bottom-left-radius: 15px;
-}
 
-
-.filter.show, .not-logged-in.show, .connect-form.show {
-  right: 0; 
-}
 @media (max-width: 767px) {
   .cards-wrapper {
     display: flex;
@@ -1028,4 +964,5 @@ button.w-fit-content {
 }
 .custom-accordion {
   border-bottom: 1px solid #ddd; /* Single line after the whole accordion */
+}
 }

@@ -1,4 +1,4 @@
-.view-all-card-wrapper{
+.view-all-card-wrapper1{
     display: grid;
     grid-template-columns: repeat(4, 300px);
     grid-template-rows: auto;
@@ -7,15 +7,15 @@
     justify-content: space-between;
 }
 
-  .filter-accordion-btn:not(.collapsed){
+  .filter1-accordion-btn:not(.collapsed){
     color: black;
     background-color: transparent;
     box-shadow: none !important;
   }
-  .filter-accordion-btn.collapsed{
+  .filter1-accordion-btn.collapsed{
     box-shadow: none !important;
   }
-  .filter-accordion-btn::after{
+  .filter1-accordion-btn::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
     height: 35px;
@@ -67,7 +67,7 @@
   flex: 1; /* This pushes the footer down */
   background-color: rgba(251, 246, 242, 1);
 }
-  .filter-accordion-btn:not(.collapsed)::after{
+  .filter1-accordion-btn:not(.collapsed)::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
     transform: rotate(180deg);
@@ -109,7 +109,7 @@
   background-size: contain;
   border-color: transparent;
 }
-.filter .accordion-header{
+.filter1 .accordion-header{
       padding-left:1.5rem !important;
   padding-right:1.5rem !important;
 }
@@ -123,19 +123,19 @@
   cursor: pointer;
   vertical-align: middle;
 }
-.applied-filter-name{
+.applied-filte1r-name{
   text-wrap: nowrap;
 }
-.filter-input-field{
+.filter1-input-field{
   width: 100%;
   padding: 10px 0 10px 15px;
   border: 2px solid rgba(219, 219, 219, 1);
   border-radius: 5px;
 }
-.filter-opener{
+.filter1-opener{
   transition: all 0.15s ease;
 }
-.filter-opener:hover{
+.filter1-opener:hover{
   background-color: rgba(238, 215, 197, 1) !important;
   border-color: rgba(238, 215, 197, 1) !important;
   transition: all 0.15s ease;
@@ -149,7 +149,7 @@
 }
 
 @media(min-width:1001px) and (max-width:1400px) {
-    .view-all-card-wrapper{
+    .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: repeat(3, 300px);
         grid-template-rows: auto;
@@ -158,7 +158,7 @@
 }
 
 @media(min-width:680px) and (max-width:1000px) {
-    .view-all-card-wrapper{
+    .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: repeat(2, 300px) !important;
         grid-template-rows: auto;
@@ -168,7 +168,7 @@
 
 
 @media (max-width:678px) {
-    .view-all-card-wrapper{
+    .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: 300px !important;
         grid-template-rows: auto;
@@ -204,7 +204,7 @@
   padding-right:2.5rem !important;
 }
 }
-.view-all-card-wrapper{
+.view-all-card-wrapper1{
     display: grid;
     grid-template-columns: repeat(4, 300px);
     grid-template-rows: auto;
@@ -213,22 +213,22 @@
     justify-content: space-between;
 }
 
-  .filter-accordion-btn:not(.collapsed){
+  .filter1-accordion-btn:not(.collapsed){
     color: black;
     background-color: transparent;
     box-shadow: none !important;
   }
-  .filter-accordion-btn.collapsed{
+  .filter1-accordion-btn.collapsed{
     box-shadow: none !important;
   }
-  .filter-accordion-btn::after{
+  .filter1-accordion-btn::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
     height: 35px;
     width: 35px;
     background-size: cover;
   }
-  .filter-accordion-btn:not(.collapsed)::after{
+  .filter1-accordion-btn:not(.collapsed)::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
     transform: rotate(180deg);
@@ -269,7 +269,7 @@
   background-size: contain;
   border-color: transparent;
 }
-.filter .accordion-header{
+.filter1 .accordion-header{
       padding-left:1.5rem !important;
   padding-right:1.5rem !important;
 }
@@ -279,14 +279,14 @@
   padding-right:4.5rem !important;
 }
 
-.filter label {
+.filter1 label {
   cursor: pointer;
   vertical-align: middle;
 }
-.applied-filter-name{
+.applied-filter1-name{
   text-wrap: nowrap;
 }
-.filter-input-field{
+.filter1-input-field{
   width: 100%;
   padding: 10px 0 10px 15px;
   border: 2px solid rgba(219, 219, 219, 1);
@@ -295,7 +295,7 @@
 .filter-opener{
   transition: all 0.15s ease;
 }
-.filter-opener:hover{
+.filter1-opener:hover{
   background-color: rgba(238, 215, 197, 1) !important;
   border-color: rgba(238, 215, 197, 1) !important;
   transition: all 0.15s ease;
@@ -309,7 +309,7 @@
 }
 
 @media(min-width:1001px) and (max-width:1400px) {
-    .view-all-card-wrapper{
+    .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: repeat(3, 300px);
         grid-template-rows: auto;
@@ -318,7 +318,7 @@
 }
 
 @media(min-width:680px) and (max-width:1000px) {
-    .view-all-card-wrapper{
+    .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: repeat(2, 300px) !important;
         grid-template-rows: auto;
@@ -328,7 +328,7 @@
 
 
 @media (max-width:678px) {
-    .view-all-card-wrapper{
+    .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: 300px !important;
         grid-template-rows: auto;
@@ -340,7 +340,7 @@
     .card{
         margin: 0 auto;
     }
-    .filter {
+    .filter1 {    
       position: fixed;
       top: 0px; 
       right: -90vw;
@@ -354,12 +354,12 @@
     .accordion-button{
       font-size: 18px !important;
     }
-    .filter .accordion-header{
+    .filter1 .accordion-header{
       padding-left:1rem !important;
   padding-right:1rem !important;
 }
 
-.filter .accordion-body{
+.filter1 .accordion-body{
     padding-left:2.5rem !important;
   padding-right:2.5rem !important;
 }
