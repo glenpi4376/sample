@@ -10,11 +10,11 @@ import { TestComponent } from '../../../test/test.component';
 import { FilterComponent } from '../../../components/filter/filter.component';
 //import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
-
+import { ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
 @Component({
   selector: 'app-home-single-category',
   standalone: true,
-  imports: [IwButtonComponent,CommonModule,FilterComponent],
+  imports: [IwButtonComponent,CommonModule,FilterComponent,ReactiveFormsModule],
   templateUrl: './home-single-category.component.html',
   styleUrl: './home-single-category.component.scss'
 })
@@ -22,6 +22,7 @@ export class HomeSingleCategoryComponent {
   isfiltervisible=false;
   swiperInstances: Swiper[] = [];
   totalcount=0
+    filterForm!: FormGroup;
   categoryName:any=''
   categoryId:any;
   continuationToken=null;
@@ -36,6 +37,7 @@ export class HomeSingleCategoryComponent {
     private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
     private http: CommonServiceLayerService,
      private cdr: ChangeDetectorRef,
+     private fb: FormBuilder
 ) {}  
 isModalVisible = false;
 onfilterClick(){
@@ -55,6 +57,12 @@ toggleModal() {
 
   this.getCategoryList()
     }
+        this.filterForm = this.fb.group({
+      pinCode: [''],
+      projectTypes: this.fb.array([]), // For checkboxes
+      ratings: this.fb.array([]),
+    });
+
   });
 
 
@@ -121,7 +129,8 @@ this.totalcount=this.totalcount+response.items.length
   trackById(index: number, item: any): any {
   return item.id; // or any unique key like item.code or item.slug
 }
- openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:string): void {
+
+ openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
 
   if(!(localStorage.getItem('isloggedIn')=='true')){
 
@@ -148,6 +157,9 @@ this.totalcount=this.totalcount+response.items.length
      // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
     }
 }
+ loginClick(){
+    this.router.navigate(['/mobile-signin/signin']);
+  }
  goToHome() {
    this.router.navigate(['/home/all-category']);
   }

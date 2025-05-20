@@ -65,6 +65,7 @@
     }
 .content {
   flex: 1; /* This pushes the footer down */
+  background-color: rgba(251, 246, 242, 1);
 }
   .filter-accordion-btn:not(.collapsed)::after{
     content: '';
@@ -76,7 +77,168 @@
   }
 
 
-.filter input[type="checkbox"] {
+.filter1 input[type="checkbox"] {
+  // -webkit-appearance: none;
+  -moz-appearance: none;
+  // appearance: none;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.filter1 input[type="checkbox"]:not(:checked) {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+
+}
+
+.filter1 input[type="checkbox"]:checked {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg);
+  // background-image: url('../../assets/images/view-all-contractors/checkbox-checked.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+.filter .accordion-header{
+      padding-left:1.5rem !important;
+  padding-right:1.5rem !important;
+}
+
+.filter1 .accordion-body{
+    padding-left:4.5rem !important;
+  padding-right:4.5rem !important;
+}
+
+.filter1 label {
+  cursor: pointer;
+  vertical-align: middle;
+}
+.applied-filter-name{
+  text-wrap: nowrap;
+}
+.filter-input-field{
+  width: 100%;
+  padding: 10px 0 10px 15px;
+  border: 2px solid rgba(219, 219, 219, 1);
+  border-radius: 5px;
+}
+.filter-opener{
+  transition: all 0.15s ease;
+}
+.filter-opener:hover{
+  background-color: rgba(238, 215, 197, 1) !important;
+  border-color: rgba(238, 215, 197, 1) !important;
+  transition: all 0.15s ease;
+}
+.accordion-button{
+  font-size: 24px !important;
+  font-weight: 400;
+}
+.card {
+  justify-self: center !important;
+}
+
+@media(min-width:1001px) and (max-width:1400px) {
+    .view-all-card-wrapper{
+        display: grid;
+        grid-template-columns: repeat(3, 300px);
+        grid-template-rows: auto;
+        column-gap: 10px !important;
+    }
+}
+
+@media(min-width:680px) and (max-width:1000px) {
+    .view-all-card-wrapper{
+        display: grid;
+        grid-template-columns: repeat(2, 300px) !important;
+        grid-template-rows: auto;
+        justify-content: center;
+    }
+}
+
+
+@media (max-width:678px) {
+    .view-all-card-wrapper{
+        display: grid;
+        grid-template-columns: 300px !important;
+        grid-template-rows: auto;
+        column-gap: 0px;
+        row-gap: 35px;
+        justify-content: center;
+
+    }
+    .card{
+        margin: 0 auto;
+    }
+    .filter1 {
+      position: fixed;
+      top: 0px; 
+      right: -90vw;
+      width: 90vw;
+      height: 100%;
+      background-color: white;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+    .accordion-button{
+      font-size: 18px !important;
+    }
+    .filter1 .accordion-header{
+      padding-left:1rem !important;
+  padding-right:1rem !important;
+}
+
+.filter1 .accordion-body{
+    padding-left:2.5rem !important;
+  padding-right:2.5rem !important;
+}
+}
+.view-all-card-wrapper{
+    display: grid;
+    grid-template-columns: repeat(4, 300px);
+    grid-template-rows: auto;
+    row-gap: 50px;
+    column-gap: 20px;
+    justify-content: space-between;
+}
+
+  .filter-accordion-btn:not(.collapsed){
+    color: black;
+    background-color: transparent;
+    box-shadow: none !important;
+  }
+  .filter-accordion-btn.collapsed{
+    box-shadow: none !important;
+  }
+  .filter-accordion-btn::after{
+    content: '';
+    background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
+    height: 35px;
+    width: 35px;
+    background-size: cover;
+  }
+  .filter-accordion-btn:not(.collapsed)::after{
+    content: '';
+    background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
+    transform: rotate(180deg);
+    height: 35px;
+    width: 35px;
+    background-size: cover;
+  }
+
+
+.filter1 input[type="checkbox"] {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -91,7 +253,7 @@
   transition: all 0.2s ease;
 }
 
-.filter input[type="checkbox"]:not(:checked) {
+.filter1 input[type="checkbox"]:not(:checked) {
   background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg);
   background-position: center;
   background-repeat: no-repeat;
@@ -100,9 +262,8 @@
 
 }
 
-.filter input[type="checkbox"]:checked {
+.filter1 input[type="checkbox"]:checked {
   background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg);
-  // background-image: url('../../assets/images/view-all-contractors/checkbox-checked.svg');
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -113,7 +274,7 @@
   padding-right:1.5rem !important;
 }
 
-.filter .accordion-body{
+.filter1 .accordion-body{
     padding-left:4.5rem !important;
   padding-right:4.5rem !important;
 }

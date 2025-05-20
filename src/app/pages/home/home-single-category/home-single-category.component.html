@@ -23,11 +23,11 @@
                 <p class="fw-normal fs-20-16 mb-0 text-end">Showing Results for Bangalore</p>
             </div>
         </div>
-        <div class="px-3 px-xl-4 px-xxl-5 py-2 py-md-3">
+        <div class="px-3 px-xl-4 px-xxl-5 py-2 py-md-3  ">
             <div class="px-3 px-md-4 px-lg-3 px-xl-5 d-flex flex-column flex-md-row justify-content-between align-items-end align-items-md-center">
                 <div class="applied-filters-wrapper d-flex align-items-center align-self-start align-self-md-center overflow-scroll w-100" style="scrollbar-width: none;">
                 </div>
-                <button (click)="openSideOverlay(bodyTpl, footerTpl,'Filters')"
+                <button (click)="openSideOverlay(bodyTpl, footerTpl,'Filters','')"
                     class="rounded-5 bg-transparent py-2 px-4 d-flex align-items-center filter-opener" style="border: 2px solid rgba(72, 51, 46, 1);">
                     <img src="./assets/images/view-all-contractors/Filter.svg" alt="">
                     <span>Filters</span>
@@ -38,7 +38,7 @@
   <div class="view-all-card-wrapper px-3 px-md-4 px-lg-3 px-xl-5">
     <div
       class="card border-0"
-      *ngFor="let card of stakeholderCards.items;trackBy: trackById"
+      *ngFor="let card of stakeholderCards.items;trackBy: trackById;let j=index"
     >
       <div class="bg-gray rounded-top-3">
         <div class="swiper mySwiper"  #swiperRef style="height: 11rem;">
@@ -62,16 +62,9 @@
 
       <div class="p-3 pb-4">
         <div class="d-flex justify-content-end">
-          <img
-            src="./assets/images/homepage/Save.svg"
-            alt=""
-            class="img-save d-block hover-pointer not-logged-in-opener"
-          />
-          <img
-            src="./assets/images/homepage/Saved.svg"
-            class="img-saved d-none hover-pointer"
-            alt=""
-          />
+                      <img src="./assets/images/homepage/Save.svg"  (click)="openSideOverlay(bodyTpl1, footerTpl1,'Login or Sign Up',j)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
+                      <img src="./assets/images/homepage/Saved.svg"  (click)="openSideOverlay(bodyTpl1, footerTpl1,'Login or Sign Up',j)" class="img-saved d-none hover-pointer" alt="">
+                    
         </div>
 
         <div>
@@ -80,16 +73,17 @@
           <div class="d-flex gap-2 align-items-center mb-2">
             <div class="d-flex flex-nowrap gap-1">
               <!-- Replace this with dynamic stars based on card.starRating -->
-              <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
-                <img
-                  [src]="
-                    i < card.starRating
-                      ? './assets/images/homepage/star-rated.svg'
-                      : './assets/images/homepage/star-unrated.svg'
-                  "
-                  alt="star"
-                />
-              </ng-container>
+                  <div class="d-flex flex-nowrap gap-1">
+                          <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                            <img
+                              [src]="star <= card.starRating
+                                ? './assets/images/homepage/star-rated.svg'
+                                : star - 0.5 <= card.starRating
+                                  ? './assets/images/homepage/star-half-rated.svg'
+                                  : './assets/images/homepage/star-unrated.svg'"
+                              [alt]="star <= card.starRating ? 'star rated' : 'star unrated'">
+                          </ng-container>
+                        </div>
             </div>
             <p class="fw-normal mb-0 font h6">({{ card.starRating }})</p>
           </div>
@@ -109,8 +103,8 @@
    
   </div>
   
-    <div *ngIf="this.stakeholderCards.items?.length>0 && continuationToken" class="w-100 d-flex justify-content-center py-4 py-md-5">
-                <button class="load-more-btn rounded-5 border-0 fw-medium py-3 px-5 text-white" style="background-color: rgba(72, 51, 46, 1);" (click)="getCategoryList()">Load More</button>
+    <div class="w-100 d-flex justify-content-center py-4 py-md-5">
+                <button *ngIf="this.stakeholderCards.items?.length>0 && continuationToken"  class="load-more-btn rounded-5 border-0 fw-medium py-3 px-5 text-white" style="background-color: rgba(72, 51, 46, 1);" (click)="getCategoryList()">Load More</button>
             </div>
 </div>
 
@@ -140,269 +134,7 @@
         </ul>
     </div> -->
 
-    <div class="filter px-0 py-4">
-        <div class="px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center mb-4">
-            <p class="fs-28-20 fw-medium mb-0">Filter</p>
-            <img src="./assets/images/view-all-contractors/close-round.svg" alt="" class="hover-pointer side-overlay-close-btn"  onclick="closeAllSidebars()">
-        </div>
-        <div class="accordion" id="accordionExample">
-
-            <!-- Budget Range -->
-            <!-- <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5 px-4 px-md-5"
-                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false"
-                        aria-controls="collapseOne">
-                        Budget Range
-                    </button>
-                </h2>
-                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3  ">
-                            <li>
-                                <input type="checkbox"  class="filter-checkbox" name="filter-budget" id="15to20">
-                                <label class="fs-16" for="15to20">15 lach - 20 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="21to25">
-                                <label class="fs-16" for="21to25">21 lach - 25 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="26to30">
-                                <label class="fs-16" for="26to30">26 lach - 30 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="31to35">
-                                <label class="fs-16" for="31to35">31 lach - 35 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="36to40">
-                                <label class="fs-16" for="36to40">36 lach - 40 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="41to45">
-                                <label class="fs-16" for="41to45">41 lach - 45 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="46to50">
-                                <label class="fs-16" for="46to50">46 lach - 50 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="50andabove">
-                                <label class="fs-16" for="50andabove">50 lach and above</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Zip Code -->
-            <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5 text-black"
-                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
-                        aria-controls="collapseTwo">
-                        Pin Code
-                    </button>
-                </h2>
-                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-1 pb-4 border-2 border-bottom border-black px-4 px-md-5">
-                        <input type="number" placeholder="Enter Pin Code" class="filter-input-field">
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Experience -->
-            <!-- <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false"
-                        aria-controls="collapseThree">
-                        Experience
-                    </button>
-                </h2>
-                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="1to2">
-                                <label class="fs-16" for="1to2">1 - 2 years</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="2to3">
-                                <label class="fs-16" for="2to3">2 - 3 years</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="3to4">
-                                <label class="fs-16" for="3to4">3 - 4 years</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="4to5">
-                                <label class="fs-16" for="4to5">4 - 5 years</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Style -->
-            <!-- <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false"
-                        aria-controls="collapseFour">
-                        Style
-                    </button>
-                </h2>
-                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="modern">
-                                <label class="fs-16" for="modern">Modern (20)</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="traditional">
-                                <label class="fs-16" for="traditional">Traditional (2)</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="mid-century">
-                                <label class="fs-16" for="mid-century">Mid Century (3)</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="minimalist">
-                                <label class="fs-16" for="minimalist">Minimalist (1)</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Project Type -->
-            <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false"
-                        aria-controls="collapseFive">
-                        Project Type
-                    </button>
-                </h2>
-                <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-project-type" id="residential">
-                                <label class="fs-16-14" for="residential">Residential</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-project-type" id="commercial">
-                                <label class="fs-16-14" for="commercial">Commercial</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Rating -->
-            <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false"
-                        aria-controls="collapseSix">
-                        Ratings
-                    </button>
-                </h2>
-                <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-ratings" id="5star">
-                                <label class="fs-16-14" for="5star">
-                                    <div class="d-flex gap-2 align-items-center mb-1">
-                                        <div class="d-flex flex-nowrap gap-1 ">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                        </div>
-                                        <p class="fw-normal mb-0 font h6">(5)</p>
-                                    </div>
-                                </label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-ratings" id="4star">
-                                <label class="fs-16-14" for="4star">
-                                    <div class="d-flex gap-2 align-items-center mb-1">
-                                        <div class="d-flex flex-nowrap gap-1 ">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                        </div>
-                                        <p class="fw-normal mb-0 font h6">(4)</p>
-                                    </div>
-                                </label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-ratings" id="3star">
-                                <label class="fs-16-14" for="3star">
-                                    <div class="d-flex gap-2 align-items-center mb-1">
-                                        <div class="d-flex flex-nowrap gap-1 ">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                        </div>
-                                        <p class="fw-normal mb-0 font h6">(3)</p>
-                                    </div>
-                                </label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-ratings" id="2star">
-                                <label class="fs-16-14" for="2star">
-                                    <div class="d-flex gap-2 align-items-center mb-1">
-                                        <div class="d-flex flex-nowrap gap-1 ">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                        </div>
-                                        <p class="fw-normal mb-0 font h6">(2)</p>
-                                    </div>
-                                </label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-ratings" id="1star">
-                                <label class="fs-16-14" for="1star">
-                                    <div class="d-flex gap-2 align-items-center mb-1">
-                                        <div class="d-flex flex-nowrap gap-1 ">
-                                            <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                            <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                        </div>
-                                        <p class="fw-normal mb-0 font h6">(1)</p>
-                                    </div>
-                                </label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="d-flex justify-content-center gap-3 px-4 mt-4 position-fixed py-4 bg-white" style="bottom: 0; width: inherit; z-index: 100; border-bottom-left-radius: 15px;">
-            <button class="py-2 px-4 rounded-5 bg-transparent   filter-clear-button">Clear</button>
-            <button class="py-2 px-4 rounded-5  bg-darkbrown text-white  filter-apply-button" onclick="closeAllSidebars()">Apply</button>
-        </div>
-    </div>
+  
     <div class="not-logged-in">
         <div class="d-flex flex-column justify-content-between h-100 px-3 pt-4 pb-5">
             <div class="d-flex flex-column">
@@ -479,63 +211,10 @@
 
 
 <ng-template #bodyTpl>
-  <!-- <div class="filter px-0 py-4">
-        <div class="px-4 px-md-5 pt-4 pb-3 d-flex justify-content-between align-items-center mb-4">
-            <p class="fs-28-20 fw-medium mb-0">Filter</p>
-            <img src="./assets/images/view-all-contractors/close-round.svg" alt="" class="hover-pointer side-overlay-close-btn"  onclick="closeAllSidebars()">
-        </div> -->
+   <div class="filter1 px-0 py-4">
+       
         <div class="accordion" id="accordionExample">
 
-            <!-- Budget Range -->
-            <!-- <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5 px-4 px-md-5"
-                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false"
-                        aria-controls="collapseOne">
-                        Budget Range
-                    </button>
-                </h2>
-                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3  ">
-                            <li>
-                                <input type="checkbox"  class="filter-checkbox" name="filter-budget" id="15to20">
-                                <label class="fs-16" for="15to20">15 lach - 20 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="21to25">
-                                <label class="fs-16" for="21to25">21 lach - 25 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="26to30">
-                                <label class="fs-16" for="26to30">26 lach - 30 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="31to35">
-                                <label class="fs-16" for="31to35">31 lach - 35 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="36to40">
-                                <label class="fs-16" for="36to40">36 lach - 40 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="41to45">
-                                <label class="fs-16" for="41to45">41 lach - 45 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="46to50">
-                                <label class="fs-16" for="46to50">46 lach - 50 lach</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-budget" id="50andabove">
-                                <label class="fs-16" for="50andabove">50 lach and above</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Zip Code -->
             <div class="accordion-item border-0">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5 text-black"
@@ -545,79 +224,12 @@
                     </button>
                 </h2>
                 <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-1 pb-4 border-2 border-bottom border-black px-4 px-md-5">
+                    <div class="accordion-body pt-1 pb-4 border-2 border-bottom border-black mx-1 mx-md-4">
                         <input type="number" placeholder="Enter Pin Code" class="filter-input-field">
                     </div>
                 </div>
             </div>
-            
-            <!-- Experience -->
-            <!-- <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false"
-                        aria-controls="collapseThree">
-                        Experience
-                    </button>
-                </h2>
-                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="1to2">
-                                <label class="fs-16" for="1to2">1 - 2 years</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="2to3">
-                                <label class="fs-16" for="2to3">2 - 3 years</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="3to4">
-                                <label class="fs-16" for="3to4">3 - 4 years</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-experience" id="4to5">
-                                <label class="fs-16" for="4to5">4 - 5 years</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Style -->
-            <!-- <div class="accordion-item border-0">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false"
-                        aria-controls="collapseFour">
-                        Style
-                    </button>
-                </h2>
-                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="modern">
-                                <label class="fs-16" for="modern">Modern (20)</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="traditional">
-                                <label class="fs-16" for="traditional">Traditional (2)</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="mid-century">
-                                <label class="fs-16" for="mid-century">Mid Century (3)</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" class="filter-checkbox" name="filter-style" id="minimalist">
-                                <label class="fs-16" for="minimalist">Minimalist (1)</label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Project Type -->
+       
             <div class="accordion-item border-0">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed filter-accordion-btn px-4 px-md-5" type="button"
@@ -627,7 +239,7 @@
                     </button>
                 </h2>
                 <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
+                    <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
                         <ul class="list-unstyled d-flex flex-column gap-3">
                             <li>
                                 <input type="checkbox" class="filter-checkbox" name="filter-project-type" id="residential">
@@ -652,7 +264,7 @@
                     </button>
                 </h2>
                 <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                    <div class="accordion-div pt-0 border-2 border-bottom border-black px-4 px-md-5">
+                    <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
                         <ul class="list-unstyled d-flex flex-column gap-3">
                             <li>
                                 <input type="checkbox" class="filter-checkbox" name="filter-ratings" id="5star">
@@ -737,35 +349,9 @@
                 </div>
             </div>
         </div>
-       
-    <!-- </div> -->
-   <!-- <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-    <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-   <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-    <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-   <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-    <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-   <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-    <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p>
-   <p class="fs-20-16 fw-medium mt-4 px-4">
-    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
-  </p> -->
+   
+    </div>
+ 
 </ng-template>
 
 <ng-template #footerTpl>
@@ -774,5 +360,20 @@
             <button class="py-2 px-4 rounded-5 bg-transparent   filter-clear-button">Clear</button>
             <button class="py-2 px-4 rounded-5  bg-darkbrown text-white  filter-apply-button" onclick="closeAllSidebars()">Apply</button>
         </div>
+  </div>
+</ng-template>
+
+<ng-template #bodyTpl1>
+  <p class="fs-20-16 fw-medium mt-4 px-4">
+    To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
+  </p>
+
+</ng-template>
+
+<ng-template #footerTpl1>
+  <div class="footer-btn-container">
+    <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto" (click)="loginClick()">
+      <a (click)="loginClick()" class="text-white text-decoration-none">Continue</a>
+    </button>
   </div>
 </ng-template>
