@@ -115,39 +115,37 @@ setPinCodeValidator(): void {
   ngOnInit(): void {
      this.filterForm = this.fb.group({
       pinCode: [''],
-      projectTypes: [[]], // For checkboxes
+      projectTypes: this.fb.array([]), // Initialize as FormArray
       ratings: [null],
     });
     this.setPinCodeValidator();
     this.activatedRoute.queryParams.subscribe(params => {
-   this.categoryName = params['name'];
-   this.categoryId = params['id'];
+      this.categoryName = params['name'];
+      this.categoryId = params['id'];
 
- 
-    if(this.categoryId!==null){
-
-  this.getCategoryList()
-    }
-       
-
-  });
-
-
+      if(this.categoryId!==null){
+        this.getCategoryList()
+      }
+    });
   }
-   // Called when a checkbox is toggled
-  onCheckboxChange(event: any, formArrayName: string) {
-    
-    const checkArray: FormArray = this.filterForm.get(formArrayName) as FormArray;
 
+  // Called when a checkbox is toggled
+  onCheckboxChange(event: any, formArrayName: string) {
+    const checkArray = this.filterForm.get(formArrayName) as FormArray;
+    const value = event.target.value;
+    
     if (event.target.checked) {
-      checkArray.push(this.fb.control(event.target.value));
+      // Add the value if it's not already in the array
+      if (!checkArray.value.includes(value)) {
+        checkArray.push(this.fb.control(value));
+      }
     } else {
-      const index = checkArray.controls.findIndex(x => x.value === event.target.value);
+      // Remove the value if it exists in the array
+      const index = checkArray.value.indexOf(value);
       if (index !== -1) {
         checkArray.removeAt(index);
       }
     }
-    this.filterForm.get('projectTypes')?.patchValue(checkArray.value);
   }
 setRating(rating: number): void {
   const currentRating = this.filterForm.get('ratings')?.value;
