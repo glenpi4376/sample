@@ -15,9 +15,11 @@ import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChildren('outerSwiper') outerSwipers!: QueryList<ElementRef>;
   @ViewChildren('innerSwiper') innerSwipers!: QueryList<ElementRef>;
+  @ViewChildren('reviewSwiper') reviewSwipers!: QueryList<ElementRef>;
 
   outerSwiperInstance: Swiper | null = null;
   innerSwiperInstances: Swiper[] = [];
+  reviewSwiperInstances: Swiper[] = [];
 
   featuredProjects = [
     {
@@ -72,6 +74,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.initializeOuterSwiper();
       this.initializeInnerSwipers();
+      this.initializeReviewSwiper();
     }, 100);
   }
 
@@ -88,6 +91,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
     swiperScript.onload = () => {
       this.initializeOuterSwiper();
       this.initializeInnerSwipers();
+      this.initializeReviewSwiper();
     };
     document.head.appendChild(swiperScript);
   }
@@ -97,7 +101,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
       const swiperElement = this.outerSwipers.first.nativeElement;
       this.outerSwiperInstance = new Swiper(swiperElement, {
         modules: [Navigation, Pagination],
-        slidesPerView: 1.75,
+        slidesPerView: 1.2,
         spaceBetween: 20,
         loop: true,
         centeredSlides: false,
@@ -169,6 +173,48 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
         }
       });
       this.innerSwiperInstances.push(swiper);
+    });
+  }
+
+  initializeReviewSwiper(): void {
+    this.reviewSwipers.forEach((swiperElement: ElementRef) => {
+      const el: HTMLElement = swiperElement.nativeElement;
+      const swiper = new Swiper(el, {
+        modules: [Navigation, Pagination],
+        slidesPerView: 3,
+        slidesPerGroup: 1,
+        spaceBetween: 30,
+        loop: true,
+        watchOverflow: true,
+        observer: true,
+        observeParents: true,
+        navigation: {
+          nextEl: ".review-swiper-right",
+          prevEl: ".review-swiper-left",
+          enabled: true,
+          disabledClass: "swiper-button-disabled",
+          lockClass: "swiper-button-lock",
+          hiddenClass: "swiper-button-hidden"
+        },
+        breakpoints: {
+          320: {
+            slidesPerView: 1,
+            slidesPerGroup: 1,
+            spaceBetween: 10
+          },
+          768: {
+            slidesPerView: 2,
+            slidesPerGroup: 1,
+            spaceBetween: 20
+          },
+          1024: {
+            slidesPerView: 3,
+            slidesPerGroup: 1,
+            spaceBetween: 30
+          }
+        }
+      });
+      this.reviewSwiperInstances.push(swiper);
     });
   }
 }

@@ -90,6 +90,7 @@ isModalVisible = false;
   }
 
   removeFilter(filter: AppliedFilter): void {
+    debugger;
     this.appliedFilters = this.appliedFilters.filter(
       f => !(f.filterCategory === filter.filterCategory && f.filterId === filter.filterId)
     );

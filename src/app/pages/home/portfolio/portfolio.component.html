@@ -94,9 +94,9 @@
                                             <div class="swiper-button-next"></div>
                                             <div class="swiper-button-prev"></div>
                                         </div>
-                                        <div class="p-3" style="background-color: rgba(226, 186, 153, 1);">
-                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-16 mb-2 fw-medium">{{ project.title }}</p>
-                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-14 fw-normal mb-0">{{ project.description }}</p>
+                                        <div class="p-3 text-area" style="background-color: rgba(226, 186, 153, 1); height: 100px; overflow: hidden;">
+                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-16 mb-2 fw-medium text-truncate">{{ project.title }}</p>
+                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-14 fw-normal mb-0 text-truncate-2">{{ project.description }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -384,17 +384,14 @@
                 <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
                     <div class="w-100 d-flex justify-content-end align-items-center mb-4">
                         <div class="d-flex gap-1 gap-md-3">
-                            <img src="./assets/images/chevron-circle-left.svg" alt="Previous"
-                                class="review-swiper-left">
-                            <img src="./assets/images/chevron-circle-left.svg" alt="Next" class="review-swiper-right"
-                                style="transform: rotate(180deg);">
+                            <img src="./assets/images/chevron-circle-left.svg" alt="Previous" class="review-swiper-left" style="cursor: pointer;">
+                            <img src="./assets/images/chevron-circle-left.svg" alt="Next" class="review-swiper-right" style="transform: rotate(180deg); cursor: pointer;">
                         </div>
                     </div>
                     <!-- swiper cards -->
-                    <div class="swiper reviewSwiper">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px;">
+                    <div class="swiper reviewSwiper" #reviewSwiper style="width: 100%; overflow: hidden;">
+                        <div class="swiper-wrapper" style="width: 100%;">
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3" style="max-height: 310px; width: calc((100% - 60px) / 3); flex-shrink: 0; flex-grow: 0;">
                                 <p class="fs-28-24 fw-medium -mb-05">Name 1</p>
                                 <div class="d-flex align-items-center">
                                     <img src="./assets/images/homepage/star-unrated.svg" alt="">
@@ -404,13 +401,10 @@
                                     <img src="./assets/images/homepage/star-unrated.svg" alt="">
                                     <span class="mb-0 ms-2 mt-1">(0)</span>
                                 </div>
-                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
-                                    sapien vel sodales. Quisque eros.</p>
-                                <a href="#" style="color: rgba(210, 90, 64, 1);"
-                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
+                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae sapien vel sodales. Quisque eros.</p>
+                                <a href="#" style="color: rgba(210, 90, 64, 1);" class="text-decoration-none fw-normal fs-20-18">Read More</a>
                             </div>
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px;">
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3" style="max-height: 310px; width: calc((100% - 60px) / 3);">
                                 <p class="fs-28-24 fw-medium -mb-05">Name 2</p>
                                 <div class="d-flex align-items-center">
                                     <img src="./assets/images/homepage/star-unrated.svg" alt="">
@@ -426,7 +420,7 @@
                                     class=" text-decoration-none fw-normal fs-20-18">Read More</a>
                             </div>
                             <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px;">
+                                style="max-height: 310px; width: calc((100% - 60px) / 3);">
                                 <p class="fs-28-24 fw-medium -mb-05">Name 3</p>
                                 <div class="d-flex align-items-center">
                                     <img src="./assets/images/homepage/star-unrated.svg" alt="">
@@ -442,7 +436,7 @@
                                     class=" text-decoration-none fw-normal fs-20-18">Read More</a>
                             </div>
                             <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px;">
+                                style="max-height: 310px; width: calc((100% - 60px) / 3);">
                                 <p class="fs-28-24 fw-medium -mb-05">Name 4</p>
                                 <div class="d-flex align-items-center">
                                     <img src="./assets/images/homepage/star-unrated.svg" alt="">
@@ -458,7 +452,7 @@
                                     class=" text-decoration-none fw-normal fs-20-18">Read More</a>
                             </div>
                             <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px;">
+                                style="max-height: 310px; width: calc((100% - 60px) / 3);">
                                 <p class="fs-28-24 fw-medium -mb-05">Name 5</p>
                                 <div class="d-flex align-items-center">
                                     <img src="./assets/images/homepage/star-unrated.svg" alt="">
