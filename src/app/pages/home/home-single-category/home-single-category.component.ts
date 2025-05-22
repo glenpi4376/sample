@@ -53,6 +53,7 @@ isModalVisible = false;
  getFilterLabel(category: string, id: string): string {
     switch (category) {
       case 'filter-project-type':
+        return  `${id}`;
       case 'filter-style':
         return id.charAt(0).toUpperCase() + id.slice(1);
       case 'filter-ratings':
@@ -114,9 +115,9 @@ setPinCodeValidator(): void {
 
 
   ngOnInit(): void {
-     this.filterForm = this.fb.group({
+    this.filterForm = this.fb.group({
       pinCode: [''],
-      projectTypes: this.fb.array([]), // Initialize as FormArray
+      projectTypes: this.fb.array([]),
       ratings: [null],
     });
     this.setPinCodeValidator();
@@ -130,7 +131,6 @@ setPinCodeValidator(): void {
     });
   }
 
-  // Called when a checkbox is toggled
   onCheckboxChange(event: any, formArrayName: string) {
     const checkArray = this.filterForm.get(formArrayName) as FormArray;
     const value = event.target.value;
@@ -148,44 +148,48 @@ setPinCodeValidator(): void {
       }
     }
   }
-setRating(rating: number): void {
-  const currentRating = this.filterForm.get('ratings')?.value;
-  // Deselect if the same checkbox is clicked again
-  this.filterForm.get('ratings')?.setValue(currentRating === rating ? null : rating);
-}
-onFilterClear(){
-  this.filterForm.reset();
-  this.filterForm.get('ratings')?.patchValue([]);
-  this.filterForm.get('projectTypes')?.patchValue([]);
-  this.filterForm.get('pinCode')?.patchValue('');
-  
-  this.appliedFilters = []; // Clear existing filters
-  this.removeFilter({ filterCategory: 'filter-project-type', filterId: '', label: '' });
-  this.stakeholderCards.items = []; // Clear the existing items
-  this.continuationToken = null; // Reset the continuation token
-  this.totalcount=0;
-  this.getCategoryList();
-  this.closeAllSidebars();
-  this.isfiltervisible=false;
-}
+
+  setRating(rating: number): void {
+    const currentRating = this.filterForm.get('ratings')?.value;
+    // Deselect if the same checkbox is clicked again
+    this.filterForm.get('ratings')?.setValue(currentRating === rating ? null : rating);
+  }
+
+  onFilterClear() {
+    this.filterForm.reset();
+    this.filterForm.get('ratings')?.patchValue(null);
+    const projectTypesArray = this.filterForm.get('projectTypes') as FormArray;
+    while (projectTypesArray.length) {
+      projectTypesArray.removeAt(0);
+    }
+    this.filterForm.get('pinCode')?.patchValue('');
+    
+    this.appliedFilters = []; // Clear existing filters
+    this.stakeholderCards.items = []; // Clear the existing items
+    this.continuationToken = null; // Reset the continuation token
+    this.totalcount = 0;
+    this.getCategoryList();
+    this.closeAllSidebars();
+    this.isfiltervisible = false;
+  }
+
   onFilter() {
-    this.totalcount=0;
+    this.totalcount = 0;
     this.appliedFilters = []; // Clear existing filters
     
-    if (this.filterForm.value?.projectTypes) {
-      this.filterForm.value?.projectTypes.forEach((id: string) => {
+    if (this.filterForm.value?.projectTypes?.length > 0) {
+      this.filterForm.value.projectTypes.forEach((id: string) => {
         this.addFilter('filter-project-type', id);
       });
     }
     if (this.filterForm.value?.ratings) {
-      this.addFilter('filter-ratings', this.filterForm.value?.ratings);
+      if(this.filterForm.value?.ratings > 0) {
+        this.addFilter('filter-ratings', this.filterForm.value?.ratings);
+      }
     }
     const pinCodeControl = this.filterForm.get('pinCode');
-
-    if (pinCodeControl?.value) {
-      if (pinCodeControl.valid) {
-        this.addFilter('zipCode', pinCodeControl.value);
-      }
+    if (pinCodeControl?.value != '') {
+      this.addFilter('zipCode', pinCodeControl?.value);
     }
 
     console.log('Submitted Filters:', this.filterForm.value);
@@ -203,35 +207,26 @@ onFilterClear(){
     // implement sidebar close logic
   }
   getCategoryList() {
-  try {
+    try {
       let payLoad: any = {};
-     // payLoad={cityDetails:{id:"f72bad7b-7568-4f4d-a225-f97827e8ab71"}}
-      let budget =[];
-    
+      let budget = [];
       let experience = [];
       let style = [];
       
-      let projectType = this.filterForm.value?.projectTypes;
-      let rating = this.filterForm.value?.ratings>0?[this.filterForm.value?.ratings]:[];
+      let projectType = this.filterForm.value?.projectTypes || [];
+      let rating = this.filterForm.value?.ratings > 0 ? [this.filterForm.value?.ratings] : [];
       let zipCode = (this.filterForm.value?.pinCode)?.toString();
 
-  payLoad={
-     StakeHolderTypeId: this.categoryId,
-    // contractorId: "9d221e4b-724a-46cc-96e9-0f7d28a5e3d2",
-  budget: [
-    
-  ],
-  zipCode: zipCode,
-  experience: [
-    
-  ],
-  style: [
-   
-  ],
-  projectType: projectType,
-  rating: rating,
-  continuationToken:this.continuationToken
-}
+      payLoad = {
+        StakeHolderTypeId: this.categoryId,
+        budget: [],
+        zipCode: zipCode,
+        experience: [],
+        style: [],
+        projectType: projectType,
+        rating: rating,
+        continuationToken: this.continuationToken
+      }
 
       const request: RequestPayLoadFormat = {
         api: 'GET_DASHBOARD_FILTER',
@@ -242,23 +237,20 @@ onFilterClear(){
         hideErrorMessage: false
       };
 
-   this.http.API_REQUEST(request).subscribe((response: any) => {
-  if (response && Array.isArray(response.items)) {
-    const existingIds = new Set(this.stakeholderCards.items.map((item:any) => item.id));
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response && Array.isArray(response.items)) {
+          const existingIds = new Set(this.stakeholderCards.items.map((item:any) => item.id));
 
-    response.items.forEach((item: any) => {
-      if (!existingIds.has(item.id)) {
-        this.stakeholderCards.items.push(item);
-      }
-      
-    });
-this.totalcount=this.totalcount+response.items.length
-    this.continuationToken = response.continuationToken;
-  }
-});
-
+          response.items.forEach((item: any) => {
+            if (!existingIds.has(item.id)) {
+              this.stakeholderCards.items.push(item);
+            }
+          });
+          this.totalcount = this.totalcount + response.items.length;
+          this.continuationToken = response.continuationToken;
+        }
+      });
     } catch (error) { console.error(error) }
- 
   }
 
   trackById(index: number, item: any): any {

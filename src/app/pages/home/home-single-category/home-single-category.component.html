@@ -273,11 +273,11 @@
             <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
               <ul class="list-unstyled d-flex flex-column gap-3">
                 <li>
-                  <input type="checkbox" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
+                  <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
                   <label class="fs-16-14" for="residential">Residential</label>
                 </li>
                 <li>
-                  <input type="checkbox" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
+                  <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Commercial')" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
                   <label class="fs-16-14" for="commercial">Commercial</label>
                 </li>
               </ul>
