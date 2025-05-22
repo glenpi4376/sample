@@ -172,7 +172,6 @@ onFilterClear(){
     this.appliedFilters = []; // Clear existing filters
     
     if (this.filterForm.value?.projectTypes) {
-      
       this.filterForm.value?.projectTypes.forEach((id: string) => {
         this.addFilter('filter-project-type', id);
       });
@@ -180,21 +179,23 @@ onFilterClear(){
     if (this.filterForm.value?.ratings) {
       this.addFilter('filter-ratings', this.filterForm.value?.ratings);
     }
- const pinCodeControl = this.filterForm.get('pinCode');
+    const pinCodeControl = this.filterForm.get('pinCode');
 
-if (pinCodeControl?.value) {
-  
-  if (pinCodeControl.valid) {
-    this.addFilter('zipCode', pinCodeControl.value);
-  }
-}
+    if (pinCodeControl?.value) {
+      if (pinCodeControl.valid) {
+        this.addFilter('zipCode', pinCodeControl.value);
+      }
+    }
 
     console.log('Submitted Filters:', this.filterForm.value);
-    // You can emit or use the form data as needed
     this.stakeholderCards.items = []; // Clear the existing items
     this.continuationToken = null; // Reset the continuation token
-    this.getCategoryList()
+    this.getCategoryList();
     this.closeAllSidebars();
+    this.isfiltervisible = false;
+    
+    // Close the side overlay
+    this.appComponent.closeSideOverlay();
   }
 
   closeAllSidebars() {
