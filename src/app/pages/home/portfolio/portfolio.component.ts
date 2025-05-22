@@ -1,12 +1,174 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChildren, ElementRef, QueryList } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import Swiper from 'swiper';
+import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [],
+  imports: [CommonModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './portfolio.component.html',
-  styleUrl: './portfolio.component.scss'
+  styleUrls: ['./portfolio.component.scss']
 })
-export class PortfolioComponent {
+export class PortfolioComponent implements OnInit, AfterViewInit {
+  @ViewChildren('outerSwiper') outerSwipers!: QueryList<ElementRef>;
+  @ViewChildren('innerSwiper') innerSwipers!: QueryList<ElementRef>;
 
+  outerSwiperInstance: Swiper | null = null;
+  innerSwiperInstances: Swiper[] = [];
+
+  featuredProjects = [
+    {
+      images: [
+        '../../../../assets/images/sample-images/interior-Img1.jfif',
+        '../../../../assets/images/sample-images/interior-Img2.jfif',
+        '../../../../assets/images/sample-images/interior-Img3.jpg',
+        '../../../../assets/images/sample-images/interior-Img4.jpg',
+      ],
+      title: 'Timeless Elegance',
+      description: 'Think graceful furnishings, neutral color palettes, and subtle luxury for a space that exudes enduring charm and sophistication.'
+    },
+    {
+      images: [
+       '../../../../assets/images/sample-images/interior-Img1.jfif',
+        '../../../../assets/images/sample-images/interior-Img2.jfif',
+        '../../../../assets/images/sample-images/interior-Img3.jpg',
+        '../../../../assets/images/sample-images/interior-Img4.jpg',
+      ],
+      title: 'Modern Minimalist',
+      description: 'Embrace clean lines, functional design, and a clutter-free aesthetic for a contemporary living space.'
+    },
+    {
+      images: [
+       '../../../../assets/images/sample-images/interior-Img1.jfif',
+        '../../../../assets/images/sample-images/interior-Img2.jfif',
+        '../../../../assets/images/sample-images/interior-Img3.jpg',
+        '../../../../assets/images/sample-images/interior-Img4.jpg',
+      ],
+      title: 'Rustic Charm',
+      description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
+    },
+    {
+      images: [
+       '../../../../assets/images/sample-images/interior-Img1.jfif',
+        '../../../../assets/images/sample-images/interior-Img2.jfif',
+        '../../../../assets/images/sample-images/interior-Img3.jpg',
+        '../../../../assets/images/sample-images/interior-Img4.jpg',
+      ],
+      title: 'Rustic Charm',
+      description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
+    }
+  ];
+
+  ngOnInit(): void {
+    // Load Swiper scripts
+    this.loadSwiperScripts();
+  }
+
+  ngAfterViewInit(): void {
+    // Initialize swipers after view is ready
+    setTimeout(() => {
+      this.initializeOuterSwiper();
+      this.initializeInnerSwipers();
+    }, 100);
+  }
+
+  private loadSwiperScripts(): void {
+    // Load Swiper CSS
+    const swiperCss = document.createElement('link');
+    swiperCss.rel = 'stylesheet';
+    swiperCss.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+    document.head.appendChild(swiperCss);
+
+    // Load Swiper JS
+    const swiperScript = document.createElement('script');
+    swiperScript.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+    swiperScript.onload = () => {
+      this.initializeOuterSwiper();
+      this.initializeInnerSwipers();
+    };
+    document.head.appendChild(swiperScript);
+  }
+
+  initializeOuterSwiper(): void {
+    if (this.outerSwipers.length > 0) {
+      const swiperElement = this.outerSwipers.first.nativeElement;
+      this.outerSwiperInstance = new Swiper(swiperElement, {
+        modules: [Navigation, Pagination],
+        slidesPerView: 1.75,
+        spaceBetween: 20,
+        loop: true,
+        centeredSlides: false,
+        effect: 'slide',
+        speed: 400,
+        breakpoints: {
+          576: {
+            slidesPerView: 2.25,
+            spaceBetween: 15,
+          },
+          992: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+            width: null,
+            slidesPerGroup: 1,
+            loop: false
+          }
+        },
+        navigation: {
+          nextEl: ".outer-swiper-next",
+          prevEl: ".outer-swiper-prev",
+          disabledClass: "swiper-button-disabled",
+        },
+        initialSlide: 0,
+        noSwiping: false,
+        noSwipingClass: 'swiper-no-swiping',
+      });
+    }
+  }
+
+  initializeInnerSwipers(): void {
+   this.innerSwipers.forEach((swiperElement: ElementRef) => {
+  const el: HTMLElement = swiperElement.nativeElement;
+      const swiper = new Swiper(el, {
+        modules: [Navigation, Pagination, EffectFade],
+        slidesPerView: 1,
+        spaceBetween: 0,
+        loop: true,
+        effect: 'fade',
+        fadeEffect: {
+          crossFade: true
+        },
+        observer: true,
+        observeParents: true,
+        watchSlidesProgress: true,
+        height: 280,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+          disabledClass: "swiper-button-disabled",
+        },
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        },
+        on: {
+          init: (swiper: Swiper) => {
+            swiper.slides.forEach((slide: HTMLElement) => {
+              const img = slide.querySelector('img');
+              if (img) {
+                img.style.opacity = '1';
+              }
+            });
+          }
+        }
+      });
+      this.innerSwiperInstances.push(swiper);
+    });
+  }
 }

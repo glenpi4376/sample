@@ -1,1 +1,481 @@
-<p>portfolio works!</p>
+    <div class="bg-base3">
+        <div class="px-3 px-xl-4 px-xxl-5 py-2 border-bottom border-black border-2 ">
+            <div class="px-0 px-md-4 px-lg-5">
+                <a href="./homepage.html"
+                    class="text-decoration-none d-flex flex-row align-items-center gap-1 hover-pointer w-fit-content">
+                    <img src="./assets/images/arrow-left.svg" alt="">
+                    <p class="text-black fw-medium mb-0 fs-20-18">Go Back</p>
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid d-flex flex-column align-items-center justify-content-center px-0">
+            <div class="col-11 col-md-10 col-xxl-9">
+
+                <!-- share/save and hero img -->
+                <div class="mt-4 mt-md-5">
+                    <div class="d-flex justify-content-end mb-2">
+                        <div class="d-flex flex-row gap-4 gap-md-5">
+                            <div class="d-flex gap-2 hover-pointer not-logged-in-opener">
+                                <img src="./assets/images/homepage/Save.svg" alt="" width="25px">
+                                <p class="fs-24-18 fw-medium text-black mb-0">Save</p>
+                            </div>
+                            <div type="button" class="d-flex gap-2 hover-pointer" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">
+                                <img src="./assets/images/homepage/Share.svg" alt="" width="25px">
+                                <p class="fs-24-18 fw-medium text-black mb-0">Share</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="./assets/images/portfolio-page/portfolio.jpg" alt=""
+                            class="img-fluid w-100 banner-img">
+                    </div>
+                </div>
+
+                <!-- modern interior design -->
+                <div class="d-flex flex-column gap-2 gap-md-4 mt-4 mt-md-5 mb-3 mb-md-4">
+                    <p class="fs-35-24 fw-semibold mb-0 text-black">Modern Interior Design</p>
+                    <div
+                        class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 gap-md-0">
+                        <div class="d-flex align-items-center">
+                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                                alt="star-unrated">
+                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                                alt="star-unrated">
+                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                                alt="star-unrated">
+                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                                alt="star-unrated">
+                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                                alt="star-unrated">
+                            <p class="fw-normal ms-2 mb-0 mt-1">(0)</p>
+                        </div>
+                        <p class="px-3 px-md-4 py-2 fs-16-14 text-white rounded-5 mb-0"
+                            style="background-color: rgba(219, 169, 128, 1);">Avg Response Time: 12 Hours</p>
+                    </div>
+                </div>
+
+                <!-- quote -->
+                <div class="w-100 p-3 py-md-4 px-md-4 px-xl-0 rounded-2 bg-lightbrown mt-5">
+                    <p class="fs-28-20 fw-medium mb-0 text-white text-center">"Crafting personalized spaces that reflect
+                        your style and enhance <br class="d-none d-xl-block"> your everyday living."</p>
+                </div>
+
+                <!-- Description -->
+                <div class="py-4 py-md-5 mb-4 mb-md-5">
+                    <p class="fs-24-18 fw-normal mb-0">Welcome to Velvet Vistas, where creativity intertwines seamlessly
+                        with functionality. Our skilled artisans at this premium interior design haven craft
+                        personalized spaces that echo your unique essence. From conceptual inception to final
+                        realization, we infuse each project with avant-garde creativity and unwavering passion.</p>
+                </div>
+
+                <!-- Featured Projects -->
+                <div class="featured-projects-container h-100 mb-4 mb-md-5">
+                    <div class="w-100">
+                        <div class="w-100 d-flex justify-content-between align-items-center mb-4">
+                            <p class="fs-35-24 fw-semibold mb-0 text-black">Featured Projects</p>
+                            <div class="d-flex gap-1 gap-md-3 ms-auto">
+                                <img src="./assets/images/chevron-circle-left.svg" alt="Previous" class="outer-swiper-prev">
+                                <img src="./assets/images/chevron-circle-left.svg" alt="Next" class="outer-swiper-next" style="transform: rotate(180deg);">
+                            </div>
+                        </div>
+
+                        <div class="swiper myOuterSwiper" #outerSwiper>
+                            <div class="swiper-wrapper">
+                                <div *ngFor="let project of featuredProjects" class="swiper-slide portfolio-featured-projects-card hover-pointer">
+                                    <div class="featured-projects-inner-swiper-wrapper">
+                                        <div class="swiper featured-projects-inner-swiper" #innerSwiper>
+                                            <div class="swiper-wrapper">
+                                                <div *ngFor="let image of project.images" class="swiper-slide">
+                                                    <img [src]="image" alt="Project Image" class="swiper-slide-image">
+                                                </div>
+                                            </div>
+                                            <div class="swiper-pagination"></div>
+                                            <div class="swiper-button-next"></div>
+                                            <div class="swiper-button-prev"></div>
+                                        </div>
+                                        <div class="p-3" style="background-color: rgba(226, 186, 153, 1);">
+                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-16 mb-2 fw-medium">{{ project.title }}</p>
+                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-14 fw-normal mb-0">{{ project.description }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ShowReel -->
+                <div class="w-100 d-flex flex-column py-4 py-md-5 gap-3 gap-md-4 mb-4">
+                    <p class="fs-35-24 mb-0 fw-semibold text-black">Our Showreel</p>
+                    <iframe class="showreel-video" src="https://www.youtube.com/embed/cRpVQnqzgQI?si=q-A3alUBBYNP45zP"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <!-- <img src="./assets/images/portfolio-page/play.svg" class="showreel-play-pause-btn" alt=""> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SErvices Offered -->
+        <div class="container-fluid d-flex flex-column align-items-center justify-content-center bg-base2">
+            <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5">
+                <p class="fs-35-24 fw-semibold text-black">Services Offered</p>
+                <ul class="list-unstyled">
+                    <li class="fs-24-18 fw-normal pb-2 border-bottom border-2 border-black mb-3">Residential Spaces</li>
+                    <li class="fs-24-18 fw-normal pb-2 border-bottom border-2 border-black">Commercial Spaces</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container-fluid d-flex flex-column align-items-center justify-content-center px-0">
+            <!-- Image -->
+            <div class="w-100 bg-base3 px-3">
+                <div class="col-11 col-md-10 col-xxl-9 py-5 mx-auto my-0 my-md-3">
+                    <img src="./assets/images/portfolio-page/portfolio.jpg" alt="" class="w-100">
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="w-100 bg-white px-3">
+                <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto d-flex flex-column">
+                    <p class="fs-35-24 fw-semibold mb-4 text-black">Why Choose Us</p>
+                    <div class="w-100 d-flex flex-row justify-content-between why-choose-us-cards">
+                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4">
+                            <p class="mb-0 text-base5 fw-medium fs-24-18">Lorem Ipsum <br> Dolor Sit Amet</p>
+                        </div>
+                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4">
+                            <p class="mb-0 text-base5 fw-medium fs-24-18">Lorem Ipsum <br> Dolor Sit Amet</p>
+                        </div>
+                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4">
+                            <p class="mb-0 text-base5 fw-medium fs-24-18">Lorem Ipsum <br> Dolor Sit Amet</p>
+                        </div>
+                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4 me-3 me-md-0">
+                            <p class="mb-0 text-base5 fw-medium fs-24-18">Lorem Ipsum <br> Dolor Sit Amet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion -->
+            <div class="w-100 bg-base2 px-3">
+                <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
+                    <p class="fs-35-24 text-black fw-semibold mt-3 mt-md-5">Our Process & Approach</p>
+                    <div class="accordion" id="accordionExample">
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18 " type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Consultation
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>Our interior design consultation services provide expert guidance to bring your
+                                        vision to life. Whether you're looking to refresh a room or redesign an entire
+                                        space, we'll help you with layout, color schemes, furnishings, and decor to
+                                        create a personalized, functional design that suits your style and needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
+                                    aria-controls="collapseTwo">
+                                    Conceptualisation
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>During the conceptualization phase, we transform your ideas into tangible design
+                                        concepts. Our team creates detailed mood boards, sketches, and digital
+                                        renderings to visualize the potential of your space. This collaborative process
+                                        ensures that our design direction aligns perfectly with your aesthetic
+                                        preferences and functional requirements before moving forward.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false"
+                                    aria-controls="collapseThree">
+                                    Collaborative Planning
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>Our collaborative planning approach puts you at the center of the design process.
+                                        We work closely with you to refine concepts, address concerns, and incorporate
+                                        feedback. Through regular meetings and clear communication, we ensure that your
+                                        input shapes every decision, creating a truly customized design that reflects
+                                        your personality and meets your lifestyle needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false"
+                                    aria-controls="collapseFour">
+                                    Material Selection
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>Selecting the right materials is crucial for achieving both beauty and
+                                        functionality in your space. Our designers will guide you through carefully
+                                        curated options for flooring, countertops, fabrics, finishes, and more. We
+                                        consider durability, maintenance, sustainability, and aesthetic appeal to ensure
+                                        each selection contributes to a cohesive design while meeting your practical
+                                        requirements.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false"
+                                    aria-controls="collapseFive">
+                                    Execution Plan
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>Our comprehensive execution plan transforms design concepts into reality with
+                                        precision and efficiency. We develop detailed timelines, coordinate with
+                                        contractors, manage procurement, and establish clear budgets. This strategic
+                                        roadmap outlines every step of the implementation process, ensuring that your
+                                        project progresses smoothly from start to finish while minimizing unexpected
+                                        challenges.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false"
+                                    aria-controls="collapseSix">
+                                    Implementation
+                                </button>
+                            </h2>
+                            <div id="collapseSix" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>During implementation, we bring your design to life with meticulous attention to
+                                        detail. Our project management team oversees all aspects of construction,
+                                        installation, and finishing work. We coordinate tradespeople, monitor quality,
+                                        troubleshoot issues, and keep you informed throughout the process. Our hands-on
+                                        approach ensures that every element is executed according to plan and meets our
+                                        exacting standards.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false"
+                                    aria-controls="collapseSeven">
+                                    Styling
+                                </button>
+                            </h2>
+                            <div id="collapseSeven" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>The styling phase adds the finishing touches that truly bring your space to life.
+                                        Our designers carefully select and arrange accessories, artwork, textiles, and
+                                        decorative elements that complement your design aesthetic. This curated approach
+                                        to styling creates visual interest, personal connection, and balanced
+                                        compositions throughout your space, transforming a well-designed room into a
+                                        truly exceptional environment.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-2 ">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button px-0 fs-24-18  collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false"
+                                    aria-controls="collapseEight">
+                                    Post Project Support
+                                </button>
+                            </h2>
+                            <div id="collapseEight" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample">
+                                <div class="accordion-body px-0 pt-0">
+                                    <p>Our commitment to your satisfaction extends beyond project completion. Our
+                                        post-project support includes follow-up consultations, maintenance
+                                        recommendations, and assistance with any adjustments needed as you settle into
+                                        your new space. We're available to answer questions, provide additional
+                                        resources, and help you preserve the beauty and functionality of your interior
+                                        design investment for years to come.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="w-100 bg-base3 px-3">
+                <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
+                    <div class="w-100 d-flex justify-content-between">
+                        <p class="mb-0 fs-28-24 fw-medium text-black">Summary</p>
+                        <a href="./reviews.html" class="fs-28-24 fw-medium" style="color: rgba(210, 90, 64, 1);">View
+                            All</a>
+                    </div>
+                    <div class="d-flex container-fluid px-0 mt-4 mt-md-5 flex-column flex-md-row gap-4 gap-md-0">
+                        <!-- rating ranges -->
+                        <div class="col-12 col-md-10 col-xl-11 pe-0 pe-md-2 pe-xl-3 d-flex flex-column gap-2 gap-md-3">
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">5</span>
+                                <div class="progress-bar">
+                                    <div class="w-100"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">4</span>
+                                <div class="progress-bar">
+                                    <div class="w-75"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">3</span>
+                                <div class="progress-bar">
+                                    <div class="w-50"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">2</span>
+                                <div class="progress-bar">
+                                    <div class="w-25"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">1</span>
+                                <div class="progress-bar">
+                                    <div style="width: 0;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- total stars/recomended -->
+                        <div
+                            class="col-12 col-md-2 col-xl-1 d-flex flex-row flex-md-column justify-content-start gap-5 gap-md-3 total-star-rating">
+                            <div>
+                                <div class="d-flex align-items-center gap-2" style="">
+                                    <p class="fw-normal fs-24-18 text-black mb-0">4.5</p>
+                                    <img src="./assets/images/homepage/star-rated.svg" style="height: 100%;" alt="">
+                                </div>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">13 Reviews</p>
+                            </div>
+                            <div>
+                                <p class="fw-normal fs-24-18 text-black mb-0">88%</p>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">Recommended</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- review Swiper -->
+                <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
+                    <div class="w-100 d-flex justify-content-end align-items-center mb-4">
+                        <div class="d-flex gap-1 gap-md-3">
+                            <img src="./assets/images/chevron-circle-left.svg" alt="Previous"
+                                class="review-swiper-left">
+                            <img src="./assets/images/chevron-circle-left.svg" alt="Next" class="review-swiper-right"
+                                style="transform: rotate(180deg);">
+                        </div>
+                    </div>
+                    <!-- swiper cards -->
+                    <div class="swiper reviewSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
+                                style="max-height: 310px;">
+                                <p class="fs-28-24 fw-medium -mb-05">Name 1</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <span class="mb-0 ms-2 mt-1">(0)</span>
+                                </div>
+                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
+                                    sapien vel sodales. Quisque eros.</p>
+                                <a href="#" style="color: rgba(210, 90, 64, 1);"
+                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
+                            </div>
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
+                                style="max-height: 310px;">
+                                <p class="fs-28-24 fw-medium -mb-05">Name 2</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <span class="mb-0 ms-2 mt-1">(0)</span>
+                                </div>
+                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
+                                    sapien vel sodales. Quisque eros.</p>
+                                <a href="#" style="color: rgba(210, 90, 64, 1);"
+                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
+                            </div>
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
+                                style="max-height: 310px;">
+                                <p class="fs-28-24 fw-medium -mb-05">Name 3</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <span class="mb-0 ms-2 mt-1">(0)</span>
+                                </div>
+                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
+                                    sapien vel sodales. Quisque eros.</p>
+                                <a href="#" style="color: rgba(210, 90, 64, 1);"
+                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
+                            </div>
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
+                                style="max-height: 310px;">
+                                <p class="fs-28-24 fw-medium -mb-05">Name 4</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <span class="mb-0 ms-2 mt-1">(0)</span>
+                                </div>
+                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
+                                    sapien vel sodales. Quisque eros.</p>
+                                <a href="#" style="color: rgba(210, 90, 64, 1);"
+                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
+                            </div>
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
+                                style="max-height: 310px;">
+                                <p class="fs-28-24 fw-medium -mb-05">Name 5</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
+                                    <span class="mb-0 ms-2 mt-1">(0)</span>
+                                </div>
+                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
+                                    sapien vel sodales. Quisque eros.</p>
+                                <a href="#" style="color: rgba(210, 90, 64, 1);"
+                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

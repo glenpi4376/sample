@@ -676,7 +676,7 @@ getServicesOffered() {
 
       api: 'GET_SERVICES_OFFERED',
 
-      method: 'post',
+      method: 'get',
 
       type: 'API',
 
@@ -733,7 +733,7 @@ getCountry() {
 
       api: 'GET_COUNTRY',
 
-      method: 'post',
+      method: 'get',
 
       type: 'API',
 
@@ -912,7 +912,7 @@ getServiceProvider() {
 
       api: 'GET_SERVICE_PROVIDER',
 
-      method: 'post',
+      method: 'get',
 
       type: 'API',
 

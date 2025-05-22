@@ -213,7 +213,7 @@ if (pinCodeControl?.value) {
       
       let projectType = this.filterForm.value?.projectTypes;
       let rating = this.filterForm.value?.ratings>0?[this.filterForm.value?.ratings]:[];
-      let zipCode = (this.filterForm.value?.pinCode).toString();
+      let zipCode = (this.filterForm.value?.pinCode)?.toString();
 
   payLoad={
      StakeHolderTypeId: this.categoryId,
