@@ -21,6 +21,8 @@
   --clr-gray: rgb(226, 222, 219);
   --clr-chocolate: rgba(91, 48, 0, 1);
    --clr-base6: rgba(231, 197, 170, 1);
+   --clr-light-brown : rgba(155, 120, 91, 1);
+   --clr-light-brown2:rgba(219, 169, 128, 1);
 }
 
 body {
@@ -172,6 +174,12 @@ body{
     background-color: var(--clr-dark-brown);
 }
 
+.bg-lightbrown {
+  background-color: var(--clr-light-brown) !important;
+}
+.bg-lightbrown2{
+  background-color: var(--clr-light-brown2);
+}
 
 /* Text */
 .text-base{

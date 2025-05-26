@@ -135,16 +135,33 @@ setPinCodeValidator(): void {
     const checkArray = this.filterForm.get(formArrayName) as FormArray;
     const value = event.target.value;
     
-    if (event.target.checked) {
-      // Add the value if it's not already in the array
-      if (!checkArray.value.includes(value)) {
+    if (formArrayName === 'projectTypes') {
+      // For project types, implement single select behavior
+      if (event.target.checked) {
+        // Clear existing selections
+        while (checkArray.length) {
+          checkArray.removeAt(0);
+        }
+        // Add the new selection
         checkArray.push(this.fb.control(value));
+      } else {
+        // If unchecking, remove the value
+        const index = checkArray.value.indexOf(value);
+        if (index !== -1) {
+          checkArray.removeAt(index);
+        }
       }
     } else {
-      // Remove the value if it exists in the array
-      const index = checkArray.value.indexOf(value);
-      if (index !== -1) {
-        checkArray.removeAt(index);
+      // For other checkboxes, maintain existing multi-select behavior
+      if (event.target.checked) {
+        if (!checkArray.value.includes(value)) {
+          checkArray.push(this.fb.control(value));
+        }
+      } else {
+        const index = checkArray.value.indexOf(value);
+        if (index !== -1) {
+          checkArray.removeAt(index);
+        }
       }
     }
   }
