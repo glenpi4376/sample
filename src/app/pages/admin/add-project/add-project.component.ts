@@ -9,6 +9,12 @@ import { IwFileUploadComponent } from '../../../components/iw-file-upload/iw-fil
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
 import { Config } from '../config/config';
 interface country{value:any,id:any}
+interface ProjectType {
+  id: number;
+  label: string;
+  selected: boolean;
+  value: string;
+}
 @Component({
   selector: 'app-add-project',
   standalone: true,
@@ -36,7 +42,7 @@ AdminRoles=[
 ];
 selectedFeatured:Array<any> = [];
 featuredList=[{value:'Yes',id:'Yes'},{value:'No',id:'No'}]
-projTypeList=[{value:'Contemporary',id:'Contemporary'},{value:'Traditional',id:'Traditional'}]
+projTypeList: ProjectType[] = [];
 serviceProviderRoles=[
   { value: 'Interior Designers', id: 'Interior Designers' },
   { value: 'Turnkey Contractors', id: 'Turnkey Contractors' },
@@ -79,67 +85,76 @@ servieslist = [
     checked: false,
   },
 ]
+ratingOptions = [
+  { value: '1', id: '1' },
+  { value: '2', id: '2' },
+  { value: '3', id: '3' },
+  { value: '4', id: '4' },
+  { value: '5', id: '5' }
+];
+selectedRating: Array<any> = [];
+
 constructor(private fb: FormBuilder,private http: CommonServiceLayerService) {
       this.projectForm = this.fb.group({
         stakeholderType:['',Validators.required],
         companyName:['',Validators.required],
-contactPerson:[''],
-mobile1:[''],
-projType:[''],
-mobile2:[''],
-address:[''],
-country:[''],
-state:[''],
-city:[''],
-area:[''],
-establishedYear:[''],
-pinCode:[''],
-email:[''],
-websiteURL:[''],
-companyLogo:[''],
-regDoc:[''],
-gstReg:[''],
-factoryLicence :[''],
-locationPin:[''],
-services: this.fb.array([]),
-annualTover:[''],
-gstNo:[''],
-tagLine:[''],
-tagLineDesc:[''],
-usp:[''],
-description:[''],
-showReelLink:[''],
-bannerImage1:[''],
-bannerImage2:[''],
-whychooseus1:[''],
-whychooseus2:[''],
-whychooseus3:[''],
-whychooseus4:[''],
-whychooseus5:[''],
-processAndApproach1:[''],
-processAndApproach2:[''],
-processAndApproach3:[''],
-processAndApproach4:[''],
-processAndApproach5:[''],
-processAndApproach6:[''],
-processAndApproach7:[''],
-processAndApproach8:[''],
-processAndApproachDesc1:[''],
-processAndApproachDesc2:[''],
-processAndApproachDesc3:[''],
-processAndApproachDesc4:[''],
-processAndApproachDesc5:[''],
-processAndApproachDesc6:[''],
-processAndApproachDesc7:[''],
-processAndApproachDesc8:[''],
-cardImage1:[''],
-cardImage2:[''],
-cardImage3:[''],
-cardImage4:[''],
-cardImage5:[''],
-
+        contactPerson:[''],
+        mobile1:[''],
+        projType:[''],
+        mobile2:[''],
+        address:[''],
+        country:[''],
+        state:[''],
+        city:[''],
+        area:[''],
+        establishedYear:[''],
+        pinCode:[''],
+        email:[''],
+        websiteURL:[''],
+        companyLogo:[''],
+        regDoc:[''],
+        gstReg:[''],
+        factoryLicence :[''],
+        locationPin:[''],
+        services: this.fb.array([]),
+        servicesOffered: [''],
+        rating: ['', Validators.required],
+        annualTover:[''],
+        gstNo:[''],
+        tagLine:[''],
+        tagLineDesc:[''],
+        usp:[''],
+        description:[''],
+        showReelLink:[''],
+        bannerImage1:[''],
+        bannerImage2:[''],
+        whychooseus1:[''],
+        whychooseus2:[''],
+        whychooseus3:[''],
+        whychooseus4:[''],
+        whychooseus5:[''],
+        processAndApproach1:[''],
+        processAndApproach2:[''],
+        processAndApproach3:[''],
+        processAndApproach4:[''],
+        processAndApproach5:[''],
+        processAndApproach6:[''],
+        processAndApproach7:[''],
+        processAndApproach8:[''],
+        processAndApproachDesc1:[''],
+        processAndApproachDesc2:[''],
+        processAndApproachDesc3:[''],
+        processAndApproachDesc4:[''],
+        processAndApproachDesc5:[''],
+        processAndApproachDesc6:[''],
+        processAndApproachDesc7:[''],
+        processAndApproachDesc8:[''],
+        cardImage1:[''],
+        cardImage2:[''],
+        cardImage3:[''],
+        cardImage4:[''],
+        cardImage5:[''],
         projects:this.fb.array([]),
-
       })}
  ngOnInit(): void {
   this.addnewproj()
@@ -275,7 +290,7 @@ addImage(projIndex: number) {
 
 addnewproj(){
   this.addProjectsArray()
-  this.initializecheckbox()
+ // this.initializecheckbox()
 
 
 }
@@ -299,6 +314,7 @@ patchservicesCheckboxValues(updatedValues: any[]) {
 }
 // Create a FormGroup for each checkbox
 getSelectedCheckboxes() {
+  
   this.services.value.forEach((data:any)=>{
     this.servicesofferedselected.push(data.value)})
   const selectedServices = this.services.value
@@ -309,6 +325,7 @@ getSelectedCheckboxes() {
   return this.servicesofferedselected;
 }
 createCheckboxGroup(checkbox: any) {
+  
   return this.fb.group({
     id: [checkbox.id],
     label: [checkbox.label],
@@ -384,7 +401,7 @@ let processAndApproaches:any=[];
 // },
 // ]
 
-console.log(this.projectForm.controls['country'].value.id)
+console.log(this.projectForm)
  let data1={
   stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
   companyName:this.projectForm.controls['companyName'].value,
@@ -396,8 +413,8 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
   websiteLink: this.projectForm.controls['websiteURL'].value,
   personOfContact: this.projectForm.controls['contactPerson'].value,
   anualTurnover: parseInt(this.projectForm.controls['annualTover'].value),
-  // projectType:[this.projectForm.controls['projType'].value],
-   projectType:['Commercial'],
+   projectType:[this.projectForm.controls['projType'].value],
+  // projectType:['Commercial'],
   style:["Contemporary"],
   protfolioInfo: {
       tagLine: this.projectForm.controls['tagLine'].value,
@@ -437,7 +454,7 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
   description: this.projectForm.controls['processAndApproachDesc8'].value
 },
       ],
-       servicesOffered: this.getSelectedCheckboxes()
+       servicesOffered: this.projectForm.controls['servicesOffered'].value.split(', ').filter(Boolean)
       },
   projects: projectList,
   // imagesForCards: [
@@ -548,6 +565,7 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
   payload.append('cardImage3',this.projectForm.controls['cardImage3'].value)
   payload.append('cardImage4',this.projectForm.controls['cardImage4'].value)
   payload.append('cardImage5',this.projectForm.controls['cardImage5'].value)
+  payload.append('rating', this.projectForm.controls['rating'].value)
   let i = 0; // Project index
   
 
@@ -611,60 +629,60 @@ console.log(request)
 }
 getProjectType() {
   try {
-
     let payLoad: any = {};
-
-
-
     const request: RequestPayLoadFormat = {
-
       api: 'GET_PROJECT_TYPE',
-
       method: 'post',
-
       type: 'API',
-
       loader: true,
-
       payLoad: payLoad,
-
       hideErrorMessage: false
     };
 
-console.log(request)
-
     this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
       if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        response.forEach((data:any)=>{
-         listData.push({value:data.projectType,id:data.id})
-        })
-        
-        this.projTypeList=listData;
-        console.log(this.countryList)
-        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(ArchitectList)
-        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(groupList)
-        // let categorydict : { [key: string]: any[] } = {};
-        // groupList.forEach((data)=>{
-        //  categorydict[data] = [];
-        // })
-        // const apiResponse=response;
-        // apiResponse.forEach((item)=>{
-        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-        //   }
-        // })
-        // console.log(categorydict)
-    
-      } 
-    })
+        let listData: ProjectType[] = [];
+        response.forEach((data: any) => {
+          listData.push({ 
+            id: data.id,
+            label: data.projectType, 
+            selected: false,
+            value: data.projectType 
+          });
+        });
+        this.projTypeList = listData;
+      }
+    });
   } catch (error) { console.error(error) }
 }
+
+// Add new method to handle project type selection
+selectProjectType(selectedType: ProjectType) {
+  // Reset all selections
+  this.projTypeList.forEach(type => {
+    type.selected = type.id === selectedType.id;
+  });
+  
+  // Update form value
+  this.projectForm.patchValue({ projType: selectedType.value });
+}
+
+selectedProjTypeEvent(event: any, projectIndex: any) {
+  // Reset all project types to unselected
+  this.projTypeList.forEach((projType: ProjectType) => {
+    projType.selected = false;
+  });
+  
+  // Find and select the clicked project type
+  const selectedProjType = this.projTypeList.find((projType: ProjectType) => projType.id === event.id);
+  if (selectedProjType) {
+    selectedProjType.selected = true;
+  }
+  
+  // Update the form control value
+  this.projects().at(projectIndex).patchValue({ projType: event.value });
+}
+
 getServicesOffered() {
   try {
 
@@ -985,9 +1003,6 @@ selectedFeaturedEvent(event:any,projectIndex:any){
   console.log(this.projects)
   
 }
-selectedProjTypeEvent(event:any,projectIndex:any){
-  this.projects().at(projectIndex).patchValue({projType:event.value})
-}
 selectedProjType(event:any){
   this.projectForm.patchValue({projType:event.value})
 }
@@ -1025,8 +1040,41 @@ ischecked: boolean = false
     checkbox.selected = (event.target as HTMLInputElement).checked;
     
     // Get the labels of all selected checkboxes
-    this.selectedCheckboxes =  [...this.checkboxes];
-    this.patchservicesCheckboxValues(  this.selectedCheckboxes)
-    console.log(this.selectedCheckboxes); // Output checked labels
+    this.selectedCheckboxes = [...this.checkboxes];
+    this.patchservicesCheckboxValues(this.selectedCheckboxes);
+    
+    // Update the form's services array
+    const servicesArray = this.projectForm.get('services') as FormArray;
+    if (checkbox.selected) {
+      // Add the service if it's not already in the array
+      if (!servicesArray.value.some((service: any) => service.id === checkbox.id)) {
+        servicesArray.push(this.fb.group({
+          id: [checkbox.id],
+          label: [checkbox.label],
+          selected: [true]
+        }));
+      }
+    } else {
+      // Remove the service if it's in the array
+      const index = servicesArray.value.findIndex((service: any) => service.id === checkbox.id);
+      if (index !== -1) {
+        servicesArray.removeAt(index);
+      }
+    }
+    
+    // Update servicesOffered field with selected service labels
+    const selectedServices = servicesArray.value.map((service: any) => service.label);
+    this.projectForm.patchValue({
+      servicesOffered: selectedServices.join(', ')
+    });
+    
+    console.log('Form services:', servicesArray.value);
+    console.log('Services Offered:', this.projectForm.get('servicesOffered')?.value);
+  }
+
+  // Add method to handle rating selection
+  selectedRatingEvent(event: any) {
+    this.selectedRating = [event];
+    this.projectForm.patchValue({ rating: event.value });
   }
 }

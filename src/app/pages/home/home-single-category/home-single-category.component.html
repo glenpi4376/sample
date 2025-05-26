@@ -64,6 +64,7 @@
       class="card border-0"
       *ngFor="let card of stakeholderCards.items;trackBy: trackById;let j=index"
     >
+    <!-- {{card|json}} -->
       <div class="bg-gray rounded-top-3">
         <div class="swiper mySwiper"  #swiperRef style="height: 11rem;">
           <div class="swiper-wrapper">
@@ -84,10 +85,10 @@
         </div>
       </div>
 
-      <div class="p-3 pb-4">
+      <div class="p-3 pb-4" (click)="gotToPortfolio(card.id)">
         <div class="d-flex justify-content-end">
-                      <img src="./assets/images/homepage/Save.svg"  (click)="openSideOverlay(bodyTpl1, footerTpl1,'Login or Sign Up',j)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
-                      <img src="./assets/images/homepage/Saved.svg"  (click)="openSideOverlay(bodyTpl1, footerTpl1,'Login or Sign Up',j)" class="img-saved d-none hover-pointer" alt="">
+                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation(); openSideOverlay(bodyTpl1, footerTpl1,'Login or Sign Up',j)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
+                      <img src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation(); openSideOverlay(bodyTpl1, footerTpl1,'Login or Sign Up',j)" class="img-saved d-none hover-pointer" alt="">
                     
         </div>
 
@@ -185,7 +186,7 @@
                 <div class="d-flex flex-column gap-3 gap-sm-4">
                     <p class="text-base4 mb-0 text-nowrap fw-medium">Inweaver Technologies Pvt. Ltd, <br>
                         5B, 2nd Floor, 10th Cross, RMV Extension, <br> Sadhashivanagar, Bangalore 560080. <br>
-                        India support&#64;inweaver.com
+                        India support&#64;inweaver.com
                     </p>
                 </div>
                 <div

@@ -149,14 +149,18 @@
             [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
             </app-iw-textbox></div></div> -->
             <div class="row  pb-4"><div class="col-4 bold-label">Services Offered</div><div class="col-8"><div class="d-flex flex-wrap gap-2">
-               
-              <!-- <label *ngFor="let checkbox of checkboxes" class="btn btn-filter">
-                <input type="checkbox" name="checkbox.label" [checked]="checkbox.selected" (change)="singleCheckbox($event, checkbox)" >
-                {{ checkbox.label }}
-              </label> -->
-              <label *ngFor="let checkbox of servicesOfferedList" class="btn btn-filter">
-                <input type="checkbox" name="checkbox.label" [checked]="checkbox.selected" (change)="singleCheckbox($event, checkbox)" >
-                {{ checkbox.label }}
+              <label *ngFor="let service of servicesOfferedList" class="btn btn-filter">
+                <input type="checkbox" 
+                       [name]="'service-' + service.id" 
+                       [checked]="service.selected" 
+                       (change)="singleCheckbox($event, service)">
+                {{ service.label }}
+              </label>
+            </div></div></div>
+            <div class="row  pb-4"><div class="col-4 bold-label">Project Type</div><div class="col-8"><div class="d-flex flex-wrap gap-2">
+              <label *ngFor="let type of projTypeList" class="btn btn-filter">
+                <input type="radio" name="projectType" [value]="type.value" [checked]="type.selected" (change)="selectProjectType(type)">
+                {{ type.label }}
               </label>
             </div></div></div>
             <div class="row"><div class="col-4 bold-label">Show Reel Link</div><div class="col-8"><app-iw-textbox formControlName="showReelLink"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
@@ -237,7 +241,8 @@
     <div class="col">
       
        
-                    <div class="row"><div class="col-4 bold-label">Why Choose us </div><div class="col-8"><app-iw-textbox formControlName="whychooseus1"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                    <div class="row"><div class="col-4 bold-label">Why Choose us </div>
+                    <div class="col-8"><app-iw-textbox formControlName="whychooseus1"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
                         [placeholder]="'Enter why choose us'"  [fieldlabel]="'Why choose us'" 
                         [id]="'whychooseus1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                         </app-iw-textbox></div></div>
@@ -249,15 +254,29 @@
                                 [placeholder]="'Enter why choose us'"  [fieldlabel]="'Why choose us'" 
                                 [id]="'whychooseus2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                 </app-iw-textbox></div></div>
+                               
                                 <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="whychooseus4"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
                                     [placeholder]="'Enter why choose us'"  [fieldlabel]="'Why choose us'" 
                                     [id]="'whychooseus2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                     </app-iw-textbox></div></div>
+                                    <div class="row pt-4"><div class="col-4 bold-label">Rating</div><div class="col-8">
+                                      <app-iw-multi-select 
+                                        ngDefaultControl 
+                                        formControlName="rating"
+                                        [disabled]="false" 
+                                        [isMultiple]="false" 
+                                        [selectedValues]="selectedRating" 
+                                        [optionValues]="ratingOptions"
+                                        (newItemEvent)="selectedRatingEvent($event)">
+                                      </app-iw-multi-select>
+                                    </div></div>
                                     <div class="row"><div class="col-4 bold-label">Banner Image 2</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage2"  (selectedFile)="onFileUpload($event,'bannerImage2')"
                                         [value]="" ngDefaultControl [required]="true"
                                         ></app-iw-file-upload></div></div>
                                       
-                                        <div class="row pt-5 mt-4"><div class="col-4 bold-label ">Description </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc1"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                       
+
+                                        <div class="row  "><div class="col-4 bold-label ">Description </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc1"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
                                             [placeholder]="'Enter the process and approach description'" 
                                             [id]="'email'" [isSubmitted]="isSubmitted">
                                             </app-iw-textarea></div></div>

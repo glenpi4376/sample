@@ -3,7 +3,22 @@ import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import Swiper from 'swiper';
 import { Navigation, Pagination, EffectFade } from 'swiper/modules'
-
+import { AppComponent } from '../../../app.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
+export class RequestPayLoadFormat{
+  api!: string;
+  payLoad?:object;
+  method!: 'post' | 'get' | 'postFile';
+  loader?:boolean;
+  type!: 'API' | 'JSON';
+  paramVal?:string;
+  hideErrorMessage?:boolean;
+  options?:object;
+  params?:object;
+  formData?:any;
+  loadURL?:any;
+}
 @Component({
   selector: 'app-portfolio',
   standalone: true,
@@ -16,7 +31,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChildren('outerSwiper') outerSwipers!: QueryList<ElementRef>;
   @ViewChildren('innerSwiper') innerSwipers!: QueryList<ElementRef>;
   @ViewChildren('reviewSwiper') reviewSwipers!: QueryList<ElementRef>;
-
+categoryid:any;
   outerSwiperInstance: Swiper | null = null;
   innerSwiperInstances: Swiper[] = [];
   reviewSwiperInstances: Swiper[] = [];
@@ -63,11 +78,50 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
       description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
     }
   ];
+  constructor(private router: Router,
+    private activatedRoute: ActivatedRoute,
+    private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
+    private http: CommonServiceLayerService,
+    
+) {
+  
+}  
 
   ngOnInit(): void {
+    // Get category ID from URL query parameters
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.categoryid = params['id'];
+      console.log('Stakeholder ID:', this.categoryid);
+      
+      // Call getPortfolio with the category ID
+      if (this.categoryid) {
+        this.getPortfolio(this.categoryid);
+      }
+    });
+
     // Load Swiper scripts
     this.loadSwiperScripts();
   }
+getPortfolio(category:any){
+  
+  try{
+    let payLoad: any = {};
+  const request: RequestPayLoadFormat = {
+    loadURL: 'https://inweaver-dev-function.azurewebsites.net/api/StakeHolder/Get/'+category,
+    method: 'get',
+    type: 'API',
+    loader: true,
+    payLoad: payLoad,
+    hideErrorMessage: false,
+     api: ''
+  };
+
+  this.http.API_REQUEST(request).subscribe((response: any) => {
+  
+  console.log(response)
+  });
+} catch (error:any) { console.error(error) }
+}
 
   ngAfterViewInit(): void {
     // Initialize swipers after view is ready

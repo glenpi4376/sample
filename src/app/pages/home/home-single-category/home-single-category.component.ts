@@ -284,6 +284,14 @@ setPinCodeValidator(): void {
      // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
     }
 }
+gotToPortfolio(categoryid:any){
+    this.router.navigate(['/home/portfolio'], { 
+      queryParams: { 
+        id: categoryid,
+        categoryId: this.categoryId 
+      }
+    });
+  }
  loginClick(){
     this.router.navigate(['/mobile-signin/signin']);
   }
