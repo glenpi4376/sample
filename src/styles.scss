@@ -10,33 +10,40 @@
 // @import 'swiper/swiper-bundle.min.css';
 
 @import './assets/scss/variables';
+
 :root {
   --clr-base: rgba(155, 120, 91, 1);
-    --clr-base6: rgba(231, 197, 170, 1);
+  --clr-base6: rgba(231, 197, 170, 1);
   --clr-base2: rgba(244, 228, 216, 1);
   --clr-base3: rgba(251, 246, 242, 1);
   --clr-base4: rgba(254, 240, 237, 1);
   --clr-dark-brown: rgba(72, 51, 46, 1);
-    --clr-base5: rgba(120, 93, 70, 1);
+  --clr-base5: rgba(120, 93, 70, 1);
   --clr-gray: rgb(226, 222, 219);
   --clr-chocolate: rgba(91, 48, 0, 1);
-   --clr-base6: rgba(231, 197, 170, 1);
-   --clr-light-brown : rgba(155, 120, 91, 1);
-   --clr-light-brown2:rgba(219, 169, 128, 1);
+  --clr-base6: rgba(231, 197, 170, 1);
+  --clr-light-brown: rgba(155, 120, 91, 1);
+  --clr-light-brown2: rgba(219, 169, 128, 1);
+}
+
+/* Global font settings */
+* {
+  font-family: 'Poppins', sans-serif !important;
 }
 
 body {
   background: rgba(251, 246, 242, 1);
-  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
-  font-size: 14px;
   margin: 0;
   padding: 0;
   height: 100vh;
-  font-family: "Poppins", sans-serif;
-}
-p{
   font-family: 'Poppins', sans-serif !important;
 }
+
+p {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 90%;
+}
+
 .my-account-dropdown{
   position: absolute !important;
   top: 4.5rem !important;
@@ -702,44 +709,44 @@ body.no-scroll {
 }
 
 /* Text sizes */
-.fs-35-24{
-  font-size: 35px;
+.fs-35-24 {
+  font-size: 35px !important;
 }
 .fs-26-20 {
-  font-size: 26px;
+  font-size: 26px !important;
 }
 .fs-28-24 {
-  font-size: 28px;
+  font-size: 28px !important;
 }
 .fs-28-20 {
-  font-size: 28px;
+  font-size: 28px !important;
 }
-.fs-24{
-  font-size: 24px;
+.fs-24 {
+  font-size: 24px !important;
 }
 .fs-24-18 {
-  font-size: 24px;
+  font-size: 24px !important;
 }
 .fs-24-16 {
-  font-size: 24px;
+  font-size: 24px !important;
 }
 .fs-20-16 {
-  font-size: 20px;
+  font-size: 20px !important;
 }
 .fs-20-18 {
   font-size: 20px !important;
 }
-.fs-16{
-  font-size: 16px;
+.fs-16 {
+  font-size: 16px !important;
 }
 .fs-16-14 {
-  font-size: 16px;
+  font-size: 16px !important;
 }
-.fs-14{
-  font-size: 14px;
+.fs-14 {
+  font-size: 14px !important;
 }
-.fs-16-10{
-  font-size: 16px;
+.fs-16-10 {
+  font-size: 16px !important;
 }
 .footer-logo{
   width: 230px;
@@ -823,34 +830,32 @@ body.no-scroll {
     height: 50px;
     width: 170px;
   }
-  .fs-35-24{
-    font-size: 24px;
+  .fs-35-24 {
+    font-size: 24px !important;
   }
   .fs-26-20 {
-    font-size: 20px;
+    font-size: 20px !important;
   }
   .fs-28-24 {
-    font-size: 24px;
+    font-size: 24px !important;
   }
   .fs-28-20 {
-    font-size: 20px;
+    font-size: 20px !important;
   }
-  .fs-24-18 {
-    font-size: 18px;
-  }
+ 
   .fs-24-16 {
-    font-size: 16px;
+    font-size: 16px !important;
   }
   .fs-20-16 {
-    font-size: 16px;
+    font-size: 16px !important;
   }
   .fs-20-18 {
-    font-size: 18px;
+    font-size: 18px !important;
   }
   .fs-16-14 {
-    font-size: 14px;
+    font-size: 14px !important;
   }
-  .fs-16-10{
+  .fs-16-10 {
     font-size: 10px !important;
   }
   .mobile-menu {
@@ -876,34 +881,32 @@ body.no-scroll {
     height: 50px;
     width: 170px;
   }
-  .fs-35-24{
-    font-size: 24px;
+  .fs-35-24 {
+    font-size: 24px !important;
   }
   .fs-26-20 {
-    font-size: 20px;
+    font-size: 20px !important;
   }
   .fs-28-24 {
-    font-size: 24px;
+    font-size: 24px !important;
   }
   .fs-28-20 {
-    font-size: 20px;
+    font-size: 20px !important;
   }
-  .fs-24-18 {
-    font-size: 18px;
-  }
+ 
   .fs-24-16 {
-    font-size: 16px;
+    font-size: 16px !important;
   }
   .fs-20-16 {
-    font-size: 16px;
+    font-size: 16px !important;
   }
   .fs-20-18 {
-    font-size: 18px;
+    font-size: 18px !important;
   }
   .fs-16-14 {
-    font-size: 14px;
+    font-size: 14px !important;
   }
-  .fs-16-10{
+  .fs-16-10 {
     font-size: 10px !important;
   }
   .mobile-menu {
@@ -981,4 +984,166 @@ button.w-fit-content {
 .custom-accordion {
   border-bottom: 1px solid #ddd; /* Single line after the whole accordion */
 }
+}
+@media (max-width: 767px) {
+  .cards-wrapper {
+    display: flex;
+    justify-content: start;
+  }
+  .logo {
+    height: 50px;
+    width: 170px;
+  }
+  .fs-35-24 {
+    font-size: 24px !important;
+  }
+  .fs-26-20 {
+    font-size: 20px !important;
+  }
+  .fs-28-24 {
+    font-size: 24px !important;
+  }
+  .fs-28-20 {
+    font-size: 20px !important;
+  }
+  .fs-24-18 {
+    font-size: 18px !important;
+  }
+  .fs-24-16 {
+    font-size: 16px !important;
+  }
+  .fs-20-16 {
+    font-size: 16px !important;
+  }
+  .fs-20-18 {
+    font-size: 18px !important;
+  }
+  .fs-16-14 {
+    font-size: 14px !important;
+  }
+  .fs-16-10 {
+    font-size: 10px !important;
+  }
+  .mobile-menu {
+    position: fixed;
+    top: 0px;
+    right: -90vw;
+    width: 90vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1001;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+  .filter, .not-logged-in, .connect-form, .edit-project-form, .my-fav-connect-now-form  {
+    position: fixed;
+    top: 0px; 
+    right: -85vw;
+    width: 85vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .fs-35-24 {
+    font-size: 24px !important;
+  }
+  .fs-26-20 {
+    font-size: 20px !important;
+  }
+  .fs-28-24 {
+    font-size: 24px !important;
+  }
+  .fs-28-20 {
+    font-size: 20px !important;
+  }
+  .fs-24-18 {
+    font-size: 18px !important;
+  }
+  .fs-24-16 {
+    font-size: 16px !important;
+  }
+  .fs-20-16 {
+    font-size: 16px !important;
+  }
+  .fs-20-18 {
+    font-size: 18px !important;
+  }
+  .fs-16-14 {
+    font-size: 14px !important;
+  }
+  .fs-16-10 {
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .fs-35-24 {
+    font-size: 24px !important;
+  }
+  .fs-26-20 {
+    font-size: 20px !important;
+  }
+  .fs-28-24 {
+    font-size: 24px !important;
+  }
+  .fs-28-20 {
+    font-size: 20px !important;
+  }
+  .fs-24-18 {
+    font-size: 18px !important;
+  }
+  .fs-24-16 {
+    font-size: 16px !important;
+  }
+  .fs-20-16 {
+    font-size: 16px !important;
+  }
+  .fs-20-18 {
+    font-size: 18px !important;
+  }
+  .fs-16-14 {
+    font-size: 14px !important;
+  }
+  .fs-16-10 {
+    font-size: 10px !important;
+  }
+  .mobile-menu {
+    position: fixed;
+    top: 0px;
+    right: -90vw;
+    width: 90vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1001;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+  .filter, .not-logged-in, .connect-form, .edit-project-form, .my-fav-connect-now-form  {
+    position: fixed;
+    top: 0px; 
+    right: -85vw;
+    width: 85vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+  }
 }

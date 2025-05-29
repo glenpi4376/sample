@@ -19,6 +19,21 @@ export class RequestPayLoadFormat{
   formData?:any;
   loadURL?:any;
 }
+export class data{
+bannerImage1!: string;
+bannerImage2!: string;
+showreellink!: string;
+cardTitle!: string;
+tagLine!: string;
+taglineDescription!: string;
+avgresponsetime!: string;
+starRating!: string;
+  featuredProjects!: any[];
+  whyChooseUs!: any[];
+  reviews!: any[];
+processandapproach!: any[];
+servicesOffered!: any[];
+}
 @Component({
   selector: 'app-portfolio',
   standalone: true,
@@ -33,8 +48,17 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChildren('reviewSwiper') reviewSwipers!: QueryList<ElementRef>;
 categoryid:any;
   outerSwiperInstance: Swiper | null = null;
+  protfolioData: data = new data();
   innerSwiperInstances: Swiper[] = [];
   reviewSwiperInstances: Swiper[] = [];
+  bannerImage1:any=""
+  bannerImage2:any=""
+showreellink:any=''
+cardTitle:any = '';
+tagLine:any = '';
+taglineDescription:any = '';
+avgresponsetime:any = '';
+starRating:any = '';
 
   featuredProjects = [
     {
@@ -119,13 +143,30 @@ getPortfolio(category:any){
   this.http.API_REQUEST(request).subscribe((response: any) => {
   
   console.log(response)
-  });
-} catch (error:any) { console.error(error) }
+  
+  if(response ){
+    this.protfolioData.cardTitle = response.cardTitle;
+    this.protfolioData.tagLine = response.tagLine;
+    this.protfolioData.taglineDescription = response.taglineDescription;
+    this.protfolioData.bannerImage1 = response.bannerImage1;
+    this.protfolioData.bannerImage2 = response.bannerImage2;
+    this.protfolioData.showreellink = response.showreellink;
+    this.protfolioData.avgresponsetime = response.avgresponsetime;
+    this.protfolioData.starRating = response.starRating;
+    this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
+    this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;
+    this.protfolioData.processandapproach=response.protfolioInfo.processAndApproaches;
+
+  }
+    });
+  } catch (error: any) {
+    console.error(error);
+  }
 }
 
-  ngAfterViewInit(): void {
-    // Initialize swipers after view is ready
-    setTimeout(() => {
+ngAfterViewInit(): void {
+  // Initialize swipers after view is ready
+  setTimeout(() => {
       this.initializeOuterSwiper();
       this.initializeInnerSwipers();
       this.initializeReviewSwiper();

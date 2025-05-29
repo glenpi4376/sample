@@ -244,7 +244,7 @@ initSwipers() {
               const groupName = Object.keys(group)[0]; // Extract the key (name)
               
               id=group[groupName][0]['stakeHolderTypeId'];
-              return groupName === category.name; // Check if name matches
+              return groupName === category.def; // Check if name matches
             });
           
             // Only push to sortedList if a match was found
