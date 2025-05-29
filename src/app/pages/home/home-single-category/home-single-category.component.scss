@@ -7,236 +7,86 @@
     justify-content: space-between;
 }
 
-  .filter1-accordion-btn:not(.collapsed){
+.filter1-accordion-btn:not(.collapsed) {
     color: black;
     background-color: transparent;
     box-shadow: none !important;
-  }
-  .filter1-accordion-btn.collapsed{
+    font-size: 24px !important;
+}
+
+.filter1-accordion-btn.collapsed {
     box-shadow: none !important;
-  }
-  .filter1-accordion-btn::after{
+    font-size: 24px !important;
+}
+
+.filter1-accordion-btn::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
     height: 35px;
     width: 35px;
     background-size: cover;
-  }.wrapper {
+}
+
+.wrapper {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
-  .swiper{
+
+.swiper{
     min-height: 169px !important;
     max-height: 169px !important;
-  }
-  .swiper-button-next,
+}
+
+.swiper-button-next,
 .swiper-button-prev {
   background-color: rgb(237, 237, 237);
 }
     
-    .contractor-categories-wrapper > a >div {
-      transition: all 0.3s ease-in-out;
-    }
-    .contractor-categories-wrapper > a>div:hover {
-      background-color: rgba(231, 197, 170, 1) !important;
-    }
-    .contractor-categories-wrapper div{
-      gap: 15px !important;
-      padding: 8px 10px;
-    }
+.contractor-categories-wrapper > a >div {
+  transition: all 0.3s ease-in-out;
+}
+
+.contractor-categories-wrapper > a>div:hover {
+  background-color: rgba(231, 197, 170, 1) !important;
+}
+
+.contractor-categories-wrapper div{
+  gap: 15px !important;
+  padding: 8px 10px;
+}
       
-    @media (max-width:380px){
-      .contractor-categories-wrapper{
-        font-size: 10px;
-        padding: 9px;
-      gap: 9px;
-  
-      }
-      .contractor-categories-wrapper div{
-        gap: 10px !important;
-        padding: 6px 8px;
-      }
-    }
+@media (max-width:380px){
+  .contractor-categories-wrapper{
+    font-size: 10px;
+    padding: 9px;
+    gap: 9px;
+
+  }
+  .contractor-categories-wrapper div{
+    gap: 10px !important;
+    padding: 6px 8px;
+  }
+}
         
-    .contractor-categories-wrapper{
-      padding: 12px;
-      gap: 12px;
-    }
+.contractor-categories-wrapper{
+  padding: 12px;
+  gap: 12px;
+}
+
 .content {
   flex: 1; /* This pushes the footer down */
   background-color: rgba(251, 246, 242, 1);
 }
-  .filter1-accordion-btn:not(.collapsed)::after{
+
+.filter1-accordion-btn:not(.collapsed)::after{
     content: '';
     background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
     transform: rotate(180deg);
     height: 35px;
     width: 35px;
     background-size: cover;
-  }
-
-
-.filter1 input[type="checkbox"] {
-  // -webkit-appearance: none;
-  -moz-appearance: none;
-  // appearance: none;
-  width: 25px;
-  height: 25px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  margin-right: 8px;
-  position: relative;
-  cursor: pointer;
-  vertical-align: middle;
-  transition: all 0.2s ease;
 }
-
-.filter1 input[type="checkbox"]:not(:checked) {
-  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  border-color: transparent;
-
-}
-
-.filter1 input[type="checkbox"]:checked {
-  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg);
-  // background-image: url('../../assets/images/view-all-contractors/checkbox-checked.svg');
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  border-color: transparent;
-}
-.filter1 .accordion-header{
-      padding-left:1.5rem !important;
-  padding-right:1.5rem !important;
-}
-
-.filter1 .accordion-body{
-    padding-left:4.5rem !important;
-  padding-right:4.5rem !important;
-}
-
-.filter1 label {
-  cursor: pointer;
-  vertical-align: middle;
-}
-.applied-filte1r-name{
-  text-wrap: nowrap;
-}
-.filter1-input-field{
-  width: 100%;
-  padding: 10px 0 10px 15px;
-  border: 2px solid rgba(219, 219, 219, 1);
-  border-radius: 5px;
-}
-.filter1-opener{
-  transition: all 0.15s ease;
-}
-.filter1-opener:hover{
-  background-color: rgba(238, 215, 197, 1) !important;
-  border-color: rgba(238, 215, 197, 1) !important;
-  transition: all 0.15s ease;
-}
-.accordion-button{
-  font-size: 24px !important;
-  font-weight: 400;
-}
-.card {
-  justify-self: center !important;
-}
-
-@media(min-width:1001px) and (max-width:1400px) {
-    .view-all-card-wrapper1{
-        display: grid;
-        grid-template-columns: repeat(3, 300px);
-        grid-template-rows: auto;
-        column-gap: 10px !important;
-    }
-}
-
-@media(min-width:680px) and (max-width:1000px) {
-    .view-all-card-wrapper1{
-        display: grid;
-        grid-template-columns: repeat(2, 300px) !important;
-        grid-template-rows: auto;
-        justify-content: center;
-    }
-}
-
-
-// @media (max-width:678px) {
-//     .view-all-card-wrapper1{
-//         display: grid;
-//         grid-template-columns: 300px !important;
-//         grid-template-rows: auto;
-//         column-gap: 0px;
-//         row-gap: 35px;
-//         justify-content: center;
-
-//     }
-//     .card{
-//         margin: 0 auto;
-//     }
-//     .filter1 {
-//       position: fixed;
-//       top: 0px; 
-//       right: -90vw;
-//       width: 90vw;
-//       height: 100%;
-//       background-color: white;
-//       box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-//       transition: all 0.3s ease;
-//       z-index: 1001;
-//     }
-//     .accordion-button{
-//       font-size: 18px !important;
-//     }
-//     .filter1 .accordion-header{
-//       padding-left:1rem !important;
-//   padding-right:1rem !important;
-// }
-
-// .filter1 .accordion-body{
-//     padding-left:2.5rem !important;
-//   padding-right:2.5rem !important;
-// }
-// }
-.view-all-card-wrapper1{
-    display: grid;
-    grid-template-columns: repeat(4, 300px);
-    grid-template-rows: auto;
-    row-gap: 50px;
-    column-gap: 20px;
-    justify-content: space-between;
-}
-
-  .filter1-accordion-btn:not(.collapsed){
-    color: black;
-    background-color: transparent;
-    box-shadow: none !important;
-  }
-  .filter1-accordion-btn.collapsed{
-    box-shadow: none !important;
-  }
-  .filter1-accordion-btn::after{
-    content: '';
-    background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
-    height: 35px;
-    width: 35px;
-    background-size: cover;
-  }
-  .filter1-accordion-btn:not(.collapsed)::after{
-    content: '';
-    background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
-    transform: rotate(180deg);
-    height: 35px;
-    width: 35px;
-    background-size: cover;
-  }
-
 
 .filter1 input[type="checkbox"] {
   -webkit-appearance: none;
@@ -269,6 +119,7 @@
   background-size: contain;
   border-color: transparent;
 }
+
 .filter1 .accordion-header{
       padding-left:1.5rem !important;
   padding-right:1.5rem !important;
@@ -282,28 +133,35 @@
 .filter1 label {
   cursor: pointer;
   vertical-align: middle;
+  font-size: 24px ;
 }
+
 .applied-filter1-name{
   text-wrap: nowrap;
 }
+
 .filter1-input-field{
   width: 100%;
   padding: 10px 0 10px 15px;
   border: 2px solid rgba(219, 219, 219, 1);
   border-radius: 5px;
 }
+
 .filter-opener{
   transition: all 0.15s ease;
 }
+
 .filter1-opener:hover{
   background-color: rgba(238, 215, 197, 1) !important;
   border-color: rgba(238, 215, 197, 1) !important;
   transition: all 0.15s ease;
 }
+
 .accordion-button{
   font-size: 24px !important;
   font-weight: 400;
 }
+
 .card {
   justify-self: center !important;
 }
@@ -317,7 +175,7 @@
     }
 }
 
-@media(min-width:680px) and (max-width:1000px) {
+@media(min-width:685px) and (max-width:1000px) {
     .view-all-card-wrapper1{
         display: grid;
         grid-template-columns: repeat(2, 300px) !important;
@@ -326,41 +184,31 @@
     }
 }
 
+@media (max-width: 684px) {
+    .view-all-card-wrapper1 {
+        display: grid;
+        grid-template-columns: 300px !important;
+        grid-template-rows: auto;
+        column-gap: 0px;
+        row-gap: 35px;
+        justify-content: center;
+    }
+    .card {
+        margin: 0 auto;
+    }
+}
 
-// @media (max-width:678px) {
-//     .view-all-card-wrapper1{
-//         display: grid;
-//         grid-template-columns: 300px !important;
-//         grid-template-rows: auto;
-//         column-gap: 0px;
-//         row-gap: 35px;
-//         justify-content: center;
+.fs-16-14 {
+    font-size: 16px !important;
+}
 
-//     }
-//     .card{
-//         margin: 0 auto;
-//     }
-//     .filter1 {    
-//       position: fixed;
-//       top: 0px; 
-//       right: -90vw;
-//       width: 90vw;
-//       height: 100%;
-//       background-color: white;
-//       box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-//       transition: all 0.3s ease;
-//       z-index: 1001;
-//     }
-//     .accordion-button{
-//       font-size: 18px !important;
-//     }
-//     .filter1 .accordion-header{
-//       padding-left:1rem !important;
-//   padding-right:1rem !important;
-// }
-
-// .filter1 .accordion-body{
-//     padding-left:2.5rem !important;
-//   padding-right:2.5rem !important;
-// }
-// }
+@media (max-width: 677px) {
+    .fs-16-14 {
+        font-size: 14px !important;
+    }
+    .filter1-accordion-btn:not(.collapsed),
+    .filter1-accordion-btn.collapsed,
+    .filter1 label {
+        font-size: 18px !important;
+    }
+}
