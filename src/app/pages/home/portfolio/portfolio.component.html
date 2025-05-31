@@ -32,7 +32,7 @@
                         </div>
                     </div>
                     <div>
-                        <img src="./assets/images/portfolio-page/portfolio.jpg" alt=""
+                        <img [src]="protfolioData.bannerImage1" alt=""
                             class="img-fluid w-100 banner-img">
                     </div>
                 </div>
@@ -119,10 +119,15 @@
         <div class="container-fluid d-flex flex-column align-items-center justify-content-center bg-base2">
             <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5">
                 <p class="fs-35-24 fw-semibold text-black">Services Offered</p>
-                <ul class="list-unstyled">
-                    <li class="fs-24-18 fw-normal pb-2 border-bottom border-2 border-black mb-3">Residential Spaces</li>
-                    <li class="fs-24-18 fw-normal pb-2 border-bottom border-2 border-black">Commercial Spaces</li>
-                </ul>
+              <ul class="list-unstyled">
+  <li
+    *ngFor="let space of protfolioData.servicesOffered; let i = index"
+    class="fs-24-18 fw-normal pb-2 border-bottom border-2 border-black"
+    [class.mb-3]="i === 0"
+  >
+    {{ space }}
+  </li>
+</ul>
             </div>
         </div>
 
@@ -130,7 +135,15 @@
            
             <div class="w-100 bg-base3 px-3">
                 <div class="col-11 col-md-10 col-xxl-9 py-5 mx-auto my-0 my-md-3">
-                    <img src="./assets/images/portfolio-page/portfolio.jpg" alt="" class="w-100">
+                    <img [src]="protfolioData.bannerImage2" alt="" class="img-fluid w-100 banner-img">
+                   
+                    <!-- <img
+  ngSrc="https://stinweaverdev.blob.core.windows.net/stake-holder-images/c08971e3-747f-41d4-af16-2e4e93ff5bfc/PortfolioInformation/pexels-fotoaibe-1571460.webp"
+  width="400"
+  height="300"
+  priority
+  alt="Descriptive Alt Text"
+/> -->
                 </div>
             </div>
 
@@ -138,23 +151,23 @@
                 <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto d-flex flex-column">
                     <p class="fs-35-24 fw-semibold mb-4 text-black">Why Choose Us</p>
                     <div class="w-100 d-flex flex-row justify-content-between why-choose-us-cards">
-                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4">
+                        <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
                             <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                         </div>
-                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4">
+                        <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
                               <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                        
                         </div>
-                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4">
+                        <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4 limited-card">
                                   <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                        
                         </div>
-                        <div class="bg-base6 rounded-2 py-3 px-3 px-md-2 px-xl-4 me-3 me-md-0">
+                        <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4 me-3 me-md-0">
                             <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                        
                         </div>
                     </div>

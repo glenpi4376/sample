@@ -403,6 +403,7 @@ let processAndApproaches:any=[];
 // ]
 
 console.log(this.projectForm)
+
  let data1={
   stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
   companyName:this.projectForm.controls['companyName'].value,
@@ -421,6 +422,7 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
   protfolioInfo: {
       tagLine: this.projectForm.controls['tagLine'].value,
       description: this.projectForm.controls['tagLineDesc'].value,
+      showreelURL:this.projectForm.controls['showReelLink'].value,
       uniqueSellingPropositions: usp,
       processAndApproaches: [
           {

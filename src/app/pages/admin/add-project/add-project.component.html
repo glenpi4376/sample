@@ -143,6 +143,7 @@
 
         <div class="row"><div class="col-4 bold-label">Tag Line Description</div><div class="col-8">
             <app-iw-textarea
+            ngDefaultControl
                 formControlName="tagLineDesc"
                 [row]="4"
                 [required]="true"
@@ -155,6 +156,7 @@
 
         <div class="row"><div class="col-4 bold-label">Tag Line</div><div class="col-8">
             <app-iw-textarea
+            ngDefaultControl
                 formControlName="tagLine"
                 [row]="4"
                 [required]="true"
@@ -187,11 +189,11 @@
                 [placeholder]="'Enter reellink'"  [fieldlabel]="'Show Reel Link'" 
                 [id]="'showReelLink'" [iconName]="'fas fa-link'" [type]="'string'" [isSubmitted]="isSubmitted">
                 </app-iw-textbox></div></div>
-
+ 
             <div class="row pt-4"><div class="col-4 bold-label">Our Process and approach</div><div class="col-8"><app-iw-textbox formControlName="processAndApproach1"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-                [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                [id]="'processAndApproach1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                </app-iw-textbox></div></div>
+                    [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
+                    [id]="'processAndApproach1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                    </app-iw-textbox></div></div>
                     <div class="row">
                         <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
                       </div>
@@ -289,8 +291,8 @@
                                         [isSubmitted]="isSubmitted">
                                       </app-iw-textbox>
                                     </div></div>
-                                         
-                               <div class="row"><div class="col-4 bold-label">Banner Image 1</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage1"  (selectedFile)="onFileUpload($event,'bannerImage1')"
+                                    
+            <div class="row"><div class="col-4 bold-label">Banner Image 1</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage1"  (selectedFile)="onFileUpload($event,'bannerImage1')"
                 [value]="" ngDefaultControl [required]="true"
                 ></app-iw-file-upload></div></div>
                                     <div class="row"><div class="col-4 bold-label">Banner Image 2</div><div class="col-8"><app-iw-file-upload  formControlName="bannerImage2"  (selectedFile)="onFileUpload($event,'bannerImage2')"

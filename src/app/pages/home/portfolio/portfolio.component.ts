@@ -143,13 +143,14 @@ getPortfolio(category:any){
   this.http.API_REQUEST(request).subscribe((response: any) => {
   
   console.log(response)
+ 
   
   if(response ){
     this.protfolioData.cardTitle = response.cardTitle;
     this.protfolioData.tagLine = response.tagLine;
     this.protfolioData.taglineDescription = response.taglineDescription;
-    this.protfolioData.bannerImage1 = response.bannerImage1;
-    this.protfolioData.bannerImage2 = response.bannerImage2;
+    this.protfolioData.bannerImage1 = response.protfolioInfo.bannerImage1Url;
+    this.protfolioData.bannerImage2 = response.protfolioInfo.bannerImage2Url;
     this.protfolioData.showreellink = response.showreellink;
     this.protfolioData.avgresponsetime = response.avgresponsetime;
     this.protfolioData.starRating = response.starRating;

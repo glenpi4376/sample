@@ -208,8 +208,27 @@
 .featured-swiper-wrapper > img{
   height: 100% !important;
 }
+.clamp-2-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  /* Force height to exactly 2 lines, based on your font */
+  line-height: inherit; /* Keep inherited line height */
+  max-height: calc(1em * 1.2 * 2); /* Adjust if line-height differs */
+}
+
+
+
+
 .banner-img{
-  height: 500px;
+  height: 500px !important;
+}
+.why-chooseus-card{
+  width:220px !important;
+  height:104px !important;
 }
 
 .reviewSwiper .swiper-slide:hover{
