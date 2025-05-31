@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, ViewChildren, ElementRef, QueryList }
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import Swiper from 'swiper';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 import { AppComponent } from '../../../app.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -22,17 +23,18 @@ export class RequestPayLoadFormat{
 export class data{
 bannerImage1!: string;
 bannerImage2!: string;
-showreellink!: string;
+showreellink!: any;
 cardTitle!: string;
 tagLine!: string;
 taglineDescription!: string;
 avgresponsetime!: string;
-starRating!: string;
+starRating!: number;
   featuredProjects!: any[];
   whyChooseUs!: any[];
   reviews!: any[];
 processandapproach!: any[];
 servicesOffered!: any[];
+  avgResponseTime!: number;
 }
 @Component({
   selector: 'app-portfolio',
@@ -47,13 +49,15 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChildren('innerSwiper') innerSwipers!: QueryList<ElementRef>;
   @ViewChildren('reviewSwiper') reviewSwipers!: QueryList<ElementRef>;
 categoryid:any;
+rawUrl:any;
+  showreelSafeUrl!: SafeResourceUrl;
   outerSwiperInstance: Swiper | null = null;
   protfolioData: data = new data();
   innerSwiperInstances: Swiper[] = [];
   reviewSwiperInstances: Swiper[] = [];
   bannerImage1:any=""
   bannerImage2:any=""
-showreellink:any=''
+showreellink:any;
 cardTitle:any = '';
 tagLine:any = '';
 taglineDescription:any = '';
@@ -81,31 +85,32 @@ starRating:any = '';
       title: 'Modern Minimalist',
       description: 'Embrace clean lines, functional design, and a clutter-free aesthetic for a contemporary living space.'
     },
-    {
-      images: [
-       '../../../../assets/images/sample-images/interior-Img1.jfif',
-        '../../../../assets/images/sample-images/interior-Img2.jfif',
-        '../../../../assets/images/sample-images/interior-Img3.jpg',
-        '../../../../assets/images/sample-images/interior-Img4.jpg',
-      ],
-      title: 'Rustic Charm',
-      description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
-    },
-    {
-      images: [
-       '../../../../assets/images/sample-images/interior-Img1.jfif',
-        '../../../../assets/images/sample-images/interior-Img2.jfif',
-        '../../../../assets/images/sample-images/interior-Img3.jpg',
-        '../../../../assets/images/sample-images/interior-Img4.jpg',
-      ],
-      title: 'Rustic Charm',
-      description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
-    }
+    // {
+    //   images: [
+    //    '../../../../assets/images/sample-images/interior-Img1.jfif',
+    //     '../../../../assets/images/sample-images/interior-Img2.jfif',
+    //     '../../../../assets/images/sample-images/interior-Img3.jpg',
+    //     '../../../../assets/images/sample-images/interior-Img4.jpg',
+    //   ],
+    //   title: 'Rustic Charm',
+    //   description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
+    // },
+    // {
+    //   images: [
+    //    '../../../../assets/images/sample-images/interior-Img1.jfif',
+    //     '../../../../assets/images/sample-images/interior-Img2.jfif',
+    //     '../../../../assets/images/sample-images/interior-Img3.jpg',
+    //     '../../../../assets/images/sample-images/interior-Img4.jpg',
+    //   ],
+    //   title: 'Rustic Charm',
+    //   description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
+    // }
   ];
   constructor(private router: Router,
     private activatedRoute: ActivatedRoute,
     private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
     private http: CommonServiceLayerService,
+    private sanitizer: DomSanitizer
     
 ) {
   
@@ -143,16 +148,28 @@ getPortfolio(category:any){
   this.http.API_REQUEST(request).subscribe((response: any) => {
   
   console.log(response)
- 
+
+
   
   if(response ){
+    
+    this.rawUrl = response.protfolioInfo.showreelURL;
+    // Convert YouTube URL to embed format if it's a YouTube URL
+    if (this.rawUrl && this.rawUrl.includes('youtube.com')) {
+      const videoId = this.rawUrl.split('v=')[1]?.split('&')[0];
+      if (videoId) {
+        this.rawUrl = `https://www.youtube.com/embed/${videoId}`;
+      }
+    }
+    this.showreelSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);
     this.protfolioData.cardTitle = response.cardTitle;
-    this.protfolioData.tagLine = response.tagLine;
-    this.protfolioData.taglineDescription = response.taglineDescription;
+    this.protfolioData.tagLine = response.protfolioInfo.tagLine;
+    this.protfolioData.avgResponseTime=response.avgResponseTime;
+    this.protfolioData.taglineDescription = response.protfolioInfo.description;
     this.protfolioData.bannerImage1 = response.protfolioInfo.bannerImage1Url;
     this.protfolioData.bannerImage2 = response.protfolioInfo.bannerImage2Url;
-    this.protfolioData.showreellink = response.showreellink;
     this.protfolioData.avgresponsetime = response.avgresponsetime;
+    this.protfolioData.showreellink=this.showreelSafeUrl
     this.protfolioData.starRating = response.starRating;
     this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
     this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;

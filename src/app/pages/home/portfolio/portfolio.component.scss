@@ -217,7 +217,7 @@
 
   /* Force height to exactly 2 lines, based on your font */
   line-height: inherit; /* Keep inherited line height */
-  max-height: calc(1em * 1.2 * 2); /* Adjust if line-height differs */
+  max-height: calc(1em * 1.5 * 2); /* Adjust if line-height differs */
 }
 
 
@@ -362,7 +362,7 @@ input[type=number] {
       height: 200px;
     }
     .banner-img{
-      height: 180px;
+      height: 180px !important;
     }
     .total-star-rating{
       margin-top: -0.8rem;
@@ -405,7 +405,7 @@ input[type=number] {
       height: 350px;
     }
     .banner-img{
-      height: 300px;
+      height: 300px !important;
       }
       .portfolio-featured-projects-card {
         height: 360px;

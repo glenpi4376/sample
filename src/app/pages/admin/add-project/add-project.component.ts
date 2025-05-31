@@ -418,7 +418,7 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
    projectType:[this.projectForm.controls['projType'].value],
   // projectType:['Commercial'],
   style:["Contemporary"],
-  starRating: parseInt(this.projectForm.controls['rating'].value),
+  starRating: parseInt(this.projectForm.controls['rating'].value)? parseInt(this.projectForm.controls['rating'].value):0,
   protfolioInfo: {
       tagLine: this.projectForm.controls['tagLine'].value,
       description: this.projectForm.controls['tagLineDesc'].value,
