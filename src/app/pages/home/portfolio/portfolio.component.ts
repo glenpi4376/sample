@@ -7,6 +7,7 @@ import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 import { AppComponent } from '../../../app.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
+import { Config } from '../../../../../src/app/pages/admin/config/config';  
 export class RequestPayLoadFormat{
   api!: string;
   payLoad?:object;
@@ -136,7 +137,7 @@ getPortfolio(category:any){
   try{
     let payLoad: any = {};
   const request: RequestPayLoadFormat = {
-    loadURL: 'https://inweaver-dev-function.azurewebsites.net/api/StakeHolder/Get/'+category,
+    loadURL: Config.BASE_POINT_API + 'StakeHolder/Get/' + category,
     method: 'get',
     type: 'API',
     loader: true,

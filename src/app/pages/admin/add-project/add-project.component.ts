@@ -807,7 +807,7 @@ getCity(state:any) {
 
 
     const request: RequestPayLoadFormat = {
-      loadURL: 'https://inweaver-dev-function.azurewebsites.net/api/Config/Location/City/List/' + state.id,
+      loadURL: Config.BASE_POINT_API + 'Config/Location/City/List/' + state.id,
 
       method: 'post',
       //  paramVal:country.id,
@@ -869,7 +869,7 @@ getState(country:any) {
 
 
     const request: RequestPayLoadFormat = {
-      loadURL: 'https://inweaver-dev-function.azurewebsites.net/api/Config/Location/Region/List/' + country.id.id,
+      loadURL: Config.BASE_POINT_API + 'Config/Location/Region/List/' + country.id.id,
 
       method: 'post',
       //  paramVal:country.id,
