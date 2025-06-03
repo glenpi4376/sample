@@ -3,7 +3,7 @@
         static CONSTANTS: any;
         // Base API endpoints
         public static get BASE_POINT_API(): string {
-          return "https://inweaver-dev-function.azurewebsites.net/api/";
+          return "https://inweaver-qat-function.azurewebsites.net/api/";
         }
       
         // Commented out GraphQL API (uncomment if needed)
