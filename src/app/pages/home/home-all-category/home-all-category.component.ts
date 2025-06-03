@@ -273,38 +273,47 @@ category.id=id;
 });
     // }
   }
+  gotToPortfolio(categoryid:any,stakeholderId:any){
+    
+    this.router.navigate(['/home/portfolio'], { 
+      queryParams: { 
+        id: categoryid,
+        categoryId: stakeholderId,
+        page:1
+      }
+    });
+  }
   getObjectKeys(obj: any): string[] {
     return Object.keys(obj);
   }
 
  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
 
-  if(!(localStorage.getItem('isLoggedin')=='true')){
+  if((localStorage.getItem('isLoggedin')=='true')){
 
-    this.overlayService.setOverlayTemplates({
-      body,
-      footer,
-      header
-    });
-
-    // Let app.component handle actually displaying the overlay
-    document.body.style.overflow = 'hidden'; // Optional: prevent scroll
-    const appRoot = document.querySelector('app-root') as any;
-    if (appRoot && appRoot.component) {
-      appRoot.component.openSideOverlay(); // If manually bootstrapped
-    } else {
-      // fallback via service if needed
-    }
-      // openSideOverlay(): void {
-    const content = ``;
-    this.appComponent.openSideOverlay();
-  // }
+    this.AddToFav(index, 'test');
+ 
     }else{
       
-      this.AddToFav(index, 'test');
-      //api call
-     // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
-    }
+      
+      this.overlayService.setOverlayTemplates({
+        body,
+        footer,
+        header
+      });
+  
+      // Let app.component handle actually displaying the overlay
+      document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+      const appRoot = document.querySelector('app-root') as any;
+      if (appRoot && appRoot.component) {
+        appRoot.component.openSideOverlay(); // If manually bootstrapped
+      } else {
+        // fallback via service if needed
+      }
+        // openSideOverlay(): void {
+      const content = ``;
+      this.appComponent.openSideOverlay();
+      }
 }
  AddToFav(id:any, Projname:any) {
     try {

@@ -1,7 +1,7 @@
     <div class="bg-base3" style="padding-top:86px">
         <div class="px-3 px-xl-4 px-xxl-5 py-2 border-bottom border-black border-2 ">
             <div class="px-0 px-md-4 px-lg-5">
-                <a href="./homepage.html"
+                <a  (click)="gotoHome()"
                     class="text-decoration-none d-flex flex-row align-items-center gap-1 hover-pointer w-fit-content">
                     <img src="./assets/images/arrow-left.svg" alt="">
                     <p class="text-black fw-medium mb-0 fs-20-18">Go Back</p>
@@ -188,7 +188,7 @@
                     <div class="accordion" id="accordionExample">
                         <div class="accordion-item mb-2 ">
                             <h2 class="accordion-header">
-                                <button class="accordion-button px-0 fs-24-18 " type="button" data-bs-toggle="collapse"
+                                <button class="accordion-button px-0 fs-24-18" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                     {{protfolioData.processandapproach[0].title}}
                                 </button>
@@ -309,7 +309,8 @@
                     </div>
                 </div>
             </div>
-
+           
+          
             <div class="w-100 bg-base3 px-3">
                 <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
                     <div class="w-100 d-flex justify-content-between">

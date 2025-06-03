@@ -121,7 +121,9 @@ setPinCodeValidator(): void {
       ratings: [null],
     });
     this.setPinCodeValidator();
+   
     this.activatedRoute.queryParams.subscribe(params => {
+      
       this.categoryName = params['name'];
       this.categoryId = params['id'];
 
@@ -303,10 +305,13 @@ setPinCodeValidator(): void {
     }
 }
 gotToPortfolio(categoryid:any){
+  
     this.router.navigate(['/home/portfolio'], { 
       queryParams: { 
         id: categoryid,
-        categoryId: this.categoryId 
+        categoryName: this.categoryName ,
+        categoryId: this.categoryId,
+        page:2
       }
     });
   }

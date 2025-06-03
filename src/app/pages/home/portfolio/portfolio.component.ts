@@ -53,6 +53,9 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChildren('reviewSwiper') reviewSwipers!: QueryList<ElementRef>;
 categoryid:any;
 rawUrl:any;
+prevPageno=1
+stakeholderId:any;
+stakeholderName:any;
   showreelSafeUrl!: SafeResourceUrl;
   outerSwiperInstance: Swiper | null = null;
   protfolioData: data = new data();
@@ -123,6 +126,9 @@ starRating:any = '';
     // Get category ID from URL query parameters
     this.activatedRoute.queryParams.subscribe(params => {
       this.categoryid = params['id'];
+      this.prevPageno = params['page'];
+      this.stakeholderName = params['categoryName'];
+      this.stakeholderId = params['categoryId'];
       console.log('Stakeholder ID:', this.categoryid);
       
       // Call getPortfolio with the category ID
@@ -213,7 +219,20 @@ ngAfterViewInit(): void {
     };
     document.head.appendChild(swiperScript);
   }
+gotoHome(){
+  if(this.prevPageno==1){
+    this.router.navigate(['/home/all-category']);}
+    else{
+      this.router.navigate(['/home/single-category'], {
+        queryParams: {
+          name:this.stakeholderName,
+          id: this.stakeholderId
+        }
+ 
 
+})
+    }}
+    
   initializeOuterSwiper(): void {
     if (this.outerSwipers.length > 0) {
       const swiperElement = this.outerSwipers.first.nativeElement;

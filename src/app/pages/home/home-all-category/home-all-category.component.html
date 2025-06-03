@@ -25,9 +25,8 @@
 <section class="bg-base3 px-0 px-xl-5">
 
     <div class="px-0 px-xxl-3" *ngFor="let category of sortedCategory;let j = index">
-    
+   
         <ng-container *ngFor="let key of getObjectKeys(category)">
-          
         <h3 class="text-black fw-medium ps-4 ps-xl-0 ps-xl-1 pt-5 pb-3 py-xl-5">Top {{ key }} for you</h3>
         <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 overflow-scroll">
          
@@ -46,10 +45,11 @@
                       <div class="swiper-button-prev"></div>
                     </div>
                   </div>
-                  <div class="p-3 pb-4"    >
+               
+                  <div class="p-3 pb-4"    (click)="gotToPortfolio(item.id,category[key][0].stakeHolderTypeId)">
                     <div class="d-flex justify-content-end">
-                      <img src="./assets/images/homepage/Save.svg"  (click)="openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
-                      <img src="./assets/images/homepage/Saved.svg"  (click)="openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id)" class="img-saved d-none hover-pointer" alt="">
+                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
+                      <img src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id)" class="img-saved d-none hover-pointer" alt="">
                     </div>
                     <div>
                       <h5 class="my-2" aria-valuetext="architect-1">{{ item.cardTitle }}</h5>
