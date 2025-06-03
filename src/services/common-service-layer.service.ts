@@ -18,6 +18,7 @@ export class RequestPayLoadFormat{
   params?:object;
   formData?:any;
   loadURL?:any;
+  requiresAuth?: boolean = true; // Default to true, can be overridden
 }
 interface OverlayContent {
   header: String;

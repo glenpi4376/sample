@@ -90,7 +90,7 @@
 
                         <div class="swiper myOuterSwiper" #outerSwiper>
                             <div class="swiper-wrapper">
-                                <div *ngFor="let project of featuredProjects" class="swiper-slide portfolio-featured-projects-card hover-pointer">
+                                <div *ngFor="let project of protfolioData.projects" class="swiper-slide portfolio-featured-projects-card hover-pointer">
                                     <div class="featured-projects-inner-swiper-wrapper">
                                         <div class="swiper featured-projects-inner-swiper" #innerSwiper>
                                             <div class="swiper-wrapper">
@@ -103,8 +103,9 @@
                                             <div class="swiper-button-prev"></div>
                                         </div>
                                         <div class="p-3 text-area" style="background-color: rgba(226, 186, 153, 1); height: 100px; overflow: hidden;">
-                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-16 mb-2 fw-medium text-truncate">{{ project.title }}</p>
-                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-14 fw-normal mb-0 text-truncate-2">{{ project.description }}</p>
+                                         
+                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-16 mb-2 fw-medium text-truncate">{{ project.projectTitle }}</p>
+                                            <p style="color: rgba(0, 0, 0, 0.7);" class="fs-14 fw-normal mb-0 text-truncate-2">{{ project.projectDescription }}</p>
                                         </div>
                                     </div>
                                 </div>

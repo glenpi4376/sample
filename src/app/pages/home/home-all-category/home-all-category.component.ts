@@ -227,7 +227,8 @@ initSwipers() {
         type: 'API',
         loader: true,
         payLoad: payLoad,
-        hideErrorMessage: false
+        hideErrorMessage: false,
+        requiresAuth: false // Set to true if authentication is required
       };
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
@@ -278,7 +279,7 @@ category.id=id;
 
  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
 
-  if(!(localStorage.getItem('isloggedIn')=='true')){
+  if(!(localStorage.getItem('isLoggedin')=='true')){
 
     this.overlayService.setOverlayTemplates({
       body,
@@ -299,9 +300,57 @@ category.id=id;
     this.appComponent.openSideOverlay();
   // }
     }else{
+      
+      this.AddToFav(index, 'test');
       //api call
      // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
     }
 }
+ AddToFav(id:any, Projname:any) {
+    try {
+      let payLoad: any = {};
+      payLoad={projectName: Projname,
+  stakeHolderIds: [id]}
+
+      const request: RequestPayLoadFormat = {
+        api: 'ADD_TO_FAVORITES',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: true // Set to true if authentication is required
+      };
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          console.log(response)
+          this.categorygroupedDetails = response.groupedResponse;
+          console.log(this.categorygroupedDetails);
+          this.categoryListService.setCategory(this.categorygroupedDetails);
+          
+          this.categoryFullList.forEach((category:any) => {
+            let id=null
+            // Find the matching object in categorygroupedDetails
+            const group = this.categorygroupedDetails.find(group => {
+              const groupName = Object.keys(group)[0]; // Extract the key (name)
+              
+              id=group[groupName][0]['stakeHolderTypeId'];
+              return groupName === category.def; // Check if name matches
+            });
+          
+            // Only push to sortedList if a match was found
+            let val:any=(Object.values(group))[0]
+            if (val.length>0) {
+category.id=id; 
+              this.sortedCategory.push(group);
+            }
+          });
+          
+          console.log(this.sortedCategory);
+        } 
+      })
+    } catch (error) { console.error(error) }
+  }
   }
 

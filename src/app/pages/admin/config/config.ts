@@ -32,6 +32,7 @@
         //  GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
          GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'generateOTP',
           VERIFY_OTP: Config.BASE_POINT_API + 'login',
+          ADD_TO_FAVORITES: Config.BASE_POINT_API + 'User/Favourites/Add',
           // Add more endpoints as needed
         };
       

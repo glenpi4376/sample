@@ -20,6 +20,7 @@ export class RequestPayLoadFormat{
   params?:object;
   formData?:any;
   loadURL?:any;
+  requiresAuth: boolean = true; // Default to true, can be overridden
 }
 export class data{
 bannerImage1!: string;
@@ -36,6 +37,7 @@ starRating!: number;
 processandapproach!: any[];
 servicesOffered!: any[];
   avgResponseTime!: number;
+  projects!: any[];
 }
 @Component({
   selector: 'app-portfolio',
@@ -143,7 +145,8 @@ getPortfolio(category:any){
     loader: true,
     payLoad: payLoad,
     hideErrorMessage: false,
-     api: ''
+     api: '',
+     requiresAuth: false // Set to true if authentication is required
   };
 
   this.http.API_REQUEST(request).subscribe((response: any) => {
@@ -175,7 +178,8 @@ getPortfolio(category:any){
     this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
     this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;
     this.protfolioData.processandapproach=response.protfolioInfo.processAndApproaches;
-
+    
+    this.protfolioData.projects=response.projects;
   }
     });
   } catch (error: any) {

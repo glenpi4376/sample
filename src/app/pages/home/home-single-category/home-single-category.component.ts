@@ -251,7 +251,8 @@ setPinCodeValidator(): void {
         type: 'API',
         loader: true,
         payLoad: payLoad,
-        hideErrorMessage: false
+        hideErrorMessage: false,
+        requiresAuth: false // Set to true if authentication is required
       };
 
       this.http.API_REQUEST(request).subscribe((response: any) => {

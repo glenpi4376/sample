@@ -354,6 +354,7 @@ onFormSubmit(): void {
   
   this.isSubmitted=true;
   // if(!this.projectForm.invalid){
+  
   console.log(this.projectForm.value);
   try{
   let payload= new FormData();
@@ -570,6 +571,16 @@ mobileNumber1:this.projectForm.controls['mobile1'].value,
   payload.append('cardImage4',this.projectForm.controls['cardImage4'].value)
   payload.append('cardImage5',this.projectForm.controls['cardImage5'].value)
   payload.append('rating', this.projectForm.controls['rating'].value)
+  if(this.projectForm.controls['projects'].value.length > 0 ){
+    this.projectForm.controls['projects'].value.forEach((project:any,i:number)=>{
+      if(project.imageArray.length > 0){
+        project.imageArray.forEach((img:any,j:number)=>{
+          payload.append('project-'+i+'-'+j,img.image)
+            j++;
+        })
+      }
+    })
+  }
   let i = 0; // Project index
   
 

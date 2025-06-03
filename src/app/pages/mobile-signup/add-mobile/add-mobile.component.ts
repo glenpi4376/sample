@@ -106,7 +106,8 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
 
         payLoad: payLoad,
 
-        hideErrorMessage: false
+        hideErrorMessage: false,
+        requiresAuth: false,
       };
 
 
