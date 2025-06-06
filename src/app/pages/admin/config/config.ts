@@ -4,10 +4,12 @@
         // Base API endpoints
         public static get BASE_POINT_API(): string {
           return "https://inweaver-dev-function.azurewebsites.net/api/";
+        //  return "https://inweaver-qat-function.azurewebsites.net/api/";
         }
         public static get BASE_URL(): string {
         //  return "http://localhost:4500/";
            return "https://inweaver-dev-ui.azurewebsites.net/";
+           // return "https://inweaver-qat-ui-hnbcb6bacqgrbwaa.southindia-01.azurewebsites.net/home";
         }
       
         // Commented out GraphQL API (uncomment if needed)
