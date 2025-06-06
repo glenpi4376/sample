@@ -46,7 +46,7 @@ p {
 
 .my-account-dropdown{
   position: absolute !important;
-  top: 4.5rem !important;
+  top: 4rem !important;
   height: 0 !important;
   overflow: hidden !important;
   transition: all 0.3s ease !important;
@@ -57,7 +57,7 @@ p {
   background-color: antiquewhite !important;
 }
 .my-account-dropdown.active{
-  height: 7rem !important;
+  height: 5rem !important;
 }
 input[type="number"] {
     border: 2px solid #b5b5b5; /* Gray border */
@@ -756,8 +756,8 @@ body.no-scroll {
 .card{
   min-width: 300px !important;
   max-width: 300px !important;
-  min-height: 400px !important;
-  max-height: 400px !important;
+  min-height: 350px !important;
+  max-height: 350px !important;
 }
 .card:hover{
   cursor: pointer;
@@ -771,8 +771,8 @@ body.no-scroll {
 //   max-height: auto !important;
 // }
 .card >div:last-child {
-  min-height: 230px !important;
-  max-height: 230px !important;
+  min-height: 200px !important;
+  max-height: 200px !important;
   padding-left: 1.5rem !important;
 }
 .img-save{

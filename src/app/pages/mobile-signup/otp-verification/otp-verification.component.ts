@@ -53,6 +53,7 @@ export class OtpVerificationComponent {
   }
 
   onKeyUp(event: KeyboardEvent, index: number): void {
+    
     const input = event.target as HTMLInputElement;
     const value = input.value;
 
@@ -72,10 +73,20 @@ export class OtpVerificationComponent {
     if(isFullyFilled){
      
       this.validateOtp()
+    }else{
+      if(this.isOtpResponse){
+      this.isOtpValid=false;
+      const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+  
+      inputs.forEach(input => input.classList.add('border-danger'));
+    }
+    
     }
   }
 
-
+  goToHome() {
+    this.router.navigate(['/home/all-category']);
+   }
 
 
 startTimer(): void {
@@ -102,6 +113,7 @@ startTimer(): void {
 }
 
   onResendOtp(): void {
+  
    this.isOtpResponse=false;
     this.isSubmitted=false;
     if (!this.isResendDisabled) {
@@ -138,6 +150,8 @@ startTimer(): void {
     if(isFullyFilled){
 
       this.validateOtp() 
+    }else{
+      this.isOtpValid=false;
     }
   }
 OnOTPSubmit(){
@@ -150,8 +164,17 @@ OnOTPSubmit(){
   //   }
 }
   resendOtp() {
-    try {
+    // Clear OTP array
+    this.otp = ['', '', '', ''];
+    
+    // Clear input fields
+    const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+    inputs.forEach(input => {
+      input.value = '';
+      input.classList.remove('border-danger');
+    });
 
+    try {
       let payLoad: any = {};
       if(this.type=="email"){
         payLoad.phoneNumber = "";
@@ -184,26 +207,19 @@ OnOTPSubmit(){
 
 
 
-      this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-        if (response) {
-          
-          console.log(response)
-          
-          // this.otp=;
-          
-          localStorage.setItem('user_id',response.userId)
-          localStorage.setItem('user_type',response.userType)
-         
-          this.userExist=response.userExists;
-          this.type=response.userType;
-          this.timeLeft=response.otpValidForTimeInSeconds;
-        
-          // this.startCountdown1();
-          // this.onshowOTP();
-        } 
-      })
+      this.http.API_REQUEST(request).subscribe({
+        next: (response: any) => {
+          if (response) {
+            console.log(response)
+            localStorage.setItem('user_id',response.userId)
+            localStorage.setItem('user_type',response.userType)
+            this.userExist=response.userExists;
+            this.type=response.userType;
+            this.timeLeft=response.otpValidForTimeInSeconds;
+          }
+        },
+        error: (error) => console.error(error)
+      });
     } catch (error) { console.error(error) }
 
   }
