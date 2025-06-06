@@ -61,18 +61,24 @@
     font-weight: 600;
     border: none;
     box-shadow: none !important;
-  }
-  .accordion-button::after{
-    content: '';
-    background-image: url(../../../../assets/images/portfolio-page/accordion-dropdown.svg);
-    background-size: cover;
-    background-repeat: no-repeat;
-    height: 35px;
-    width: 35px;
-  }
-  .accordion-button:not(.collapsed)::after{
-    content: '';
-    background-image: url(../../../../assets/images/portfolio-page/accordion-dropdown.svg);
+    background-image: none !important;
+    
+    &::after {
+      content: '';
+      background-image: var(--accordion-dropdown-url);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      width: 24px;
+      height: 24px;
+      transition: all 0.3s ease;
+    }
+    
+    &:not(.collapsed)::after {
+      content: '';
+      background-image: var(--accordion-dropdown-url);
+      transform: rotate(180deg);
+    }
   }
 
   .accordion-button:not(.collapsed) {
@@ -279,19 +285,55 @@
   transform: translateY(-50%);
   width: 22px;
   height: 22px;
-  background-image: url(../../../../assets/images/arrow-down.svg);
+  background-image: var(--arrow-down-url);
   background-repeat: no-repeat;
   background-size: contain;
-  pointer-events: none; 
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 992px) {
+  .custom-select-wrapper::after {
+    width: 50px;
+    height: 50px;
+    right: 15px;
+  }
+
+  .connect-form-input-dropdown {
+    padding-right: 80px !important;
+  }
+
+  .accordion-button {
+    &::after {
+      width: 35px;
+      height: 35px;
+    }
+    
+    &:not(.collapsed)::after {
+      width: 35px;
+      height: 35px;
+    }
+  }
 }
 
 .custom-select-wrapper.fallback::after {
-  background-image: none;
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 5px solid #333;
+  background-image: var(--chevron-circle-down-url);
+  width: 22px;
+  height: 22px;
+}
+
+@media (min-width: 992px) {
+  .custom-select-wrapper.fallback::after {
+    width: 50px;
+    height: 50px;
+    right: 15px;
+  }
+}
+
+@media (min-width: 992px) {
+  .connect-form-input-dropdown {
+    padding-right: 70px !important;
+  }
 }
 
 .connect-form input[type="checkbox"] {
@@ -310,16 +352,15 @@
 }
 
 .connect-form input[type="checkbox"]:not(:checked) {
-  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+  background-image: var(--checkbox-unchecked-url) !important;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   border-color: transparent;
-
 }
 
 .connect-form input[type="checkbox"]:checked {
-  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+  background-image: var(--checkbox-checked-url) !important;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -475,4 +516,79 @@ input[type=number] {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+// Modal styles
+:host {
+  ::ng-deep .modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    transition: opacity 0.15s linear;
+  }
+
+  ::ng-deep .modal {
+    z-index: 1050;
+    display: none;
+  }
+
+  ::ng-deep .modal.fade {
+    transition: opacity 0.15s linear;
+  }
+
+  ::ng-deep .modal.show {
+    display: block;
+    opacity: 1;
+
+    .modal-backdrop {
+      opacity: 1;
+    }
+  }
+
+  ::ng-deep .modal-dialog {
+    margin: 1.75rem auto;
+    position: relative;
+    z-index: 1051;
+    transform: translate(0, -50px);
+    transition: transform 0.3s ease-out;
+  }
+
+  ::ng-deep .modal.show .modal-dialog {
+    transform: translate(0, 0);
+  }
+
+  ::ng-deep .modal-content {
+    position: relative;
+    z-index: 1052;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: white;
+  }
+
+  ::ng-deep .modal-header {
+    border: none;
+    outline: none;
+  }
+
+  ::ng-deep .modal-body {
+    outline: none;
+  }
+
+  ::ng-deep .btn-close:focus,
+  ::ng-deep .btn:focus,
+  ::ng-deep button:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  ::ng-deep .modal *:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
 }

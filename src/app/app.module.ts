@@ -51,8 +51,11 @@ import { IwSideoverlayComponent } from './iw-sideoverlay/iw-sideoverlay.componen
 
    
   ],
-  providers:[   { provide: LocationStrategy, useClass: PathLocationStrategy }, LoaderServiceService,HttpLayerService],
-  bootstrap: [AppComponent] 
-
+  providers: [
+    { provide: LocationStrategy, useClass: PathLocationStrategy },
+    LoaderServiceService,
+    HttpLayerService
+  ],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

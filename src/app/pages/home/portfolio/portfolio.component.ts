@@ -7,7 +7,10 @@ import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 import { AppComponent } from '../../../app.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
-import { Config } from '../../../../../src/app/pages/admin/config/config';  
+import { Config } from '../../../../../src/app/pages/admin/config/config';
+import { NgbModal, NgbModalRef, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
+
 export class RequestPayLoadFormat{
   api!: string;
   payLoad?:object;
@@ -42,7 +45,7 @@ servicesOffered!: any[];
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NgbModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.scss']
@@ -54,6 +57,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
 categoryid:any;
 rawUrl:any;
 prevPageno=1
+baseurl:any;
 stakeholderId:any;
 stakeholderName:any;
   showreelSafeUrl!: SafeResourceUrl;
@@ -63,12 +67,28 @@ stakeholderName:any;
   reviewSwiperInstances: Swiper[] = [];
   bannerImage1:any=""
   bannerImage2:any=""
+  redditUrl:any;
+  facebookUrl:any;
+  twitterUrl:any;
+  instagramUrl:any;
+  emailUrl:any;
+  whatsappUrl:any;
+  title = 'Check this out!';
+
 showreellink:any;
+currentUrl:any;
 cardTitle:any = '';
 tagLine:any = '';
 taglineDescription:any = '';
 avgresponsetime:any = '';
 starRating:any = '';
+  private modalRef: NgbModalRef | null = null;
+  accordionDropdownUrl: string = '';
+  arrowDownUrl: string = '';
+  checkboxUncheckedUrl: string = '';
+  checkboxCheckedUrl: string = '';
+  closeBtnUrl: string = '';
+  chevronCircleDownUrl: string = '';
 
   featuredProjects = [
     {
@@ -114,83 +134,188 @@ starRating:any = '';
   ];
   constructor(private router: Router,
     private activatedRoute: ActivatedRoute,
-    private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
+    private appComponent: AppComponent,
     private http: CommonServiceLayerService,
-    private sanitizer: DomSanitizer
-    
+    private sanitizer: DomSanitizer,
+    private modalService: NgbModal
 ) {
-  
+  this.baseurl = Config.BASE_POINT_JSON;
+  // Set all image URLs using the correct base path
+  this.accordionDropdownUrl = `/assets/images/portfolio-page/accordion-dropdown.svg`;
+  this.arrowDownUrl = `/assets/images/arrow-down.svg`;
+  this.checkboxUncheckedUrl = `/assets/images/view-all-contractors/checkbox-unchecked.svg`;
+  this.checkboxCheckedUrl = `/assets/images/view-all-contractors/checkbox-checked.svg`;
+  this.closeBtnUrl = `/assets/images/view-all-contractors/close-btn.svg`;
+  this.chevronCircleDownUrl = `/assets/images/view-all-contractors/chevron-circle-down.svg`;
+
+  // Log the URLs for debugging
+  console.log('Image URLs:', {
+    accordionDropdown: this.accordionDropdownUrl,
+    arrowDown: this.arrowDownUrl,
+    checkboxUnchecked: this.checkboxUncheckedUrl,
+    checkboxChecked: this.checkboxCheckedUrl,
+    closeBtn: this.closeBtnUrl,
+    chevronCircleDown: this.chevronCircleDownUrl
+  });
+
+  // Set CSS variables immediately in constructor
+  this.setCssVariables();
 }  
 
-  ngOnInit(): void {
-    // Get category ID from URL query parameters
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.categoryid = params['id'];
-      this.prevPageno = params['page'];
-      this.stakeholderName = params['categoryName'];
-      this.stakeholderId = params['categoryId'];
-      console.log('Stakeholder ID:', this.categoryid);
-      
-      // Call getPortfolio with the category ID
-      if (this.categoryid) {
-        this.getPortfolio(this.categoryid);
-      }
-    });
+private setCssVariables() {
+  // Log the CSS variables being set
+  console.log('Setting CSS variables with URLs:', {
+    accordionDropdown: this.accordionDropdownUrl,
+    arrowDown: this.arrowDownUrl,
+    checkboxUnchecked: this.checkboxUncheckedUrl,
+    checkboxChecked: this.checkboxCheckedUrl,
+    chevronCircleDown: this.chevronCircleDownUrl
+  });
 
-    // Load Swiper scripts
-    this.loadSwiperScripts();
-  }
-getPortfolio(category:any){
+  document.documentElement.style.setProperty('--accordion-dropdown-url', `url(${this.accordionDropdownUrl})`);
+  document.documentElement.style.setProperty('--arrow-down-url', `url(${this.arrowDownUrl})`);
+  document.documentElement.style.setProperty('--checkbox-unchecked-url', `url(${this.checkboxUncheckedUrl})`);
+  document.documentElement.style.setProperty('--checkbox-checked-url', `url(${this.checkboxCheckedUrl})`);
+  document.documentElement.style.setProperty('--chevron-circle-down-url', `url(${this.chevronCircleDownUrl})`);
+}
+
+ngOnInit(): void {
+  // Update Open Graph meta tags
+  this.updateOpenGraphMetaTags();
   
-  try{
-    let payLoad: any = {};
-  const request: RequestPayLoadFormat = {
-    loadURL: Config.BASE_POINT_API + 'StakeHolder/Get/' + category,
-    method: 'get',
-    type: 'API',
-    loader: true,
-    payLoad: payLoad,
-    hideErrorMessage: false,
-     api: '',
-     requiresAuth: false // Set to true if authentication is required
-  };
-
-  this.http.API_REQUEST(request).subscribe((response: any) => {
+  // Initialize Facebook SDK
+  this.initializeFacebookSDK();
   
-  console.log(response)
-
-
-  
-  if(response ){
+  // Get category ID from URL query parameters
+  this.activatedRoute.queryParams.subscribe(params => {
+    this.categoryid = params['id'];
+    this.prevPageno = params['page'];
+    this.stakeholderName = params['categoryName'];
+    this.stakeholderId = params['categoryId'];
+    console.log('Stakeholder ID:', this.categoryid);
     
-    this.rawUrl = response.protfolioInfo.showreelURL;
-    // Convert YouTube URL to embed format if it's a YouTube URL
-    if (this.rawUrl && this.rawUrl.includes('youtube.com')) {
-      const videoId = this.rawUrl.split('v=')[1]?.split('&')[0];
-      if (videoId) {
-        this.rawUrl = `https://www.youtube.com/embed/${videoId}`;
-      }
+    // Call getPortfolio with the category ID
+    if (this.categoryid) {
+      this.getPortfolio(this.categoryid);
     }
-    this.showreelSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);
-    this.protfolioData.cardTitle = response.cardTitle;
-    this.protfolioData.tagLine = response.protfolioInfo.tagLine;
-    this.protfolioData.avgResponseTime=response.avgResponseTime;
-    this.protfolioData.taglineDescription = response.protfolioInfo.description;
-    this.protfolioData.bannerImage1 = response.protfolioInfo.bannerImage1Url;
-    this.protfolioData.bannerImage2 = response.protfolioInfo.bannerImage2Url;
-    this.protfolioData.avgresponsetime = response.avgresponsetime;
-    this.protfolioData.showreellink=this.showreelSafeUrl
-    this.protfolioData.starRating = response.starRating;
-    this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
-    this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;
-    this.protfolioData.processandapproach=response.protfolioInfo.processAndApproaches;
-    
-    this.protfolioData.projects=response.projects;
-  }
+  });
+  this.currentUrl = this.router.url;
+  console.log('Current URL:', this.currentUrl);
+  const fullUrl = window.location.href;
+  console.log('Full URL:', fullUrl);
+  // Use simple Facebook sharer URL with dynamic URL
+  this.facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`;
+  console.log('Facebook URL:', this.facebookUrl);
+  const title = encodeURIComponent('Check this out!');
+  this.redditUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(fullUrl)}&title=${title}`;
+  
+  
+  
+  this.twitterUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(fullUrl)}&text=${title}`;
+  this.instagramUrl = `https://www.instagram.com/?url=${encodeURIComponent(fullUrl)}`;
+  this.emailUrl = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Check out this link: ${fullUrl}`)}`;
+  this.whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullUrl)}`;
+  // Load Swiper scripts
+  this.loadSwiperScripts();
+}
+
+private initializeFacebookSDK() {
+  (window as any).fbAsyncInit = function() {
+    (window as any).FB.init({
+      appId: 'YOUR_FACEBOOK_APP_ID', // Replace with your Facebook App ID
+      cookie: true,
+      xfbml: true,
+      version: 'v18.0'
     });
-  } catch (error: any) {
-    console.error(error);
+  };
+}
+
+shareOnFacebook() {
+  // Get the current URL and ensure it's properly formatted
+  let fullUrl = window.location.href;
+  
+  // Remove any trailing slashes
+  fullUrl = fullUrl.replace(/\/$/, '');
+  
+  // Ensure the URL is properly encoded
+  const encodedUrl = encodeURIComponent(fullUrl);
+  
+  // Create the Facebook share URL with proper encoding
+  const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+  
+  // Open in a popup window
+  const width = 626;
+  const height = 436;
+  const left = (window.innerWidth - width) / 2;
+  const top = (window.innerHeight - height) / 2;
+  
+  // Log the URL for debugging
+  console.log('Sharing URL:', fullUrl);
+  console.log('Encoded URL:', encodedUrl);
+  console.log('Facebook Share URL:', facebookShareUrl);
+  
+  window.open(
+    facebookShareUrl,
+    'facebook-share-dialog',
+    `width=${width},height=${height},top=${top},left=${left},toolbar=0,status=0,scrollbars=1`
+  );
+}
+
+getPortfolio(category:any){
+
+try{
+  let payLoad: any = {};
+const request: RequestPayLoadFormat = {
+  loadURL: Config.BASE_POINT_API + 'StakeHolder/Get/' + category,
+  method: 'get',
+  type: 'API',
+  loader: true,
+  payLoad: payLoad,
+  hideErrorMessage: false,
+   api: '',
+   requiresAuth: false // Set to true if authentication is required
+};
+
+this.http.API_REQUEST(request).subscribe((response: any) => {
+
+console.log(response)
+
+
+
+
+if(response ){
+  
+  this.rawUrl = response.protfolioInfo.showreelURL;
+  // Convert YouTube URL to embed format if it's a YouTube URL
+  if (this.rawUrl && this.rawUrl.includes('youtube.com')) {
+    const videoId = this.rawUrl.split('v=')[1]?.split('&')[0];
+    if (videoId) {
+      this.rawUrl = `https://www.youtube.com/embed/${videoId}`;
+    }
   }
+  this.showreelSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);
+  this.protfolioData.cardTitle = response.cardTitle;
+  this.protfolioData.tagLine = response.protfolioInfo.tagLine;
+  this.protfolioData.avgResponseTime=response.avgResponseTime;
+  this.protfolioData.taglineDescription = response.protfolioInfo.description;
+  this.protfolioData.bannerImage1 = response.protfolioInfo.bannerImage1Url;
+  this.protfolioData.bannerImage2 = response.protfolioInfo.bannerImage2Url;
+  this.protfolioData.avgresponsetime = response.avgresponsetime;
+  this.protfolioData.showreellink=this.showreelSafeUrl
+  this.protfolioData.starRating = response.starRating;
+  this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
+  this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;
+  this.protfolioData.processandapproach=response.protfolioInfo.processAndApproaches;
+  
+  this.protfolioData.projects=response.projects;
+  
+  // Update Open Graph meta tags after getting the data
+  this.updateOpenGraphMetaTags();
+}
+  });
+} catch (error: any) {
+  console.error(error);
+}
 }
 
 ngAfterViewInit(): void {
@@ -353,5 +478,63 @@ gotoHome(){
       });
       this.reviewSwiperInstances.push(swiper);
     });
+  }
+
+  openModal(content: any) {
+    this.modalRef = this.modalService.open(content, {
+      backdrop: 'static',
+      keyboard: false
+    });
+  }
+
+  closeModal() {
+    if (this.modalRef) {
+      this.modalRef.close();
+      this.modalRef = null;
+    }
+  }
+
+  shareViaEmail() {
+    const fullUrl = window.location.href;
+    const title = 'Check this out!';
+    const subject = encodeURIComponent(title);
+    const body = encodeURIComponent(`Check out this link: ${fullUrl}`);
+    const mailtoUrl = `mailto:?subject=${subject}&body=${body}`;
+    window.location.href = mailtoUrl;
+  }
+
+  private updateOpenGraphMetaTags() {
+    // Get the current URL and ensure it's properly formatted
+    let fullUrl = window.location.href;
+    fullUrl = fullUrl.replace(/\/$/, ''); // Remove trailing slash
+    
+    const title = this.protfolioData.cardTitle || 'Inweaver Portfolio';
+    const description = this.protfolioData.taglineDescription || 'Check out this portfolio on Inweaver';
+    const imageUrl = this.protfolioData.bannerImage1 || 'https://your-domain.com/default-image.jpg';
+
+    // Update meta tags with properly formatted URLs
+    this.updateMetaTag('og:title', title);
+    this.updateMetaTag('og:description', description);
+    this.updateMetaTag('og:url', fullUrl);
+    this.updateMetaTag('og:image', imageUrl);
+    this.updateMetaTag('og:type', 'website');
+    
+    // Log the meta tags for debugging
+    console.log('Updated Open Graph Meta Tags:', {
+      title,
+      description,
+      url: fullUrl,
+      image: imageUrl
+    });
+  }
+
+  private updateMetaTag(property: string, content: string) {
+    let metaTag = document.querySelector(`meta[property="${property}"]`);
+    if (!metaTag) {
+      metaTag = document.createElement('meta');
+      metaTag.setAttribute('property', property);
+      document.head.appendChild(metaTag);
+    }
+    metaTag.setAttribute('content', content);
   }
 }

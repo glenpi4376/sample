@@ -70,8 +70,16 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
  userType:any;
   timeLeft:any
    @ViewChild('mobileNumberInput') mobileNumberInputRef!: ElementRef;
+  isPageLoaded = false; // Add flag to track page load
   ngOnInit(): void {
+    
+    this.phoneNumberLoginButtonDisabled = true;
+    this.outsideFieldClick=false;
     this.getValidationData("+91")
+    // Set flag after a small delay to ensure page is loaded
+    setTimeout(() => {
+      this.isPageLoaded = true;
+    }, 100);
     // Initialization logic here
   }
 
@@ -244,6 +252,7 @@ ngOnDestroy(): void {
       this.phoneNumberLoginButtonDisabled = false;
     } else {
       if(!this.phoneNumberLoginButtonDisabled){
+        
         this.outsideFieldClick = true;
       }
       this.phoneNumberLoginButtonDisabled = true;
@@ -344,8 +353,9 @@ ngOnDestroy(): void {
   }
   @HostListener('document:click', ['$event'])
   clickOutside(event: Event): void {
- 
-        const clickedInsideMobileInput = this.mobileNumberInputRef?.nativeElement.contains(event.target);
+    if (!this.isPageLoaded) return; // Skip if page is not loaded yet
+
+    const clickedInsideMobileInput = this.mobileNumberInputRef?.nativeElement.contains(event.target);
 
     if (!clickedInsideMobileInput && !this.isEmailselected) {
       console.log('Clicked outside the mobile number input!');
