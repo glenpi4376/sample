@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChildren, ElementRef, QueryList } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChildren, ElementRef, QueryList, ViewChild, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import Swiper from 'swiper';
@@ -8,7 +8,7 @@ import { AppComponent } from '../../../app.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 import { Config } from '../../../../../src/app/pages/admin/config/config';
-import { NgbModal, NgbModalRef, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 
 export class RequestPayLoadFormat{
@@ -54,6 +54,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChildren('outerSwiper') outerSwipers!: QueryList<ElementRef>;
   @ViewChildren('innerSwiper') innerSwipers!: QueryList<ElementRef>;
   @ViewChildren('reviewSwiper') reviewSwipers!: QueryList<ElementRef>;
+  @ViewChild('portfolioShareModal') portfolioShareModal!: TemplateRef<any>;
 categoryid:any;
 rawUrl:any;
 prevPageno=1
@@ -132,12 +133,12 @@ starRating:any = '';
     //   description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
     // }
   ];
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
     private activatedRoute: ActivatedRoute,
-    private appComponent: AppComponent,
+    public appComponent: AppComponent,
     private http: CommonServiceLayerService,
-    private sanitizer: DomSanitizer,
-    private modalService: NgbModal
+    private sanitizer: DomSanitizer
 ) {
   this.baseurl = Config.BASE_POINT_JSON;
   // Set all image URLs using the correct base path
@@ -199,7 +200,7 @@ ngOnInit(): void {
       this.getPortfolio(this.categoryid);
     }
   });
-  this.currentUrl = this.router.url;
+  this.currentUrl =  window.location.href;
   console.log('Current URL:', this.currentUrl);
   const fullUrl = window.location.href;
   console.log('Full URL:', fullUrl);
@@ -212,7 +213,8 @@ ngOnInit(): void {
   
   
   this.twitterUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(fullUrl)}&text=${title}`;
-  this.instagramUrl = `https://www.instagram.com/?url=${encodeURIComponent(fullUrl)}`;
+  // Instagram doesn't have a direct sharing API, so we'll use a copy to clipboard approach
+  this.instagramUrl = 'javascript:void(0)';
   this.emailUrl = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Check out this link: ${fullUrl}`)}`;
   this.whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullUrl)}`;
   // Load Swiper scripts
@@ -481,17 +483,11 @@ gotoHome(){
   }
 
   openModal(content: any) {
-    this.modalRef = this.modalService.open(content, {
-      backdrop: 'static',
-      keyboard: false
-    });
+    this.appComponent.openModal(this.portfolioShareModal);
   }
 
   closeModal() {
-    if (this.modalRef) {
-      this.modalRef.close();
-      this.modalRef = null;
-    }
+    this.appComponent.closeModal();
   }
 
   shareViaEmail() {
@@ -536,5 +532,264 @@ gotoHome(){
       document.head.appendChild(metaTag);
     }
     metaTag.setAttribute('content', content);
+  }
+
+  shareOnTwitter() {
+    const fullUrl = window.location.href;
+    const title = encodeURIComponent('Check this out!');
+    const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(fullUrl)}&text=${title}`;
+    window.open(twitterShareUrl, 'twitter-share-dialog', 'width=626,height=436');
+  }
+
+  shareOnWhatsApp() {
+    const fullUrl = window.location.href;
+    const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullUrl)}`;
+    window.open(whatsappShareUrl, 'whatsapp-share-dialog', 'width=626,height=436');
+  }
+
+  copyShareLink() {
+    const shareLinkInput = document.querySelector('.portfolio-share-link') as HTMLInputElement;
+    if (shareLinkInput) {
+      const textToCopy = shareLinkInput.value;
+      navigator.clipboard.writeText(textToCopy)
+        .then(() => {
+          const copyBtn = document.querySelector('.portfolio-link-copy-btn') as HTMLButtonElement;
+          if (copyBtn) {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+            }, 2000);
+          }
+        })
+        .catch(err => {
+          console.error('Failed to copy text: ', err);
+          // Fallback to older method if Clipboard API fails
+          shareLinkInput.select();
+          document.execCommand('copy');
+          const copyBtn = document.querySelector('.portfolio-link-copy-btn') as HTMLButtonElement;
+          if (copyBtn) {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+            }, 2000);
+          }
+        });
+    }
+  }
+
+  shareOnLinkedIn() {
+    const fullUrl = window.location.href;
+    const title = this.protfolioData.cardTitle || 'Check this out!';
+    const summary = this.protfolioData.taglineDescription || 'I found this interesting content and wanted to share it with you.';
+    const source = 'Inweaver';
+    
+    // Construct LinkedIn sharing URL with all parameters
+    const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?mini=true&url=${encodeURIComponent(fullUrl)}&title=${encodeURIComponent(title)}&summary=${encodeURIComponent(summary)}&source=${encodeURIComponent(source)}`;
+    
+    // Open in a popup window
+    const width = 626;
+    const height = 436;
+    const left = (window.innerWidth - width) / 2;
+    const top = (window.innerHeight - height) / 2;
+    
+    window.open(
+      linkedinShareUrl,
+      'linkedin-share-dialog',
+      `width=${width},height=${height},top=${top},left=${left},toolbar=0,status=0,scrollbars=1`
+    );
+  }
+
+  shareOnInstagram() {
+    const fullUrl = window.location.href;
+    const title = this.protfolioData.cardTitle || 'Check this out!';
+    const description = this.protfolioData.taglineDescription || '';
+    
+    // Create a modal for Instagram sharing options
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    `;
+
+    // Create the content container
+    const contentContainer = document.createElement('div');
+    contentContainer.style.cssText = `
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    `;
+
+    // Create the sharing options
+    const optionsContainer = document.createElement('div');
+    optionsContainer.style.cssText = `
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    `;
+
+    // Create DM Share button
+    const dmButton = document.createElement('button');
+    dmButton.innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <img src="assets/images/portfolio-page/instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
+        <span>Share via Instagram DM</span>
+      </div>
+    `;
+    dmButton.style.cssText = `
+      background-color: #0095f6;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      width: 100%;
+      text-align: left;
+    `;
+    dmButton.onclick = () => {
+      // Create the message content
+      const message = `Check out this portfolio on Inweaver!\n\n${title}\n\n${description}\n\n${fullUrl}`;
+      
+      // Copy to clipboard
+      navigator.clipboard.writeText(message).then(() => {
+        // Open Instagram in a new tab
+        window.open('https://www.instagram.com/direct/inbox/', '_blank');
+        
+        // Show success message
+        const successMsg = document.createElement('div');
+        successMsg.style.cssText = `
+          position: fixed;
+          top: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #28a745;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 4px;
+          z-index: 10000;
+          font-size: 14px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        `;
+        successMsg.textContent = 'Message copied! Open Instagram and paste in your DM';
+        document.body.appendChild(successMsg);
+        
+        setTimeout(() => {
+          successMsg.style.opacity = '0';
+          successMsg.style.transition = 'opacity 0.3s ease-in-out';
+          setTimeout(() => {
+            document.body.removeChild(successMsg);
+          }, 300);
+        }, 3000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+        alert('Failed to copy message. Please try again.');
+      });
+    };
+
+    // Create Story Share button
+    const storyButton = document.createElement('button');
+    storyButton.innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <img src="assets/images/portfolio-page/instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
+        <span>Share via Instagram DM</span>
+      </div>
+    `;
+    storyButton.style.cssText = `
+      background-color: #833AB4;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      width: 100%;
+      text-align: left;
+    `;
+    storyButton.onclick = () => {
+      // Create a formatted message
+      const message = `Check out this portfolio on Inweaver!\n\n${title}\n\n${description}\n\n${fullUrl}`;
+      
+      // Copy the message to clipboard
+      navigator.clipboard.writeText(message).then(() => {
+        // Try to open Instagram app first
+        window.location.href = 'instagram://';
+        
+        // Show success message
+        const successMsg = document.createElement('div');
+        successMsg.style.cssText = `
+          position: fixed;
+          top: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #28a745;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 4px;
+          z-index: 10000;
+          font-size: 14px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+          max-width: 90%;
+          text-align: center;
+        `;
+        successMsg.textContent = 'Message copied! Open Instagram and paste in your DM';
+        document.body.appendChild(successMsg);
+        
+        // If Instagram app doesn't open within 2 seconds, open web version
+        setTimeout(() => {
+          window.open('https://www.instagram.com/direct/inbox/', '_blank');
+        }, 2000);
+        
+        // Remove success message after 3 seconds
+        setTimeout(() => {
+          successMsg.style.opacity = '0';
+          successMsg.style.transition = 'opacity 0.3s ease-in-out';
+          setTimeout(() => {
+            document.body.removeChild(successMsg);
+          }, 300);
+        }, 3000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+        alert('Failed to copy message. Please try again.');
+      });
+    };
+
+    // Create Close button
+    const closeButton = document.createElement('button');
+    closeButton.textContent = 'Close';
+    closeButton.style.cssText = `
+      background-color: #666;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      width: 100%;
+    `;
+    closeButton.onclick = () => {
+      document.body.removeChild(modal);
+    };
+
+    // Add buttons to options container
+    optionsContainer.appendChild(dmButton);
+    optionsContainer.appendChild(storyButton);
+    
+    // Add content to modal
+    contentContainer.appendChild(optionsContainer);
+    contentContainer.appendChild(closeButton);
+    modal.appendChild(contentContainer);
+    document.body.appendChild(modal);
   }
 }

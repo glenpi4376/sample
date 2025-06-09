@@ -61,24 +61,18 @@
     font-weight: 600;
     border: none;
     box-shadow: none !important;
-    background-image: none !important;
-    
-    &::after {
-      content: '';
-      background-image: var(--accordion-dropdown-url);
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      width: 24px;
-      height: 24px;
-      transition: all 0.3s ease;
-    }
-    
-    &:not(.collapsed)::after {
-      content: '';
-      background-image: var(--accordion-dropdown-url);
-      transform: rotate(180deg);
-    }
+  }
+  .accordion-button::after{
+    content: '';
+    background-image: url(../../../../assets/images/portfolio-page/accordion-dropdown.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 35px;
+    width: 35px;
+  }
+  .accordion-button:not(.collapsed)::after{
+    content: '';
+    background-image: url(../../../../assets/images/portfolio-page/accordion-dropdown.svg);
   }
 
   .accordion-button:not(.collapsed) {
@@ -285,55 +279,19 @@
   transform: translateY(-50%);
   width: 22px;
   height: 22px;
-  background-image: var(--arrow-down-url);
+  background-image: url(../../../../assets/images/arrow-down.svg);
   background-repeat: no-repeat;
   background-size: contain;
-  pointer-events: none;
-  transition: all 0.3s ease;
-}
-
-@media (min-width: 992px) {
-  .custom-select-wrapper::after {
-    width: 50px;
-    height: 50px;
-    right: 15px;
-  }
-
-  .connect-form-input-dropdown {
-    padding-right: 80px !important;
-  }
-
-  .accordion-button {
-    &::after {
-      width: 35px;
-      height: 35px;
-    }
-    
-    &:not(.collapsed)::after {
-      width: 35px;
-      height: 35px;
-    }
-  }
+  pointer-events: none; 
 }
 
 .custom-select-wrapper.fallback::after {
-  background-image: var(--chevron-circle-down-url);
-  width: 22px;
-  height: 22px;
-}
-
-@media (min-width: 992px) {
-  .custom-select-wrapper.fallback::after {
-    width: 50px;
-    height: 50px;
-    right: 15px;
-  }
-}
-
-@media (min-width: 992px) {
-  .connect-form-input-dropdown {
-    padding-right: 70px !important;
-  }
+  background-image: none;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #333;
 }
 
 .connect-form input[type="checkbox"] {
@@ -352,15 +310,16 @@
 }
 
 .connect-form input[type="checkbox"]:not(:checked) {
-  background-image: var(--checkbox-unchecked-url) !important;
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   border-color: transparent;
+
 }
 
 .connect-form input[type="checkbox"]:checked {
-  background-image: var(--checkbox-checked-url) !important;
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -375,11 +334,20 @@ input[type=number]::-webkit-inner-spin-button {
 input[type=number] {
   -moz-appearance: textfield;
 }
-.share-link{
+.share-link {
   background-color: transparent;
   transition: all 0.2s ease;
+  margin: 0 10px;
+  
+  img {
+    margin-bottom: 8px;
+  }
+  
+  p {
+    margin: 0;
+  }
 }
-.share-link:hover{
+.share-link:hover {
   background-color: antiquewhite;
 }
   @media (max-width: 767px){
@@ -527,14 +495,23 @@ input[type=number] {
     width: 100vw;
     height: 100vh;
     background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1040;
+    z-index: 999999;
     opacity: 0;
     transition: opacity 0.15s linear;
+    pointer-events: auto;
   }
 
   ::ng-deep .modal {
-    z-index: 1050;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000000;
     display: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
   }
 
   ::ng-deep .modal.fade {
@@ -551,9 +528,11 @@ input[type=number] {
   }
 
   ::ng-deep .modal-dialog {
-    margin: 1.75rem auto;
     position: relative;
-    z-index: 1051;
+    width: auto;
+    margin: 1.75rem auto;
+    pointer-events: none;
+    z-index: 1000001;
     transform: translate(0, -50px);
     transition: transform 0.3s ease-out;
   }
@@ -564,11 +543,16 @@ input[type=number] {
 
   ::ng-deep .modal-content {
     position: relative;
-    z-index: 1052;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
     border: none;
-    outline: none;
-    box-shadow: none;
-    background-color: white;
+    border-radius: 0.3rem;
+    outline: 0;
+    z-index: 1000002;
   }
 
   ::ng-deep .modal-header {
@@ -590,5 +574,195 @@ input[type=number] {
   ::ng-deep .modal *:focus {
     outline: none !important;
     box-shadow: none !important;
+  }
+}
+
+// Add styles for header container
+.header-container {
+  position: fixed;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+// When modal is open, adjust header container
+:host ::ng-deep body.modal-open {
+  .header-container {
+    z-index: 0;
+  }
+}
+
+::ng-deep .modal-dialog {
+  margin-top: 50px;
+  @media (min-width: 768px) {
+    margin-top: 30px;
+    position: absolute;
+    top: 0;
+    
+    transform: translateX(-50%);
+  }
+}
+
+::ng-deep .modal-content {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .modal-header {
+  border-bottom: 1px solid #eee;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .modal-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .btn-close {
+    padding: 0.5rem;
+    margin: -0.5rem -0.5rem -0.5rem auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #666;
+  }
+}
+
+.modal-body {
+  padding: 20px;
+
+  .share-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+
+    .share-link {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      background: #f8f9fa;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: #e9ecef;
+      }
+
+      i {
+        margin-right: 10px;
+        font-size: 20px;
+      }
+
+      span {
+        font-size: 14px;
+      }
+
+      &.whatsapp i { color: #25D366; }
+      &.facebook i { color: #1877F2; }
+      &.twitter i { color: #1DA1F2; }
+      &.email i { color: #EA4335; }
+      &.reddit i { color: #FF4500; }
+    }
+  }
+
+  .share-link-container {
+    display: flex;
+    gap: 10px;
+
+    .portfolio-share-link {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #666;
+      background: #f8f9fa;
+    }
+
+    .portfolio-link-copy-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      background: #007bff;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: #0056b3;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .modal-content {
+    margin: 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  .modal-body {
+    .d-flex.flex-row.justify-content-around.row {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .share-link {
+      margin: 0 !important;
+      padding: 8px !important;
+      
+      img {
+        height: 40px !important;
+        width: 40px !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .modal-body {
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      justify-items: center;
+      
+      .col-6 {
+        width: 100%;
+        max-width: 120px;
+        
+        &:last-child {
+          grid-column: 1 / -1;
+          margin: 0 auto;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .modal-body {
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      
+      .col-6 {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 120px;
+      }
+    }
   }
 }

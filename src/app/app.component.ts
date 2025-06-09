@@ -2,6 +2,7 @@ import { Component, ViewChild, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 import { CommonServiceLayerService } from '../services/common-service-layer.service';
 
@@ -21,7 +22,14 @@ export class AppComponent {
   bodyTpl: TemplateRef<any> | null = null;
   footerTpl: TemplateRef<any> | null = null;
   isOverlayOpen = false;
-
+  private modalRef: NgbModalRef | null = null;
+  @ViewChild('shareModal') shareModal!: TemplateRef<any>;
+  currentUrl: string = window.location.href;
+  whatsappUrl: string = `https://wa.me/?text=${encodeURIComponent(this.currentUrl)}`;
+  linkedinUrl: string = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(this.currentUrl)}`;
+  twitterUrl: string = `https://twitter.com/intent/tweet?url=${encodeURIComponent(this.currentUrl)}`;
+  instagramUrl: string = `https://www.instagram.com/share?url=${encodeURIComponent(this.currentUrl)}`;
+  facebookUrl: string = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(this.currentUrl)}`;
 
   closeOverlay() {
     this.isSideOverlayOpen=false
@@ -32,7 +40,7 @@ export class AppComponent {
       document.body.style.overflow = '';
     }, this.animationDuration);
   }
-  constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService) {
+  constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService, private modalService: NgbModal) {
   this.overlayService.header$.subscribe((tpl) => (this.headerTpl = tpl));
   this.overlayService.body$.subscribe((tpl) => (this.bodyTpl = tpl));
   this.overlayService.footer$.subscribe((tpl) => (this.footerTpl = tpl));
@@ -71,6 +79,75 @@ closeSideOverlay(): void {
     this.overlayContent = '';
     document.body.style.overflow = '';
   }, this.animationDuration);
+}
+
+openModal(content: any) {
+  this.modalRef = this.modalService.open(content, {
+    backdrop: 'static',
+    keyboard: false
+  });
+  document.body.classList.add('modal-open');
+}
+
+closeModal() {
+  if (this.modalRef) {
+    this.modalRef.close();
+    this.modalRef = null;
+    document.body.classList.remove('modal-open');
+  }
+}
+
+shareOnFacebook() {
+  const fullUrl = window.location.href;
+  const encodedUrl = encodeURIComponent(fullUrl);
+  const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+  window.open(facebookShareUrl, 'facebook-share-dialog', 'width=626,height=436');
+}
+
+shareOnTwitter() {
+  const fullUrl = window.location.href;
+  const title = encodeURIComponent('Check this out!');
+  const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(fullUrl)}&text=${title}`;
+  window.open(twitterShareUrl, 'twitter-share-dialog', 'width=626,height=436');
+}
+
+shareOnWhatsApp() {
+  const fullUrl = window.location.href;
+  const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullUrl)}`;
+  window.open(whatsappShareUrl, 'whatsapp-share-dialog', 'width=626,height=436');
+}
+
+shareViaEmail() {
+  const subject = 'Check this out!';
+  const body = `I thought you might be interested in this: ${this.currentUrl}`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+copyShareLink() {
+  const input = document.querySelector('.portfolio-share-link') as HTMLInputElement;
+  if (input) {
+    input.select();
+    try {
+      navigator.clipboard.writeText(input.value).then(() => {
+        const button = document.querySelector('.portfolio-link-copy-btn') as HTMLButtonElement;
+        if (button) {
+          button.textContent = 'Copied!';
+          setTimeout(() => {
+            button.textContent = 'Copy';
+          }, 2000);
+        }
+      });
+    } catch (err) {
+      document.execCommand('copy');
+      const button = document.querySelector('.portfolio-link-copy-btn') as HTMLButtonElement;
+      if (button) {
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 2000);
+      }
+    }
+  }
 }
 
 

@@ -31,4 +31,61 @@
 
     </div>
   </div>
+
+  <!-- Modal Template -->
+  <ng-template #shareModal>
+    <div class="modal-header d-flex flex-column justify-content-start align-items-center px-4 border-0 pb-0" style="margin-top: 20px;">
+      <div class="d-flex justify-content-between w-100">
+        <h1 class="modal-title fs-5">Share</h1>
+        <button type="button" class="bg-transparent border-0" (click)="closeModal()">
+          <img src="./assets/images/view-all-contractors/close-btn.svg" alt="">
+        </button>
+      </div>
+      <hr class="opacity-100 bg-black w-100" style="height: 1.5px; color: transparent;">
+    </div>
+    <div class="modal-body px-0 pt-0">
+      <div class="row container-fluid px-2 mx-auto">
+        <div class="col-6 col-lg-auto px-1 mb-2">
+          <a id="share-whatsapp" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="whatsappUrl" target="_blank">
+            <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/whatsapp.png" alt="">
+            <p class="fs-14 fw-normal mx-auto mb-0">Whatsapp</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-auto px-1 mb-2">
+          <a id="share-linkedin" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="linkedinUrl" target="_blank">
+            <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/linkedin.svg" alt="">
+            <p class="fs-14 fw-normal mx-auto mb-0">Linkedin</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-auto px-1 mb-2">
+          <a id="share-twitter" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="twitterUrl" target="_blank">
+            <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/x.png" alt="">
+            <p class="fs-14 fw-normal mx-auto mb-0">Twitter</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-auto px-1 mb-2">
+          <a id="share-instagram" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="instagramUrl" target="_blank">
+            <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/instagram.svg" alt="">
+            <p class="fs-14 fw-normal mx-auto mb-0">Instagram</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-auto px-1 mb-2">
+          <a id="share-facebook" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="facebookUrl" target="_blank" style="cursor: pointer;">
+            <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/fb.png" alt="">
+            <p class="fs-14 fw-normal mx-auto mb-0">Facebook</p>
+          </a>
+        </div>
+        <div class="col-6 col-lg-auto px-1 mb-2">
+          <a id="share-email" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" (click)="shareViaEmail()" style="cursor: pointer;">
+            <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/mail.png" alt="">
+            <p class="fs-14 fw-normal mx-auto mb-0">Email</p>
+          </a>
+        </div>
+      </div>
+      <div class="w-100 d-flex px-4 position-relative mb-4">
+        <input type="text" [value]="currentUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;">
+        <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">Copy</button>
+      </div>
+    </div>
+  </ng-template>
 </div>
