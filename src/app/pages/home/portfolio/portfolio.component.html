@@ -168,21 +168,21 @@
                     <div class="w-100 d-flex flex-row justify-content-between why-choose-us-cards">
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
                             <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-16-12 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                         </div>
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
                               <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-16-12 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                        
                         </div>
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4 limited-card">
                                   <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-16-12 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                        
                         </div>
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4 me-3 me-md-0">
                             <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
-                            <p class="mb-0 text-base5 fw-medium fs-24-18 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
+                            <p class="mb-0 text-base5 fw-medium fs-16-12 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                        
                         </div>
                     </div>
@@ -331,31 +331,31 @@
                             <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
                                 <span style="width: 15px;" class="font-roboto">5</span>
                                 <div class="progress-bar">
-                                    <div class="w-100"></div>
+                                    <div [style.width.%]="protfolioData.rating5 || 0"></div>
                                 </div>
                             </div>
                             <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
                                 <span style="width: 15px;" class="font-roboto">4</span>
                                 <div class="progress-bar">
-                                    <div class="w-75"></div>
+                                    <div [style.width.%]="protfolioData.rating4 || 0"></div>
                                 </div>
                             </div>
                             <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
                                 <span style="width: 15px;" class="font-roboto">3</span>
                                 <div class="progress-bar">
-                                    <div class="w-50"></div>
+                                    <div [style.width.%]="protfolioData.rating3 || 0"></div>
                                 </div>
                             </div>
                             <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
                                 <span style="width: 15px;" class="font-roboto">2</span>
                                 <div class="progress-bar">
-                                    <div class="w-25"></div>
+                                    <div [style.width.%]="protfolioData.rating2 || 0"></div>
                                 </div>
                             </div>
                             <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
                                 <span style="width: 15px;" class="font-roboto">1</span>
                                 <div class="progress-bar">
-                                    <div style="width: 0;"></div>
+                                    <div [style.width.%]="protfolioData.rating1 || 0"></div>
                                 </div>
                             </div>
                         </div>
@@ -363,13 +363,13 @@
                             class="col-12 col-md-2 col-xl-1 d-flex flex-row flex-md-column justify-content-start gap-5 gap-md-3 total-star-rating">
                             <div>
                                 <div class="d-flex align-items-center gap-2" style="">
-                                    <p class="fw-normal fs-24-18 text-black mb-0">4.5</p>
+                                    <p class="fw-normal fs-24-18 text-black mb-0">{{protfolioData.starRating}}</p>
                                     <img src="./assets/images/homepage/star-rated.svg" style="height: 100%;" alt="">
                                 </div>
-                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">13 Reviews</p>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">{{protfolioData.reviews.length}} Reviews</p>
                             </div>
                             <div>
-                                <p class="fw-normal fs-24-18 text-black mb-0">88%</p>
+                                <p class="fw-normal fs-24-18 text-black mb-0">{{protfolioData.starRatingPercentage}}%</p>
                                 <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">Recommended</p>
                             </div>
                         </div>
@@ -384,81 +384,24 @@
                     </div>
                     <div class="swiper reviewSwiper" #reviewSwiper style="width: 100%; overflow: hidden;">
                         <div class="swiper-wrapper" style="width: 100%;">
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3" style="max-height: 310px; width: calc((100% - 60px) / 3); flex-shrink: 0; flex-grow: 0;">
-                                <p class="fs-28-24 fw-medium -mb-05">Name 1</p>
-                                <div class="d-flex align-items-center">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <span class="mb-0 ms-2 mt-1">(0)</span>
+                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3" 
+                                *ngFor="let review of protfolioData.reviews" 
+                                style="max-height: 310px; width: calc((100% - 60px) / 3); flex-shrink: 0; flex-grow: 0;">
+                                <p class="fs-28-24 fw-medium -mb-05">{{review.title}}</p>
+                                <div class="d-flex flex-nowrap gap-1">
+                                    <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                                        <img
+                                            [src]="star <= review.ratingValue
+                                                ? './assets/images/homepage/star-rated.svg'
+                                                : star - 0.5 <= review.ratingValue
+                                                    ? './assets/images/homepage/star-half-rated.svg'
+                                                    : './assets/images/homepage/star-unrated.svg'"
+                                            [alt]="star <= review.ratingValue ? 'star rated' : 'star unrated'">
+                                    </ng-container>
+                                    <span class="mb-0 ms-2 mt-1">({{review.ratingValue}})</span>
                                 </div>
-                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae sapien vel sodales. Quisque eros.</p>
+                                <p>{{review.description}}</p>
                                 <a href="#" style="color: rgba(210, 90, 64, 1);" class="text-decoration-none fw-normal fs-20-18">Read More</a>
-                            </div>
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3" style="max-height: 310px; width: calc((100% - 60px) / 3);">
-                                <p class="fs-28-24 fw-medium -mb-05">Name 2</p>
-                                <div class="d-flex align-items-center">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <span class="mb-0 ms-2 mt-1">(0)</span>
-                                </div>
-                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
-                                    sapien vel sodales. Quisque eros.</p>
-                                <a href="#" style="color: rgba(210, 90, 64, 1);"
-                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
-                            </div>
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px; width: calc((100% - 60px) / 3);">
-                                <p class="fs-28-24 fw-medium -mb-05">Name 3</p>
-                                <div class="d-flex align-items-center">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <span class="mb-0 ms-2 mt-1">(0)</span>
-                                </div>
-                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
-                                    sapien vel sodales. Quisque eros.</p>
-                                <a href="#" style="color: rgba(210, 90, 64, 1);"
-                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
-                            </div>
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px; width: calc((100% - 60px) / 3);">
-                                <p class="fs-28-24 fw-medium -mb-05">Name 4</p>
-                                <div class="d-flex align-items-center">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <span class="mb-0 ms-2 mt-1">(0)</span>
-                                </div>
-                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
-                                    sapien vel sodales. Quisque eros.</p>
-                                <a href="#" style="color: rgba(210, 90, 64, 1);"
-                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
-                            </div>
-                            <div class="swiper-slide bg-white portfolio-featured-projects-card flex-column align-items-start justify-content-between p-4 rounded-3"
-                                style="max-height: 310px; width: calc((100% - 60px) / 3);">
-                                <p class="fs-28-24 fw-medium -mb-05">Name 5</p>
-                                <div class="d-flex align-items-center">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="">
-                                    <span class="mb-0 ms-2 mt-1">(0)</span>
-                                </div>
-                                <p>orem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus elementum vitae
-                                    sapien vel sodales. Quisque eros.</p>
-                                <a href="#" style="color: rgba(210, 90, 64, 1);"
-                                    class=" text-decoration-none fw-normal fs-20-18">Read More</a>
                             </div>
                         </div>
                     </div>
@@ -499,8 +442,8 @@
                                 <p class="fs-14 fw-normal mx-auto mb-0">Whatsapp</p>
                             </a>
                         </div>
-                        <div class="col-6 col-lg-auto px-1 mb-2">
-                            <a id="share-linkedin" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" (click)="shareOnLinkedIn()" target="_blank">
+                         <div class="col-6 col-lg-auto px-1 mb-2">
+                            <a id="share-linkedin" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1"  (click)="shareOnLinkedIn()" target="_blank">
                                 <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/linkedin.svg" alt="">
                                 <p class="fs-14 fw-normal mx-auto mb-0">Linkedin</p>
                             </a>
@@ -511,20 +454,33 @@
                                 <p class="fs-14 fw-normal mx-auto mb-0">Twitter</p>
                             </a>
                         </div>
+                        <!-- <div class="col-6 col-lg-auto px-1 mb-2">
+                            <a id="share-instagram" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" (click)="shareOnInstagram()" target="_blank">
+                                <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/instagram.svg" alt="">
+                                <p class="fs-14 fw-normal mx-auto mb-0">Instagram</p>
+                            </a>
+                        </div> -->
                         <div class="col-6 col-lg-auto px-1 mb-2">
                             <a id="share-facebook" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="facebookUrl" target="_blank" style="cursor: pointer;">
                                 <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/fb.png" alt="">
                                 <p class="fs-14 fw-normal mx-auto mb-0">Facebook</p>
                             </a>
                         </div>
+                        
                         <div class="col-6 col-lg-auto px-1 mb-2">
                             <a id="share-email" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" (click)="shareViaEmail()" style="cursor: pointer;">
                                 <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/mail.png" alt="">
                                 <p class="fs-14 fw-normal mx-auto mb-0">Email</p>
                             </a>
                         </div>
+                        <!-- <div class="col-6 col-lg-auto px-1 mb-2">
+                            <a id="share-reddit" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="redditUrl" target="_blank">
+                                <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/reddit.svg" alt="">
+                                <p class="fs-14 fw-normal mx-auto mb-0">Reddit</p>
+                            </a>
+                        </div> -->
                     </div>
-                    <div class="w-100 d-flex px-4 position-relative mb-3">
+                    <div class="w-100 d-flex px-4 position-relative mb-4">
                         <input type="text" [value]="currentUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;">
                         <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">Copy</button>
                     </div>

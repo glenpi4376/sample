@@ -211,7 +211,7 @@
 .clamp-2-lines {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  // -webkit-line-clamp: 2;
   overflow: hidden;
   text-overflow: ellipsis;
 
@@ -763,6 +763,47 @@ input[type=number] {
         width: auto;
         max-width: 120px;
       }
+    }
+  }
+}
+
+@media (max-width: 1127px) {
+  .why-choose-us-cards {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    padding: 0.5rem 0;
+    
+    &::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+    
+    .why-chooseus-card {
+      flex: 0 0 auto;
+      width: 220px !important;
+      margin-right: 1rem;
+      
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+@media (min-width: 1128px) {
+  .why-choose-us-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    
+    .why-chooseus-card {
+      flex: 0 0 auto;
+      width: 220px !important;
     }
   }
 }

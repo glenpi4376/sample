@@ -34,6 +34,11 @@ tagLine!: string;
 taglineDescription!: string;
 avgresponsetime!: string;
 starRating!: number;
+rating5!:any;
+rating4!:any;
+rating3!:any;
+rating2!:any;
+rating1!:any;
   featuredProjects!: any[];
   whyChooseUs!: any[];
   reviews!: any[];
@@ -41,6 +46,8 @@ processandapproach!: any[];
 servicesOffered!: any[];
   avgResponseTime!: number;
   projects!: any[];
+  starRatingPercentage!: string;
+ 
 }
 @Component({
   selector: 'app-portfolio',
@@ -133,6 +140,8 @@ starRating:any = '';
     //   description: 'Create a warm and inviting space with natural materials, earthy tones, and cozy textures.'
     // }
   ];
+  ratingPercentages: { [key: number]: number } = {};
+
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -305,9 +314,19 @@ if(response ){
   this.protfolioData.avgresponsetime = response.avgresponsetime;
   this.protfolioData.showreellink=this.showreelSafeUrl
   this.protfolioData.starRating = response.starRating;
+  this.protfolioData.starRatingPercentage = response.starRatingPercentage+'%'; // Assuming star rating is out of 5
   this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
   this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;
   this.protfolioData.processandapproach=response.protfolioInfo.processAndApproaches;
+
+  this.protfolioData.rating1=response.ratingSummary['star_1']
+  this.protfolioData.rating2=response.ratingSummary['star_2']
+  this.protfolioData.rating3=response.ratingSummary['star_3']
+  this.protfolioData.rating4=response.ratingSummary['star_4']
+  this.protfolioData.rating5=response.ratingSummary['star_5']
+  this.protfolioData.reviews=response.ratings;
+  
+  this.calculateRatingPercentages();
   
   this.protfolioData.projects=response.projects;
   
@@ -791,5 +810,33 @@ gotoHome(){
     contentContainer.appendChild(closeButton);
     modal.appendChild(contentContainer);
     document.body.appendChild(modal);
+  }
+
+  private calculateRatingPercentages() {
+    const totalReviews = this.protfolioData.reviews?.length || 0;
+    if (totalReviews === 0) return;
+
+    // Initialize counts for each rating
+    const ratingCounts: { [key: number]: number } = {
+      5: 0,
+      4: 0,
+      3: 0,
+      2: 0,
+      1: 0
+    };
+
+    // Count reviews for each rating
+    this.protfolioData.reviews?.forEach(review => {
+      const rating = Math.round(review.ratingValue);
+      if (rating >= 1 && rating <= 5) {
+        ratingCounts[rating]++;
+      }
+    });
+
+    // Calculate percentages
+    Object.keys(ratingCounts).forEach(rating => {
+      const count = ratingCounts[Number(rating)];
+      this.ratingPercentages[Number(rating)] = (count / totalReviews) * 100;
+    });
   }
 }
