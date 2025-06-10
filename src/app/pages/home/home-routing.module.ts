@@ -7,6 +7,7 @@ import { TestComponent } from '../../test/test.component';
 import { MobileSignupComponent } from '../mobile-signup/mobile-signup.component';
 import { TestHomeComponent } from './test-home/test-home.component';
 import { PortfolioComponent } from './portfolio/portfolio.component';
+import { ViewAllReviewComponent } from './view-all-review/view-all-review.component';
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
@@ -15,6 +16,7 @@ const routes: Routes = [
       {path: 'single-category', component: HomeSingleCategoryComponent},
       {path: 'all-category', component: HomeAllCategoryComponent},
        {path: 'portfolio', component: PortfolioComponent},
+       {path: 'view-all-review', component: ViewAllReviewComponent},
     ]
   },
   {path: 'test', component: TestComponent}

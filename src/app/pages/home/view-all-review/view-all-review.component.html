@@ -1,0 +1,414 @@
+
+    <div class="bg-base3">
+        <div class="px-3 px-xl-4 px-xxl-5 py-2 border-bottom border-black border-2 ">
+            <div class="px-0 px-md-4 px-lg-5">
+                <a href="./portfolio-page.html"
+                    class="text-decoration-none d-flex flex-row align-items-center gap-1 hover-pointer w-fit-content">
+                    <img src="./assets/images/arrow-left.svg" alt="">
+                    <p class="text-black fw-medium mb-0 fs-20-18">Go Back</p>
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid d-flex flex-column align-items-center justify-content-center px-0">
+            <div class="col-11 col-md-10 col-xxl-9 d-flex justify-content-between mt-4 mt-md-5">
+                <p class="fs-28-24 fw-medium mb-0">{{protfolioData.reviews.length}} Reviews</p>
+                <p class="fs-20-18 fw-normal mb-0">Review from Bangalore</p>
+            </div>
+           
+            <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
+              
+              
+                    <div class="w-100 d-flex justify-content-between">
+                        <p class="mb-0 fs-28-24 fw-medium text-black">Summary</p>
+                         </div>
+                    <div class="d-flex container-fluid px-0 mt-4 mt-md-5 flex-column flex-md-row gap-4 gap-md-0">
+                    
+                        <div class="col-12 col-md-10 col-xl-11 pe-0 pe-md-2 pe-xl-3 d-flex flex-column gap-2 gap-md-3">
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">5</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="protfolioData.rating5 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">4</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="protfolioData.rating4 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">3</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="protfolioData.rating3 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">2</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="protfolioData.rating2 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">1</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="protfolioData.rating1 || 0"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-12 col-md-2 col-xl-1 d-flex flex-row flex-md-column justify-content-start gap-5 gap-md-3 total-star-rating">
+                            <div>
+                                <div class="d-flex align-items-center gap-2" style="">
+                                    <p class="fw-normal fs-24-18 text-black mb-0">{{protfolioData.starRating}}</p>
+                                    <img src="./assets/images/homepage/star-rated.svg" style="height: 100%;" alt="">
+                                </div>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">{{protfolioData.reviews.length}} Reviews</p>
+                            </div>
+                            <div>
+                                <p class="fw-normal fs-24-18 text-black mb-0">{{protfolioData.starRatingPercentage}}</p>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">Recommended</p>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+            <!-- Sort -->
+            <!-- <div
+                class="col-11 col-md-10 col-xxl-9 py-3 pt-md-0 pb-md-5 d-flex flex-column flex-md-row justify-content-between align-items-end align-items-md-center">
+                <div class="applied-filters-wrapper d-flex align-items-center align-self-start align-self-md-center overflow-scroll w-100"
+                    style="scrollbar-width: none;">
+                </div>
+                <button
+                    class="bg-transparent border-darkbrown border-1 rounded-5 py-2 px-4 filter-opener d-flex flex-nowrap gap-2">
+                    <img src="./assets/images/view-all-contractors/Filter.svg" alt="">
+                    <span class="py-1">Sort</span>
+                </button>
+            </div> -->
+
+            <!-- Reviews -->
+            <div class="col-11 col-md-10 col-xxl-9">
+                <!-- Review Card 1 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Sarah Johnson</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(5.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Alex designed our kitchen remodel with
+                        incredible
+                        attention to detail. He listened to our needs and created a space that's both functional and
+                        beautiful. The 3D renderings helped us visualize everything before construction began. Highly
+                        recommend!</p>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Michael Chen</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(4.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">David completely transformed our outdated
+                        living
+                        room into a modern, comfortable space that our whole family loves. His design process was
+                        collaborative and thorough - he asked thoughtful questions about our lifestyle, preferences, and
+                        budget from day one. When we weren't sure about certain elements, he presented multiple options
+                        with
+                        detailed explanations of pros and cons. During construction, he visited the site regularly to
+                        ensure
+                        everything was being executed according to plan. What impressed me most was his attention to
+                        lighting design - the layered approach he implemented creates different moods throughout the
+                        day.
+                        Even six months later, we're still discovering thoughtful details in his work. I wouldn't
+                        hesitate
+                        to recommend David to anyone looking for an interior designer who truly listens.</p>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Priya Patel</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(5.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Sarah completed our master bathroom renovation
+                        on
+                        time and under budget. Her team was professional, clean, and respectful of our home. The tile
+                        work
+                        is absolutely stunning. Will definitely hire again!</p>
+                </div>
+
+                <!-- Review Card 4 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Robert Garcia</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(3.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">We hired Elena to design our custom home after
+                        interviewing five architects, and it was absolutely the right decision. She took our somewhat
+                        vague
+                        ideas about wanting a 'modern but warm' home and translated them into a stunning design that
+                        exceeded our expectations. Throughout the 18-month process, Elena was responsive, patient with
+                        our
+                        many questions, and creative in finding solutions when we hit permitting challenges. She worked
+                        exceptionally well with our builder, often visiting the site to ensure construction matched her
+                        specifications. Her knowledge of sustainable building practices helped us create an
+                        energy-efficient
+                        home without compromising on aesthetics. What truly sets Elena apart is her ability to maximize
+                        natural light and create unexpected moments of beauty through thoughtful window placement. Our
+                        home
+                        has been featured in two design magazines, but more importantly, it perfectly suits how our
+                        family
+                        lives.</p>
+                </div>
+
+                <!-- Review Card 5 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Emma Williams</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(5.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Working with Michael on our landscaping
+                        project
+                        was a seamless experience. He transformed our backyard into the perfect entertainment space with
+                        sustainable plants and creative hardscaping that maximized our limited area.</p>
+                </div>
+
+                <!-- Review Card 6 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">James Wilson</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(5.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Robert's landscaping company completely
+                        reimagined
+                        our property after a devastating storm damaged most of our mature trees. When he first visited,
+                        he
+                        walked the entire acre with us, listening to our priorities and noting the challenging drainage
+                        issues we'd been struggling with for years. His design incorporated native plants, a
+                        sophisticated
+                        irrigation system, and hardscaping that finally solved our water problems. During the six-week
+                        installation, his crew was professional and meticulous. Robert himself checked in almost daily,
+                        making adjustments as needed. He's continued to provide seasonal maintenance, and three years
+                        later,
+                        the landscape has matured beautifully. The pollinator garden he designed attracts butterflies
+                        and
+                        birds year-round, and our outdoor living area has essentially become our favorite 'room' in the
+                        house during three seasons of the year. His prices weren't the lowest, but the value and ongoing
+                        support have been worth every penny.</p>
+                </div>
+
+                <!-- Review Card 7 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Sophia Rodriguez</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(4.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Tom's electrical work was impeccable. He
+                        rewired
+                        our entire 1950s home, installed smart lighting throughout, and set up a comprehensive security
+                        system. Professional, punctual, and reasonably priced.</p>
+                </div>
+
+                <!-- Review Card 8 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">David Thompson</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(3.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Carlos and his team renovated our 1920s
+                        craftsman
+                        bathroom and kitchen simultaneously, which could have been a nightmare but instead was
+                        remarkably
+                        smooth. From our first meeting, his communication was clear and detailed, with a comprehensive
+                        contract that outlined every aspect of the work. When demolition revealed some unexpected
+                        plumbing
+                        issues, he presented multiple solutions with transparent pricing for each option. His tile work
+                        is
+                        absolutely exquisite - the intricate mosaic floor he installed in our bathroom looks like
+                        artwork.
+                        What really distinguished this experience from previous renovations was Carlos's project
+                        management
+                        - he coordinated all subcontractors flawlessly, maintained a clean worksite daily, and finished
+                        both
+                        rooms within two days of his original timeline estimate. He also provided detailed care
+                        instructions
+                        for all materials and has been responsive to the few minor questions we've had since project
+                        completion. I've already recommended him to several colleagues and will absolutely hire him for
+                        our
+                        next project.</p>
+                </div>
+
+                <!-- Review Card 9 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Olivia Martinez</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(5.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Jessica designed a beautiful, ergonomic home
+                        office that perfectly suits my work style. She found creative storage solutions for my small
+                        space
+                        and selected furniture that's both stylish and comfortable.</p>
+                </div>
+
+                <!-- Review Card 10 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Daniel Kim</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(4.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Jennifer designed and managed our complete
+                        office
+                        renovation while we remained operational - a feat that seemed impossible at the outset. Her
+                        phased
+                        approach minimized disruption to our team of 28 employees, and her detailed 3D renderings helped
+                        everyone visualize the upcoming changes, reducing anxiety about the process. She incorporated
+                        our
+                        branding elements subtly throughout the space and created distinct zones for collaboration,
+                        focus
+                        work, and client meetings. Her furniture selections balanced aesthetics with ergonomics and
+                        durability. When our shipment of custom desks was delayed, she quickly sourced temporary
+                        solutions
+                        so work could continue. Jennifer's background in both design and project management was evident
+                        throughout - she coordinated with building management, contractors, IT specialists, and our
+                        leadership team effortlessly. Six months after completion, we've measured a 34% increase in
+                        employee
+                        satisfaction with the workplace and have used the new space as a recruiting tool. Jennifer
+                        continues
+                        to be available for questions and recently helped us adapt one area to accommodate our growing
+                        team.
+                    </p>
+                </div>
+                <!-- Review Card 11 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">Emma Williams</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(5.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Working with Michael on our landscaping
+                        project
+                        was a seamless experience. He transformed our backyard into the perfect entertainment space with
+                        sustainable plants and creative hardscaping that maximized our limited area.</p>
+                </div>
+                <!-- Review Card 12 -->
+                <div class="py-3 py-md-4 px-3 px-md-4 mt-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">David Thompson</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-rated.svg" style="max-width: 24px;" alt="star-rated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
+                            alt="star-unrated">
+                        <p class="fw-normal ms-2 mb-0 mt-1">(3.0)</p>
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">Carlos and his team renovated our 1920s
+                        craftsman
+                        bathroom and kitchen simultaneously, which could have been a nightmare but instead was
+                        remarkably
+                        smooth. From our first meeting, his communication was clear and detailed, with a comprehensive
+                        contract that outlined every aspect of the work. When demolition revealed some unexpected
+                        plumbing
+                        issues, he presented multiple solutions with transparent pricing for each option. His tile work
+                        is
+                        absolutely exquisite - the intricate mosaic floor he installed in our bathroom looks like
+                        artwork.
+                        What really distinguished this experience from previous renovations was Carlos's project
+                        management
+                        - he coordinated all subcontractors flawlessly, maintained a clean worksite daily, and finished
+                        both
+                        rooms within two days of his original timeline estimate. He also provided detailed care
+                        instructions
+                        for all materials and has been responsive to the few minor questions we've had since project
+                        completion. I've already recommended him to several colleagues and will absolutely hire him for
+                        our
+                        next project.</p>
+                </div>
+
+            </div>
+            <div class="d-flex align-items-center gap-3 my-5 reviews-pagination pagination-container">
+                <p class="mb-0 reviews-previous">Previous</p>
+                <div class="align-self-cente">
+                    <button class="py-2 px-3 rounded-2 bg-transparent reviews-page-1">1</button>
+                    <button class="py-2 px-3 rounded-2 bg-transparent reviews-page-2">2</button>
+                    <button class="py-2 px-3 rounded-2 bg-transparent reviews-page-3">3</button>
+                </div>
+                <p class="mb-0 reviews-next">Next</p>
+            </div>
+            
+
+        </div>
+    </div>
+

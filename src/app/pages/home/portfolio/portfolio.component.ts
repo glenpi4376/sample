@@ -517,7 +517,19 @@ gotoHome(){
     const mailtoUrl = `mailto:?subject=${subject}&body=${body}`;
     window.location.href = mailtoUrl;
   }
-
+onViewAllReviewClick(){
+  // this.categoryid = params['id'];
+  //   this.prevPageno = params['page'];
+  //   this.stakeholderName = params['categoryName'];
+  //   this.stakeholderId = params['categoryId'];
+  this.router.navigate(['/home/view-all-review'], { 
+    queryParams: { 
+      id: this.categoryid,
+      categoryName: this.stakeholderName ,
+      categoryId: this.stakeholderId,
+      page:2
+    }})
+}
   private updateOpenGraphMetaTags() {
     // Get the current URL and ensure it's properly formatted
     let fullUrl = window.location.href;

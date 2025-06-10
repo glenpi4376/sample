@@ -1,0 +1,72 @@
+/* .reviews-pagination {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  } */
+  
+  .reviews-pagination button {
+    min-width: 40px;
+    height: 40px !important;
+    border: 1px solid #c0c0c0;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .reviews-pagination .active-page {
+    background-color: rgba(120, 93, 70, 1) !important;
+    color: white;
+    border-color: rgba(120, 93, 70, 1);
+  }
+  
+  .reviews-pagination p {
+    cursor: pointer;
+    font-weight: 500;
+    color: #212529;
+    transition: all 0.3s ease;
+  }
+  
+  .reviews-pagination p:hover:not(.disabled) {
+    color: #0d6efd;
+  }
+  
+  .reviews-pagination .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  
+  .city-dropdown-selector {
+    -moz-appearance: none;
+    -webkit-appearance: none;
+}
+
+.city-dropdown-selector::-ms-expand {
+    display: none;
+}
+.search-input:active, .search-input:focus{
+  outline: none;
+}
+.reviews-previous:hover, .reviews-next:hover{
+  color: rgba(120, 93, 70, 1) !important;
+}
+.progress-bar{
+    height: 12px;
+    background-color: rgba(217, 217, 217, 1);
+    width: 100%;
+    border-radius: 3px;
+  }
+
+  .progress-bar>div{
+    height: 100%;
+    background-color: rgba(219, 169, 128, 1);
+    border-radius: 3px;
+  }
+  @media (max-width: 576px) {
+    .reviews-pagination {
+      gap: 0.5rem !important;
+    }
+    
+    .reviews-pagination button {
+      min-width: 32px;
+      height: 32px;
+    }
+  }
