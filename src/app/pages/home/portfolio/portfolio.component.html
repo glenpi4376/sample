@@ -31,7 +31,7 @@
                                 <img src="./assets/images/homepage/Save.svg" alt="" width="25px">
                                 <p class="fs-24-18 fw-medium text-black mb-0">Save</p>
                             </div>
-                            <div type="button" class="d-flex gap-2 hover-pointer" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            <div class="d-flex gap-2 hover-pointer" (click)="openShareModal(modalbodyTpl, modalbodyTpl, 'Share','')">
                                 <img src="./assets/images/homepage/Share.svg" alt="" width="25px">
                                 <p class="fs-24-18 fw-medium text-black mb-0">Share</p>
                             </div>
@@ -389,7 +389,7 @@
                                 style="max-height: 310px; width: calc((100% - 60px) / 3); flex-shrink: 0; flex-grow: 0;">
                                 <p class="fs-28-24 fw-medium -mb-05">{{review.title}}</p>
                                 <div class="review-stars">
-                                    <div class="d-flex align-items-center">
+                                <div class="d-flex align-items-center">
                                         <div class="d-flex">
                                             <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
                                                 <img
@@ -400,9 +400,9 @@
                                                             : './assets/images/homepage/star-unrated.svg'"
                                                     [alt]="star <= review.ratingValue ? 'star rated' : 'star unrated'">
                                             </ng-container>
-                                        </div>
+                                </div>
                                         <span class="mb-0 ms-2 mt-1">({{review.ratingValue}})</span>
-                                    </div>
+                            </div>
                                 </div>
                                 <div class="review-description-container">
                                     <p class="review-description">
@@ -431,7 +431,7 @@
           <!-- Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="false">
         <div class="modal-backdrop"></div>
-        <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;height:100% !important">
             <div class="modal-content">
                 <div class="modal-header d-flex flex-column justify-content-start align-items-center px-4 border-0 pb-0">
                     <div class="d-flex justify-content-between w-100">
@@ -496,6 +496,57 @@
             </div>
         </div>
     </div>
+    <ng-template #modalbodyTpl>
+        <div class="row container-fluid px-2 mx-auto">
+            <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-whatsapp" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="whatsappUrl" target="_blank">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/whatsapp.png" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Whatsapp</p>
+                </a>
+            </div>
+             <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-linkedin" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1"  (click)="shareOnLinkedIn()" target="_blank">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/linkedin.svg" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Linkedin</p>
+                </a>
+            </div>
+            <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-twitter" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="twitterUrl" target="_blank">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/x.png" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Twitter</p>
+                </a>
+            </div>
+            <!-- <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-instagram" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" (click)="shareOnInstagram()" target="_blank">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/instagram.svg" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Instagram</p>
+                </a>
+            </div> -->
+            <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-facebook" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="facebookUrl" target="_blank" style="cursor: pointer;">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/fb.png" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Facebook</p>
+                </a>
+            </div>
+            
+            <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-email" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" (click)="shareViaEmail()" style="cursor: pointer;">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/mail.png" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Email</p>
+                </a>
+            </div>
+            <!-- <div class="col-6 col-lg-auto px-1 mb-2">
+                <a id="share-reddit" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="redditUrl" target="_blank">
+                    <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/reddit.svg" alt="">
+                    <p class="fs-14 fw-normal mx-auto mb-0">Reddit</p>
+                </a>
+            </div> -->
+        </div>
+        <div class="w-100 d-flex px-4 position-relative mb-4">
+            <input type="text" [value]="currentUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;">
+            <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">Copy</button>
+        </div>
+    </ng-template>
     <!-- Connect Now button -->
     <div class="position-sticky bottom-0 w-100 py-4 z-3 px-1 px-xl-4 px-xxl-5 bg-white"
         style="box-shadow: -1px 6px 16px 0px rgba(81, 81, 81, 0.623);">

@@ -1159,3 +1159,21 @@ button.w-fit-content {
     border-bottom-left-radius: 15px;
   }
 }
+
+.modal-dialog {
+  height: 100% !important;
+  margin: 0;
+  position: fixed;
+  top: 0;
+  left: 0%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  margin: auto;
+  max-height: 90vh;
+  overflow-y: auto;
+}

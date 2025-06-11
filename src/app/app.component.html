@@ -44,7 +44,10 @@
       <hr class="opacity-100 bg-black w-100" style="height: 1.5px; color: transparent;">
     </div>
     <div class="modal-body px-0 pt-0">
-      <div class="row container-fluid px-2 mx-auto">
+      <div class="overlay-body px-2">
+        <ng-container *ngIf="bodyTpl" [ngTemplateOutlet]="bodyTpl"></ng-container>
+      </div>
+      <!-- <div class="row container-fluid px-2 mx-auto">
         <div class="col-6 col-lg-auto px-1 mb-2">
           <a id="share-whatsapp" class="d-flex flex-column gap-1 align-items-center text-decoration-none text-black share-link pt-1" [href]="whatsappUrl" target="_blank">
             <img style="height: 60px; width: 60px;" src="./assets/images/portfolio-page/whatsapp.png" alt="">
@@ -85,7 +88,7 @@
       <div class="w-100 d-flex px-4 position-relative mb-4">
         <input type="text" [value]="currentUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;">
         <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">Copy</button>
-      </div>
+      </div> -->
     </div>
   </ng-template>
 </div>
