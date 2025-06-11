@@ -83,7 +83,9 @@ stakeholderName:any;
   emailUrl:any;
   whatsappUrl:any;
   title = 'Check this out!';
-
+readMoreReview:any=''
+readMoreTitle:any;
+readMoreRating:any; 
 showreellink:any;
 currentUrl:any;
 cardTitle:any = '';
@@ -238,6 +240,18 @@ ngOnInit(): void {
   this.whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullUrl)}`;
   // Load Swiper scripts
   this.loadSwiperScripts();
+}
+readMoreClick(review:any,title:any,rating:any,body: TemplateRef<any>,footer: TemplateRef<any>,header:any){
+  
+  this.readMoreReview=review
+this.readMoreTitle=title;
+this.readMoreRating-rating; 
+this.commonService.setOverlayTemplates({
+  body,
+  footer,
+  header
+});
+this.appComponent.openModal(this.appComponent.shareModal);
 }
 
 private initializeFacebookSDK() {
