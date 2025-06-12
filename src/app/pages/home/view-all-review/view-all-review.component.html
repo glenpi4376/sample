@@ -1,0 +1,256 @@
+
+    <div class="bg-base3">
+        <div class="px-3 px-xl-4 px-xxl-5 py-2 border-bottom border-black border-2 ">
+            <div class="px-0 px-md-4 px-lg-5">
+                <a href="./portfolio-page.html"
+                    class="text-decoration-none d-flex flex-row align-items-center gap-1 hover-pointer w-fit-content">
+                    <img src="./assets/images/arrow-left.svg" alt="">
+                    <p class="text-black fw-medium mb-0 fs-20-18">Go Back</p>
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid d-flex flex-column align-items-center justify-content-center px-0">
+            <div class="col-11 col-md-10 col-xxl-9 d-flex justify-content-between mt-4 mt-md-5">
+                <p class="fs-28-24 fw-medium mb-0">{{(portfolioData && portfolioData.reviews)?portfolioData.reviews.length:0}} Reviews</p>
+                <p class="fs-20-18 fw-normal mb-0">Review from Bangalore</p>
+            </div>
+           
+            <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto">
+              
+              
+                    <div class="w-100 d-flex justify-content-between">
+                        <p class="mb-0 fs-28-24 fw-medium text-black">Summary</p>
+                         </div>
+                    <div class="d-flex container-fluid px-0 mt-4 mt-md-5 flex-column flex-md-row gap-4 gap-md-0">
+                    
+                        <div class="col-12 col-md-10 col-xl-11 pe-0 pe-md-2 pe-xl-3 d-flex flex-column gap-2 gap-md-3">
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">5</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="portfolioData.rating5 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">4</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="portfolioData.rating4 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">3</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="portfolioData.rating3 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">2</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="portfolioData.rating2 || 0"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center gap-1 gap-md-2">
+                                <span style="width: 15px;" class="font-roboto">1</span>
+                                <div class="progress-bar">
+                                    <div [style.width.%]="portfolioData.rating1 || 0"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-12 col-md-2 col-xl-1 d-flex flex-row flex-md-column justify-content-start gap-5 gap-md-3 total-star-rating">
+                            <div>
+                                <div class="d-flex align-items-center gap-2" style="">
+                                    <p class="fw-normal fs-24-18 text-black mb-0">{{portfolioData.starRating}}</p>
+                                    <img src="./assets/images/homepage/star-rated.svg" style="height: 100%;" alt="">
+                                </div>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">{{(portfolioData && portfolioData.reviews)?portfolioData.reviews.length:0}} Reviews</p>
+                            </div>
+                            <div>
+                                <p class="fw-normal fs-24-18 text-black mb-0">{{portfolioData.starRatingPercentage}}</p>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">Recommended</p>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+            <!-- Sort -->
+            <!-- <div
+                class="col-11 col-md-10 col-xxl-9 py-3 pt-md-0 pb-md-5 d-flex flex-column flex-md-row justify-content-between align-items-end align-items-md-center">
+                <div class="applied-filters-wrapper d-flex align-items-center align-self-start align-self-md-center overflow-scroll w-100"
+                    style="scrollbar-width: none;">
+                </div>
+                <button
+                    class="bg-transparent border-darkbrown border-1 rounded-5 py-2 px-4 filter-opener d-flex flex-nowrap gap-2">
+                    <img src="./assets/images/view-all-contractors/Filter.svg" alt="">
+                    <span class="py-1">Sort</span>
+                </button>
+            </div> -->
+
+            <!-- Reviews -->
+            <div
+            class="col-11 col-md-10 col-xxl-9 py-3 pt-md-0 pb-md-5 d-flex flex-column flex-md-row justify-content-between align-items-end align-items-md-center">
+            <div class="applied-filters-wrapper d-flex align-items-center align-self-start align-self-md-center overflow-scroll w-100"
+                style="scrollbar-width: none;">
+            </div>
+            <button (click)="openSideOverlay(bodyTpl, footerTpl, 'Filters', '')"
+                class="bg-transparent border-darkbrown border-1 rounded-5 py-2 px-4 filter-opener d-flex flex-nowrap gap-2">
+                <img src="./assets/images/view-all-contractors/Filter.svg" alt="">
+                <span class="py-1">Sort</span>
+            </button>
+        </div>
+            <div class="col-11 col-md-10 col-xxl-9">
+                <div *ngFor="let review of portfolioData.reviews | slice: (currentPage-1)*2 : currentPage*2" class="py-3 my-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
+                    style="background-color: rgba(255, 255, 255, 1);">
+                    <p class="fs-28-24 fw-medium mb-0">{{review.title}}</p>
+                    <div class="d-flex align-items-center mt-2 mb-3">
+                        <div class="review-stars">
+                                <div class="d-flex align-items-center">
+                                        <div class="d-flex">
+                                            <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                                                <img
+                                                    [src]="star <= review.ratingValue
+                                                        ? './assets/images/homepage/star-rated.svg'
+                                                        : star - 0.5 <= review.ratingValue
+                                                            ? './assets/images/homepage/star-half-rated.svg'
+                                                            : './assets/images/homepage/star-unrated.svg'"
+                                                    [alt]="star <= review.ratingValue ? 'star rated' : 'star unrated'">
+                                            </ng-container>
+                                </div>
+                                        <span class="mb-0 ms-2 mt-1">({{review.ratingValue}})</span>
+                            </div>
+                                </div>
+                        <!-- <p class="fw-normal ms-2 mb-0 mt-1">({{review.rating}})</p> -->
+                    </div>
+                    <p class="fs-16-14 fw-normal mb-0 review-description">{{review.description}}</p>
+                </div>
+            </div>
+            <!-- Pagination -->
+            <div class="d-flex align-items-center gap-3 my-5 reviews-pagination pagination-container" *ngIf="totalPages > 0">
+                <p class="mb-0 reviews-previous" [class.disabled]="currentPage === 1" (click)="changePage(currentPage-1)">Previous</p>
+                <div class="align-self-center">
+                    <button *ngFor="let page of pageNumbers" 
+                            class="py-2 px-3 rounded-2" 
+                            [class.bg-darkbrown]="currentPage === page"
+                            [class.text-white]="currentPage === page"
+                            [class.bg-transparent]="currentPage !== page"
+                            (click)="changePage(page)">
+                        {{page}}
+                    </button>
+                </div>
+                <p class="mb-0 reviews-next" [class.disabled]="currentPage === totalPages" (click)="changePage(currentPage+1)">Next</p>
+            </div>
+            
+
+        </div>
+    </div>
+    <ng-template #bodyTpl>
+        <form [formGroup]="filterForm">
+          <div class="filter1 px-0 py-4">
+            <div class="accordion" id="accordionExample">
+      
+            
+      
+          
+      
+              <!-- Ratings -->
+              <div class="accordion-item border-0">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false"
+                            aria-controls="collapseSix">
+                    Ratings
+                  </button>
+                </h2>
+                <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                  <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+                <ul class="list-unstyled d-flex flex-column gap-3">
+        <li *ngFor="let rating of [5, 4, 3, 2, 1]">
+          <input type="checkbox"
+                 [id]="rating + 'star'"
+                 [checked]="filterForm.get('ratings')?.value === rating"
+                 (change)="setRating(rating)" />
+                 
+          <label class="fs-16-14" [for]="rating + 'star'">
+            <div class="d-flex gap-2 align-items-center mb-1">
+              <div class="d-flex flex-nowrap gap-1">
+                <ng-container *ngFor="let star of [].constructor(5); let i = index">
+                  <img *ngIf="i < rating" src="./assets/images/homepage/star-rated.svg" />
+                  <img *ngIf="i >= rating" src="./assets/images/homepage/star-unrated.svg" />
+                </ng-container>
+              </div>
+              <p class="fw-normal mb-0 font h6">(+{{ rating }})</p>
+            </div>
+          </label>
+        </li>
+      </ul>
+      
+                  </div>
+                </div>
+              </div>
+
+                  <!-- Project Type -->
+                  <div class="accordion-item border-0">
+                     <h2 class="accordion-header">
+                        <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false"
+                            aria-controls="collapseFive">
+                        Project Type
+                      </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                      <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+                        <ul class="list-unstyled d-flex flex-column gap-3">
+                          <li>
+                            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
+                            <label class="fs-16-14" for="residential">Residential</label>
+                          </li>
+                          <li>
+                            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Commercial')" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
+                            <label class="fs-16-14" for="commercial">Commercial</label>
+                          </li>
+                        </ul>
+                    
+                      </div>
+                    </div>
+                  </div>
+                   <!-- Sort -->
+                   <div class="accordion-item border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseSort" aria-expanded="false"
+                            aria-controls="collapseSort">
+                            Sort
+                        </button>
+                    </h2>
+                    <div id="collapseSort" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body pt-0 border-2 border-bottom border-black">
+                            <ul class="list-unstyled d-flex flex-column gap-3 ps-2 ms-1">
+                                <li>
+                                    <input type="checkbox" class="filter-checkbox" name="filter-project-type"
+                                        id="A to Z">
+                                    <label class="fs-16-14" for="A to Z">A - Z</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" class="filter-checkbox" name="filter-project-type"
+                                        id="Z to A">
+                                    <label class="fs-16-14" for="Z to A">Z - A</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </form>
+      </ng-template>
+      
+      
+      <ng-template #footerTpl>
+        <div class="footer-btn-container w-100">
+          <div class="d-flex justify-content-center gap-3 px-4 mt-4 position-fixed py-4 bg-white"
+            style="bottom: 0; width: inherit; z-index: 100; border-bottom-left-radius: 15px;">
+            <button class="py-2 px-4 rounded-5 bg-transparent filter1-clear-button" type="button" (click)="onFilterClear()">Clear</button>
+            <button class="py-2 px-4 rounded-5 bg-darkbrown text-white filter1-apply-button" (click)="onFilter()">Apply</button>
+          </div>
+        </div>
+      </ng-template>
+

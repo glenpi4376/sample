@@ -727,6 +727,9 @@ body.no-scroll {
 .fs-24-18 {
   font-size: 24px !important;
 }
+.fs-16-12 {
+  font-size: 16px !important;
+}
 .fs-24-16 {
   font-size: 24px !important;
 }
@@ -1009,6 +1012,9 @@ button.w-fit-content {
   .fs-24-18 {
     font-size: 18px !important;
   }
+  .fs-16-12 {
+    font-size: 12px !important;
+  }
   .fs-24-16 {
     font-size: 16px !important;
   }
@@ -1070,6 +1076,9 @@ button.w-fit-content {
   .fs-24-18 {
     font-size: 18px !important;
   }
+    .fs-16-12 {
+    font-size: 12px !important;
+  }
   .fs-24-16 {
     font-size: 16px !important;
   }
@@ -1102,6 +1111,9 @@ button.w-fit-content {
   }
   .fs-24-18 {
     font-size: 18px !important;
+  }
+   .fs-16-12 {
+    font-size: 12px !important;
   }
   .fs-24-16 {
     font-size: 16px !important;
@@ -1146,4 +1158,22 @@ button.w-fit-content {
     border-top-left-radius: 15px;
     border-bottom-left-radius: 15px;
   }
+}
+
+.modal-dialog {
+  height: 100% !important;
+  margin: 0;
+  position: fixed;
+  top: 0;
+  left: 0%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  margin: auto;
+  max-height: 90vh;
+  overflow-y: auto;
 }
