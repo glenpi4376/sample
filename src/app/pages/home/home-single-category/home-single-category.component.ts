@@ -11,10 +11,15 @@ import { FilterComponent } from '../../../components/filter/filter.component';
 //import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
 import { ReactiveFormsModule, FormGroup, FormBuilder, FormArray, Validators } from '@angular/forms';
+import { Config } from '../../admin/config/config';
 interface AppliedFilter {
   filterCategory: string;
   filterId: string;
   label: string;
+}
+interface Area {
+  name: string;
+  count: number;
 }
 @Component({
   selector: 'app-home-single-category',
@@ -25,7 +30,7 @@ interface AppliedFilter {
 })
 export class HomeSingleCategoryComponent {
  pinCodeLength=6;
-
+ areaList:Area[] = [];
     appliedFilters: AppliedFilter[] = [];
   isfiltervisible=false;
   swiperInstances: Swiper[] = [];
@@ -38,10 +43,11 @@ export class HomeSingleCategoryComponent {
   @ViewChildren('swiperRef') swiperElements!: QueryList<ElementRef>;
    stakeholderCards: any = { items: [] }
   @ViewChild(TestComponent) rightModal!: TestComponent;
+  areas: string[] = ['Residential', 'Commercial', 'Industrial', 'Retail', 'Hospitality', 'Healthcare', 'Educational', 'Office'];
  constructor(private router: Router,
     private activatedRoute: ActivatedRoute,
     private categoryListService: CategoryServiceService,
-    private overlayService: CommonServiceLayerService ,
+    private commonService: CommonServiceLayerService ,
     private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
     private http: CommonServiceLayerService,
      private cdr: ChangeDetectorRef,
@@ -81,7 +87,64 @@ isModalVisible = false;
         return id;
     }
   }
-
+  getAreaList(stakeholderId:any) {
+    try {
+  
+      let payLoad: any = {};
+  
+  
+  
+       const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'Filter/Location/List/' + stakeholderId,
+  
+        method: 'get',
+        //  paramVal:country.id,
+        type: 'API',
+  
+        loader: true,
+  
+        payLoad: payLoad,
+  
+        hideErrorMessage: false,
+        api: ''
+      };
+  
+  
+  console.log(request)
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+  let area=[]
+  
+        if (response) {
+          console.log(response)
+          let listData:any[]=[]
+          debugger;
+          response.forEach((data:any)=>{
+           listData.push({name: data.locationName, count: data.count})
+          })
+          
+          this.areaList=listData;
+          console.log(this.areaList)
+          // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+          // console.log(ArchitectList)
+          // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+          // console.log(groupList)
+          // let categorydict : { [key: string]: any[] } = {};
+          // groupList.forEach((data)=>{
+          //  categorydict[data] = [];
+          // })
+          // const apiResponse=response;
+          // apiResponse.forEach((item)=>{
+          //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
+          //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
+          //   }
+          // })
+          // console.log(categorydict)
+      
+        } 
+      })
+    } catch (error) { console.error(error) }
+  }
   addFilter(category: string, id: string): void {
     const exists = this.appliedFilters.some(f => f.filterCategory === category && f.filterId === id);
     if (exists) return;
@@ -90,11 +153,44 @@ isModalVisible = false;
     this.appliedFilters.push({ filterCategory: category, filterId: id, label });
   }
 
-  removeFilter(filter: AppliedFilter): void {
-    
-    this.appliedFilters = this.appliedFilters.filter(
-      f => !(f.filterCategory === filter.filterCategory && f.filterId === filter.filterId)
+  removeFilter(filter: { filterCategory: string; filterId: string; label: string }) {
+    // Remove from applied filters
+    this.appliedFilters = this.appliedFilters.filter(f => 
+      !(f.filterCategory === filter.filterCategory && f.filterId === filter.filterId)
     );
+
+    // Update form values based on filter category
+    const formValue = this.filterForm.value;
+    switch (filter.filterCategory) {
+      case 'area':
+        const areaArray = this.filterForm.get('area') as FormArray;
+        const areaIndex = areaArray.value.indexOf(filter.filterId);
+        if (areaIndex !== -1) {
+          areaArray.removeAt(areaIndex);
+        }
+        break;
+      case 'projectType':
+        const projectTypeArray = this.filterForm.get('projectTypes') as FormArray;
+        const projectTypeIndex = projectTypeArray.value.indexOf(filter.filterId);
+        if (projectTypeIndex !== -1) {
+          projectTypeArray.removeAt(projectTypeIndex);
+        }
+        break;
+      case 'rating':
+        const ratingsArray = this.filterForm.get('ratings') as FormArray;
+        const ratingIndex = ratingsArray.value.indexOf(parseInt(filter.filterId));
+        if (ratingIndex !== -1) {
+          ratingsArray.removeAt(ratingIndex);
+        }
+        break;
+    }
+
+    // Reset pagination
+    this.continuationToken = null;
+    this.stakeholderCards = { items: [], continuationToken: null };
+
+    // Refresh data
+    this.getCategoryList();
   }
 onfilterClick(){
   this.isfiltervisible=!this.isfiltervisible
@@ -118,7 +214,8 @@ setPinCodeValidator(): void {
     this.filterForm = this.fb.group({
       pinCode: [''],
       projectTypes: this.fb.array([]),
-      ratings: [null],
+      area: this.fb.array([]),
+      ratings: this.fb.array([]),
     });
     this.setPinCodeValidator();
    
@@ -129,9 +226,10 @@ setPinCodeValidator(): void {
 
       if(this.categoryId!==null){
         this.getCategoryList()
+        this.getAreaList(this.categoryId)
       }
     });
-  }
+    }
 
   onCheckboxChange(event: any, formArrayName: string) {
     const checkArray = this.filterForm.get(formArrayName) as FormArray;
@@ -169,57 +267,106 @@ setPinCodeValidator(): void {
   }
 
   setRating(rating: number): void {
-    const currentRating = this.filterForm.get('ratings')?.value;
-    // Deselect if the same checkbox is clicked again
-    this.filterForm.get('ratings')?.setValue(currentRating === rating ? null : rating);
+    const ratingsArray = this.filterForm.get('ratings') as FormArray;
+    const ratingIndex = ratingsArray.value.indexOf(rating);
+    
+    if (ratingIndex === -1) {
+      // Add rating if not already selected
+      ratingsArray.push(this.fb.control(rating));
+    } else {
+      // Remove rating if already selected
+      ratingsArray.removeAt(ratingIndex);
+    }
   }
 
   onFilterClear() {
+    // Reset the entire form
     this.filterForm.reset();
-    this.filterForm.get('ratings')?.patchValue(null);
+
+    // Clear all form arrays
+    const ratingsArray = this.filterForm.get('ratings') as FormArray;
     const projectTypesArray = this.filterForm.get('projectTypes') as FormArray;
+    const areaArray = this.filterForm.get('area') as FormArray;
+
+    // Clear ratings array
+    while (ratingsArray.length) {
+      ratingsArray.removeAt(0);
+    }
+
+    // Clear project types array
     while (projectTypesArray.length) {
       projectTypesArray.removeAt(0);
     }
+
+    // Clear area array
+    while (areaArray.length) {
+      areaArray.removeAt(0);
+    }
+
+    // Reset pin code
     this.filterForm.get('pinCode')?.patchValue('');
-    
-    this.appliedFilters = []; // Clear existing filters
-    this.stakeholderCards.items = []; // Clear the existing items
-    this.continuationToken = null; // Reset the continuation token
+
+    // Clear applied filters
+    this.appliedFilters = [];
+
+    // Reset data
+    this.stakeholderCards.items = [];
+    this.continuationToken = null;
     this.totalcount = 0;
+
+    // Refresh the list
     this.getCategoryList();
+
+    // Close sidebars
     this.closeAllSidebars();
     this.isfiltervisible = false;
+
+    // Close the side overlay if it's open
+    this.appComponent.closeSideOverlay();
   }
 
   onFilter() {
-    this.totalcount = 0;
-    this.appliedFilters = []; // Clear existing filters
-    
-    if (this.filterForm.value?.projectTypes?.length > 0) {
-      this.filterForm.value.projectTypes.forEach((id: string) => {
-        this.addFilter('filter-project-type', id);
-      });
-    }
-    if (this.filterForm.value?.ratings) {
-      if(this.filterForm.value?.ratings > 0) {
-        this.addFilter('filter-ratings', this.filterForm.value?.ratings);
-      }
-    }
-    const pinCodeControl = this.filterForm.get('pinCode');
-    if (pinCodeControl?.value != '') {
-      this.addFilter('zipCode', pinCodeControl?.value);
-    }
+    const formValue = this.filterForm.value;
+    const selectedAreas = formValue.area || [];
+    const selectedProjectTypes = formValue.projectTypes || [];
+    const selectedRatings = formValue.ratings || [];
 
-    console.log('Submitted Filters:', this.filterForm.value);
-    this.stakeholderCards.items = []; // Clear the existing items
-    this.continuationToken = null; // Reset the continuation token
+    // Clear existing filters
+    this.appliedFilters = [];
+
+    // Add area filters
+    selectedAreas.forEach((area: string) => {
+      this.appliedFilters.push({
+        filterCategory: 'area',
+        filterId: area,
+        label: area
+      });
+    });
+
+    // Add project type filters
+    selectedProjectTypes.forEach((type: string) => {
+      this.appliedFilters.push({
+        filterCategory: 'projectType',
+        filterId: type,
+        label: type
+      });
+    });
+
+    // Add rating filters
+    selectedRatings.forEach((rating: number) => {
+      this.appliedFilters.push({
+        filterCategory: 'rating',
+        filterId: rating.toString(),
+        label: `${rating} Stars`
+      });
+    });
+
+    // Reset pagination
+    this.continuationToken = null;
+    this.stakeholderCards = { items: [], continuationToken: null };
+
+    // Make API request with filters
     this.getCategoryList();
-    this.closeAllSidebars();
-    this.isfiltervisible = false;
-    
-    // Close the side overlay
-    this.appComponent.closeSideOverlay();
   }
 
   closeAllSidebars() {
@@ -233,8 +380,9 @@ setPinCodeValidator(): void {
       let style = [];
       
       let projectType = this.filterForm.value?.projectTypes || [];
-      let rating = this.filterForm.value?.ratings > 0 ? [this.filterForm.value?.ratings] : [];
+      let ratings = this.filterForm.value?.ratings || [];
       let zipCode = (this.filterForm.value?.pinCode)?.toString();
+      let area = this.filterForm.value?.area || [];
 
       payLoad = {
         StakeHolderTypeId: this.categoryId,
@@ -243,8 +391,9 @@ setPinCodeValidator(): void {
         experience: [],
         style: [],
         projectType: projectType,
-        rating: rating,
-        continuationToken: this.continuationToken
+        rating: ratings,
+        continuationToken: this.continuationToken,
+        area: area
       }
 
       const request: RequestPayLoadFormat = {
@@ -266,7 +415,7 @@ setPinCodeValidator(): void {
               this.stakeholderCards.items.push(item);
             }
           });
-          this.totalcount = this.totalcount + response.items.length;
+          this.totalcount =  response.items.length;
           this.continuationToken = response.continuationToken;
         }
       });
@@ -281,7 +430,7 @@ setPinCodeValidator(): void {
 
   if(!(localStorage.getItem('isloggedIn')=='true')){
 
-    this.overlayService.setOverlayTemplates({
+    this.commonService.setOverlayTemplates({
       body,
       footer,
       header

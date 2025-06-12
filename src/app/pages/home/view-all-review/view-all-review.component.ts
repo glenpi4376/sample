@@ -74,9 +74,10 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
   currentPage: number = 1;
   reviewsPerPage: number = 2;
   totalPages: number = 1;
-  filterForm!: FormGroup;
+  filterForm: FormGroup;
   @ViewChildren('reviewDescription') reviewDescriptions!: QueryList<ElementRef>;
   pageNumbers: number[] = [];
+  areas: string[] = ['Residential', 'Commercial', 'Industrial', 'Retail', 'Hospitality', 'Healthcare', 'Educational', 'Office'];
 
   constructor(
     private router: Router,
@@ -89,6 +90,11 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     this.baseurl = Config.BASE_POINT_JSON;
     // Initialize portfolioData with empty arrays
     this.portfolioData.reviews = [];
+    this.filterForm = this.fb.group({
+      pinCode: [''],
+      projectTypes: this.fb.array([]),
+      ratings: [null],
+    });
   }
 
   ngOnInit(): void {
@@ -101,11 +107,6 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       this.stakeholderName = params['categoryName'];
       this.stakeholderId = params['categoryId'];
       this.getPortfolio(this.categoryid);
-    });
-    this.filterForm = this.fb.group({
-      pinCode: [''],
-      projectTypes: this.fb.array([]),
-      ratings: [null],
     });
   }
 

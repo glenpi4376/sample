@@ -241,11 +241,11 @@
       <div class="accordion" id="accordionExample">
 
         <!-- Pin Code -->
-        <div class="accordion-item border-0">
+        <!-- <div class="accordion-item border-0">
           <h2 class="accordion-header">
-            <button class="accordion-button collapsed filter1-accordion-btn px-4 px-md-5 text-black fs-24-18"
-              type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
-              aria-controls="collapseTwo">
+           <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
+                            aria-controls="collapseTwo">
               Pin Code
             </button>
           </h2>
@@ -259,45 +259,70 @@
 </div>
             </div>
           </div>
-        </div>
+        </div> -->
 
-        <!-- Project Type -->
+        <!-- Area -->
         <div class="accordion-item border-0">
           <h2 class="accordion-header">
-            <button class="accordion-button collapsed filter1-accordion-btn px-4 px-md-5" type="button"
-              data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false"
-              aria-controls="collapseFive">
-              Project Type
+            <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false"
+                            aria-controls="collapseOne">
+              Area
             </button>
           </h2>
-          <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+          <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
             <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
               <ul class="list-unstyled d-flex flex-column gap-3">
-                <li>
-                  <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
-                  <label class="fs-16-14" for="residential">Residential</label>
-                </li>
-                <li>
-                  <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Commercial')" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
-                  <label class="fs-16-14" for="commercial">Commercial</label>
+                <li *ngFor="let area of areaList">
+                  <input type="checkbox" 
+                         [checked]="filterForm.value?.area?.includes(area.name)" 
+                         [id]="area.name.toLowerCase()" 
+                         [value]="area.name" 
+                         (change)="onCheckboxChange($event, 'area')" />
+                  <label class="fs-16-14" [for]="area.name.toLowerCase()">
+                    {{area.name}} <span class="text-muted">({{area.count}})</span>
+                  </label>
                 </li>
               </ul>
-          
             </div>
           </div>
         </div>
-
+  <!-- Project Type -->
+  <div class="accordion-item border-0">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false"
+                      aria-controls="collapseFive">
+        Project Type
+      </button>
+    </h2>
+    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+        <ul class="list-unstyled d-flex flex-column gap-3">
+          <li>
+            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
+            <label class="fs-16-14" for="residential">Residential</label>
+          </li>
+          <li>
+            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Commercial')" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
+            <label class="fs-16-14" for="commercial">Commercial</label>
+          </li>
+        </ul>
+    
+      </div>
+    </div>
+  </div>
         <!-- Ratings -->
         <div class="accordion-item border-0">
           <h2 class="accordion-header">
-            <button class="accordion-button collapsed filter1-accordion-btn px-4 px-md-5" type="button"
-              data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false"
-              aria-controls="collapseSix">
+           <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false"
+                            aria-controls="collapseSix">
               Ratings
             </button>
           </h2>
           <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-            <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+            <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 ">
           <ul class="list-unstyled d-flex flex-column gap-3" [formGroup]="filterForm">
   <li *ngFor="let rating of [5, 4, 3, 2, 1]">
     <input type="checkbox"
@@ -313,7 +338,7 @@
             <img *ngIf="i >= rating" src="./assets/images/homepage/star-unrated.svg" />
           </ng-container>
         </div>
-        <p class="fw-normal mb-0 font h6">(+{{ rating }})</p>
+        <p class="fw-normal mb-0 font h6">({{ rating }})</p>
       </div>
     </label>
   </li>

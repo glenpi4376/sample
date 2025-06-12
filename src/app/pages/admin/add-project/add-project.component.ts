@@ -40,6 +40,7 @@ AdminRoles=[
   { value: 'Finance Admin', id: 'Finance Admin' },
   { value: 'Account Manager', id: 'Account Manager' },
 ];
+areaList:any=[];
 selectedFeatured:Array<any> = [];
 featuredList=[{value:'Yes',id:'Yes'},{value:'No',id:'No'}]
 projTypeList: ProjectType[] = [];
@@ -51,8 +52,8 @@ serviceProviderRoles=[
   { value: 'Legal Consultant', id: 'Legal Consultant' },
   { value: 'Cost Consultant', id: 'Cost Consultant' },
 ]
-countryList:Array<any> = [];;
-
+countryList:Array<any> = [];
+selectedArea:Array<any> = [];
 servicesOfferedList:Array<any> = [];;
 stateList:Array<any> = [];;
 cityList:Array<any> = [];;
@@ -811,6 +812,63 @@ console.log(request)
     })
   } catch (error) { console.error(error) }
 }
+getAreaList(stakeholderId:any) {
+  try {
+
+    let payLoad: any = {};
+
+
+
+     const request: RequestPayLoadFormat = {
+      loadURL: Config.BASE_POINT_API + 'Config/Filter/Location/List/' + stakeholderId,
+
+      method: 'get',
+      //  paramVal:country.id,
+      type: 'API',
+
+      loader: true,
+
+      payLoad: payLoad,
+
+      hideErrorMessage: false,
+      api: ''
+    };
+
+
+console.log(request)
+
+    this.http.API_REQUEST(request).subscribe((response: any) => {
+
+
+      if (response) {
+        console.log(response)
+        let listData:any[]=[]
+        response.forEach((data:any)=>{
+         listData.push({value:data.name,id:data})
+        })
+        
+        this.areaList=listData;
+        console.log(this.areaList)
+        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+        // console.log(ArchitectList)
+        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+        // console.log(groupList)
+        // let categorydict : { [key: string]: any[] } = {};
+        // groupList.forEach((data)=>{
+        //  categorydict[data] = [];
+        // })
+        // const apiResponse=response;
+        // apiResponse.forEach((item)=>{
+        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
+        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
+        //   }
+        // })
+        // console.log(categorydict)
+    
+      } 
+    })
+  } catch (error) { console.error(error) }
+}
 getCity(state:any) {
   try {
 
@@ -982,6 +1040,7 @@ selectedRoleEvent(event:any){
   console.log(this.selectedRole)
   this.projectForm.patchValue({stakeholderType:event.id})
   console.log(this.projectForm)
+  this.getAreaList(event.id);
 }
 selectedRoleTypeEvent(event:any){
   
@@ -995,6 +1054,9 @@ this.roles=this.AdminRoles;
     this.getServiceProvider();
   }
 }
+selectedAreaEvent(area:any){
+   this.projectForm.patchValue({area:area})
+  }
 selectedCountryEvent(country:any){
   console.log(country)
   this.projectForm.patchValue({country:country})
