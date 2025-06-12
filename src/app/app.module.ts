@@ -25,6 +25,7 @@ import { NgbModule, NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
 import { ToasterModule } from './components/toaster/toaster.module';
 import { CardListComponent } from './pages/home/card-list/card-list.component';
 import { IwSideoverlayComponent } from './iw-sideoverlay/iw-sideoverlay.component';
+import { ScrollService } from './services/scroll.service';
 
 @NgModule({
   declarations: [AppComponent,HomeComponent,TestComponent,IwSideoverlayComponent,CategoryComponent,IwCarouselComponent,AdminComponent,CardListComponent],
@@ -54,7 +55,8 @@ import { IwSideoverlayComponent } from './iw-sideoverlay/iw-sideoverlay.componen
   providers: [
     { provide: LocationStrategy, useClass: PathLocationStrategy },
     LoaderServiceService,
-    HttpLayerService
+    HttpLayerService,
+    ScrollService
   ],
   bootstrap: [AppComponent]
 })

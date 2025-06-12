@@ -100,6 +100,9 @@ starRating:any = '';
   checkboxCheckedUrl: string = '';
   closeBtnUrl: string = '';
   chevronCircleDownUrl: string = '';
+  review: any = {
+    ratingValue: 0
+  };
 
   featuredProjects = [
     {
@@ -245,7 +248,7 @@ readMoreClick(review:any,title:any,rating:any,body: TemplateRef<any>,footer: Tem
   
   this.readMoreReview=review
 this.readMoreTitle=title;
-this.readMoreRating-rating; 
+this.readMoreRating=rating; 
 this.commonService.setOverlayTemplates({
   body,
   footer,

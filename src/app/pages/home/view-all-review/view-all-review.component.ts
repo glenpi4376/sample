@@ -8,6 +8,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 import { Config } from '../../../../../src/app/pages/admin/config/config';
 import { NgbModule, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+
+interface Review {
+  title: string;
+  rating: number;
+  ratingValue: number;
+  description: string;
+}
 
 export class RequestPayLoadFormat {
   api!: string;
@@ -24,39 +33,38 @@ export class RequestPayLoadFormat {
   requiresAuth: boolean = true;
 }
 
-export class data {
-  bannerImage1!: string;
-  bannerImage2!: string;
-  showreellink!: any;
-  cardTitle!: string;
-  tagLine!: string;
-  taglineDescription!: string;
-  avgresponsetime!: string;
-  starRating!: number;
-  rating5!: any;
-  rating4!: any;
-  rating3!: any;
-  rating2!: any;
-  rating1!: any;
-  featuredProjects!: any[];
-  whyChooseUs!: any[];
-  reviews!: any[];
-  processandapproach!: any[];
-  servicesOffered!: any[];
-  avgResponseTime!: number;
-  projects!: any[];
-  starRatingPercentage!: string;
+export class PortfolioData {
+  reviews: Review[] = [];
+  rating1: number = 0;
+  rating2: number = 0;
+  rating3: number = 0;
+  rating4: number = 0;
+  rating5: number = 0;
+  starRating: number = 0;
+  starRatingPercentage: string = '';
+  cardTitle: string = '';
+  tagLine: string = '';
+  avgResponseTime: string = '';
+  taglineDescription: string = '';
+  bannerImage1: string = '';
+  bannerImage2: string = '';
+  avgresponsetime: string = '';
+  whyChooseUs: any[] = [];
+  servicesOffered: any[] = [];
+  featuredProjects: any[] = [];
+  processandapproach: any[] = [];
+  projects: any[] = [];
 }
 
 @Component({
   selector: 'app-view-all-review',
   standalone: true,
-  imports: [CommonModule, NgbModule],
+  imports: [CommonModule, NgbModule, ReactiveFormsModule],
   templateUrl: './view-all-review.component.html',
   styleUrl: './view-all-review.component.scss'
 })
 export class ViewAllReviewComponent implements OnInit, AfterViewInit {
-  portfolioData: data = new data();
+  portfolioData: PortfolioData = new PortfolioData();
   categoryid: any;
   rawUrl: any;
   prevPageno = 1;
@@ -66,6 +74,7 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
   currentPage: number = 1;
   reviewsPerPage: number = 2;
   totalPages: number = 1;
+  filterForm!: FormGroup;
   @ViewChildren('reviewDescription') reviewDescriptions!: QueryList<ElementRef>;
   pageNumbers: number[] = [];
 
@@ -74,6 +83,8 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     private activatedRoute: ActivatedRoute,
     public appComponent: AppComponent,
     private http: CommonServiceLayerService,
+    private commonService: CommonServiceLayerService ,
+    private fb: FormBuilder
   ) {
     this.baseurl = Config.BASE_POINT_JSON;
     // Initialize portfolioData with empty arrays
@@ -81,6 +92,9 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
+    // Scroll to top of the page
+    window.scrollTo(0, 0);
+    
     this.activatedRoute.queryParams.subscribe(params => {
       this.categoryid = params['id'];
       this.prevPageno = params['page'];
@@ -88,12 +102,56 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       this.stakeholderId = params['categoryId'];
       this.getPortfolio(this.categoryid);
     });
+    this.filterForm = this.fb.group({
+      pinCode: [''],
+      projectTypes: this.fb.array([]),
+      ratings: [null],
+    });
   }
 
   ngAfterViewInit(): void {
     this.setupReviewDescriptions();
   }
+  onCheckboxChange(event: any, formArrayName: string) {
+    const checkArray = this.filterForm.get(formArrayName) as FormArray;
+    const value = event.target.value;
+    
+    if (formArrayName === 'projectTypes') {
+      // For project types, implement single select behavior
+      if (event.target.checked) {
+        // Clear existing selections
+        while (checkArray.length) {
+          checkArray.removeAt(0);
+        }
+        // Add the new selection
+        checkArray.push(this.fb.control(value));
+      } else {
+        // If unchecking, remove the value
+        const index = checkArray.value.indexOf(value);
+        if (index !== -1) {
+          checkArray.removeAt(index);
+        }
+      }
+    } else {
+      // For other checkboxes, maintain existing multi-select behavior
+      if (event.target.checked) {
+        if (!checkArray.value.includes(value)) {
+          checkArray.push(this.fb.control(value));
+        }
+      } else {
+        const index = checkArray.value.indexOf(value);
+        if (index !== -1) {
+          checkArray.removeAt(index);
+        }
+      }
+    }
+  }
 
+  setRating(rating: number): void {
+    const currentRating = this.filterForm.get('ratings')?.value;
+    // Deselect if the same checkbox is clicked again
+    this.filterForm.get('ratings')?.setValue(currentRating === rating ? null : rating);
+  }
   private setupReviewDescriptions(): void {
     this.reviewDescriptions.forEach(desc => {
       const text = desc.nativeElement.textContent || '';
@@ -197,5 +255,79 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       this.portfolioData.reviews = [];
       this.setupPagination();
     }
+  }
+  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
+
+    if(!(localStorage.getItem('isloggedIn')=='true')){
+  
+      this.commonService.setOverlayTemplates({
+        body,
+        footer,
+        header
+      });
+  
+      // Let app.component handle actually displaying the overlay
+      document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+      const appRoot = document.querySelector('app-root') as any;
+      if (appRoot && appRoot.component) {
+        appRoot.component.openSideOverlay(); // If manually bootstrapped
+      } else {
+        // fallback via service if needed
+      }
+        // openSideOverlay(): void {
+      const content = ``;
+      this.appComponent.openSideOverlay();
+    // }
+      }else{
+        //api call
+       // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
+      }
+  }
+  onFilterClear() {
+    // this.filterForm.reset();
+    // this.filterForm.get('ratings')?.patchValue(null);
+    // const projectTypesArray = this.filterForm.get('projectTypes') as FormArray;
+    // while (projectTypesArray.length) {
+    //   projectTypesArray.removeAt(0);
+    // }
+    // this.filterForm.get('pinCode')?.patchValue('');
+    
+    // this.appliedFilters = []; // Clear existing filters
+    // this.stakeholderCards.items = []; // Clear the existing items
+    // this.continuationToken = null; // Reset the continuation token
+    // this.totalcount = 0;
+    // this.getCategoryList();
+    // this.closeAllSidebars();
+    // this.isfiltervisible = false;
+  }
+
+  onFilter() {
+    // this.totalcount = 0;
+    // this.appliedFilters = []; // Clear existing filters
+    
+    // if (this.filterForm.value?.projectTypes?.length > 0) {
+    //   this.filterForm.value.projectTypes.forEach((id: string) => {
+    //     this.addFilter('filter-project-type', id);
+    //   });
+    // }
+    // if (this.filterForm.value?.ratings) {
+    //   if(this.filterForm.value?.ratings > 0) {
+    //     this.addFilter('filter-ratings', this.filterForm.value?.ratings);
+    //   }
+    // }
+    // const pinCodeControl = this.filterForm.get('pinCode');
+    // if (pinCodeControl?.value != '') {
+    //   this.addFilter('zipCode', pinCodeControl?.value);
+    // }
+
+    // console.log('Submitted Filters:', this.filterForm.value);
+    // this.stakeholderCards.items = []; // Clear the existing items
+    // this.continuationToken = null; // Reset the continuation token
+    // this.getCategoryList();
+    // this.closeAllSidebars();
+    // this.isfiltervisible = false;
+    
+    // Close the side overlay
+    this.appComponent.closeSideOverlay();
   }
 }

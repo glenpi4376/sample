@@ -48,6 +48,91 @@
 .reviews-previous:hover, .reviews-next:hover{
   color: rgba(120, 93, 70, 1) !important;
 }
+.filter1-accordion-btn:not(.collapsed) {
+  color: black;
+  background-color: transparent;
+  box-shadow: none !important;
+  font-size: 24px !important;
+}
+.filter1-accordion-btn:not(.collapsed)::after{
+  content: '';
+  background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
+  transform: rotate(180deg);
+  height: 35px;
+  width: 35px;
+  background-size: cover;
+}
+
+.filter1 input[type="checkbox"] {
+-webkit-appearance: none;
+-moz-appearance: none;
+appearance: none;
+width: 25px;
+height: 25px;
+border: 1px solid #ccc;
+border-radius: 4px;
+margin-right: 8px;
+position: relative;
+cursor: pointer;
+vertical-align: middle;
+transition: all 0.2s ease;
+}
+
+.filter1 input[type="checkbox"]:not(:checked) {
+background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg);
+background-position: center;
+background-repeat: no-repeat;
+background-size: contain;
+border-color: transparent;
+
+}
+
+.filter1 input[type="checkbox"]:checked {
+background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg);
+background-position: center;
+background-repeat: no-repeat;
+background-size: contain;
+border-color: transparent;
+}
+
+.filter1 .accordion-header{
+    padding-left:1.5rem !important;
+padding-right:1.5rem !important;
+}
+
+.filter1 .accordion-body{
+  padding-left:4.5rem !important;
+padding-right:4.5rem !important;
+}
+
+.filter1 label {
+cursor: pointer;
+vertical-align: middle;
+font-size: 24px ;
+}
+
+.applied-filter1-name{
+text-wrap: nowrap;
+}
+
+.filter1-input-field{
+width: 100%;
+padding: 10px 0 10px 15px;
+border: 2px solid rgba(219, 219, 219, 1);
+border-radius: 5px;
+}
+.filter1-accordion-btn.collapsed {
+  box-shadow: none !important;
+  font-size: 24px !important;
+}
+
+.filter1-accordion-btn::after{
+  content: '';
+  background-image: url(../../../../assets/images/view-all-contractors/chevron-circle-down.svg);
+  height: 35px;
+  width: 35px;
+  background-size: cover;
+}
 .progress-bar{
     height: 12px;
     background-color: rgba(217, 217, 217, 1);

@@ -86,17 +86,39 @@
             </div> -->
 
             <!-- Reviews -->
+            <div
+            class="col-11 col-md-10 col-xxl-9 py-3 pt-md-0 pb-md-5 d-flex flex-column flex-md-row justify-content-between align-items-end align-items-md-center">
+            <div class="applied-filters-wrapper d-flex align-items-center align-self-start align-self-md-center overflow-scroll w-100"
+                style="scrollbar-width: none;">
+            </div>
+            <button (click)="openSideOverlay(bodyTpl, footerTpl, 'Filters', '')"
+                class="bg-transparent border-darkbrown border-1 rounded-5 py-2 px-4 filter-opener d-flex flex-nowrap gap-2">
+                <img src="./assets/images/view-all-contractors/Filter.svg" alt="">
+                <span class="py-1">Sort</span>
+            </button>
+        </div>
             <div class="col-11 col-md-10 col-xxl-9">
                 <div *ngFor="let review of portfolioData.reviews | slice: (currentPage-1)*2 : currentPage*2" class="py-3 my-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
                     style="background-color: rgba(255, 255, 255, 1);">
                     <p class="fs-28-24 fw-medium mb-0">{{review.title}}</p>
                     <div class="d-flex align-items-center mt-2 mb-3">
-                        <ng-container *ngFor="let i of [1,2,3,4,5]">
-                            <img [src]="i <= review.rating ? './assets/images/homepage/star-rated.svg' : './assets/images/homepage/star-unrated.svg'" 
-                                 style="max-width: 24px;" 
-                                 [alt]="i <= review.rating ? 'star-rated' : 'star-unrated'">
-                        </ng-container>
-                        <p class="fw-normal ms-2 mb-0 mt-1">({{review.rating}}.0)</p>
+                        <div class="review-stars">
+                                <div class="d-flex align-items-center">
+                                        <div class="d-flex">
+                                            <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                                                <img
+                                                    [src]="star <= review.ratingValue
+                                                        ? './assets/images/homepage/star-rated.svg'
+                                                        : star - 0.5 <= review.ratingValue
+                                                            ? './assets/images/homepage/star-half-rated.svg'
+                                                            : './assets/images/homepage/star-unrated.svg'"
+                                                    [alt]="star <= review.ratingValue ? 'star rated' : 'star unrated'">
+                                            </ng-container>
+                                </div>
+                                        <span class="mb-0 ms-2 mt-1">({{review.ratingValue}})</span>
+                            </div>
+                                </div>
+                        <!-- <p class="fw-normal ms-2 mb-0 mt-1">({{review.rating}})</p> -->
                     </div>
                     <p class="fs-16-14 fw-normal mb-0 review-description">{{review.description}}</p>
                 </div>
@@ -120,4 +142,115 @@
 
         </div>
     </div>
+    <ng-template #bodyTpl>
+        <form [formGroup]="filterForm">
+          <div class="filter1 px-0 py-4">
+            <div class="accordion" id="accordionExample">
+      
+            
+      
+          
+      
+              <!-- Ratings -->
+              <div class="accordion-item border-0">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false"
+                            aria-controls="collapseSix">
+                    Ratings
+                  </button>
+                </h2>
+                <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                  <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+                <ul class="list-unstyled d-flex flex-column gap-3">
+        <li *ngFor="let rating of [5, 4, 3, 2, 1]">
+          <input type="checkbox"
+                 [id]="rating + 'star'"
+                 [checked]="filterForm.get('ratings')?.value === rating"
+                 (change)="setRating(rating)" />
+                 
+          <label class="fs-16-14" [for]="rating + 'star'">
+            <div class="d-flex gap-2 align-items-center mb-1">
+              <div class="d-flex flex-nowrap gap-1">
+                <ng-container *ngFor="let star of [].constructor(5); let i = index">
+                  <img *ngIf="i < rating" src="./assets/images/homepage/star-rated.svg" />
+                  <img *ngIf="i >= rating" src="./assets/images/homepage/star-unrated.svg" />
+                </ng-container>
+              </div>
+              <p class="fw-normal mb-0 font h6">(+{{ rating }})</p>
+            </div>
+          </label>
+        </li>
+      </ul>
+      
+                  </div>
+                </div>
+              </div>
+
+                  <!-- Project Type -->
+                  <div class="accordion-item border-0">
+                     <h2 class="accordion-header">
+                        <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false"
+                            aria-controls="collapseFive">
+                        Project Type
+                      </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                      <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+                        <ul class="list-unstyled d-flex flex-column gap-3">
+                          <li>
+                            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
+                            <label class="fs-16-14" for="residential">Residential</label>
+                          </li>
+                          <li>
+                            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Commercial')" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
+                            <label class="fs-16-14" for="commercial">Commercial</label>
+                          </li>
+                        </ul>
+                    
+                      </div>
+                    </div>
+                  </div>
+                   <!-- Sort -->
+                   <div class="accordion-item border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed filter1-accordion-btn pe-0 ps-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseSort" aria-expanded="false"
+                            aria-controls="collapseSort">
+                            Sort
+                        </button>
+                    </h2>
+                    <div id="collapseSort" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body pt-0 border-2 border-bottom border-black">
+                            <ul class="list-unstyled d-flex flex-column gap-3 ps-2 ms-1">
+                                <li>
+                                    <input type="checkbox" class="filter-checkbox" name="filter-project-type"
+                                        id="A to Z">
+                                    <label class="fs-16-14" for="A to Z">A - Z</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" class="filter-checkbox" name="filter-project-type"
+                                        id="Z to A">
+                                    <label class="fs-16-14" for="Z to A">Z - A</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </form>
+      </ng-template>
+      
+      
+      <ng-template #footerTpl>
+        <div class="footer-btn-container w-100">
+          <div class="d-flex justify-content-center gap-3 px-4 mt-4 position-fixed py-4 bg-white"
+            style="bottom: 0; width: inherit; z-index: 100; border-bottom-left-radius: 15px;">
+            <button class="py-2 px-4 rounded-5 bg-transparent filter1-clear-button" type="button" (click)="onFilterClear()">Clear</button>
+            <button class="py-2 px-4 rounded-5 bg-darkbrown text-white filter1-apply-button" (click)="onFilter()">Apply</button>
+          </div>
+        </div>
+      </ng-template>
 

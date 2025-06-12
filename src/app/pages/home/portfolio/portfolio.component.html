@@ -408,7 +408,7 @@
                                     <p class="review-description">
                                         {{ review.description.length > 150 ? (review.description | slice:0:150) + '...' : review.description }}
                                     </p>
-                                    <a *ngIf="review.description.length > 150" (click)="$event.stopPropagation();readMoreClick(review.description,review.title,review.ratingValur,reviewModalBodyTpl,reviewModalBodyTpl,'')" class="read-more-link" >Read More</a>
+                                    <a *ngIf="review.description.length > 150" (click)="$event.stopPropagation();readMoreClick(review.description,review.title,review.ratingValue,reviewModalBodyTpl,reviewModalBodyTpl,'')" class="read-more-link" >Read More</a>
                                 </div>
                             </div>
                         </div>
@@ -499,17 +499,22 @@
     <ng-template #reviewModalBodyTpl> <div class="d-flex flex-column justify-content-around px-4">
                         <p class="review-name text-black fs-28-24 mb-0">{{readMoreTitle}}</p>
                         <div class="d-flex align-items-center mt-2 mb-3">
-                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
-                                alt="star-unrated">
-                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
-                                alt="star-unrated">
-                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
-                                alt="star-unrated">
-                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
-                                alt="star-unrated">
-                            <img src="./assets/images/homepage/star-unrated.svg" style="max-width: 24px;"
-                                alt="star-unrated">
-                            <p class="fw-normal ms-2 mb-0 mt-1">(0)</p>
+                           <div class="review-stars">
+                                <div class="d-flex align-items-center">
+                                        <div class="d-flex">
+                                            <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                                                <img
+                                                    [src]="star <= readMoreRating
+                                                        ? './assets/images/homepage/star-rated.svg'
+                                                        : star - 0.5 <= readMoreRating
+                                                            ? './assets/images/homepage/star-half-rated.svg'
+                                                            : './assets/images/homepage/star-unrated.svg'"
+                                                    [alt]="star <= readMoreRating ? 'star rated' : 'star unrated'">
+                                            </ng-container>
+                                </div>
+                                        <span class="mb-0 ms-2 mt-1">({{readMoreRating}})</span>
+                            </div>
+                                </div>
                         </div>
                         <p>{{readMoreReview}}</p>
                     </div></ng-template>
