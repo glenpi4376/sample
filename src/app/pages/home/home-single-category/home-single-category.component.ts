@@ -118,7 +118,7 @@ isModalVisible = false;
         if (response) {
           console.log(response)
           let listData:any[]=[]
-          debugger;
+          
           response.forEach((data:any)=>{
            listData.push({name: data.locationName, count: data.count})
           })
