@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ToasterComponent } from './components/toaster/toaster.component';
 
 import { CommonServiceLayerService } from '../services/common-service-layer.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet, ToasterComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

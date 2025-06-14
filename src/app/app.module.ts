@@ -5,11 +5,9 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
-
 import { appRoutes as routes } from './app.routes';
 import { HomeComponent } from './pages/home/home.component';
 import { NgSelectModule } from '@ng-select/ng-select';
-
 import { CarouselModule } from 'ngx-bootstrap/carousel';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { HomeModule } from './pages/home/home.module';
@@ -28,7 +26,6 @@ import { IwSideoverlayComponent } from './iw-sideoverlay/iw-sideoverlay.componen
 import { ScrollService } from './services/scroll.service';
 
 @NgModule({
-  declarations: [AppComponent,HomeComponent,TestComponent,IwSideoverlayComponent,CategoryComponent,IwCarouselComponent,AdminComponent,CardListComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -37,27 +34,31 @@ import { ScrollService } from './services/scroll.service';
     HttpClientModule,
     ReactiveFormsModule,
     RouterModule.forRoot(routes, {
-      scrollPositionRestoration: 'enabled' // This enables scrolling to top
+      scrollPositionRestoration: 'enabled'
     }),
-    
     NgSelectModule,
     SlickCarouselModule,
     CarouselModule,
- HomeModule,
- MobileSignupModule,
- NgbToastModule,
- ToasterModule,
- NgbModule
- 
-
-   
+    HomeModule,
+    MobileSignupModule,
+    NgbToastModule,
+    ToasterModule,
+    NgbModule,
+    // Standalone components
+    AppComponent,
+    HomeComponent,
+    TestComponent,
+    IwSideoverlayComponent,
+    CategoryComponent,
+    IwCarouselComponent,
+    AdminComponent,
+    CardListComponent
   ],
   providers: [
     { provide: LocationStrategy, useClass: PathLocationStrategy },
     LoaderServiceService,
     HttpLayerService,
     ScrollService
-  ],
-  bootstrap: [AppComponent]
+  ]
 })
 export class AppModule { }
