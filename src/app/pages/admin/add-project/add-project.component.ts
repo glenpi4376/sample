@@ -8,6 +8,8 @@ import { IwTextareaComponent } from '../../../components/iw-textarea/iw-textarea
 import { IwFileUploadComponent } from '../../../components/iw-file-upload/iw-file-upload.component';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
 import { Config } from '../config/config';
+import { ToasterService } from '../../../services/toaster.service';
+
 interface country{value:any,id:any}
 interface ProjectType {
   id: number;
@@ -29,17 +31,23 @@ selectedCheckboxes: any[] = [];
 selectedState:Array<any> = [];
 selectedCity:Array<any> = [];
 selectedCountry:Array<any> = [];
-toasterClass="hide"
 rolesType=[
 // { value: 'Admin', id: 'Admin' },
 { value: 'Service Provider', id: 'Service Provider' },
 ];
+categoryList=[
+  {value:'Select',id:'Select'},
+  {value:'Select Plus',id:'Select Plus'},
+  {value:'Luxury',id:'Luxury'},
+  {value:'Luxury Plus',id:'Luxury Plus'}
+]
 AdminRoles=[
   { value: 'Super Admin', id: 'Super Admin' },
   { value: 'Content Admin', id: 'Content Admin' },
   { value: 'Finance Admin', id: 'Finance Admin' },
   { value: 'Account Manager', id: 'Account Manager' },
 ];
+areaList:any=[];
 selectedFeatured:Array<any> = [];
 featuredList=[{value:'Yes',id:'Yes'},{value:'No',id:'No'}]
 projTypeList: ProjectType[] = [];
@@ -51,8 +59,8 @@ serviceProviderRoles=[
   { value: 'Legal Consultant', id: 'Legal Consultant' },
   { value: 'Cost Consultant', id: 'Cost Consultant' },
 ]
-countryList:Array<any> = [];;
-
+countryList:Array<any> = [];
+selectedArea:Array<any> = [];
 servicesOfferedList:Array<any> = [];;
 stateList:Array<any> = [];;
 cityList:Array<any> = [];;
@@ -60,6 +68,7 @@ roles:Array<any> = [];
 projType:any;
 selectedRoleType: Array<any> = [];
 selectedRole: Array<any> = [];
+selectedCategory: Array<any> = [];
 files: File[] = [];  // Store the dropped files
 isDragging: boolean = false;  // Track if the file is being dragged over the drop zone
 projectForm: FormGroup
@@ -94,12 +103,13 @@ ratingOptions = [
 ];
 selectedRating: Array<any> = [];
 
-constructor(private fb: FormBuilder,private http: CommonServiceLayerService) {
+constructor(private fb: FormBuilder,private http: CommonServiceLayerService, private toasterService: ToasterService) {
       this.projectForm = this.fb.group({
         stakeholderType:['',Validators.required],
         companyName:['',Validators.required],
         contactPerson:[''],
         mobile1:[''],
+        category:[''],
         projType:[''],
         mobile2:[''],
         address:[''],
@@ -351,296 +361,304 @@ onFilesSelected(event: any,projIndex:any,imageIndex:any): void {
   }
 }
 onFormSubmit(): void {
-  
-  this.isSubmitted=true;
-  // if(!this.projectForm.invalid){
-  
-  console.log(this.projectForm.value);
-  try{
-  let payload= new FormData();
-  let projectList:any=[];
-  let project={}
-  this.projects().controls.forEach((elt)=>{
-    console.log(elt.value)
-   // project={ images:[],executedViaApp:true,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
-    
-   project={ images:[],executedViaApp:true,projectValue:0,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
-    projectList.push(project)
-  })
-  let usp:any=[];  usp= [...usp, this.projectForm.controls['whychooseus1'].value, this.projectForm.controls['whychooseus2'].value,this.projectForm.controls['whychooseus3'].value,this.projectForm.controls['whychooseus4'].value];
-let processAndApproaches:any=[];
-// processAndApproaches=[...processAndApproaches,   {
-//   title: this.projectForm.controls['processAndApproach1'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach2'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach3'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach4'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach5'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach6'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach7'].value,
-//   description: "string"
-// },
-// {
-//   title: this.projectForm.controls['processAndApproach8'].value,
-//   description: "string"
-// },
-// ]
+  this.isSubmitted = true;
+  console.log(this.projectForm) 
+  if (this.projectForm.valid) {
+    try {
+      console.log(this.projectForm.value);
+      let payload= new FormData();
+      let projectList:any=[];
+      let project={}
+      this.projects().controls.forEach((elt)=>{
+        console.log(elt.value)
+       // project={ images:[],executedViaApp:true,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
+        
+       project={ images:[],executedViaApp:true,projectValue:0,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
+        projectList.push(project)
+      })
+      let usp:any=[];  usp= [...usp, this.projectForm.controls['whychooseus1'].value, this.projectForm.controls['whychooseus2'].value,this.projectForm.controls['whychooseus3'].value,this.projectForm.controls['whychooseus4'].value];
+    let processAndApproaches:any=[];
+    // processAndApproaches=[...processAndApproaches,   {
+    //   title: this.projectForm.controls['processAndApproach1'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach2'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach3'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach4'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach5'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach6'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach7'].value,
+    //   description: "string"
+    // },
+    // {
+    //   title: this.projectForm.controls['processAndApproach8'].value,
+    //   description: "string"
+    // },
+    // ]
 
-console.log(this.projectForm)
+    console.log(this.projectForm)
 
- let data1={
-  stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
-  companyName:this.projectForm.controls['companyName'].value,
-  gsT_reg_number: this.projectForm.controls['gstNo'].value,
-  cardTitle: this.projectForm.controls['cardTitle'].value,
-  estd_year: parseInt(this.projectForm.controls['establishedYear'].value),
-  mobileNumber2:this.projectForm.controls['mobile2'].value,
-mobileNumber1:this.projectForm.controls['mobile1'].value,
-  websiteLink: this.projectForm.controls['websiteURL'].value,
-  personOfContact: this.projectForm.controls['contactPerson'].value,
-  anualTurnover: parseInt(this.projectForm.controls['annualTover'].value),
-   projectType:[this.projectForm.controls['projType'].value],
-  // projectType:['Commercial'],
-  style:["Contemporary"],
-  starRating: parseInt(this.projectForm.controls['rating'].value)? parseInt(this.projectForm.controls['rating'].value):0,
-  protfolioInfo: {
-      tagLine: this.projectForm.controls['tagLine'].value,
-      description: this.projectForm.controls['tagLineDesc'].value,
-      showreelURL:this.projectForm.controls['showReelLink'].value,
-      uniqueSellingPropositions: usp,
-      processAndApproaches: [
-          {
-              title: this.projectForm.controls['processAndApproach1'].value,
-              description: this.projectForm.controls['processAndApproachDesc1'].value
+     let data1={
+      stakeHolderTypeId: this.projectForm.controls['stakeholderType'].value ,
+      companyName:this.projectForm.controls['companyName'].value,
+      gsT_reg_number: this.projectForm.controls['gstNo'].value,
+      cardTitle: this.projectForm.controls['cardTitle'].value,
+      estd_year: parseInt(this.projectForm.controls['establishedYear'].value),
+      mobileNumber2:this.projectForm.controls['mobile2'].value,
+    mobileNumber1:this.projectForm.controls['mobile1'].value,
+      websiteLink: this.projectForm.controls['websiteURL'].value,
+      personOfContact: this.projectForm.controls['contactPerson'].value,
+      anualTurnover: parseInt(this.projectForm.controls['annualTover'].value),
+       projectType:[this.projectForm.controls['projType'].value],
+      // projectType:['Commercial'],
+      style:["Contemporary"],
+      starRating: parseInt(this.projectForm.controls['rating'].value)? parseInt(this.projectForm.controls['rating'].value):0,
+      protfolioInfo: {
+          tagLine: this.projectForm.controls['tagLine'].value,
+          description: this.projectForm.controls['tagLineDesc'].value,
+          showreelURL:this.projectForm.controls['showReelLink'].value,
+          uniqueSellingPropositions: usp,
+          processAndApproaches: [
+              {
+                  title: this.projectForm.controls['processAndApproach1'].value,
+                  description: this.projectForm.controls['processAndApproachDesc1'].value
+              },
+              {
+                title: this.projectForm.controls['processAndApproach2'].value,
+                description: this.projectForm.controls['processAndApproachDesc2'].value
+            },
+            {
+              title: this.projectForm.controls['processAndApproach3'].value,
+              description: this.projectForm.controls['processAndApproachDesc3'].value
           },
           {
-            title: this.projectForm.controls['processAndApproach2'].value,
-            description: this.projectForm.controls['processAndApproachDesc2'].value
+            title: this.projectForm.controls['processAndApproach4'].value,
+            description: this.projectForm.controls['processAndApproachDesc4'].value
         },
         {
-          title: this.projectForm.controls['processAndApproach3'].value,
-          description: this.projectForm.controls['processAndApproachDesc3'].value
+          title: this.projectForm.controls['processAndApproach5'].value,
+          description: this.projectForm.controls['processAndApproachDesc5'].value
       },
       {
-        title: this.projectForm.controls['processAndApproach4'].value,
-        description: this.projectForm.controls['processAndApproachDesc4'].value
+        title: this.projectForm.controls['processAndApproach6'].value,
+        description: this.projectForm.controls['processAndApproachDesc6'].value
     },
     {
-      title: this.projectForm.controls['processAndApproach5'].value,
-      description: this.projectForm.controls['processAndApproachDesc5'].value
-  },
-  {
-    title: this.projectForm.controls['processAndApproach6'].value,
-    description: this.projectForm.controls['processAndApproachDesc6'].value
-},
-{
-  title: this.projectForm.controls['processAndApproach7'].value,
-  description: this.projectForm.controls['processAndApproachDesc7'].value
-},
-{
-  title: this.projectForm.controls['processAndApproach8'].value,
-  description: this.projectForm.controls['processAndApproachDesc8'].value
-},
+      title: this.projectForm.controls['processAndApproach7'].value,
+      description: this.projectForm.controls['processAndApproachDesc7'].value
+    },
+    {
+      title: this.projectForm.controls['processAndApproach8'].value,
+      description: this.projectForm.controls['processAndApproachDesc8'].value
+    },
+          ],
+           servicesOffered: this.projectForm.controls['servicesOffered'].value.split(', ').filter(Boolean)
+          },
+      projects: projectList,
+      // imagesForCards: [
+          
+      // ],
+      // ranking: 0,
+     
+      // budgets: [
+      //     {
+      //         rate: 0,
+      //         currency: "string"
+      //     }
+      // ],
+
+
+
+      areaDetails: [
+          {
+              locationId: this.projectForm.controls['locationPin'].value,
+              areaName: this.projectForm.controls['area'].value,
+              zipCode: this.projectForm.controls['pinCode'].value
+          }
       ],
-       servicesOffered: this.projectForm.controls['servicesOffered'].value.split(', ').filter(Boolean)
-      },
-  projects: projectList,
-  // imagesForCards: [
+      name: this.projectForm.controls['companyName'].value,
+      email: this.projectForm.controls['email'].value,
+
       
-  // ],
-  // ranking: 0,
- 
-  // budgets: [
-  //     {
-  //         rate: 0,
-  //         currency: "string"
-  //     }
-  // ],
+      locations: [
+          {
+              countryDetails: {
+                  id: (this.projectForm.controls['country'].value.id).id,
+                  countryCode: this.projectForm.controls['country'].value.id.countryCode,
+                  name: this.projectForm.controls['country'].value.id.name,
+                  currency: this.projectForm.controls['country'].value.id.currency,
+                  currencySymbol:this.projectForm.controls['country'].value.id.currencySymbol
+              },
+              regionDetails: {
+                  id: this.projectForm.controls['state'].value.id,
+                  countryId: this.projectForm.controls['country'].value.id.id,
+                  name: this.projectForm.controls['state'].value.name
+              },
+              cityDetails: {
+                  id: this.projectForm.controls['city'].value.id,
+                  regionId: this.projectForm.controls['state'].value.id,
+                  name: this.projectForm.controls['city'].value.name
+              },
+              defaultLocation: true
+          }
+      ],
+     
+      address1:this.projectForm.controls['address'].value,
+      address2:"string",
+      address3:"string",
+      address4:"string"
+    }
+    //   let data={
+    //     stakeHolderTypeId:this.projectForm.controls['stakeholderType'].value,
+    //     companyName:this.projectForm.controls['companyName'].value,
+    // contactPerson:this.projectForm.controls['contactPerson'].value,
+    // landPhone:this.projectForm.controls['mobile1'].value,
+    // mobileNumber:this.projectForm.controls['mobile2'].value,
+    // address1:this.projectForm.controls['address'].value,
+    // country:this.projectForm.controls['country'].value.id,
+    // state:this.projectForm.controls['state'].value.id,
+    // city:this.projectForm.controls['city'].value.id,
+    // area:this.projectForm.controls['area'].value,
+    // establishedYear:this.projectForm.controls['establishedYear'].value,
+    // pinCode:this.projectForm.controls['pinCode'].value,
+    // email:this.projectForm.controls['email'].value,
+    // websiteLink:this.projectForm.controls['websiteURL'].value,
 
+    // locationPin:this.projectForm.controls['locationPin'].value,
+    // anual_Turnover:this.projectForm.controls['annualTover'].value,
+    // gsT_reg_number:this.projectForm.controls['gstNo'].value,
+    // protfolioInfo: {
+    //   tagLine: this.projectForm.controls['tagLine'].value,
+    //   description: this.projectForm.controls['tagLineDesc'].value,
+    //   uniqueSellingPropositions: usp,
+    //   servicesOffered: this.getSelectedCheckboxes()},
+    // showReelLink:this.projectForm.controls['showReelLink'].value,
 
+    // whychooseus1:this.projectForm.controls['whychooseus1'].value,
+    // whychooseus2:this.projectForm.controls['whychooseus2'].value,
+    // whychooseus3:this.projectForm.controls['whychooseus3'].value,
+    // whychooseus4:this.projectForm.controls['whychooseus4'].value,
+    // whychooseus5:this.projectForm.controls['whychooseus5'].value,
+    // processAndApproach1:this.projectForm.controls['processAndApproach1'].value,
+    // processAndApproach2:this.projectForm.controls['processAndApproach2'].value,
+    // processAndApproach3:this.projectForm.controls['processAndApproach3'].value,
+    // processAndApproach4:this.projectForm.controls['processAndApproach4'].value,
+    // processAndApproach5:this.projectForm.controls['processAndApproach5'].value,
+    // processAndApproach6:this.projectForm.controls['processAndApproach6'].value,
+    // processAndApproach7:this.projectForm.controls['processAndApproach7'].value,
+    // processAndApproach8:this.projectForm.controls['processAndApproach8'].value,
+    // projects:projectList
 
-  areaDetails: [
-      {
-          locationId: this.projectForm.controls['locationPin'].value,
-          areaName: this.projectForm.controls['area'].value,
-          zipCode: this.projectForm.controls['pinCode'].value
-      }
-  ],
-  name: this.projectForm.controls['companyName'].value,
-  email: this.projectForm.controls['email'].value,
+    //   }
 
-  
-  locations: [
-      {
-          countryDetails: {
-              id: (this.projectForm.controls['country'].value.id).id,
-              countryCode: this.projectForm.controls['country'].value.id.countryCode,
-              name: this.projectForm.controls['country'].value.id.name,
-              currency: this.projectForm.controls['country'].value.id.currency,
-              currencySymbol:this.projectForm.controls['country'].value.id.currencySymbol
-          },
-          regionDetails: {
-              id: this.projectForm.controls['state'].value.id,
-              countryId: this.projectForm.controls['country'].value.id.id,
-              name: this.projectForm.controls['state'].value.name
-          },
-          cityDetails: {
-              id: this.projectForm.controls['city'].value.id,
-              regionId: this.projectForm.controls['state'].value.id,
-              name: this.projectForm.controls['city'].value.name
-          },
-          defaultLocation: true
-      }
-  ],
- 
-  address1:this.projectForm.controls['address'].value,
-  address2:"string",
-  address3:"string",
-  address4:"string"
-}
-//   let data={
-//     stakeHolderTypeId:this.projectForm.controls['stakeholderType'].value,
-//     companyName:this.projectForm.controls['companyName'].value,
-// contactPerson:this.projectForm.controls['contactPerson'].value,
-// landPhone:this.projectForm.controls['mobile1'].value,
-// mobileNumber:this.projectForm.controls['mobile2'].value,
-// address1:this.projectForm.controls['address'].value,
-// country:this.projectForm.controls['country'].value.id,
-// state:this.projectForm.controls['state'].value.id,
-// city:this.projectForm.controls['city'].value.id,
-// area:this.projectForm.controls['area'].value,
-// establishedYear:this.projectForm.controls['establishedYear'].value,
-// pinCode:this.projectForm.controls['pinCode'].value,
-// email:this.projectForm.controls['email'].value,
-// websiteLink:this.projectForm.controls['websiteURL'].value,
-
-// locationPin:this.projectForm.controls['locationPin'].value,
-// anual_Turnover:this.projectForm.controls['annualTover'].value,
-// gsT_reg_number:this.projectForm.controls['gstNo'].value,
-// protfolioInfo: {
-//   tagLine: this.projectForm.controls['tagLine'].value,
-//   description: this.projectForm.controls['tagLineDesc'].value,
-//   uniqueSellingPropositions: usp,
-//   servicesOffered: this.getSelectedCheckboxes()},
-// showReelLink:this.projectForm.controls['showReelLink'].value,
-
-// whychooseus1:this.projectForm.controls['whychooseus1'].value,
-// whychooseus2:this.projectForm.controls['whychooseus2'].value,
-// whychooseus3:this.projectForm.controls['whychooseus3'].value,
-// whychooseus4:this.projectForm.controls['whychooseus4'].value,
-// whychooseus5:this.projectForm.controls['whychooseus5'].value,
-// processAndApproach1:this.projectForm.controls['processAndApproach1'].value,
-// processAndApproach2:this.projectForm.controls['processAndApproach2'].value,
-// processAndApproach3:this.projectForm.controls['processAndApproach3'].value,
-// processAndApproach4:this.projectForm.controls['processAndApproach4'].value,
-// processAndApproach5:this.projectForm.controls['processAndApproach5'].value,
-// processAndApproach6:this.projectForm.controls['processAndApproach6'].value,
-// processAndApproach7:this.projectForm.controls['processAndApproach7'].value,
-// processAndApproach8:this.projectForm.controls['processAndApproach8'].value,
-// projects:projectList
-
-//   }
-
-  payload.append('stakeHolderDetails',JSON.stringify(data1))
-  payload.append('companyLogo',this.projectForm.controls['companyLogo'].value)
-  payload.append('regDoc',this.projectForm.controls['regDoc'].value)
-  payload.append('gstReg',this.projectForm.controls['gstReg'].value)
-  payload.append('factoryLicence',this.projectForm.controls['factoryLicence'].value)
-  payload.append('bannerImage1',this.projectForm.controls['bannerImage1'].value)
-  payload.append('bannerImage2',this.projectForm.controls['bannerImage2'].value)
-  payload.append('cardImage1',this.projectForm.controls['cardImage1'].value)
-  payload.append('cardImage2',this.projectForm.controls['cardImage2'].value)
-  payload.append('cardImage3',this.projectForm.controls['cardImage3'].value)
-  payload.append('cardImage4',this.projectForm.controls['cardImage4'].value)
-  payload.append('cardImage5',this.projectForm.controls['cardImage5'].value)
-  payload.append('rating', this.projectForm.controls['rating'].value)
-  if(this.projectForm.controls['projects'].value.length > 0 ){
-    this.projectForm.controls['projects'].value.forEach((project:any,i:number)=>{
-      if(project.imageArray.length > 0){
-        project.imageArray.forEach((img:any,j:number)=>{
-          payload.append('project-'+i+'-'+j,img.image)
-            j++;
+      payload.append('stakeHolderDetails',JSON.stringify(data1))
+      payload.append('companyLogo',this.projectForm.controls['companyLogo'].value)
+      payload.append('regDoc',this.projectForm.controls['regDoc'].value)
+      payload.append('gstReg',this.projectForm.controls['gstReg'].value)
+      payload.append('factoryLicence',this.projectForm.controls['factoryLicence'].value)
+      payload.append('bannerImage1',this.projectForm.controls['bannerImage1'].value)
+      payload.append('bannerImage2',this.projectForm.controls['bannerImage2'].value)
+      payload.append('cardImage1',this.projectForm.controls['cardImage1'].value)
+      payload.append('cardImage2',this.projectForm.controls['cardImage2'].value)
+      payload.append('cardImage3',this.projectForm.controls['cardImage3'].value)
+      payload.append('cardImage4',this.projectForm.controls['cardImage4'].value)
+      payload.append('cardImage5',this.projectForm.controls['cardImage5'].value)
+      payload.append('rating', this.projectForm.controls['rating'].value)
+      if(this.projectForm.controls['projects'].value.length > 0 ){
+        this.projectForm.controls['projects'].value.forEach((project:any,i:number)=>{
+          if(project.imageArray.length > 0){
+            project.imageArray.forEach((img:any,j:number)=>{
+              payload.append('project-'+i+'-'+j,img.image)
+                j++;
+            })
+          }
         })
       }
-    })
-  }
-  let i = 0; // Project index
-  
-
-  
-
-//   this.projects().controls.forEach((proj)=>{
-
-//     console.log(proj.value)
-//     projectList.push(project)
-//     let j=0
-//     console.log(this.getImages(i))
-//     this.getImages(i).controls.forEach((img)=>{
-//       const imageArray = this.projects().at(i).get('imageArray')?.value; // Get the entire array
-// const imageAtIndexJ = imageArray[j];
-// console.log(imageAtIndexJ)
-// console.log(JSON.stringify(imageAtIndexJ))
-//     payload.append('project-'+i+'-'+j,imageAtIndexJ.image)
-//    j++;
-//   })
-//   projectList=[];
-//   i++
-//   })
-
-  for (const [key, value] of (payload as any).entries()) {
-    console.log(`${key}:`, value);
-  }
-  
-  const request: RequestPayLoadFormat = {
-
-    api: 'ADD_STAKEHOLDER',
-
-    method: 'postFile',
-
-    type: 'API',
-
-    loader: true,
-
-    formData: payload,
-
-    hideErrorMessage: false
-  };
-
-console.log(request)
-
-  this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-    if (response) {
-      console.log(response)
-      let listData:any[]=[]
-      response.forEach((data:any)=>{
-       listData.push({value:data.name,id:data.id})
-      })
+      let i = 0; // Project index
       
-      this.countryList=listData;
-  
-    } 
-  })
-} catch (error) { console.error(error) }
-// }
+
+      
+
+    //   this.projects().controls.forEach((proj)=>{
+
+    //     console.log(proj.value)
+    //     projectList.push(project)
+    //     let j=0
+    //     console.log(this.getImages(i))
+    //     this.getImages(i).controls.forEach((img)=>{
+    //       const imageArray = this.projects().at(i).get('imageArray')?.value; // Get the entire array
+    // const imageAtIndexJ = imageArray[j];
+    // console.log(imageAtIndexJ)
+    // console.log(JSON.stringify(imageAtIndexJ))
+    //     payload.append('project-'+i+'-'+j,imageAtIndexJ.image)
+    //    j++;
+    //   })
+    //   projectList=[];
+    //   i++
+    //   })
+
+      for (const [key, value] of (payload as any).entries()) {
+        console.log(`${key}:`, value);
+      }
+      
+      const request: RequestPayLoadFormat = {
+
+        api: 'ADD_STAKEHOLDER',
+
+        method: 'postFile',
+
+        type: 'API',
+
+        loader: true,
+
+        formData: payload,
+
+        hideErrorMessage: false
+      };
+
+    console.log(request)
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+
+
+        if (response) {
+          console.log(response)
+          let listData:any[]=[]
+          response.forEach((data:any)=>{
+           listData.push({value:data.name,id:data.id})
+          })
+          
+          this.countryList=listData;
+      
+        } 
+      })
+
+      // Add success message after successful submission
+      this.toasterService.showSuccess('Project added successfully!');
+      
+    } catch (error) {
+      // Add error message for failed submission
+      this.toasterService.showError('Failed to add project. Please try again.');
+    }
+  } else {
+    this.toasterService.showError('Please fill all mandatory fields');
+  }
 }
 getProjectType() {
   try {
@@ -791,6 +809,63 @@ console.log(request)
         
         this.countryList=listData;
         console.log(this.countryList)
+        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+        // console.log(ArchitectList)
+        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
+        // console.log(groupList)
+        // let categorydict : { [key: string]: any[] } = {};
+        // groupList.forEach((data)=>{
+        //  categorydict[data] = [];
+        // })
+        // const apiResponse=response;
+        // apiResponse.forEach((item)=>{
+        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
+        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
+        //   }
+        // })
+        // console.log(categorydict)
+    
+      } 
+    })
+  } catch (error) { console.error(error) }
+}
+getAreaList(stakeholderId:any) {
+  try {
+
+    let payLoad: any = {};
+
+
+
+     const request: RequestPayLoadFormat = {
+      loadURL: Config.BASE_POINT_API + 'Config/Filter/Location/List/' + stakeholderId,
+
+      method: 'get',
+      //  paramVal:country.id,
+      type: 'API',
+
+      loader: true,
+
+      payLoad: payLoad,
+
+      hideErrorMessage: false,
+      api: ''
+    };
+
+
+console.log(request)
+
+    this.http.API_REQUEST(request).subscribe((response: any) => {
+
+
+      if (response) {
+        console.log(response)
+        let listData:any[]=[]
+        response.forEach((data:any)=>{
+         listData.push({value:data.name,id:data})
+        })
+        
+        this.areaList=listData;
+        console.log(this.areaList)
         // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
         // console.log(ArchitectList)
         // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
@@ -976,12 +1051,20 @@ console.log(request)
 removeProject(index: number): void {
   this.projects().removeAt(index);
 }
+selectedCategoryEvent(event:any){
+  
+  this.selectedCategory=[(event)];
+  console.log(this.selectedRole)
+  this.projectForm.patchValue({category:event.id})
+  console.log(this.projectForm)
+}
 selectedRoleEvent(event:any){
   
   this.selectedRole=[(event)];
   console.log(this.selectedRole)
   this.projectForm.patchValue({stakeholderType:event.id})
   console.log(this.projectForm)
+  this.getAreaList(event.id);
 }
 selectedRoleTypeEvent(event:any){
   
@@ -995,6 +1078,9 @@ this.roles=this.AdminRoles;
     this.getServiceProvider();
   }
 }
+selectedAreaEvent(area:any){
+   this.projectForm.patchValue({area:area})
+  }
 selectedCountryEvent(country:any){
   console.log(country)
   this.projectForm.patchValue({country:country})
@@ -1033,12 +1119,7 @@ onFileUpload(event:any,type:any){
 }
 
 }
-showToaster(){
-  this.toasterClass="show"
-}
-closeToaster(){
-  this.toasterClass="hide" 
-}
+
 ischecked: boolean = false
   checkAllTrades: boolean = false
   checkboxes = [
