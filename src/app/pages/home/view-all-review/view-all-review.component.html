@@ -116,13 +116,13 @@
                                             </ng-container>
                                 </div>
                                         <span class="mb-0 ms-2 mt-1">({{review.ratingValue}})</span>
-                            </div>
-                                </div>
+                    </div>
+                </div>
                         <!-- <p class="fw-normal ms-2 mb-0 mt-1">({{review.rating}})</p> -->
                     </div>
                     <p class="fs-16-14 fw-normal mb-0 review-description">{{review.description}}</p>
                 </div>
-            </div>
+                    </div>
             <!-- Pagination -->
             <div class="d-flex align-items-center gap-3 my-5 reviews-pagination pagination-container" *ngIf="totalPages > 0">
                 <p class="mb-0 reviews-previous" [class.disabled]="currentPage === 1" (click)="changePage(currentPage-1)">Previous</p>
@@ -137,11 +137,11 @@
                     </button>
                 </div>
                 <p class="mb-0 reviews-next" [class.disabled]="currentPage === totalPages" (click)="changePage(currentPage+1)">Next</p>
-            </div>
-            
+                </div>
 
-        </div>
-    </div>
+
+                    </div>
+                </div>
     <ng-template #bodyTpl>
         <form [formGroup]="filterForm">
           <div class="filter1 px-0 py-4">
@@ -176,16 +176,16 @@
                   <img *ngIf="i < rating" src="./assets/images/homepage/star-rated.svg" />
                   <img *ngIf="i >= rating" src="./assets/images/homepage/star-unrated.svg" />
                 </ng-container>
-              </div>
+                    </div>
               <p class="fw-normal mb-0 font h6">(+{{ rating }})</p>
-            </div>
+                </div>
           </label>
         </li>
       </ul>
       
-                  </div>
+                    </div>
                 </div>
-              </div>
+                </div>
 
                   <!-- Project Type -->
                   <div class="accordion-item border-0">
@@ -209,9 +209,9 @@
                           </li>
                         </ul>
                     
-                      </div>
+                </div>
                     </div>
-                  </div>
+                </div>
                    <!-- Sort -->
                    <div class="accordion-item border-0">
                     <h2 class="accordion-header">
@@ -235,11 +235,11 @@
                                     <label class="fs-16-14" for="Z to A">Z - A</label>
                                 </li>
                             </ul>
-                        </div>
+                </div>
                     </div>
                 </div>
             </div>
-          </div>
+                </div>
         </form>
       </ng-template>
       

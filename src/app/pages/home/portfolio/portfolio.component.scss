@@ -813,3 +813,29 @@ input[type=number] {
     font-size: 18px;
   }
 }
+
+.portfolio-link-copy-btn {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  
+  &:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.portfolio-share-link {
+  &:focus {
+    border-color: var(--clr-dark-brown) !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+  padding-right: 80px !important; // Make room for the copy button
+}
