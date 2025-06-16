@@ -620,8 +620,8 @@ onViewAllReviewClick(){
   }
 
   private updateDisplayUrl() {
-    if (this.currentUrl.length > 40) {
-      this.displayUrl = this.currentUrl.substring(0, 40) + '...';
+    if (this.currentUrl.length > 25) {
+      this.displayUrl = this.currentUrl.substring(0, 25) + '...';
     } else {
       this.displayUrl = this.currentUrl;
     }
