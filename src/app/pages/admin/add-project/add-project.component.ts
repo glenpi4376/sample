@@ -362,6 +362,7 @@ onFilesSelected(event: any,projIndex:any,imageIndex:any): void {
 }
 onFormSubmit(): void {
   this.isSubmitted = true;
+  
   console.log(this.projectForm) 
   if (this.projectForm.valid) {
     try {

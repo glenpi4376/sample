@@ -158,7 +158,7 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       const text = desc.nativeElement.textContent || '';
       const words = text.trim().split(/\s+/);
 
-      if (words.length > 40) {
+    if (words.length > 40) {
         const shortText = words.slice(0, 40).join(' ') + '...';
         desc.nativeElement.textContent = shortText;
 
@@ -171,12 +171,12 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
 
         let expanded = false;
         readMoreBtn.addEventListener('click', () => {
-          if (!expanded) {
+            if (!expanded) {
             desc.nativeElement.textContent = text;
-            readMoreBtn.textContent = 'Read Less';
-          } else {
+                readMoreBtn.textContent = 'Read Less';
+            } else {
             desc.nativeElement.textContent = shortText;
-            readMoreBtn.textContent = 'Read More';
+                readMoreBtn.textContent = 'Read More';
           }
           expanded = !expanded;
         });
@@ -203,18 +203,18 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
   getPortfolio(category:any){
     try{
       let payLoad: any = {};
-      const request: RequestPayLoadFormat = {
-        loadURL: Config.BASE_POINT_API + 'StakeHolder/Get/' + category,
-        method: 'get',
-        type: 'API',
-        loader: true,
-        payLoad: payLoad,
-        hideErrorMessage: false,
-        api: '',
+    const request: RequestPayLoadFormat = {
+      loadURL: Config.BASE_POINT_API + 'StakeHolder/Get/' + category,
+      method: 'get',
+      type: 'API',
+      loader: true,
+      payLoad: payLoad,
+      hideErrorMessage: false,
+       api: '',
         requiresAuth: false
-      };
-      
-      this.http.API_REQUEST(request).subscribe((response: any) => {
+    };
+    
+    this.http.API_REQUEST(request).subscribe((response: any) => {
         if(response){
           console.log('API Response:', response);
           this.rawUrl = response.protfolioInfo.showreelURL;
@@ -249,7 +249,7 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
           this.portfolioData.projects=response.projects;
           
           this.setupPagination();
-        }
+    }
       });
     } catch (error: any) {
       console.error(error);

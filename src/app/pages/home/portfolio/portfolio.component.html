@@ -550,8 +550,8 @@
                         </div> -->
                     </div>
                     <div class="w-100 d-flex px-4 position-relative mb-4">
-                        <input type="text" [value]="currentUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;">
-                        <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">Copy</button>
+                        <input type="text" [value]="displayUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;" readonly>
+                        <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">{{copyButtonText}}</button>
                     </div>
                 </div>
             </div>
@@ -626,8 +626,8 @@
             </div> -->
         </div>
         <div class="w-100 d-flex px-4 position-relative mb-4">
-            <input type="text" [value]="currentUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;">
-            <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">Copy</button>
+            <input type="text" [value]="displayUrl" class="w-100 rounded-3 py-2 ps-3 portfolio-share-link" style="border: 2px solid lightgray;" readonly>
+            <button class="py-1 px-3 bg-darkbrown text-white rounded-5 position-absolute portfolio-link-copy-btn" style="right: 7%; top: 4px;" (click)="copyShareLink()">{{copyButtonText}}</button>
         </div>
     </ng-template>
     <!-- Connect Now button -->

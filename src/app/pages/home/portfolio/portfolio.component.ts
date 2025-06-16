@@ -153,6 +153,9 @@ starRating:any = '';
   public shareUrl: string;
   public shareTitle: string = 'Check out this amazing portfolio!';
   public shareText: string = 'I found this amazing portfolio on Inweaver. Take a look!';
+  public copyButtonText = 'Copy';
+  private copyButtonTimeout: any;
+  public displayUrl: string = '';
 
   constructor(
     private router: Router,
@@ -187,6 +190,7 @@ starRating:any = '';
   this.currentUrl = window.location.href;
   this.shareUrl = encodeURIComponent(this.currentUrl);
   this.appComponent = this.injector.get(AppComponent);
+  this.updateDisplayUrl();
 }  
 
 private setCssVariables() {
@@ -615,12 +619,32 @@ onViewAllReviewClick(){
     window.open(`https://wa.me/?text=${text}`, '_blank');
   }
 
-  copyShareLink() {
-    const shareLinkInput = document.querySelector('.portfolio-share-link') as HTMLInputElement;
-    if (shareLinkInput) {
-      shareLinkInput.select();
-      document.execCommand('copy');
-      // You might want to show a tooltip or notification here
+  private updateDisplayUrl() {
+    if (this.currentUrl.length > 25) {
+      this.displayUrl = this.currentUrl.substring(0, 25) + '...';
+    } else {
+      this.displayUrl = this.currentUrl;
+    }
+  }
+
+  async copyShareLink() {
+    try {
+      await navigator.clipboard.writeText(this.currentUrl);
+      
+      // Change button text
+      this.copyButtonText = 'Copied!';
+      
+      // Clear any existing timeout
+      if (this.copyButtonTimeout) {
+        clearTimeout(this.copyButtonTimeout);
+      }
+      
+      // Set timeout to revert text back
+      this.copyButtonTimeout = setTimeout(() => {
+        this.copyButtonText = 'Copy';
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
     }
   }
 
