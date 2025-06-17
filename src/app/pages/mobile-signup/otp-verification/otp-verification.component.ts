@@ -53,7 +53,7 @@ export class OtpVerificationComponent {
   }
 
   onKeyUp(event: KeyboardEvent, index: number): void {
-    
+    debugger;
     const input = event.target as HTMLInputElement;
     const value = input.value;
 
@@ -130,7 +130,7 @@ startTimer(): void {
   }
   onInputChange(event: Event, index: number): void {
     
- 
+ debugger;
     const inputElement = event.target as HTMLInputElement
     const input = inputElement.value;
 
@@ -270,7 +270,7 @@ OnOTPSubmit(){
   }
   validateOtp(){
   
-   
+   debugger;
     try {
 console.log(this.otp)     
 
