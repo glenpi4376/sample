@@ -5,6 +5,7 @@ import { Navigation } from 'swiper/modules';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
+import { LoaderServiceService } from '../../../components/loader/loader-service.service';
 
 @Component({
   selector: 'app-otp-verification',
@@ -14,7 +15,8 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
   styleUrl: './otp-verification.component.scss'
 })
 export class OtpVerificationComponent {
-  constructor(private router: Router,private route: ActivatedRoute,private http: CommonServiceLayerService) {}
+  constructor(private router: Router,
+    private loaderService: LoaderServiceService,private route: ActivatedRoute,private http: CommonServiceLayerService) {}
   @ViewChildren('otpInput') otpInputs!: QueryList<ElementRef>;
   otpContinueBtn!: HTMLButtonElement | null;
   isSubmitted=false;
@@ -53,7 +55,7 @@ export class OtpVerificationComponent {
   }
 
   onKeyUp(event: KeyboardEvent, index: number): void {
-    debugger;
+    
     const input = event.target as HTMLInputElement;
     const value = input.value;
 
@@ -130,7 +132,7 @@ startTimer(): void {
   }
   onInputChange(event: Event, index: number): void {
     
- debugger;
+ 
     const inputElement = event.target as HTMLInputElement
     const input = inputElement.value;
 
@@ -270,7 +272,7 @@ OnOTPSubmit(){
   }
   validateOtp(){
   
-   debugger;
+   
     try {
 console.log(this.otp)     
 

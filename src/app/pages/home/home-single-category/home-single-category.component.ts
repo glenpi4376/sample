@@ -12,6 +12,8 @@ import { FilterComponent } from '../../../components/filter/filter.component';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
 import { ReactiveFormsModule, FormGroup, FormBuilder, FormArray, Validators } from '@angular/forms';
 import { Config } from '../../admin/config/config';
+import { LoaderServiceService } from '../../../components/loader/loader-service.service';
+
 interface AppliedFilter {
   filterCategory: string;
   filterId: string;
@@ -51,7 +53,9 @@ export class HomeSingleCategoryComponent {
     private appComponent: AppComponent, // Replace 'any' with the actual type of appComponent if known
     private http: CommonServiceLayerService,
      private cdr: ChangeDetectorRef,
-     private fb: FormBuilder
+     private fb: FormBuilder,
+     
+    private loaderService: LoaderServiceService
 ) {
   
 }  

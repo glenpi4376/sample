@@ -168,6 +168,7 @@ constructor(private fb: FormBuilder,private http: CommonServiceLayerService, pri
         projects:this.fb.array([]),
       })}
  ngOnInit(): void {
+ 
   this.addnewproj()
   this.getCountry();
   this.getProjectType();
@@ -636,22 +637,22 @@ onFormSubmit(): void {
     console.log(request)
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
         if (response) {
           console.log(response)
-          let listData:any[]=[]
-          response.forEach((data:any)=>{
-           listData.push({value:data.name,id:data.id})
-          })
           
-          this.countryList=listData;
-      
+          // Add success message after successful form submission
+          setTimeout(() => {
+            this.toasterService.showSuccess('Project added successfully!');
+          }, 500);
         } 
+      }, (error) => {
+        // Handle error case
+        setTimeout(() => {
+          this.toasterService.showError('Failed to add project. Please try again.');
+        }, 500);
       })
 
-      // Add success message after successful submission
-      this.toasterService.showSuccess('Project added successfully!');
+    
       
     } catch (error) {
       // Add error message for failed submission
@@ -660,6 +661,8 @@ onFormSubmit(): void {
   } else {
     this.toasterService.showError('Please fill all mandatory fields');
   }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 getProjectType() {
   try {
@@ -838,7 +841,7 @@ getAreaList(stakeholderId:any) {
 
 
      const request: RequestPayLoadFormat = {
-      loadURL: Config.BASE_POINT_API + 'Config/Filter/Location/List/' + stakeholderId,
+      loadURL: Config.BASE_POINT_API + 'Filter/Location/List/' + stakeholderId,
 
       method: 'get',
       //  paramVal:country.id,

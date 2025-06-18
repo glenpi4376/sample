@@ -11,10 +11,11 @@ import { Config } from '../../../../../src/app/pages/admin/config/config';
 import { NgbModule, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from '../../../../environments/environment';
+import { LoaderServiceService } from '../../../components/loader/loader-service.service';
 
-export class RequestPayLoadFormat{
+export class RequestPayLoadFormat {
   api!: string;
-  payLoad?:object;
+  payLoad?: object;
   method!: 'post' | 'get' | 'postFile';
   loader?:boolean;
   type!: 'API' | 'JSON';
@@ -163,7 +164,8 @@ starRating:any = '';
     private commonService: CommonServiceLayerService ,
     private injector: Injector,
     private http: CommonServiceLayerService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private loaderService: LoaderServiceService
 ) {
   this.baseurl = Config.BASE_POINT_JSON;
   // Set all image URLs using the correct base path
@@ -211,6 +213,7 @@ private setCssVariables() {
 }
 
 ngOnInit(): void {
+  // Loader will show for 2 seconds
   // Update Open Graph meta tags
   this.updateOpenGraphMetaTags();
   

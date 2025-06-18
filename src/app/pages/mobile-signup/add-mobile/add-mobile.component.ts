@@ -7,6 +7,7 @@ import { Navigation } from 'swiper/modules';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
+import { LoaderServiceService } from '../../../components/loader/loader-service.service';
 
 @Component({
   selector: 'app-add-mobile',
@@ -64,7 +65,8 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
 
   private documentClickListener: (() => void) | null = null;
 
-  constructor(private cdRef: ChangeDetectorRef,private renderer: Renderer2,private eRef: ElementRef,private router: Router,private http: CommonServiceLayerService,) {}
+  constructor(private cdRef: ChangeDetectorRef,
+    private loaderService: LoaderServiceService,private renderer: Renderer2,private eRef: ElementRef,private router: Router,private http: CommonServiceLayerService,) {}
   userId:any;
   userExists:any;
  userType:any;

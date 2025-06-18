@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { ToastrService } from '../app/components/toastr/toastr.service';
 import { Config } from '../app/pages/admin/config/config';
 import { environment } from '../environments/environment';
+import { LoaderServiceService } from '../app/components/loader/loader-service.service';
+
 
 export class RequestPayLoadFormat{
   api!: string;
@@ -34,7 +36,8 @@ export class CommonServiceLayerService {
     private http: HttpLayerService,
     private router: Router,
    // public sharedService: SharedService,
-    private toast: ToastrService
+    private toast: ToastrService,
+    private loaderService:LoaderServiceService
   ) {}
     private header = new Subject<String>();
   private body = new Subject<TemplateRef<any>>();
@@ -71,12 +74,13 @@ export class CommonServiceLayerService {
     try {
       
       let URL = request.loadURL ? request.loadURL : Config[request.type][request.api];
-    
+      this.loaderService.show()
     if(request.paramVal){
       URL=URL+request.paramVal
     }
       return this.http[request.method](URL, request).pipe(
         map((res: any) => {
+          this.loaderService.hide()
           if (res.status === 401) {
             // Handle unauthorized access (401)
             // Handle unauthorized access (401)
@@ -93,6 +97,7 @@ export class CommonServiceLayerService {
     } catch (error) {
       // Handle internal errors
       // this.sharedService.internalCodeError();
+      this.loaderService.hide();
       return EMPTY;
     }
   }

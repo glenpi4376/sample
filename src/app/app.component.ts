@@ -4,6 +4,8 @@ import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToasterComponent } from './components/toaster/toaster.component';
+import { LoaderServiceService } from './components/loader/loader-service.service';
+import { LoaderState } from './components/loader/loader-state';
 
 import { CommonServiceLayerService } from '../services/common-service-layer.service';
 
@@ -31,6 +33,7 @@ export class AppComponent {
   twitterUrl: string = `https://twitter.com/intent/tweet?url=${encodeURIComponent(this.currentUrl)}`;
   instagramUrl: string = `https://www.instagram.com/share?url=${encodeURIComponent(this.currentUrl)}`;
   facebookUrl: string = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(this.currentUrl)}`;
+  showLoader = false;
 
   closeOverlay() {
     this.isSideOverlayOpen=false
@@ -41,11 +44,15 @@ export class AppComponent {
       document.body.style.overflow = '';
     }, this.animationDuration);
   }
-  constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService, private modalService: NgbModal) {
+  constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService, private modalService: NgbModal, private loaderService: LoaderServiceService) {
   this.overlayService.header$.subscribe((tpl) => (this.headerTpl = tpl));
   this.overlayService.body$.subscribe((tpl) => (this.bodyTpl = tpl));
   this.overlayService.footer$.subscribe((tpl) => (this.footerTpl = tpl));
-
+  // Subscribe to loader state
+  this.loaderService.loaderState.subscribe((state: LoaderState) => {
+    this.showLoader = state.show;
+    this.cdr.detectChanges();
+  });
   }
   ngOnInit(): void {
     if (!localStorage.getItem('access_token')) {

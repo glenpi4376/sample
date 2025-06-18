@@ -13,6 +13,8 @@ import { CardListComponent } from '../card-list/card-list.component';
 import Swiper from 'swiper';
 import { Navigation, Pagination } from 'swiper/modules';
 import { AppComponent } from '../../../app.component';
+import { LoaderServiceService } from '../../../components/loader/loader-service.service';
+
 
 @Component({
   selector: 'app-home-all-category',
@@ -62,7 +64,9 @@ swiperInstances: Swiper[] = [];
     private toastService: ToasterService,
     private appComponent: AppComponent,
     private cdr: ChangeDetectorRef,
-    private overlayService: CommonServiceLayerService // Replace 'any' with the actual type if available
+    private overlayService: CommonServiceLayerService ,// Replace 'any' with the actual type if available
+  
+    private loaderService: LoaderServiceService
   ) {}
 
   ngOnInit(): void {
