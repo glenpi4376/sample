@@ -78,6 +78,9 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
   @ViewChildren('reviewDescription') reviewDescriptions!: QueryList<ElementRef>;
   pageNumbers: number[] = [];
   areas: string[] = ['Residential', 'Commercial', 'Industrial', 'Retail', 'Hospitality', 'Healthcare', 'Educational', 'Office'];
+  filteredReviews: any[] = [];
+  sortOption: string = 'ratingDesc';
+  selectedRating: number | null = null;
 
   constructor(
     private router: Router,
@@ -91,7 +94,7 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     // Initialize portfolioData with empty arrays
     this.portfolioData.reviews = [];
     this.filterForm = this.fb.group({
-      pinCode: [''],
+      sort: [''],
       projectTypes: this.fb.array([]),
       ratings: [null],
     });
@@ -249,6 +252,9 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
           this.portfolioData.projects=response.projects;
           
           this.setupPagination();
+          if (this.portfolioData && this.portfolioData.reviews) {
+            this.filteredReviews = [...this.portfolioData.reviews];
+          }
     }
       });
     } catch (error: any) {
@@ -285,21 +291,11 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       }
   }
   onFilterClear() {
-    // this.filterForm.reset();
-    // this.filterForm.get('ratings')?.patchValue(null);
-    // const projectTypesArray = this.filterForm.get('projectTypes') as FormArray;
-    // while (projectTypesArray.length) {
-    //   projectTypesArray.removeAt(0);
-    // }
-    // this.filterForm.get('pinCode')?.patchValue('');
-    
-    // this.appliedFilters = []; // Clear existing filters
-    // this.stakeholderCards.items = []; // Clear the existing items
-    // this.continuationToken = null; // Reset the continuation token
-    // this.totalcount = 0;
-    // this.getCategoryList();
-    // this.closeAllSidebars();
-    // this.isfiltervisible = false;
+    this.filterForm.reset();
+    this.sortOption = 'ratingDesc';
+    this.selectedRating = null;
+    // Reset other filters as needed
+    this.applyFiltersAndSort();
   }
 
   onFilter() {
@@ -330,5 +326,36 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     
     // Close the side overlay
     this.appComponent.closeSideOverlay();
+  }
+
+  applyFiltersAndSort() {
+    
+    console.log(this.filterForm)
+    let reviews = [...this.portfolioData.reviews];
+
+    // Example filter: by rating
+    if (this.selectedRating) {
+      reviews = reviews.filter(r => r.ratingValue === this.selectedRating);
+    }
+    // Add other filters here (e.g., by project type)
+
+    // Example sort
+    switch (this.sortOption) {
+      case 'ratingDesc':
+        reviews.sort((a, b) => b.ratingValue - a.ratingValue);
+        break;
+      case 'ratingAsc':
+        reviews.sort((a, b) => a.ratingValue - b.ratingValue);
+        break;
+      case 'titleAsc':
+        reviews.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case 'titleDesc':
+        reviews.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+      // Add more sort options as needed
+    }
+
+    this.filteredReviews = reviews;
   }
 }

@@ -98,7 +98,7 @@
             </button>
         </div>
             <div class="col-11 col-md-10 col-xxl-9">
-                <div *ngFor="let review of portfolioData.reviews | slice: (currentPage-1)*2 : currentPage*2" class="py-3 my-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
+                <div *ngFor="let review of filteredReviews | slice: (currentPage-1)*2 : currentPage*2" class="py-3 my-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
                     style="background-color: rgba(255, 255, 255, 1);">
                     <p class="fs-28-24 fw-medium mb-0">{{review.title}}</p>
                     <div class="d-flex align-items-center mt-2 mb-3">
@@ -249,7 +249,7 @@
           <div class="d-flex justify-content-center gap-3 px-4 mt-4 position-fixed py-4 bg-white"
             style="bottom: 0; width: inherit; z-index: 100; border-bottom-left-radius: 15px;">
             <button class="py-2 px-4 rounded-5 bg-transparent filter1-clear-button" type="button" (click)="onFilterClear()">Clear</button>
-            <button class="py-2 px-4 rounded-5 bg-darkbrown text-white filter1-apply-button" (click)="onFilter()">Apply</button>
+            <button class="py-2 px-4 rounded-5 bg-darkbrown text-white filter1-apply-button" (click)="applyFiltersAndSort()">Apply</button>
           </div>
         </div>
       </ng-template>

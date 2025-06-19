@@ -899,7 +899,7 @@ getCity(state:any) {
     const request: RequestPayLoadFormat = {
       loadURL: Config.BASE_POINT_API + 'Config/Location/City/List/' + state.id,
 
-      method: 'post',
+      method: 'get',
       //  paramVal:country.id,
       type: 'API',
 
@@ -961,7 +961,7 @@ getState(country:any) {
     const request: RequestPayLoadFormat = {
       loadURL: Config.BASE_POINT_API + 'Config/Location/Region/List/' + country.id.id,
 
-      method: 'post',
+      method: 'get',
       //  paramVal:country.id,
       type: 'API',
 
