@@ -6,7 +6,7 @@
   <router-outlet></router-outlet>
 
   <div class="side-overlay" [class.active]="isSideOverlayOpen" (click)="closeSideOverlay()">
-    <div class="overlay-content" [class.open]="isSideOverlayOpen" (click)="$event.stopPropagation()">
+    <div class="overlay-content {{panelClassTpl}}" [class.open]="isSideOverlayOpen" (click)="$event.stopPropagation()">
       
       <div class="overlay-header px-3 pt-4 pb-3">
       

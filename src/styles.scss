@@ -1198,3 +1198,15 @@ button.w-fit-content {
   max-height: 90vh;
   overflow-y: auto;
 }
+
+.filter-popover-all-category {
+  min-width: 500px;
+  max-width: 700px;
+  width: 60vw;
+}
+
+.filter-popover-single-category {
+  min-width: 300px;
+  max-width: 400px;
+  width: 35vw;
+}

@@ -1,8 +1,8 @@
 
-    <div class="bg-base3">
+    <div class="bg-base3" style="padding-top:86px">
         <div class="px-3 px-xl-4 px-xxl-5 py-2 border-bottom border-black border-2 ">
             <div class="px-0 px-md-4 px-lg-5">
-                <a href="./portfolio-page.html"
+                <a (click)="gotoHome()"
                     class="text-decoration-none d-flex flex-row align-items-center gap-1 hover-pointer w-fit-content">
                     <img src="./assets/images/arrow-left.svg" alt="">
                     <p class="text-black fw-medium mb-0 fs-20-18">Go Back</p>
@@ -98,7 +98,7 @@
             </button>
         </div>
             <div class="col-11 col-md-10 col-xxl-9">
-                <div *ngFor="let review of filteredReviews | slice: (currentPage-1)*2 : currentPage*2" class="py-3 my-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
+                <div *ngFor="let review of portfolioData.reviews | slice: (currentPage-1)*2 : currentPage*2" class="py-3 my-3 py-md-4 px-3 px-md-4 rounded-3 review-card"
                     style="background-color: rgba(255, 255, 255, 1);">
                     <p class="fs-28-24 fw-medium mb-0">{{review.title}}</p>
                     <div class="d-flex align-items-center mt-2 mb-3">
@@ -177,7 +177,7 @@
                   <img *ngIf="i >= rating" src="./assets/images/homepage/star-unrated.svg" />
                 </ng-container>
                     </div>
-              <p class="fw-normal mb-0 font h6">(+{{ rating }})</p>
+              <p class="fw-normal mb-0 font h6">({{ rating }})</p>
                 </div>
           </label>
         </li>
@@ -197,8 +197,8 @@
                       </button>
                     </h2>
                     <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                      <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
-                        <ul class="list-unstyled d-flex flex-column gap-3">
+                        <div class="accordion-body pt-0 border-2 border-bottom border-black">
+                            <ul class="list-unstyled d-flex flex-column gap-3 ">
                           <li>
                             <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
                             <label class="fs-16-14" for="residential">Residential</label>
@@ -249,7 +249,7 @@
           <div class="d-flex justify-content-center gap-3 px-4 mt-4 position-fixed py-4 bg-white"
             style="bottom: 0; width: inherit; z-index: 100; border-bottom-left-radius: 15px;">
             <button class="py-2 px-4 rounded-5 bg-transparent filter1-clear-button" type="button" (click)="onFilterClear()">Clear</button>
-            <button class="py-2 px-4 rounded-5 bg-darkbrown text-white filter1-apply-button" (click)="applyFiltersAndSort()">Apply</button>
+            <button class="py-2 px-4 rounded-5 bg-darkbrown text-white filter1-apply-button" (click)="onFilter()">Apply</button>
           </div>
         </div>
       </ng-template>

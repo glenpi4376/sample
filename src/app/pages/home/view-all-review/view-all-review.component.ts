@@ -263,6 +263,9 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       this.setupPagination();
     }
   }
+  gotoHome(){
+    this.router.navigate(['/home/all-category']);
+  }
   openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
 
     if(!(localStorage.getItem('isloggedIn')=='true')){
@@ -270,7 +273,8 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
       this.commonService.setOverlayTemplates({
         body,
         footer,
-        header
+        header,
+         panelClass: "overlay-content-width-sm"
       });
   
       // Let app.component handle actually displaying the overlay

@@ -42,23 +42,27 @@ export class CommonServiceLayerService {
     private header = new Subject<String>();
   private body = new Subject<TemplateRef<any>>();
   private footer = new Subject<TemplateRef<any>>();
+  private panelClass = new Subject<String>();
 
   header$ = this.header.asObservable();
   body$ = this.body.asObservable();
   footer$ = this.footer.asObservable();
-
+ panelClass$ = this.panelClass.asObservable();
   setOverlayTemplates({
     header,
     body,
     footer,
+    panelClass
   }: {
     header?: String;
     body?: TemplateRef<any>;
     footer?: TemplateRef<any>;
+    panelClass?:String;
   }) {
     if (header) this.header.next(header);
     if (body) this.body.next(body);
     if (footer) this.footer.next(footer);
+    if (panelClass) this.panelClass.next(panelClass);
   }
   private contentSource = new BehaviorSubject<OverlayContent | null>(null);
   content$ = this.contentSource.asObservable();

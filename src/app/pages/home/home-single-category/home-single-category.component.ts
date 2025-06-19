@@ -46,6 +46,7 @@ export class HomeSingleCategoryComponent {
    stakeholderCards: any = { items: [] }
   @ViewChild(TestComponent) rightModal!: TestComponent;
   areas: string[] = ['Residential', 'Commercial', 'Industrial', 'Retail', 'Hospitality', 'Healthcare', 'Educational', 'Office'];
+  popoverClass = 'filter-popover-single-category';
  constructor(private router: Router,
     private activatedRoute: ActivatedRoute,
     private categoryListService: CategoryServiceService,
@@ -437,7 +438,8 @@ setPinCodeValidator(): void {
     this.commonService.setOverlayTemplates({
       body,
       footer,
-      header
+      header,
+      panelClass: "overlay-content-width-sm"
     });
 
     // Let app.component handle actually displaying the overlay

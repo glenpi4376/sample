@@ -21,12 +21,17 @@
     opacity: 1; /* Set opacity to 1 when active */
   }
 }
-
+.overlay-content-width-sm{
+  width: 400px !important;
+}
+.overlay-content-width-lg{
+  width: 500px !important;
+}
 .overlay-content {
   position: fixed;
   top: 0;
   right: 0;
-  width: 400px;
+ 
   height: 100%;
   background-color: white;
   box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);

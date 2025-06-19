@@ -55,6 +55,7 @@ swiperInstances: Swiper[] = [];
   isLoginOpen = false;
   linkToShare = 'https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev';
   @Input() categorygroupedDetails: any[] = [];
+  popoverClass = 'filter-popover-all-category';
 
   constructor(
     private router: Router,
@@ -295,7 +296,7 @@ category.id=id;
 
   if((localStorage.getItem('isLoggedin')=='true')){
 
-    this.AddToFav(index, 'test');
+    // this.AddToFav(index, 'test');
  
     }else{
       
@@ -303,7 +304,8 @@ category.id=id;
       this.overlayService.setOverlayTemplates({
         body,
         footer,
-        header
+        header,
+        panelClass: "overlay-content-width-lg"
       });
   
       // Let app.component handle actually displaying the overlay
@@ -319,10 +321,11 @@ category.id=id;
       this.appComponent.openSideOverlay();
       }
 }
- AddToFav(id:any, Projname:any) {
+ AddToFav(id:any,stakeholderid:any, Projname:any) {
     try {
       let payLoad: any = {};
-      payLoad={projectName: Projname,
+      payLoad={id:id,
+        projectName: Projname,
   stakeHolderIds: [id]}
 
       const request: RequestPayLoadFormat = {

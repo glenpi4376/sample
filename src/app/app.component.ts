@@ -22,6 +22,7 @@ export class AppComponent {
   overlayContent = '';
   private animationDuration = 300;
   headerTpl: String | null = null;
+  panelClassTpl: String | null = null;
   bodyTpl: TemplateRef<any> | null = null;
   footerTpl: TemplateRef<any> | null = null;
   isOverlayOpen = false;
@@ -48,6 +49,7 @@ export class AppComponent {
   this.overlayService.header$.subscribe((tpl) => (this.headerTpl = tpl));
   this.overlayService.body$.subscribe((tpl) => (this.bodyTpl = tpl));
   this.overlayService.footer$.subscribe((tpl) => (this.footerTpl = tpl));
+  this.overlayService.panelClass$.subscribe((tpl) => (this.panelClassTpl = tpl));
   // Subscribe to loader state
   this.loaderService.loaderState.subscribe((state: LoaderState) => {
     this.showLoader = state.show;
