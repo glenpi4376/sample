@@ -319,7 +319,7 @@ if(response ){
   if (this.rawUrl && this.rawUrl.includes('youtube.com')) {
     const videoId = this.rawUrl.split('v=')[1]?.split('&')[0];
     if (videoId) {
-      this.rawUrl = `https://www.youtube.com/embed/${videoId}`;
+      this.rawUrl = `https://www.youtube.com/embed/${videoId}?controls=0&rel=0&modestbranding=1&showinfo=0&fs=0&disablekb=1`;
     }
   }
   this.showreelSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);

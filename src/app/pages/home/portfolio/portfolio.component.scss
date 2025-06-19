@@ -9,7 +9,7 @@
     --clr-gray :rgb(226, 222, 219);
   }
 .portfolio-featured-projects-card {
-    height: 375px; 
+  height: 430px !important;
     display: flex;
     flex-direction: column;
     border-radius: 8px;
@@ -377,7 +377,7 @@ input[type=number] {
       margin-top: -0.8rem;
     }
       .portfolio-featured-projects-card {
-        height: 350px;
+        height: 430px !important;
       }
       
       .featured-projects-inner-swiper {
@@ -417,7 +417,7 @@ input[type=number] {
       height: 300px !important;
       }
       .portfolio-featured-projects-card {
-        height: 360px;
+        height: 450px !important;
       }
       
       .featured-projects-inner-swiper {
@@ -442,6 +442,7 @@ input[type=number] {
   padding: 10px 0;
   width: 100%;
   margin: 0;
+  height: 450px !important;
 }
 
 @media (min-width: 992px) {
@@ -459,6 +460,7 @@ input[type=number] {
     .swiper-slide {
       // width: calc((100% - 30px) / 2.25) !important;
       margin-right: 15px;
+
     }
   }
 }
