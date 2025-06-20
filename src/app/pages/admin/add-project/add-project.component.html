@@ -102,8 +102,8 @@
                 [placeholder]="'Enter the pin code'"  [fieldlabel]="'pin code'" 
                 [id]="'pinCode'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                 </app-iw-textbox>
-               <!-- <app-iw-multi-select formControlName="area"  (newItemEvent)="selectedAreaEvent($event)"  [disabled]="false" [isMultiple]="false" ngDefaultControl [selectedValues]="selectedArea" [optionValues]="areaList"></app-iw-multi-select> -->
-
+               <app-iw-multi-select formControlName="area"  (newItemEvent)="selectedAreaEvent($event)"  [disabled]="false" [isMultiple]="false" ngDefaultControl [selectedValues]="selectedArea" [optionValues]="areaList"></app-iw-multi-select>
+ 
 
               </div></div>
         <div class="row"><div class="col-4 bold-label">Pin Code</div><div class="col-8"><app-iw-textbox formControlName="pinCode"   ngDefaultControl [required]="true" [className]="'textbox-signup'"

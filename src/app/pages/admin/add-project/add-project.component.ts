@@ -841,7 +841,7 @@ getAreaList(stakeholderId:any) {
 
 
      const request: RequestPayLoadFormat = {
-      loadURL: Config.BASE_POINT_API + 'Filter/Location/List/' + stakeholderId,
+      loadURL: Config.BASE_POINT_API + 'Config/Location/Area/List/' + stakeholderId,
 
       method: 'get',
       //  paramVal:country.id,

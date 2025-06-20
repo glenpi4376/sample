@@ -11,6 +11,8 @@
 
 @import './assets/scss/variables';
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
 :root {
   --clr-base: rgba(155, 120, 91, 1);
   --clr-base6: rgba(231, 197, 170, 1);
@@ -24,6 +26,11 @@
   --clr-base6: rgba(231, 197, 170, 1);
   --clr-light-brown: rgba(155, 120, 91, 1);
   --clr-light-brown2: rgba(219, 169, 128, 1);
+  --clr-red: rgba(210, 90, 64, 1);
+  --clr-yellow: rgba(255, 199, 0, 1);
+  --clr-green:rgba(4, 138, 129, 1);
+  --clr-parrot-green:#34c759;
+  --clr-bright-red:rgba(255, 59, 48, 1);
 }
 
 /* Global font settings */
@@ -43,7 +50,18 @@ p {
   font-family: 'Poppins', sans-serif !important;
   font-size: 90%;
 }
-
+.bg-yellow{
+  background-color: var(--clr-yellow) !important;
+}
+.bg-green{
+  background-color: var(--clr-green) !important;
+}
+.bg-parrotGreen{
+  background-color: var(--clr-parrot-green) !important;
+}
+.bg-brightRed{
+  background-color: var(--clr-bright-red) !important;
+}
 .my-account-dropdown{
   position: absolute !important;
   top: 4rem !important;
@@ -951,6 +969,9 @@ body.no-scroll {
 }
 .bg-base6 {
   background-color: var(--clr-base6) !important;
+}
+.text-green {
+  color: var(--clr-green) !important;
 }
 .overlay-footer {
   display: flex;

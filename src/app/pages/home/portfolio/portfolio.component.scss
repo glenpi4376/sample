@@ -217,7 +217,7 @@
 
   /* Force height to exactly 2 lines, based on your font */
   line-height: inherit; /* Keep inherited line height */
-  max-height: calc(1em * 1.5 * 2); /* Adjust if line-height differs */
+  max-height: calc(1em * 1.5 * 3); /* Adjust if line-height differs */
 }
 
 

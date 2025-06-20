@@ -1,0 +1,97 @@
+.create-project-opener{
+    transition: all 0.15s ease;
+  }
+  .create-project-opener:hover{
+    background-color: rgba(238, 215, 197, 1) !important;
+    border-color: rgba(238, 215, 197, 1) !important;
+    transition: all 0.15s ease;
+  }
+  .my-fav-card{
+      max-width: 380px;
+      max-height: 430px;
+      position: relative;
+  }
+  .card-more-options{
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 99;
+    scale: .9;
+  }
+  
+  .swiper{
+    min-height: 211px !important;
+    max-height: 211px !important;
+  }   
+  
+  .my-fav-connect-now-form input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    min-width: 25px !important;
+    min-height: 25px !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+  }
+  
+  .my-fav-connect-now-form input[type="checkbox"]:not(:checked) {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .my-fav-connect-now-form input[type="checkbox"]:checked {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  
+  .select-checkboxes input[type="checkbox"] {
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+    appearance: none;
+    min-width: 35px !important;
+    min-height: 35px !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.1s ease;
+  }
+  
+  .select-checkboxes input[type="checkbox"]:not(:checked) {
+    background-image: url(../../../../assets/images/myfav/checkbox-round-not-selected.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .select-checkboxes input[type="checkbox"]:checked {
+    background-image: url(../../../../assets/images/myfav/checkbox-round-selected.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .select-project-btn{
+      background-color: transparent;
+      padding: 3px 16px !important;
+  }
+  .select-project-btn.active{
+      background-color: rgba(92, 71, 54, 1);
+      padding: 3px 10px !important;
+  }

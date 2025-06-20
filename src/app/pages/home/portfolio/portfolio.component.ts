@@ -645,7 +645,7 @@ onViewAllReviewClick(){
       // Set timeout to revert text back
       this.copyButtonTimeout = setTimeout(() => {
         this.copyButtonText = 'Copy';
-      }, 2000);
+            }, 2000);
     } catch (err) {
       console.error('Failed to copy text: ', err);
     }

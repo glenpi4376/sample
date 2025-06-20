@@ -7,6 +7,22 @@
     --clr-base3:rgba(251, 246, 242, 1);
     --clr-dark-brown: rgba(72, 51, 46, 1);
     --clr-gray :rgb(226, 222, 219);
+    --clr-green: rgba(4, 138, 129, 1);
+  }
+  body{
+    font-family: 'Poppins', sans-serif !important;
+  }
+  p{
+    font-family: 'Poppins', sans-serif !important;
+  }
+  
+  /* Ensure Poppins font is applied to all text elements in this component */
+  * {
+    font-family: 'Poppins', sans-serif !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, label {
+    font-family: 'Poppins', sans-serif !important;
   }
   .swiper{
     min-height: 169px !important;
@@ -208,8 +224,7 @@ html, body {
       .contractor-categories-wrapper{
         font-size: 10px;
         padding: 9px;
-      gap: 9px;
-  
+        gap: 9px;
       }
       .contractor-categories-wrapper div{
         gap: 10px !important;
@@ -219,5 +234,11 @@ html, body {
  
 
     
+      
+      
+/* Ensure text-green class works properly */
+.text-green {
+  color: var(--clr-green) !important;
+}
       
       

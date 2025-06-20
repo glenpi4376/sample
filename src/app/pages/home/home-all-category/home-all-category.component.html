@@ -48,8 +48,10 @@
                
                   <div class="p-3 pb-4"    (click)="gotToPortfolio(item.id,category[key][0].stakeHolderTypeId)">
                     <div class="d-flex justify-content-end">
-                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
-                      <img src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id)" class="img-saved d-none hover-pointer" alt="">
+                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'',item.id,item.stakeHolderTypeId
+)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
+                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id,item.stakeHolderTypeId)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
+                      <img src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id,item.stakeHolderTypeId)" class="img-saved d-none hover-pointer" alt="">
                     </div>
                     <div>
                       <h5 class="my-2" aria-valuetext="architect-1">{{ item.cardTitle }}</h5>
@@ -82,7 +84,7 @@
         <div class="d-flex justify-content-center py-4">
             <!-- <a (click)="onViewAll(key=='Expert Consultants' ? 'Consultants' : key)" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none view-all-btn">View
                 All</a> -->
-                  <a (click)="onViewAll(key,category[key][0]['stakeHolderTypeId'])" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none view-all-btn">View
+                  <a (click)="onViewAll(key,category[key][0]['stakeHolderTypeId'])" class="rounded-5 py-3 px-5 border-0 bg-darkbrown text-white text-decoration-none view-all-btn hover-pointer">View
                 All</a>
         </div>
         </ng-container>
@@ -204,3 +206,38 @@
 <div class="filter-popover" [ngClass]="popoverClass">
   <!-- filter content -->
 </div>
+<ng-template #addToFavbodyTpl>
+<div *ngIf="!showAddFavSuccess" class="d-flex flex-column justify-content-between h-100 px-0 px-md-3 pt-4 pb-5 add-fav-project-input">
+  <div class="d-flex flex-column">
+      <!-- <div class="d-flex justify-content-between border-bottom border-2 border-black pb-3">
+          <p class="fs-26-20 mb-0 text-black fw-medium">&nbsp;</p>
+          <img src="./assets/images/view-all-contractors/close-round.svg" alt="" class="hover-pointer side-overlay-close-btn" onclick="closeAllSidebars()">
+      </div> -->
+      <div class="d-flex flex-column add-fav-project-input">
+          <p class="fs-24-18 fw-semibold mb-0 mt-4 mt-md-5">Project Name</p>
+          <label for="add-fav-project-name" class="mt-5">Project Name</label>
+          <input type="text" class="py-2 rounded-2 ps-2" id="add-fav-project-name" placeholder=" ">
+      </div>
+  </div>
+  </div>
+   <div  *ngIf="showAddFavSuccess" class=" flex-column justify-content-between h-100 px-0 px-md-3 pt-4 pb-5 add-fav-project-sucess-page">
+           
+                <div class="d-flex flex-column add-fav-project-input">
+                    <p class="fs-24-18 text-green fw-semibold my-4 my-md-5">Success! Service provider added to your favourites!</p>
+                    <p class="fs-16-14 fw-medium text-black">View your favourites anytime from ‘My Favourites’ in the main menu, or keep browsing to add more providers to this project — so you can connect with them all at once, hassle-free."</p>
+                </div>
+           
+          
+        </div>
+</ng-template>
+<ng-template  #addToFavFooterTpl>
+  <div *ngIf="!showAddFavSuccess" class="d-flex justify-content-center">
+  <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto add-to-fav-btn text-base3">Add to My Favorites</button>
+       
+</div>
+<div *ngIf="showAddFavSuccess" class="d-flex flex-column gap-3 align-items-center">
+  <button class="w-100-50 px-4 py-2 bg-transparent rounded-5 border-darkbrown mx-auto add-to-fav-view-fav-btn text-darkbrown" onclick="window.location.href='./myFavs.html'">View My Favorites</button>
+ 
+  <button class="w-100-50 px-4 py-2 bg-darkbrown rounded-5 border-darkbrown mx-auto add-to-fav-continue-btn text-base3" (click)="closeOverLay()" >Continue Searching</button>
+</div>
+</ng-template>

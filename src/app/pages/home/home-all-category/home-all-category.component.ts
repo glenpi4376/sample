@@ -56,7 +56,7 @@ swiperInstances: Swiper[] = [];
   linkToShare = 'https://www.figma.com/design/PQhqvBhJCcbIE5Lvp8OHdm/Inweaver-New?node-id=774-43851&node-type=frame&m=dev';
   @Input() categorygroupedDetails: any[] = [];
   popoverClass = 'filter-popover-all-category';
-
+  showAddFavSuccess=true;
   constructor(
     private router: Router,
     private toastr: ToastrService,
@@ -169,6 +169,12 @@ initSwipers() {
  
   loginClose(){
     this.isLoginOpen = false;
+  }
+  closeOverLay()
+  {
+    this.showAddFavSuccess=false
+    this.appComponent.closeSideOverlay();
+    // window.location.reload();
   }
   loginClick(){
     this.router.navigate(['/mobile-signin/signin']);
@@ -292,15 +298,21 @@ category.id=id;
     return Object.keys(obj);
   }
 
- openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
+ openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any): void {
 
+  let loggedin=localStorage.getItem('isLoggedin');
+  // if((localStorage.getItem('isLoggedin')=='true')){
+
+  //   // this.AddToFav(index, 'test');
+ 
+  //   }else{
+      
+      
   if((localStorage.getItem('isLoggedin')=='true')){
 
-    // this.AddToFav(index, 'test');
+    this.AddToFav(stakeHolderId,index, 'test');
  
-    }else{
-      
-      
+    }
       this.overlayService.setOverlayTemplates({
         body,
         footer,
@@ -319,12 +331,14 @@ category.id=id;
         // openSideOverlay(): void {
       const content = ``;
       this.appComponent.openSideOverlay();
-      }
+//      }
 }
- AddToFav(id:any,stakeholderid:any, Projname:any) {
+ AddToFav(stakeHolderId:any,id:any, Projname:any) {
     try {
       let payLoad: any = {};
-      payLoad={id:id,
+      payLoad={
+        // id:"",
+         stakeHolderId:id,
         projectName: Projname,
   stakeHolderIds: [id]}
 

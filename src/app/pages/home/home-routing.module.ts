@@ -8,6 +8,8 @@ import { MobileSignupComponent } from '../mobile-signup/mobile-signup.component'
 import { TestHomeComponent } from './test-home/test-home.component';
 import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ViewAllReviewComponent } from './view-all-review/view-all-review.component';
+import { MyFavComponent } from './my-fav/my-fav.component';
+import { MyConnectionsComponent } from './my-connections/my-connections.component';
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
@@ -17,6 +19,8 @@ const routes: Routes = [
       {path: 'all-category', component: HomeAllCategoryComponent},
        {path: 'portfolio', component: PortfolioComponent},
        {path: 'view-all-review', component: ViewAllReviewComponent},
+       {path: 'my-favourites', component: MyFavComponent},
+       {path: 'my-connections', component: MyConnectionsComponent},
     ]
   },
   {path: 'test', component: TestComponent}
