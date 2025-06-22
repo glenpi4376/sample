@@ -25,6 +25,8 @@ interface ProjectType {
   styleUrl: './add-project.component.scss'
 })
 export class AddProjectComponent {
+  compareWith = (item:any, selected:any) => item.id === selected.id;
+
 isSubmitted=false;
  servicesofferedselected: any[] = [];
 selectedCheckboxes: any[] = [];
@@ -102,6 +104,7 @@ ratingOptions = [
   { value: '5', id: '5' }
 ];
 selectedRating: Array<any> = [];
+selectedProjectTypes: string[] = [];
 
 constructor(private fb: FormBuilder,private http: CommonServiceLayerService, private toasterService: ToasterService) {
       this.projectForm = this.fb.group({
@@ -237,10 +240,12 @@ selectDirectory(files:FileList| null) {
   }
 }
 addProjectsArray(){
+  
   let project=this.addProjects();
   this.projects().push(project)
 }
 addProjects(){
+  
   const proj= this.fb.group({
     // projectTitle: ['',Validators.required],
     projectTitle: [''],
@@ -266,6 +271,7 @@ console.log(ctrl.controls)
   return this.projects().at(projIndex).get('imageArray') as FormArray;
 }
 private addProjImageGroup(image:any):FormGroup{
+  
 return this.fb.group({
   image:[image]
 })
@@ -279,6 +285,7 @@ getImages(projIndex: number): FormArray {
   return (this.projects().at(projIndex) as FormGroup).get('imageArray') as FormArray;
 }
 addprojImage(projIndex:any,image:any){
+  
 this.projectImages(projIndex).push(this.addProjImageGroup(image))
 }
 updateProjectImag(projIndex:any,imageIndex:any,image:any){
@@ -375,8 +382,9 @@ onFormSubmit(): void {
         console.log(elt.value)
        // project={ images:[],executedViaApp:true,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
         
-       project={ images:[],executedViaApp:true,projectValue:0,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured).toLowerCase() == 'true'}
-        projectList.push(project)
+       project={ images:[],executedViaApp:true,projectValue:0,projectType:elt.value.projectType,projectTitle:elt.value.projectTitle,projectDescription:elt.value.projectDescription,featured:(elt.value.featured.value).toLowerCase() == 'yes'}
+        
+       projectList.push(project)
       })
       let usp:any=[];  usp= [...usp, this.projectForm.controls['whychooseus1'].value, this.projectForm.controls['whychooseus2'].value,this.projectForm.controls['whychooseus3'].value,this.projectForm.controls['whychooseus4'].value];
     let processAndApproaches:any=[];
@@ -427,7 +435,7 @@ onFormSubmit(): void {
       websiteLink: this.projectForm.controls['websiteURL'].value,
       personOfContact: this.projectForm.controls['contactPerson'].value,
       anualTurnover: parseInt(this.projectForm.controls['annualTover'].value),
-       projectType:[this.projectForm.controls['projType'].value],
+       projectType:this.projectForm.controls['projType'].value,
       // projectType:['Commercial'],
       style:["Contemporary"],
       starRating: parseInt(this.projectForm.controls['rating'].value)? parseInt(this.projectForm.controls['rating'].value):0,
@@ -490,7 +498,7 @@ onFormSubmit(): void {
       areaDetails: [
           {
               locationId: this.projectForm.controls['locationPin'].value,
-              areaName: this.projectForm.controls['area'].value,
+              areaName: this.projectForm.controls['area'].value.value,
               zipCode: this.projectForm.controls['pinCode'].value
           }
       ],
@@ -720,394 +728,10 @@ selectedProjTypeEvent(event: any, projectIndex: any) {
   this.projects().at(projectIndex).patchValue({ projType: event.value });
 }
 
-getServicesOffered() {
-  try {
-
-    let payLoad: any = {};
-
-
-
-    const request: RequestPayLoadFormat = {
-
-      api: 'GET_SERVICES_OFFERED',
-
-      method: 'get',
-
-      type: 'API',
-
-      loader: true,
-
-      payLoad: payLoad,
-
-      hideErrorMessage: false
-    };
-
-console.log(request)
-
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-      if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        
-        response.forEach((data:any)=>{
-         listData.push({ id:data.id,label: data.serviceOffered, selected: false })
-        })
-        
-        this.servicesOfferedList=listData;
-        console.log(this.servicesOfferedList)
-        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(ArchitectList)
-        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(groupList)
-        // let categorydict : { [key: string]: any[] } = {};
-        // groupList.forEach((data)=>{
-        //  categorydict[data] = [];
-        // })
-        // const apiResponse=response;
-        // apiResponse.forEach((item)=>{
-        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-        //   }
-        // })
-        // console.log(categorydict)
-    
-      } 
-    })
-  } catch (error) { console.error(error) }
-}
-getCountry() {
-  try {
-
-    let payLoad: any = {};
-
-
-
-    const request: RequestPayLoadFormat = {
-
-      api: 'GET_COUNTRY',
-
-      method: 'get',
-
-      type: 'API',
-
-      loader: true,
-
-      payLoad: payLoad,
-
-      hideErrorMessage: false
-    };
-
-console.log(request)
-
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-      if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        response.forEach((data:any)=>{
-         listData.push({value:data.name,id:data})
-        })
-        
-        this.countryList=listData;
-        console.log(this.countryList)
-        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(ArchitectList)
-        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(groupList)
-        // let categorydict : { [key: string]: any[] } = {};
-        // groupList.forEach((data)=>{
-        //  categorydict[data] = [];
-        // })
-        // const apiResponse=response;
-        // apiResponse.forEach((item)=>{
-        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-        //   }
-        // })
-        // console.log(categorydict)
-    
-      } 
-    })
-  } catch (error) { console.error(error) }
-}
-getAreaList(stakeholderId:any) {
-  try {
-
-    let payLoad: any = {};
-
-
-
-     const request: RequestPayLoadFormat = {
-      loadURL: Config.BASE_POINT_API + 'Config/Location/Area/List/' + stakeholderId,
-
-      method: 'get',
-      //  paramVal:country.id,
-      type: 'API',
-
-      loader: true,
-
-      payLoad: payLoad,
-
-      hideErrorMessage: false,
-      api: ''
-    };
-
-
-console.log(request)
-
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-      if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        response.forEach((data:any)=>{
-         listData.push({value:data.name,id:data})
-        })
-        
-        this.areaList=listData;
-        console.log(this.areaList)
-        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(ArchitectList)
-        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(groupList)
-        // let categorydict : { [key: string]: any[] } = {};
-        // groupList.forEach((data)=>{
-        //  categorydict[data] = [];
-        // })
-        // const apiResponse=response;
-        // apiResponse.forEach((item)=>{
-        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-        //   }
-        // })
-        // console.log(categorydict)
-    
-      } 
-    })
-  } catch (error) { console.error(error) }
-}
-getCity(state:any) {
-  try {
-
-    let payLoad: any = {};
-
-
-    const request: RequestPayLoadFormat = {
-      loadURL: Config.BASE_POINT_API + 'Config/Location/City/List/' + state.id,
-
-      method: 'get',
-      //  paramVal:country.id,
-      type: 'API',
-
-      loader: true,
-
-      payLoad: payLoad,
-
-      hideErrorMessage: false,
-      api: ''
-    };
-
-
-console.log(request)
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-      if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        
-        response.forEach((data:any)=>{
-          listData.push({value:data.name,id:data.id})
-        })
-        
-        this.cityList=listData;
-        // response.forEach((data:any)=>{
-        //  listData.push({value:data.name,id:data.countryCode})
-        // })
-        
-        // this.countryList=listData;
-        // console.log(this.countryList)
-        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(ArchitectList)
-        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(groupList)
-        // let categorydict : { [key: string]: any[] } = {};
-        // groupList.forEach((data)=>{
-        //  categorydict[data] = [];
-        // })
-        // const apiResponse=response;
-        // apiResponse.forEach((item)=>{
-        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-        //   }
-        // })
-        // console.log(categorydict)
-    
-      } 
-    })
-  } catch (error) { console.error(error) }
-}
-getState(country:any) {
-  try {
-
-    let payLoad: any = {};
-
-
-
-    const request: RequestPayLoadFormat = {
-      loadURL: Config.BASE_POINT_API + 'Config/Location/Region/List/' + country.id.id,
-
-      method: 'get',
-      //  paramVal:country.id,
-      type: 'API',
-
-      loader: true,
-
-      payLoad: payLoad,
-
-      hideErrorMessage: false,
-      api: ''
-    };
-
-
-console.log(request)
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-      if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        
-        response.forEach((data:any)=>{
-          listData.push({value:data.name,id:data.id})
-        })
-        
-        this.stateList=listData;
-        // response.forEach((data:any)=>{
-        //  listData.push({value:data.name,id:data.countryCode})
-        // })
-        
-        // this.countryList=listData;
-        // console.log(this.countryList)
-        // const ArchitectList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(ArchitectList)
-        // const groupList=[...new Set(response.map((item:category) => item.stakeHolderType))];
-        // console.log(groupList)
-        // let categorydict : { [key: string]: any[] } = {};
-        // groupList.forEach((data)=>{
-        //  categorydict[data] = [];
-        // })
-        // const apiResponse=response;
-        // apiResponse.forEach((item)=>{
-        //   if (categorydict.hasOwnProperty(item.stakeHolderType)) {
-        //     categorydict[item.stakeHolderType].push(item); // Push the item to the corresponding key's array
-        //   }
-        // })
-        // console.log(categorydict)
-    
-      } 
-    })
-  } catch (error) { console.error(error) }
-}
-getServiceProvider() {
-  try {
-
-    let payLoad: any = {};
-
-
-
-    const request: RequestPayLoadFormat = {
-
-      api: 'GET_SERVICE_PROVIDER',
-
-      method: 'get',
-
-      type: 'API',
-
-      loader: true,
-
-      payLoad: payLoad,
-
-      hideErrorMessage: false
-    };
-
-console.log(request)
-
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-
-
-      if (response) {
-        console.log(response)
-        let listData:any[]=[]
-        response.forEach((data:any)=>{
-         listData.push({value:data.stakeHolderType,id:data.id})
-        })
-        
-        this.roles=listData;
-      } 
-    })
-  } catch (error) { console.error(error) }
-}
-removeProject(index: number): void {
-  this.projects().removeAt(index);
-}
-selectedCategoryEvent(event:any){
-  
-  this.selectedCategory=[(event)];
-  console.log(this.selectedRole)
-  this.projectForm.patchValue({category:event.id})
-  console.log(this.projectForm)
-}
-selectedRoleEvent(event:any){
-  
-  this.selectedRole=[(event)];
-  console.log(this.selectedRole)
-  this.projectForm.patchValue({stakeholderType:event.id})
-  console.log(this.projectForm)
-  this.getAreaList(event.id);
-}
-selectedRoleTypeEvent(event:any){
-  
-  this.selectedRoleType=[event.value];
-
-  if(this.selectedRoleType[0]=="Admin"){
-this.roles=this.AdminRoles;
-  }
-  else if(this.selectedRoleType[0]=="Service Provider")
-  {
-    this.getServiceProvider();
-  }
-}
-selectedAreaEvent(area:any){
-   this.projectForm.patchValue({area:area})
-  }
-selectedCountryEvent(country:any){
-  console.log(country)
-  this.projectForm.patchValue({country:country})
-  this.getState(country)
-}
-selectedStateEvent(state:any){
-  console.log(state)
-  this.getCity(state)
-  this.projectForm.patchValue({state:state})
-}
-selectedCityEvent(city:any)
-{
-console.log(city)
-this.projectForm.patchValue({city:city})
-this.getCity(city)
-}
-
 selectedFeaturedEvent(event:any,projectIndex:any){
-  
-  this.projects().at(projectIndex).patchValue({featured:event.value})
-  console.log(this.projects)
-  
+  this.projects().at(projectIndex).patchValue({featured:event});
 }
+
 selectedProjType(event:any){
   this.projectForm.patchValue({projType:event.value})
 }
@@ -1176,5 +800,202 @@ ischecked: boolean = false
   selectedRatingEvent(event: any) {
     this.selectedRating = [event];
     this.projectForm.patchValue({ rating: event.value });
+  }
+
+  getCountry() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_COUNTRY',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData:any[] = [];
+          response.forEach((data:any) => {
+           listData.push({value:data.name, id:data});
+          });
+          this.countryList = listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+
+  getServicesOffered() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_SERVICES_OFFERED',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData:any[] = [];
+          response.forEach((data:any) => {
+           listData.push({ id:data.id, label: data.serviceOffered, selected: false });
+          });
+          this.servicesOfferedList = listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+  
+  getServiceProvider() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_SERVICE_PROVIDER',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData:any[]=[];
+          response.forEach((data:any)=>{
+           listData.push({value:data.stakeHolderType,id:data.id})
+          })
+          this.roles=listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+  
+  getState(country:any) {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'Config/Location/Region/List/' + country.id.id,
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        api: ''
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData:any[]=[];
+          response.forEach((data:any)=>{
+            listData.push({value:data.name,id:data.id})
+          })
+          this.stateList=listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+
+  getCity(state:any) {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'Config/Location/City/List/' + state.id,
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        api: ''
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData:any[]=[];
+          response.forEach((data:any)=>{
+            listData.push({value:data.name,id:data.id})
+          })
+          this.cityList=listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+  
+  getAreaList(city:any,stakeholderId:any) {
+    try {
+      let payLoad: any = {};
+       const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'Config/Location/Area/List/' + city.id,
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        api: ''
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData:any[]=[];
+          response.forEach((data:any)=>{
+           listData.push({value:data.areaName,id:{id:data.id,zipCode:data.zipCode}})
+          })
+          this.areaList=listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+
+  removeProject(index: number): void {
+    this.projects().removeAt(index);
+  }
+
+  selectedCategoryEvent(event:any){
+    this.selectedCategory=[(event)];
+    this.projectForm.patchValue({category:event.id})
+  }
+
+  selectedRoleEvent(event:any){
+    this.selectedRole=[(event)];
+    this.projectForm.patchValue({stakeholderType:event.id})
+  }
+
+  selectedRoleTypeEvent(event:any){
+    this.selectedRoleType=[event.value];
+    if(this.selectedRoleType[0]=="Admin"){
+      this.roles=this.AdminRoles;
+    }
+    else if(this.selectedRoleType[0]=="Service Provider")
+    {
+      this.getServiceProvider();
+    }
+  }
+
+  selectedAreaEvent(area:any){
+     this.projectForm.patchValue({area:area})
+  }
+
+  selectedCountryEvent(country:any){
+    this.projectForm.patchValue({country:country})
+    this.getState(country)
+  }
+
+  selectedStateEvent(state:any){
+    this.getCity(state)
+    this.projectForm.patchValue({state:state})
+  }
+
+  selectedCityEvent(city:any) {
+    this.projectForm.patchValue({city:city})
+    this.getCity(city)
+    this.getAreaList(city,this.selectedRole)
+  }
+
+  onProjectTypeCheckboxChange(event: any, value: string) {
+    if (event.target.checked) {
+      if (!this.selectedProjectTypes.includes(value)) {
+        this.selectedProjectTypes.push(value);
+      }
+    } else {
+      this.selectedProjectTypes = this.selectedProjectTypes.filter(v => v !== value);
+    }
+    this.projectForm.patchValue({ projType: this.selectedProjectTypes });
   }
 }

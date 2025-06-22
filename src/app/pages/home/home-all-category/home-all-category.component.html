@@ -2,7 +2,29 @@
   
 <div class="wrapper">
     <div class="content">
-  <section
+      <section
+      class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row bg-base2 overflow-scroll px-md-0"
+      style="scrollbar-width: none;padding-top:86px">
+     
+      <div class="categories p-0" *ngFor="let category of categoryFullList;">
+   
+        <a (click)="onViewAll(category.def,category.id)" class="text-decoration-none text-black">
+            <div class="d-flex align-items-center gap-2 gap-md-3 bg-base3 rounded-1 hover-pointer">
+      
+                <img [src]="category.icon" alt="">
+             <p class="mb-0 fw-normal">
+        <ng-container *ngIf="category.name.split(' ').length === 2; else normal">
+          {{category.name.split(' ')[0]}}<br>{{category.name.split(' ')[1]}}
+        </ng-container>
+        <ng-template #normal>{{category.name}}</ng-template>
+      </p>
+            </div>
+        </a>
+            </div>
+  </section>
+
+
+  <!-- <section
   class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row bg-base2 overflow-scroll px-md-0"
   style="scrollbar-width: none;padding-top:86px">
   <div *ngFor="let category of categoryFullList;">
@@ -21,7 +43,7 @@
   </a>
       </div>
 
-</section>
+</section> -->
 <section class="bg-base3 px-0 px-xl-5">
 
     <div class="px-0 px-xxl-3" *ngFor="let category of sortedCategory;let j = index">

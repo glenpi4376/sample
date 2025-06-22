@@ -164,15 +164,18 @@ input[type="number"] {
     //   font-family: 'Poppins', sans-serif;
     // }
     body, p, .header-primary {
-      font-family: 'Regular', sans-serif;
-  }
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+    }
   
   .primary-bold {
-      font-family: 'Bold', sans-serif;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
   }
   
   .medium-text {
-      font-family: 'Medium', sans-serif;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
   }
   :root{
     --clr-base: rgba(155, 120, 91, 1);

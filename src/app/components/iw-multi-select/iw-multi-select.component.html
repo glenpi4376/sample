@@ -8,7 +8,7 @@
     [closeOnSelect]="false"     #selectcomp  class="focus-visible-only position  {{maxwidthClass}} " name="{{name}}" [items]="optionValue" style="overflow: visible" bindLabel="value" bindValue="value"
       [multiple]="isMultiple"    
       [closeOnSelect]="false"  [clearable]="false" (clear)="clearValue()" (change)="selectedValue($event)"  [(ngModel)]="selectedValues[0]"
-      #name="ngModel" [required]="required">
+      #name="ngModel" [required]="required" [compareWith]="compareWith">
       <ng-template ng-option-tmp let-item="item">  
         <span  [title]="item.value">{{item.value}}</span>
       </ng-template>

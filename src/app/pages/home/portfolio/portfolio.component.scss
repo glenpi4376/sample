@@ -231,9 +231,9 @@
   height:104px !important;
 }
 
-.reviewSwiper .swiper-slide:hover{
-  cursor: grab;
-}
+// .reviewSwiper .swiper-slide:hover{
+//   cursor: grab;
+// }
 .total-star-rating{
   margin-top: -0.8rem;
 }
@@ -757,6 +757,7 @@ input[type=number] {
   font-size: 20px;
   margin-top: 0.75rem;
   display: inline-block;
+  cursor: pointer;
   
   @media (max-width: 767px) {
     font-size: 18px;

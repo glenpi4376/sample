@@ -50,3 +50,11 @@
     font-weight: 400;
     color: black;
   }
+  
+  .image-upload-row {
+ 
+    align-items: center; /* Vertically aligns items to the center */
+    gap: 15px; /* Adds space between the file upload and the button */
+    margin-bottom: 1rem;
+  }
+ 

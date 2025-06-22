@@ -4,6 +4,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgSelectComponent, NgSelectModule } from '@ng-select/ng-select';
 import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { IwInputGroupComponent } from '../iw-input-group/iw-input-group.component';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+
 interface Options {
   id: any;
   value: string;
@@ -81,6 +83,7 @@ export class IwMultiSelectComponent implements OnInit {
   fieldLabel!: string;
   @Input()
   multiple!: boolean;
+  @Input() compareWith: (a: any, b: any) => boolean = (a, b) => a === b;
   optionValue: Options[] = [];
   footerValue:any=''
   @Output() newItemEvent = new EventEmitter<string[]>();

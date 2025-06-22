@@ -361,5 +361,5 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     }
 
     this.filteredReviews = reviews;
-  }
+    }
 }

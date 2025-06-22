@@ -15,8 +15,9 @@
       </div>
         <div class="col">
   
-            <div class="row"><div class="col-4 bold-label">Role</div><div class="col-8">  <app-iw-multi-select ngDefaultControl (newItemEvent)="selectedRoleEvent($event)" [disabled]="false" [isMultiple]="false" formControlName="stakeholderType" [selectedValues]="selectedRole" [optionValues]="roles"></app-iw-multi-select>
-            </div></div>
+            <div class="row"><div class="col-4 bold-label">Role</div><div class="col-8"> 
+               <app-iw-multi-select ngDefaultControl (newItemEvent)="selectedRoleEvent($event)" [disabled]="false" [isMultiple]="false" formControlName="stakeholderType" [selectedValues]="selectedRole" [optionValues]="roles" [compareWith]="compareWith"></app-iw-multi-select>
+                </div></div>
         </div>
     </div>
     <div class="row"><div class="col">
@@ -98,10 +99,11 @@
             </div></div>
             <div class="row"><div class="col-4 bold-label">City</div><div class="col-8">  <app-iw-multi-select formControlName="city"  (newItemEvent)="selectedCityEvent($event)" [disabled]="false" ngDefaultControl [isMultiple]="false" [selectedValues]="selectedCity" [optionValues]="cityList"></app-iw-multi-select>
             </div></div>
-            <div class="row"><div class="col-4 bold-label">Area</div><div class="col-8"><app-iw-textbox formControlName="area"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
+            <div class="row"><div class="col-4 bold-label">Area</div><div class="col-8">
+              <!-- <app-iw-textbox formControlName="area"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
                 [placeholder]="'Enter the pin code'"  [fieldlabel]="'pin code'" 
                 [id]="'pinCode'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-                </app-iw-textbox>
+                </app-iw-textbox> -->
                <app-iw-multi-select formControlName="area"  (newItemEvent)="selectedAreaEvent($event)"  [disabled]="false" [isMultiple]="false" ngDefaultControl [selectedValues]="selectedArea" [optionValues]="areaList"></app-iw-multi-select>
  
 
@@ -177,19 +179,30 @@
               </label>
             </div></div></div>
 
-            <div class="row  pb-4"><div class="col-4 bold-label">Project Type</div><div class="col-8"><div class="d-flex flex-wrap gap-2">
-              <label *ngFor="let type of projTypeList" class="btn btn-filter">
-                <input type="radio" name="projectType" [value]="type.value" [checked]="type.selected" (change)="selectProjectType(type)">
-                {{ type.label }}
-              </label>
-            </div></div></div>
+            <div class="row pb-4">
+              <div class="col-4 bold-label">Project Type</div>
+              <div class="col-8">
+                <div class="d-flex flex-wrap gap-2">
+                  <label *ngFor="let type of projTypeList" class="btn btn-filter" [class.active]="selectedProjectTypes.includes(type.value)">
+                    <input
+                      type="checkbox"
+                      [checked]="selectedProjectTypes.includes(type.value)"
+                      (change)="onProjectTypeCheckboxChange($event, type.value)"
+                    />
+                    {{ type.label }}
+                  </label>
+                </div>
+              </div>
+            </div>
 
             <div class="row"><div class="col-4 bold-label">Show Reel Link</div><div class="col-8"><app-iw-textbox formControlName="showReelLink"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
                 [placeholder]="'Enter reellink'"  [fieldlabel]="'Show Reel Link'" 
                 [id]="'showReelLink'" [iconName]="'fas fa-link'" [type]="'string'" [isSubmitted]="isSubmitted">
                 </app-iw-textbox></div></div>
  
-            <div class="row pt-4"><div class="col-4 bold-label">Our Process and approach</div><div class="col-8"><app-iw-textbox formControlName="processAndApproach1"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+            <div class="row pt-4"><div class="col-4 bold-label">Our Process and approach</div>
+            <div class="col-8">
+              <app-iw-textbox formControlName="processAndApproach1"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
                     [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
                     [id]="'processAndApproach1'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                     </app-iw-textbox></div></div>
@@ -206,43 +219,43 @@
                           </div>
                         <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach3"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
                             [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                            [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                            [id]="'processAndApproach3'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                             </app-iw-textbox></div></div>
                             <div class="row">
                                 <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
                               </div>
                             <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach4"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
                                 [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                [id]="'processAndApproach4'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                 </app-iw-textbox></div></div>
                                 <div class="row">
                                     <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
                                   </div>
-                                <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach5"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach5"  ngDefaultControl [required]="false" [className]="'textbox-signup'"
                                     [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                    [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                    [id]="'processAndApproach5'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                     </app-iw-textbox></div></div>
                                    
                                     <div class="row">
                                         <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
                                       </div>
-                                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach6"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                    <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach6"   ngDefaultControl [required]="false" [className]="'textbox-signup'"
                                         [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                        [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                        [id]="'processAndApproach6'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                         </app-iw-textbox></div></div>
                                         <div class="row">
                                             <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
                                           </div>
-                                        <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach7"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                        <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach7"  ngDefaultControl [required]="false" [className]="'textbox-signup'"
                                             [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                            [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                            [id]="'processAndApproach7'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                             </app-iw-textbox></div></div>
                                             <div class="row">
                                                 <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
                                               </div>
-                                            <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach8"   ngDefaultControl [required]="true" [className]="'textbox-signup'"
+                                            <div class="row"><div class="col-4 bold-label"></div><div class="col-8"><app-iw-textbox formControlName="processAndApproach8"   ngDefaultControl [required]="false" [className]="'textbox-signup'"
                                                 [placeholder]="'Enter the process and approach'"  [fieldlabel]="'Process and approach'" 
-                                                [id]="'processAndApproach2'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
+                                                [id]="'processAndApproach8'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
                                                 </app-iw-textbox></div></div>
                                                 <div class="row">
                                                     <div class="col" style="min-height: 40px;"></div> <!-- Adjust height as needed -->
@@ -316,19 +329,19 @@
                                                         [placeholder]="'Enter the process and approach description'" 
                                                         [id]="'email'" [isSubmitted]="isSubmitted">
                                                         </app-iw-textarea></div></div>
-                                                        <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc5"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                        <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc5"   ngDefaultControl [row]=3 [required]="false" [className]="'textbox-signup'"
                                                             [placeholder]="'Enter the process and approach description'" 
                                                             [id]="'email'" [isSubmitted]="isSubmitted">
                                                             </app-iw-textarea></div></div>
-                                                            <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc6"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                            <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc6"   ngDefaultControl [row]=3 [required]="false" [className]="'textbox-signup'"
                                                                 [placeholder]="'Enter the process and approach description'" 
                                                                 [id]="'email'" [isSubmitted]="isSubmitted">
                                                                 </app-iw-textarea></div></div>
-                                                                <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc7"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                                <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc7"   ngDefaultControl [row]=3 [required]="false" [className]="'textbox-signup'"
                                                                     [placeholder]="'Enter the process and approach description'" 
                                                                     [id]="'email'" [isSubmitted]="isSubmitted">
                                                                     </app-iw-textarea></div></div>
-                                                                    <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc8"   ngDefaultControl [row]=3 [required]="true" [className]="'textbox-signup'"
+                                                                    <div class="row"><div class="col-4 bold-label"> </div><div class="col-8"><app-iw-textarea formControlName="processAndApproachDesc8"   ngDefaultControl [row]=3 [required]="false" [className]="'textbox-signup'"
                                                                         [placeholder]="'Enter the process and approach description'" 
                                                                         [id]="'email'" [isSubmitted]="isSubmitted">
                                                                         </app-iw-textarea></div></div>
@@ -341,128 +354,85 @@
     </div>
 </div></div>
 </div>
+
+<!-- Corrected Project Information Section -->
 <div class="row pt-5 mt-5 px-5 mx-3 container-with-border">
-    <div class="col  pb-2 ">
-        <div class="row"><div class="col-2 pt-2 box-header">Project Information</div><div class="col-10 pb-4">
-             <app-iw-button (click)="addnewproj()" [type]="'button'"  [beforeImg]="''" [buttonLabel]="'Add Project'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
-        </div></div>
+    <div class="col">
+        <!-- Header and Add Project Button -->
+        <div class="row align-items-center mb-4">
+            <div class="col-md-6 box-header">Project Information</div>
+            <div class="col-md-6 d-flex justify-content-md-end">
+                <app-iw-button (click)="addnewproj()" [type]="'button'" [beforeImg]="''" [buttonLabel]="'Add Project'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
+            </div>
         </div>
 
-  
-<div formArrayName="projects">
-  
-    <div *ngFor="let project of projects().controls; let projIndex=index" >
-   
-<div class=" pt-5 mt-5 px-5 mx-3 container-with-border">
-    <div [formGroupName]="projIndex">
-<div class="row">
-    <div class="col">
-        <div class="row"><div class="col box-header">Project  {{projIndex+1}} </div><div class="col"></div></div>
-        <div class="row">
-          <div class="col">
-        <div class="row"><div class="col-4 bold-label">Project Title</div><div class="col-8"><app-iw-textbox formControlName="projectTitle"  ngDefaultControl [required]="true" [className]="'textbox-signup'"
-            [placeholder]="'Enter Prject Title'"  [fieldlabel]="'Project Title'" 
-            [id]="'ProjTitle'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-            </app-iw-textbox></div></div>
-        <div class="row"><div class="col-4 bold-label">Project Description</div><div class="col-8"><app-iw-textbox formControlName="projectDescription" ngDefaultControl [required]="true" [className]="'textbox-signup'"
-            [placeholder]="'Enter Your Email'"  [fieldlabel]="'Email'" 
-            [id]="'email'" [iconName]="'fas fa-envelope'" [type]="'string'" [isSubmitted]="isSubmitted">
-            </app-iw-textbox></div></div>
-       
-    
-       
-    </div>
-    <div class="col">
-      
-        <div class="row"><div class="col-4 bold-label">Featured</div><div class="col-8"> <app-iw-multi-select ngDefaultControl (newItemEvent)="selectedFeaturedEvent($event,projIndex)" [disabled]="false" [isMultiple]="false" formControlName="featured" [selectedValues]="project.value.featured" [optionValues]="featuredList"></app-iw-multi-select></div></div>
-       
-    </div>
-    
-    
-</div>
-<div  class="row"><div class="col d-flex justify-content-end"> <app-iw-button  [type]="'button'" (click)="removeProject(projIndex)"  [beforeImg]="''" [buttonLabel]="'Remove Project'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
-</div></div>
-</div>
-</div>
-</div>
-<div class=" pt-5 mt-5 px-5 mx-3 container-with-border">
-<div class="row pb-2">
-    <div class="col">
-        <div class="row">
-            <div class="col-2 "><div class="d-inline box-header">Project Images </div> </div>
-            <div class="col-2  ">
-                <app-iw-button class="d-inline" (click)="addImage(projIndex)" [type]="'button'"  [beforeImg]="''" [buttonLabel]="'Add Image'" [buttonThickness]="'brown-thick-button'"></app-iw-button> 
-            </div><div class="col">    <div>
-                <!-- File Upload Button -->
-                <!-- <app-iw-button class="pb-5" (click)="fileInput.click()" [type]="'button'"  [beforeImg]="''" [buttonLabel]="'Select Files'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
-                 -->
-                <!-- <input type="file" #fileInput (change)="onFilesSelected($event,projIndex)" hidden multiple /> -->
-              </div></div></div></div></div>
-         
-              <div *ngIf="projectImages(projIndex).controls.length>0"  >
-                <div formArrayName="imageArray">
-    <div *ngFor="let group of projectImages(projIndex).controls; let i=index">
-        <div [formGroupName]="i">
-        
-            
-<div class="row pt-2">
-    <div class="col mt-2"><div class="row"><div class="col-4">Image
- 
-  
-</div><div class="col-8">   <app-iw-file-upload   formControlName="image" (change)="onFilesSelected($event,projIndex,i)"
-[value]="" ngDefaultControl [required]="true"     
-#directory
->
-</app-iw-file-upload></div></div></div>
-<div class="col">  <app-iw-button class="pb-5" (click)="removeInputControl(projIndex,i)" [type]="'button'"  [beforeImg]="''" [buttonLabel]="'Remove Image'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
-</div>
-    </div>
-
-      
-      <!-- <div *ngIf="selectedFiles.length > 0">
-        <h3>Selected Files:</h3>
-        {{projectImages(projIndex).controls[0]|json}}
-        <ul>
-          <li *ngFor="let group of projectImages(projIndex).controls; let i=index" class="file-item">
-            <div [formGroupName]="i">
-                {{group|json}}
-            {{group.value.image}}
-            <button class="delete-btn" (click)="removeInputControl(projIndex,i)">✖</button>
-            <div>
-                <label>Project {{ projIndex + 1 }} Name:</label>
-                <input formControlName="projectName" placeholder="Project Name" />
-              </div>
-        
-          
-              <div formArrayName="images">
-                <h3>Images for Project {{ projIndex + 1 }}:</h3>
-                <div *ngFor="let image of getImages(projIndex).controls; let imgIndex = index">
-                  {{image.value}}
-                  <button type="button">✖ Remove</button>
+        <!-- Start of Projects Form Array -->
+        <div class="container-with-border" formArrayName="projects">
+            <!-- Loop through each project group -->
+            <div *ngFor="let project of projects().controls; let projIndex=index" [formGroupName]="projIndex" class="mb-4 pt-3 pb-3 px-3" >
+                
+                <!-- Project Header and Remove Button -->
+                <div class="row mb-3 align-items-center">
+                    <div class="col box-header">Project {{projIndex+1}}</div>
+                    <div class="col d-flex justify-content-end">
+                        <app-iw-button *ngIf="projects().controls.length > 1" [type]="'button'" (click)="removeProject(projIndex)" [buttonLabel]="'Remove Project'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
+                    </div>
                 </div>
-              </div>
-        
-       
-         
-            </div>
-          </li>
-        </ul>
-      </div> -->
-      
-      
-    
- 
 
-</div>
-</div> 
-</div>
-</div>
-</div>
+                <!-- Project Details -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row mb-3">
+                            <div class="col-sm-4 bold-label">Project Title</div>
+                            <div class="col-sm-8">
+                                <app-iw-textbox formControlName="projectTitle" ngDefaultControl [required]="true" [className]="'textbox-signup'" [placeholder]="'Enter Project Title'" [fieldlabel]="'Project Title'" [id]="'ProjTitle' + projIndex" [type]="'string'" [isSubmitted]="isSubmitted"></app-iw-textbox>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 bold-label">Project Description</div>
+                            <div class="col-sm-8">
+                                <app-iw-textbox formControlName="projectDescription" ngDefaultControl [required]="true" [className]="'textbox-signup'" [placeholder]="'Enter Project Description'" [fieldlabel]="'Project Description'" [id]="'projDesc' + projIndex" [type]="'string'" [isSubmitted]="isSubmitted"></app-iw-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row mb-3">
+                            <div class="col-sm-4 bold-label">Featured</div>
+                            <div class="col-sm-8">
+                                <app-iw-multi-select ngDefaultControl (newItemEvent)="selectedFeaturedEvent($event,projIndex)" [disabled]="false" [isMultiple]="false" formControlName="featured" [selectedValues]="[project.value.featured]" [optionValues]="featuredList"></app-iw-multi-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-</div>
-</div>
-</div>
-</div>
+                <!-- Project Images -->
+                <div class="row mt-3 container-with-border">
+                    <div class="col-12">
+                        <div class="row align-items-center mb-2">
+                            <div class="col-auto box-header">Project Images</div>
+                            <div class="col">
+                                <app-iw-button (click)="addImage(projIndex)" [type]="'button'" [beforeImg]="''" [buttonLabel]="'Add Image'" [buttonThickness]="'brown-thick-button'"></app-iw-button>
+                            </div>
+                        </div>
+                        <div class="mt-5" formArrayName="imageArray">
+                            <div *ngFor="let imageControl of getImages(projIndex).controls; let imageIndex=index" [formGroupName]="imageIndex" class="image-upload-row">
+                              <div class="row">
+                                <div class="col-2">Image</div>
+                              <div class="col-4"> <app-iw-file-upload class="ml-5" (selectedFile)="onFilesSelected($event, projIndex, imageIndex)" formControlName="image" ngDefaultControl [required]="false"></app-iw-file-upload>
+                              </div>
+                            <div class="col-4">  <button *ngIf="getImages(projIndex).controls.length > 1" type="button" class="btn btn-danger btn-sm" (click)="removeInputControl(projIndex, imageIndex)">Remove</button>
+                            </div></div>
+                               </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- End of project item -->
+        </div> <!-- End of projects FormArray -->
+    </div> <!-- End of main column -->
+</div> <!-- End of Project Information Section -->
+
+
 <div class="row pt-5 mt-5 px-5 mx-3 container-with-border">
     <div class="col">
         <div class="row"><div class="col box-header">Card Images</div></div>
