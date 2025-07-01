@@ -219,7 +219,7 @@ addconnection(){
       isFavourite: true,
       stakeholderList: [this.selectedStakeholder]
     };
-    debugger;
+    
     console.log(payLoad)
     const request: RequestPayLoadFormat = {
       api: 'ADD_CONNECT',

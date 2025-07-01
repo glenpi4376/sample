@@ -75,7 +75,7 @@ export class CommonServiceLayerService {
     this.contentSource.next(null);
   }
   API_REQUEST(request: RequestPayLoadFormat): Observable<any> {
-    debugger;
+    
     try {
       let URL = request.loadURL ? request.loadURL : Config[request.type][request.api];
       this.loaderService.show()

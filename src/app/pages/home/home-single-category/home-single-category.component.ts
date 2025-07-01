@@ -608,7 +608,7 @@ gotToPortfolio(categoryid:any){
           console.log('AddToFav API response:', response); // <-- Log the response here
           if (typeof response === 'string') {
             // Handle plain text response
-            debugger;
+            
             this.showAddFavSuccess = true;
              // Optionally show the message
           
