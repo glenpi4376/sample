@@ -1,6 +1,6 @@
 import { Injectable, TemplateRef } from '@angular/core';
 import { HttpLayerService } from './http-layer.service';
-import { BehaviorSubject, EMPTY, map, Observable, Subject } from 'rxjs';
+import { BehaviorSubject, EMPTY, map, Observable, Subject, finalize } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from '../app/components/toastr/toastr.service';
 import { Config } from '../app/pages/admin/config/config';
@@ -75,32 +75,39 @@ export class CommonServiceLayerService {
     this.contentSource.next(null);
   }
   API_REQUEST(request: RequestPayLoadFormat): Observable<any> {
+    debugger;
     try {
-      
       let URL = request.loadURL ? request.loadURL : Config[request.type][request.api];
       this.loaderService.show()
-    if(request.paramVal){
-      URL=URL+request.paramVal
-    }
+      if(request.paramVal){
+        URL=URL+request.paramVal
+      }
+      // Add Authorization header if requiresAuth is true
+      if (request.requiresAuth !== false) {
+        const token = localStorage.getItem('access_token');
+        if (token) {
+          if (!request.options) request.options = {};
+          request.options = {
+            ...request.options,
+            Authorization: `Bearer ${token}`
+          };
+        }
+      }
       return this.http[request.method](URL, request).pipe(
         map((res: any) => {
-          this.loaderService.hide()
           if (res.status === 401) {
-            // Handle unauthorized access (401)
-            // Handle unauthorized access (401)
             this.toast['error'](environment.sessionInValidMessage, res.statusText, { timeOut: 3000 });
             this.logout();
             return EMPTY;
           } else {
-            // Return response for other statuses
-            
             return res;
           }
+        }),
+        finalize(() => {
+          this.loaderService.hide();
         })
       );
     } catch (error) {
-      // Handle internal errors
-      // this.sharedService.internalCodeError();
       this.loaderService.hide();
       return EMPTY;
     }

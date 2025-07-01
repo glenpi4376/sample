@@ -1,0 +1,24 @@
+// .app-footer {
+//   background: #f8f9fa;
+//   color: #333;
+//   border-top: 1px solid #e5e5e5;
+//   width: 100%;
+//   position: relative;
+//   bottom: 0;
+//   left: 0;
+//   font-size: 1rem;
+// } 
+:root {
+    --clr-base: rgba(155, 120, 91, 1);
+    --clr-base6: rgba(231, 197, 170, 1);
+    --clr-base2: rgba(244, 228, 216, 1);
+    --clr-base3: rgba(251, 246, 242, 1);
+    --clr-base4: rgba(254, 240, 237, 1);
+    --clr-dark-brown: rgba(72, 51, 46, 1);
+    --clr-base5: rgba(120, 93, 70, 1);
+    --clr-gray: rgb(226, 222, 219);
+    --clr-chocolate: rgba(91, 48, 0, 1);
+}
+.bg-chocolate {
+    background-color: var(--clr-chocolate);
+  }

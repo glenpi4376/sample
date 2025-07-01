@@ -15,6 +15,7 @@ import { IwCarouselComponent } from '../../components/iw-carousel/iw-carousel.co
 import { Detail } from '../../interface';
 import { CategoryServiceService } from '../../services/categoryService/category-service.service';
 import { AppComponent } from '../../app.component';
+import { SharedStateService } from '../../services/shared-state.service';
 
 interface category{
   id: string,
@@ -93,7 +94,7 @@ export class HomeComponent implements OnInit {
   searchItems = [{ name: 'Interior Designers' }, { name: 'Architects' }];
   locationItems = [{ name: 'New York' }, { name: 'Los Angeles' }];
   showFav = true;
-  constructor(private ngZone: NgZone,private elementRef: ElementRef,private router: Router,private cdRef: ChangeDetectorRef, private http: CommonServiceLayerService,private categoryListService:CategoryServiceService, private appComponent: AppComponent) {
+  constructor(private ngZone: NgZone,private elementRef: ElementRef,private router: Router,private cdRef: ChangeDetectorRef, private http: CommonServiceLayerService,private categoryListService:CategoryServiceService, private appComponent: AppComponent, private sharedState: SharedStateService) {
 
   }
   public selectedLocation = { id: 1, name: 'Bangalore' };
@@ -107,6 +108,7 @@ searchLabel=''
   isSmallScreen = false;
   @ViewChild('categoryPanelTemplate') categoryPanelTemplate!: TemplateRef<any>;
 @ViewChild('accountContainer', { static: false }) accountContainerRef!: ElementRef;
+  showFooter = false;
 
   ngOnInit(): void {
         document.addEventListener('click', this.closeDropdownOnOutsideClick.bind(this));
@@ -120,6 +122,10 @@ searchLabel=''
     //   this.isLoggedin=false
     // }
     this.initializeSidebarFunctionality();
+    this.sharedState.showFooter$.subscribe((val: boolean) => {
+      this.showFooter = val;
+      this.cdRef.markForCheck();
+    });
   }
   getObjectKeys(obj: any){
 
@@ -157,6 +163,14 @@ searchLabel=''
   //  document.removeEventListener('click', this.onDocumentClick);
     //  document.removeEventListener('click', this.closeDropdownOnOutsideClick.bind(this));
   
+  }
+   
+  gotoMyfav(){
+   
+    this.router.navigate(['/home/my-favourites']);
+  }
+  gotoMyConn(){
+    this.router.navigate(['/home/my-connections']);
   }
   myAccountClick(event: Event): void {
     event.stopPropagation();

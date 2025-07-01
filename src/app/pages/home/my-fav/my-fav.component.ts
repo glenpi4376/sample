@@ -1,12 +1,324 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import Swiper from 'swiper';
+// For Swiper v8+, Navigation and Pagination may be available as properties on Swiper
+// @ts-ignore
+Swiper.use([Swiper.Navigation, Swiper.Pagination]);
+import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
+import { Router } from '@angular/router';
+import { AppComponent } from '../../../../app/app.component';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-my-fav',
   standalone: true,
-  imports: [],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule],
   templateUrl: './my-fav.component.html',
   styleUrl: './my-fav.component.scss'
 })
-export class MyFavComponent {
+export class MyFavComponent implements AfterViewInit {
+  @ViewChildren('swiperRef') swiperElements!: QueryList<ElementRef>;
+  swiperInstances: Swiper[] = [];
+  favProjList: any[]=[];
+  mobileNumber:any;
+  selectedProjectId: string | null = null;
+  selectedCardId: string | null = null;
+  selectedCard: any = null;
+  selectedStakeholder:any
+    phMaxval=0;
+    connectForm: FormGroup;
+    countryCode:any;
+  @ViewChild('countryCodeelt') countryCodeElt!: ElementRef;
+  countryValidation1:any[] = [
+    { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
+    // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
+    ]
+  dropdownVisible=false;
+ selectedCountryCodeVal:any=''
+  // Form validation properties
+  formData = {
+    projectName: '',
+    pincode: '',
+    projectType: 'residential',
+    countryCode: '+91',
+    whatsappNumber: '',
+    permission: false,
+    privacyPolicy: false
+  };
 
+  isFormValid = false;
+
+  constructor(
+    private router: Router,
+    private http: CommonServiceLayerService,
+    private cdr: ChangeDetectorRef,
+    private overlayService: CommonServiceLayerService,
+    private appComponent: AppComponent,
+    private fb: FormBuilder
+  ) {
+    this.connectForm = this.fb.group({
+      projectName: ['', Validators.required],
+      pincode: ['', [Validators.required, Validators.pattern('^\\d{6}$')]],
+      projectType: ['residential', Validators.required],
+      countryCode: ['+91', Validators.required],
+      whatsappNumber: ['', [Validators.required, Validators.pattern('^\\d{10}$')]],
+      permission: [false, Validators.requiredTrue],
+      privacyPolicy: [false, Validators.requiredTrue],
+    });
+  }
+
+  ngOnInit(): void {
+    this.getfavProjects()
+    this.getValidationData("+91")
+  }
+  getValidationData(key: string,type?:any): any {
+  
+  
+
+    this.selectedCountryCodeVal=key;
+    if(type=="click"){
+      this.mobileNumber=""
+      this.formData.whatsappNumber = '';
+    }
+    
+    const countryCode = this.countryValidation1.find(obj => obj[key]);
+    if(countryCode){
+      if (this.countryCodeElt && this.countryCodeElt.nativeElement) {
+        this.countryCodeElt.nativeElement.classList.add('active');
+      }
+      this.phMaxval=countryCode[key].maxLength
+      if(countryCode[key].minLength != countryCode[key].maxLength ){
+        countryCode[key].errorMessage= "Please enter a valid "+countryCode[key].minLength+" digit mobile number"
+    }else{
+      countryCode[key].errorMessage="Please enter a valid mobile number  ( "+countryCode[key].minLength+" digits)"+countryCode[key].maxLength
+    }
+  }
+    else{
+      countryCode[key].errorMessage=null
+    }
+    this.countryCode=countryCode
+    return countryCode; 
+  }
+  // Form validation method
+  validateForm() {
+    const projectNameValid = this.formData.projectName.trim() !== '';
+    const pincodeValid = this.formData.pincode.length === 6;
+    const countryCodeValid = Boolean(this.selectedCountryCodeVal && this.selectedCountryCodeVal.trim() !== '');
+
+    // WhatsApp validation based on country code
+    let whatsappValid = false;
+    const countryValidation = this.countryValidation1.find(obj => obj[this.selectedCountryCodeVal]);
+    if (countryValidation) {
+      const { minLength, maxLength } = countryValidation[this.selectedCountryCodeVal];
+      const whatsappStr = this.formData.whatsappNumber;
+      whatsappValid = whatsappStr.length >= minLength && whatsappStr.length <= maxLength;
+    }
+
+    const permissionValid = this.formData.permission === true;
+    const privacyValid = this.formData.privacyPolicy === true;
+
+    this.isFormValid = projectNameValid && pincodeValid && countryCodeValid && whatsappValid && permissionValid && privacyValid;
+  }
+
+  // Method to handle form field changes
+  onFormFieldChange() {
+    this.validateForm();
+    console.log('Current formData:', this.formData);
+  }
+
+  toggleDropdown(event:any): void {
+ 
+    // this.dropdownRef.nativeElement.classList.toggle('show');
+ 
+    event?.stopPropagation();
+     this.dropdownVisible = !this.dropdownVisible;
+   }
+  toggleProjectSelection(projectId: string) {
+    if (this.selectedProjectId === projectId) {
+      this.selectedProjectId = null;
+    } else {
+      this.selectedProjectId = projectId;
+    }
+  }
+
+
+  ngAfterViewInit() {
+    this.cdr.detectChanges();
+    this.initSwipers();
+  }
+
+  private lastSwiperCount = 0;
+
+  ngAfterViewChecked() {
+    const currentCount = this.swiperElements.length;
+    if (currentCount !== this.lastSwiperCount) {
+      this.lastSwiperCount = currentCount;
+      this.initSwipers();
+    }
+  }
+
+  initSwipers() {
+    // Destroy any previous instances
+    this.swiperInstances.forEach(instance => instance.destroy(true, true));
+    this.swiperInstances = [];
+
+    setTimeout(() => {
+      this.swiperElements.forEach((swiperRef: ElementRef) => {
+        const el = swiperRef.nativeElement as HTMLElement;
+        const paginationEl = el.querySelector('.swiper-pagination');
+        const nextEl = el.querySelector('.swiper-button-next');
+        const prevEl = el.querySelector('.swiper-button-prev');
+
+        const instance = new Swiper(el, {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          loop: true,
+          navigation: {
+            nextEl: nextEl as HTMLElement,
+            prevEl: prevEl as HTMLElement
+          },
+          pagination: {
+            el: paginationEl as HTMLElement,
+            clickable: true
+          }
+        });
+
+        this.swiperInstances.push(instance);
+      });
+    }, 100);
+  }
+  onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header,
+      panelClass: "overlay-content-width-lg"
+    });
+
+    // Let app.component handle actually displaying the overlay
+    document.body.style.overflow = 'hidden';
+    
+    // Use the injected appComponent to open the side overlay
+    this.appComponent.openSideOverlay();
+  }
+  get countryValidationKeys(): string[] {
+    return this.countryValidation1.flatMap(obj => Object.keys(obj));
+  }
+addconnection(){
+  if(this.selectedStakeholder){
+   delete this.selectedStakeholder.isFavourite
+  try {
+    let payLoad: any = {
+      projectName: this.connectForm.get('projectName')?.value,
+      zipCode: this.connectForm.get('pincode')?.value,
+      projectType: this.connectForm.get('projectType')?.value,
+      whatsappNumber: this.connectForm.get('countryCode')?.value + this.connectForm.get('whatsappNumber')?.value,
+      contactPermission: this.connectForm.get('permission')?.value,
+      privacyPolicyAgreement: this.connectForm.get('privacyPolicy')?.value,
+      isFavourite: true,
+      stakeholderList: [this.selectedStakeholder]
+    };
+    debugger;
+    console.log(payLoad)
+    const request: RequestPayLoadFormat = {
+      api: 'ADD_CONNECT',
+      method: 'post',
+      type: 'API',
+      loader: true,
+      payLoad: payLoad,
+      hideErrorMessage: false,
+      requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+    };
+    console.log('Request before API_REQUEST:', request);
+    this.http.API_REQUEST(request).subscribe((response: any) => {
+     if(response){
+      let dataList:any[]=[]
+      console.log(response)
+      response.forEach((item:any)=>{
+        if(dataList.length<4){
+        dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
+        }
+      })
+     }
+    })
+  } catch (error) { console.error(error) }
+}
+    
+}
+  getfavProjects() {
+    
+    try {
+      let payLoad: any = {};
+      
+      const request: RequestPayLoadFormat = {
+        api: 'GET_FAV_FAV',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+      };
+   
+      console.log('Request before API_REQUEST:', request);
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+       if(response){
+        let dataList:any[]=[]
+        console.log(response)
+        response.forEach((item:any)=>{
+          if(dataList.length<4){
+          dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
+          }
+        })
+        this.favProjList=response
+        console.log(this.favProjList)
+       }
+      })
+    } catch (error) { console.error(error) }
+  }
+
+  onCardCheckboxChange(card: any, checked: boolean, project: any) {
+    console.log('Checkbox changed:', { card, checked, project });
+    if (checked) {
+      this.selectedCardId = card.id;
+      this.selectedCard = card;
+      console.log('Selected card ID:', this.selectedCardId);
+      console.log('Checked:', card);
+      console.log('Project JSON:', project);
+      this.selectedStakeholder=card
+    } else {
+      this.selectedCardId = null;
+      this.selectedCard = null;
+      console.log('Unchecked:', card);
+      this.selectedStakeholder={}
+    }
+  }
+
+  allowOnlyNumbers(event: KeyboardEvent): boolean {
+    const charCode = event.which ? event.which : event.keyCode;
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+      return false;
+    }
+    return true;
+  }
+
+  setPincode(val: string) {
+    this.formData.pincode = val.replace(/\D/g, ''); // Only digits
+    this.onFormFieldChange();
+  }
+
+  setWhatsapp(val: string) {
+    this.formData.whatsappNumber = val.replace(/\D/g, ''); // Only digits
+    this.onFormFieldChange();
+  }
+
+  onSaveClick() {
+    console.log('Form submitted:', this.connectForm.value);
+    if(!this.connectForm.invalid)
+    {
+    this.addconnection()
+    }
+  }
 }

@@ -45,7 +45,9 @@ body {
   height: 100vh;
   font-family: 'Poppins', sans-serif !important;
 }
-
+.text-red {
+    color: var(--clr-red);
+}
 p {
   font-family: 'Poppins', sans-serif !important;
   font-size: 90%;
@@ -206,7 +208,7 @@ body{
   background-color: var(--clr-light-brown) !important;
 }
 .bg-lightbrown2{
-  background-color: var(--clr-light-brown2);
+  background-color: var(--clr-light-brown2)!important;
 }
 
 /* Text */

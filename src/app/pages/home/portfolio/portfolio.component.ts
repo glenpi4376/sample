@@ -12,6 +12,8 @@ import { NgbModule, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from '../../../../environments/environment';
 import { LoaderServiceService } from '../../../components/loader/loader-service.service';
+import { SharedStateService } from '../../../services/shared-state.service';
+import { FooterComponent } from '../../../components/footer/footer.component';
 
 export class RequestPayLoadFormat {
   api!: string;
@@ -54,7 +56,7 @@ servicesOffered!: any[];
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule, NgbModule],
+  imports: [CommonModule, NgbModule,FooterComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.scss']
@@ -165,7 +167,8 @@ starRating:any = '';
     private injector: Injector,
     private http: CommonServiceLayerService,
     private sanitizer: DomSanitizer,
-    private loaderService: LoaderServiceService
+    private loaderService: LoaderServiceService,
+    private sharedState: SharedStateService
 ) {
   this.baseurl = Config.BASE_POINT_JSON;
   // Set all image URLs using the correct base path
@@ -696,5 +699,9 @@ onViewAllReviewClick(){
       header
     });
     this.appComponent.openModal(this.appComponent.shareModal);
+  }
+
+  setShowFooter(value: boolean) {
+    this.sharedState.setShowFooter(value);
   }
 }

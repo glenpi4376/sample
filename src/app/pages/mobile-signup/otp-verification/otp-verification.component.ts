@@ -307,7 +307,8 @@ this.isSubmitted=true;
 
         payLoad: payLoad,
 
-        hideErrorMessage: false
+        hideErrorMessage: false,
+        requiresAuth:false
       };
 
 

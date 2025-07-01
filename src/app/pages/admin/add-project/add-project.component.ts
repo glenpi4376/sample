@@ -639,7 +639,8 @@ onFormSubmit(): void {
 
         formData: payload,
 
-        hideErrorMessage: false
+        hideErrorMessage: false,
+        requiresAuth:false
       };
 
     console.log(request)

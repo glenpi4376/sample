@@ -5,7 +5,6 @@
       <section
       class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row bg-base2 overflow-scroll px-md-0"
       style="scrollbar-width: none;padding-top:86px">
-     
       <div class="categories p-0" *ngFor="let category of categoryFullList;">
    
         <a (click)="onViewAll(category.def,category.id)" class="text-decoration-none text-black">
@@ -69,11 +68,11 @@
                   </div>
                
                   <div class="p-3 pb-4"    (click)="gotToPortfolio(item.id,category[key][0].stakeHolderTypeId)">
+                  
                     <div class="d-flex justify-content-end">
-                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'',item.id,item.stakeHolderTypeId
-)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
-                      <img src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id,item.stakeHolderTypeId)" alt="" class="img-save d-block hover-pointer not-logged-in-opener">
-                      <img src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id,item.stakeHolderTypeId)" class="img-saved d-none hover-pointer" alt="">
+                      <img *ngIf="isLoggedIn && (!(item.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'Add to My Favourites',item.id,item.stakeHolderTypeId,item.isFavourite )" alt="" class="img-save  hover-pointer ">
+                      <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',item.id)" alt="" class="img-save  hover-pointer ">
+                      <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id,item.stakeHolderTypeId,item.isFavourite)" class="img-saved  hover-pointer" alt="">
                     </div>
                     <div>
                       <h5 class="my-2" aria-valuetext="architect-1">{{ item.cardTitle }}</h5>
@@ -150,57 +149,7 @@
   </div>
 </div> -->
 </div>
-<footer class="bg-chocolate px-1 px-xl-4 px-xxl-5 pt-4 pb-3 pt-md-5 pb-md-4">
-  <div class="px-3 px-md-4">
-      <img src="./assets/images/logo-small.png" alt="" class="footer-logo mb-4 ms-3">
-      <div class="w-100 d-flex flex-column flex-lg-row justify-content-between pb-3 pe-0 pe-lg-4 pe-xxl-5"
-          style="border-bottom: 2px solid rgba(210, 90, 64, 1);">
-          <div class="d-flex flex-column gap-3 gap-sm-4">
-              <p class="text-base4 mb-0 text-nowrap fw-medium">Inweaver Technologies Pvt. Ltd, <br>
-                  5B, 2nd Floor, 10th Cross, RMV Extension, <br> Sadhashivanagar, Bangalore, India 560080. <br> India support&#64;inweaver.com
-              </p>
-          </div>
-          <div
-              class="w-100 d-flex flex-row justify-content-start gap-5 gap-md-0 justify-content-lg-evenly my-5 my-lg-0">
-              <div class="d-flex flex-column justify-content-start gap-3 gap-sm-4">
-                  <a class="text-base4 fw-normal fs-20-18" href="#">My Favorites</a>
-                  <a class="text-base4 fw-normal fs-20-18" href="#">My Connections</a>
-              </div>
-              <div class="d-flex flex-column justify-content-start gap-3 gap-sm-4">
-                  <a class="text-base4 fw-normal fs-20-18" href="#">About Us</a>
-                  <a class="text-base4 fw-normal fs-20-18" href="#">Blogs</a>
-              </div>
-          </div>
-          <div class="d-flex flex-column gap-4 mb-3 mb-lg-0">
-              <div class="d-flex flex-column">
-                  <p class="text-base4 mb-2 mb-md-3 fw-normal fs-20-18">Contact Us</p>
-                  <div class="d-flex flex-column">
-                      <a class="text-base4 mb-0 text-decoration-none fw-normal fs-16-14" href="mailto:">info&#64;inweaver.com</a>
-                      <a class="text-base4 mb-1 text-decoration-none fw-normal fs-16-14" href="tel:+12345 67890">+91 6363387505</a>
-                  </div>
-              </div>
-              <div class="d-flex gap-3 flex-nowrap">
-                  <img src="./assets/images/footer/LinkedIn.svg" alt="">
-                  <img src="./assets/images/footer/Twitter.svg" alt="">
-                  <img src="./assets/images/footer/instagram.svg" alt="">
-                  <img src="./assets/images/footer/facebook.svg" alt="">
-                  <img src="./assets/images/footer/youtube.svg" alt="">
-              </div>
-          </div>
-      </div>
-      <div class="w-100 d-flex flex-column flex-lg-row justify-content-between pt-3">
-          <div
-              class="d-flex flex-column flex-lg-row justify-content-around justify-content-md-start gap-3 gap-md-4 my-3 my-lg-0">
-              <p class="text-base4 fw-light fs-16 mb-0 text-nowrap">© Copyright 2025 Inweaver Technologies Pvt. Ltd.</p>
-              <p class="text-base4 fw-light fs-16 mb-0 text-nowrap">All Rights Reserved.</p>
-          </div>
-          <div class="d-flex flex-row justify-content-around gap-2 gap-md-4 my-4 my-lg-0">
-              <a class="text-base4 fw-light fs-16 mb-0" href="#">Privacy Policy</a>
-              <a class="text-base4 fw-light fs-16 mb-0" href="#">Code of Sharing</a>
-          </div>
-      </div>
-  </div>
-</footer>
+
 
 <ng-template #bodyTpl>
   <p class="fs-20-16 fw-medium mt-4 px-4">
@@ -229,7 +178,29 @@
   <!-- filter content -->
 </div>
 <ng-template #addToFavbodyTpl>
-<div *ngIf="!showAddFavSuccess" class="d-flex flex-column justify-content-between h-100 px-0 px-md-3 pt-4 pb-5 add-fav-project-input">
+  <div class="px-3" *ngIf="favProjList.length && !existingProjAndCreatenew && !showAddFavSuccess ">
+    <div class="d-flex flex-column add-fav-project-input">
+      <p class="fs-24-18 text-black fw-semibold my-4 my-md-5 ">Select a project to add this service provider.</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message-custom">{{ errorMessage }}</div>
+  <div class="bg-base2 rounded-3 p-3 p-md-4 mb-4" *ngFor="let proj of favProjList;">
+   
+              <p class="py-1 px-2 fw-normal w-fit-content rounded-3 mb-1"
+                  style="font-size: 12px; background-color: rgba(219, 169, 128, 1);">Saved Project</p>
+              <div class="d-flex justify-content-between">
+                  <span class="fs-24-18 fw-semibold text-black mb-1">{{proj.name}}</span>
+                  <div>
+                      <input type="checkbox" 
+                             class="project-checkbox add-to-existing-fav-overlay"
+                             [checked]="selectedProjectIds.includes(proj.id)"
+                             (change)="onProjectSelectionChange(proj.id, $any($event.target).checked)">
+                  </div>
+              </div>
+              <p class="fw-normal fs-16-14">Vendors Saved - 01</p>
+          </div>
+  </div>
+<div *ngIf="!showAddFavSuccess && ((favProjList.length && existingProjAndCreatenew)|| !favProjList.length)" class="d-flex flex-column justify-content-between h-100 px-0 px-md-3 pt-4 pb-5 add-fav-project-input">
   <div class="d-flex flex-column">
       <!-- <div class="d-flex justify-content-between border-bottom border-2 border-black pb-3">
           <p class="fs-26-20 mb-0 text-black fw-medium">&nbsp;</p>
@@ -238,7 +209,14 @@
       <div class="d-flex flex-column add-fav-project-input">
           <p class="fs-24-18 fw-semibold mb-0 mt-4 mt-md-5">Project Name</p>
           <label for="add-fav-project-name" class="mt-5">Project Name</label>
-          <input type="text" class="py-2 rounded-2 ps-2" id="add-fav-project-name" placeholder=" ">
+          <input
+            type="text"
+            class="py-2 rounded-2 ps-2"
+            id="add-fav-project-name"
+            name="addFavProjectName"
+            [(ngModel)]="addFavProjectName"
+            required
+            placeholder=" ">
       </div>
   </div>
   </div>
@@ -246,20 +224,46 @@
            
                 <div class="d-flex flex-column add-fav-project-input">
                     <p class="fs-24-18 text-green fw-semibold my-4 my-md-5">Success! Service provider added to your favourites!</p>
-                    <p class="fs-16-14 fw-medium text-black">View your favourites anytime from ‘My Favourites’ in the main menu, or keep browsing to add more providers to this project — so you can connect with them all at once, hassle-free."</p>
+                    <p class="fs-16-14 fw-medium text-black">View your favourites anytime from 'My Favourites' in the main menu, or keep browsing to add more providers to this project — so you can connect with them all at once, hassle-free."</p>
                 </div>
            
           
         </div>
 </ng-template>
 <ng-template  #addToFavFooterTpl>
-  <div *ngIf="!showAddFavSuccess" class="d-flex justify-content-center">
-  <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto add-to-fav-btn text-base3">Add to My Favorites</button>
+  <div *ngIf="favProjList.length && !existingProjAndCreatenew && !showAddFavSuccess" class="d-flex flex-column gap-3 align-items-center">
+    <button class="w-100-50 px-4 py-2 bg-transparent rounded-5 border-darkbrown mx-auto add-to-my-fav-view-fav-btn text-darkbrown opacity-25 " (click)="submitToMyFav()"  >Add to My Favorites</button>
+    <p class="mb-0">Or</p>
+    <button class="w-100-50 px-4 py-2 bg-darkbrown rounded-5 border-darkbrown mx-auto add-to-fav-continue-btn text-base3" (click)="showAddNewProj()">Add to New Project</button>
+</div>
+  <div *ngIf="!showAddFavSuccess && ((favProjList.length && existingProjAndCreatenew)|| !favProjList.length)" class="d-flex justify-content-center">
+  <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto add-to-fav-btn text-base3" (click)="addtoFavSubmit()">Add to My Favorites</button>
        
 </div>
 <div *ngIf="showAddFavSuccess" class="d-flex flex-column gap-3 align-items-center">
-  <button class="w-100-50 px-4 py-2 bg-transparent rounded-5 border-darkbrown mx-auto add-to-fav-view-fav-btn text-darkbrown" onclick="window.location.href='./myFavs.html'">View My Favorites</button>
+  <button class="w-100-50 px-4 py-2 bg-transparent rounded-5 border-darkbrown mx-auto add-to-fav-view-fav-btn text-darkbrown" (click)="gotoMyfav()">View My Favorites</button>
  
   <button class="w-100-50 px-4 py-2 bg-darkbrown rounded-5 border-darkbrown mx-auto add-to-fav-continue-btn text-base3" (click)="closeOverLay()" >Continue Searching</button>
 </div>
 </ng-template>
+<ng-template #modalbodyTpl class="modal-body px-0 pt-0">
+  <div class="d-flex flex-row justify-content-around row container-fluid px-4 mx-auto">
+      <p class="fs-24-18 fw-medium">Are you sure you want to remove this from your favourites?</p>
+      <p class="fs-16-14 fw-normal">This service provider is part of your project {{deleteProjectName}}.Removing them will also remove them from your project.</p>
+  </div>
+  <div class="w-100 d-flex justify-content-center gap-2 gap-md-3">
+      <button data-bs-dismiss="modal" aria-label="Close"
+          class="py-2 px-4 text-darkbrown border-darkbrown bg-transparent rounded-5"  (click)="closeModal()">Cancel</button>
+      <button class="py-2 px-4 text-base3 bg-darkbrown border-darkbrown rounded-5">Remove</button>
+  </div>
+</ng-template>
+<div *ngIf="showModal" @modalAnimation class="custom-modal-overlay">
+  <div class="custom-modal-content">
+    <h2>Popup Modal</h2>
+    <p>This is a popup modal!</p>
+    <button (click)="closeModal()">Close</button>
+  </div>
+</div>
+
+<app-footer></app-footer>
+

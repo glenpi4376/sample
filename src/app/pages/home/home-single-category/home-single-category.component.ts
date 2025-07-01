@@ -10,14 +10,20 @@ import { TestComponent } from '../../../test/test.component';
 import { FilterComponent } from '../../../components/filter/filter.component';
 //import { CommonServiceLayerService } from '../../../../services/common-service-layer.service';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
-import { ReactiveFormsModule, FormGroup, FormBuilder, FormArray, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup, FormBuilder, FormArray, Validators, FormsModule } from '@angular/forms';
 import { Config } from '../../admin/config/config';
 import { LoaderServiceService } from '../../../components/loader/loader-service.service';
+import { FooterComponent } from '../../../components/footer/footer.component';
 
 interface AppliedFilter {
   filterCategory: string;
   filterId: string;
   label: string;
+}
+interface addedProj {
+  id: string;
+  name: string;
+  stakeHolderIds:string;
 }
 interface Area {
   name: string;
@@ -26,12 +32,21 @@ interface Area {
 @Component({
   selector: 'app-home-single-category',
   standalone: true,
-  imports: [IwButtonComponent,CommonModule,FilterComponent,ReactiveFormsModule],
+  imports: [IwButtonComponent,FooterComponent,CommonModule,FilterComponent,ReactiveFormsModule,FormsModule],
   templateUrl: './home-single-category.component.html',
   styleUrl: './home-single-category.component.scss'
 })
 export class HomeSingleCategoryComponent {
+  existingProjAndCreatenew=false
+  isLoggedIn=false;
+  showAddFavSuccess=false;
  pinCodeLength=6;
+ selectedFavId:any;
+   deleteProjectName=''
+   deleteProjectId=''
+   favProjList: addedProj[]=[];
+ isCardFav=false;
+ addFavProjectName: string = '';
  areaList:Area[] = [];
     appliedFilters: AppliedFilter[] = [];
   isfiltervisible=false;
@@ -40,6 +55,7 @@ export class HomeSingleCategoryComponent {
     filterForm!: FormGroup;
   categoryName:any=''
   categoryId:any;
+  selectedProjectIds: string[] = [];
   continuationToken=null;
   categoryList:any;
   @ViewChildren('swiperRef') swiperElements!: QueryList<ElementRef>;
@@ -55,6 +71,7 @@ export class HomeSingleCategoryComponent {
     private http: CommonServiceLayerService,
      private cdr: ChangeDetectorRef,
      private fb: FormBuilder,
+     private overlayService: CommonServiceLayerService ,
      
     private loaderService: LoaderServiceService
 ) {
@@ -216,6 +233,7 @@ setPinCodeValidator(): void {
 
 
   ngOnInit(): void {
+    this.isLoggedIn = localStorage.getItem('isLoggedin') === 'true';
     this.filterForm = this.fb.group({
       pinCode: [''],
       projectTypes: this.fb.array([]),
@@ -231,11 +249,47 @@ setPinCodeValidator(): void {
 
       if(this.categoryId!==null){
         this.getCategoryList()
+        this.getfavProjects()
         this.getAreaList(this.categoryId)
       }
     });
     }
-
+    getfavProjects() {
+    
+      try {
+        let payLoad: any = {};
+        
+        const request: RequestPayLoadFormat = {
+          api: 'GET_FAV_HOME',
+          method: 'get',
+          type: 'API',
+          loader: true,
+          payLoad: payLoad,
+          hideErrorMessage: false,
+          requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+        };
+     
+        console.log('Request before API_REQUEST:', request);
+        this.http.API_REQUEST(request).subscribe((response: any) => {
+         if(response){
+          let dataList:any[]=[]
+          console.log(response)
+          response.forEach((item:any)=>{
+            if(dataList.length<4){
+            dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
+            }
+          })
+          this.favProjList=dataList
+          console.log(this.favProjList)
+         }
+        })
+      } catch (error) { console.error(error) }
+    }
+    showAddNewProj(){
+    
+      this.existingProjAndCreatenew=true
+    }
+    
   onCheckboxChange(event: any, formArrayName: string) {
     const checkArray = this.filterForm.get(formArrayName) as FormArray;
     const value = event.target.value;
@@ -373,7 +427,21 @@ setPinCodeValidator(): void {
     // Make API request with filters
     this.getCategoryList();
   }
-
+  opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
+    this.favProjList.forEach((data)=>{
+      if(data.stakeHolderIds==id){
+        this.deleteProjectId=data.id
+        this.deleteProjectName=data.name
+      }
+    })
+  
+    this.commonService.setOverlayTemplates({
+      body,
+      footer,
+      header
+    });
+    this.appComponent.openModal(this.appComponent.shareModal);
+  }
   closeAllSidebars() {
     // implement sidebar close logic
   }
@@ -408,7 +476,7 @@ setPinCodeValidator(): void {
         loader: true,
         payLoad: payLoad,
         hideErrorMessage: false,
-        requiresAuth: false // Set to true if authentication is required
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
       };
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
@@ -430,34 +498,68 @@ setPinCodeValidator(): void {
   trackById(index: number, item: any): any {
   return item.id; // or any unique key like item.code or item.slug
 }
+openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
+  this.existingProjAndCreatenew=false
+    this.isCardFav=isCardFav
+    if(!isCardFav){
+    this.selectedFavId=index;
+  }
+    let loggedin=localStorage.getItem('isLoggedin');
+    // if((localStorage.getItem('isLoggedin')=='true')){
+  
+    //   // this.AddToFav(index, 'test');
+   
+    //   }else{
+        
+        
+    if((localStorage.getItem('isLoggedin')=='true')){
+  
+      // this.AddToFav(stakeHolderId,index, 'test',false);
+   
+      }
+        this.overlayService.setOverlayTemplates({
+          body,
+          footer,
+          header,
+          panelClass: "overlay-content-width-lg"
+        });
+    
+        // Let app.component handle actually displaying the overlay
+        document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+        const appRoot = document.querySelector('app-root') as any;
+        if (appRoot && appRoot.component) {
+          appRoot.component.openSideOverlay(); // If manually bootstrapped
+        } else {
+          // fallback via service if needed
+        }
+          // openSideOverlay(): void {
+        const content = ``;
+        this.appComponent.openSideOverlay();
+  //      }
+  }
 
- openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
-
-  if(!(localStorage.getItem('isloggedIn')=='true')){
-
-    this.commonService.setOverlayTemplates({
-      body,
-      footer,
-      header,
-      panelClass: "overlay-content-width-sm"
-    });
-
-    // Let app.component handle actually displaying the overlay
-    document.body.style.overflow = 'hidden'; // Optional: prevent scroll
-    const appRoot = document.querySelector('app-root') as any;
-    if (appRoot && appRoot.component) {
-      appRoot.component.openSideOverlay(); // If manually bootstrapped
-    } else {
-      // fallback via service if needed
-    }
-      // openSideOverlay(): void {
-    const content = ``;
-    this.appComponent.openSideOverlay();
-  // }
-    }else{
-      //api call
-     // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
-    }
+submitToMyFav() {
+  if (!this.selectedProjectIds.length) {
+    this.errorMessage = 'Please select a project';
+    return;
+  }
+  const selectedProject = this.favProjList.find(
+    proj => proj.id === this.selectedProjectIds[0]
+  );
+  if (selectedProject) {
+   let id= selectedProject.id;
+    this.addFavProjectName= selectedProject.name;
+    this.AddToFav(this.selectedFavId,id,true,this.addFavProjectName)
+    // Use selectedProject.id and selectedProject.name as needed
+  } else {
+    console.warn('Selected project not found in favProjList');
+  }
+  this.closeOverLay();
+}
+ 
+gotoMyfav(){
+  this.closeOverLay()
+  this.router.navigate(['/home/my-favourites']);
 }
 gotToPortfolio(categoryid:any){
   
@@ -470,6 +572,55 @@ gotToPortfolio(categoryid:any){
       }
     });
   }
+  closeOverLay()
+  {
+    this.showAddFavSuccess=false
+    this.appComponent.closeSideOverlay();
+    // window.location.reload();
+  }
+  addtoFavSubmit(){
+    if(this.isLoggedIn){
+   
+      this.AddToFav(this.selectedFavId,"",this.isCardFav,this.addFavProjectName)
+    }
+  }
+   AddToFav(stakeHolderId:any,id:any,iscardFav:boolean,projname:any) {
+      try {
+        console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
+        let payLoad: any = {
+          id:id,
+          projectName:projname ,
+          stakeHolderIds: [stakeHolderId]
+        };
+  
+        const request: RequestPayLoadFormat = {
+          api: 'ADD_TO_FAVORITES',
+          method: 'post',
+          type: 'API',
+          loader: true,
+          payLoad: payLoad,
+          hideErrorMessage: false,
+          requiresAuth: true,
+          options: { responseType: 'text' } // Expect plain text response
+        };
+  
+        this.http.API_REQUEST(request).subscribe((response: any) => {
+          console.log('AddToFav API response:', response); // <-- Log the response here
+          if (typeof response === 'string') {
+            // Handle plain text response
+            debugger;
+            this.showAddFavSuccess = true;
+             // Optionally show the message
+          
+            return;
+          }
+        
+        }, (error) => {
+          console.error('AddToFav API error:', error);
+        });
+      } catch (error) { console.error(error) }
+      
+    }
  loginClick(){
     this.router.navigate(['/mobile-signin/signin']);
   }
@@ -557,5 +708,27 @@ closeModal(){}
   OnBackClick(){
     this.router.navigate(['/home/all-category']);
   }
-  
+  onProjectSelectionChange(projectId: string, isChecked: boolean) {
+    if (isChecked) {
+      if (!this.selectedProjectIds.includes(projectId)) {
+        this.selectedProjectIds.push(projectId);
+      }
+    } else {
+      this.selectedProjectIds = this.selectedProjectIds.filter(id => id !== projectId);
+    }
+    console.log('Updated selected projects:', this.selectedProjectIds);
+  }
+  set errorMessage(value: string) {
+    this._errorMessage = value;
+    if (value) {
+      setTimeout(() => {
+        this._errorMessage = '';
+        this.cdr.markForCheck();
+      }, 5000);
+    }
+  }
+  get errorMessage(): string {
+    return this._errorMessage;
+  }
+  private _errorMessage: string = '';
 }

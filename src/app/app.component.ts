@@ -55,6 +55,11 @@ export class AppComponent {
     this.showLoader = state.show;
     this.cdr.detectChanges();
   });
+  this.router.events.subscribe((event) => {
+    if (event instanceof NavigationEnd) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  });
   }
   ngOnInit(): void {
     if (!localStorage.getItem('access_token')) {

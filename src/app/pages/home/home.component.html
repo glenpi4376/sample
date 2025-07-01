@@ -10,8 +10,8 @@
         </div>
         <div class="align-items-center gap-5 d-none d-xl-flex">
             <div class="d-flex  gap-2 gap-xl-4">
-                <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link">My Favorites</p>
-                <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link">My Connections</p>
+                <p (click)="gotoMyfav()" class="mb-0 text-base fw-medium hover-pointer py-3 header-link">My Favorites</p>
+                <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link" (click)="gotoMyConn()">My Connections</p>
                 <!-- <p class="mb-0 text-base fw-medium hover-pointer py-3 header-link" (click)="openCategories()">Browse Categories</p>
             -->
             </div>
@@ -96,6 +96,7 @@
 <div class="body-overlay" [class.active]="isMenuOpen" (click)="closeAllSidebars()"></div>
 
 <router-outlet style="z-index:999;padding-top: 80px;"></router-outlet>
+
 
     <div class="modal fade logout-modal" id="loginModal" data-bs-backdrop="static" data-bs-keyboard="false"
     tabindex="-1" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">

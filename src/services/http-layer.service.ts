@@ -81,24 +81,23 @@ public currentRequest: any;
       if (request.loader) {
        // this.showLoader();
       }
-  
-      // Create headers
-      const headerJson = {
+
+      // Use headers from request.options if present, else default
+      let headerJson: any = request.options ? request.options : {
         Accept: 'application/json'
       };
-  
-      // Configure headers
+      headerJson = { ...headerJson };
       const headerOptions = {
         headers: new HttpHeaders(headerJson)
       };
-  
+
       // Make GET request and handle the response
       return this.handleResponse(this.http.get(url, headerOptions), request, url).pipe(
-        finalize(() => {}));}catch(error){
-        return EMPTY
-          // Hide the loader after the request completes
-     
-}}
+        finalize(() => {}));
+    } catch(error) {
+      return EMPTY;
+    }
+  }
 postFile(url:any, request: RequestPayLoadFormat): Observable<any> {
   /**
    * With header 'Content-Type': 'multipart/form-data' file was not getting in BE
@@ -195,10 +194,14 @@ post(url: string, request: RequestPayLoadFormat): Observable<any> {
       undefined;
 
     // Configure request options with headers and params
-    const requestOptions = {
+    const requestOptions: any = {
       headers: headersConfig,
       params: paramsConfig
     };
+    // Support responseType: 'text' if specified in request.options
+    if ((request.options as any) && (request.options as any)['responseType']) {
+      requestOptions.responseType = (request.options as any)['responseType'];
+    }
 
     // Set the request body
     const body = request.payLoad;
