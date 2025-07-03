@@ -95,6 +95,7 @@ export class CommonServiceLayerService {
       }
       return this.http[request.method](URL, request).pipe(
         map((res: any) => {
+          
           if (res.status === 401) {
             this.toast['error'](environment.sessionInValidMessage, res.statusText, { timeOut: 3000 });
             this.logout();
@@ -104,10 +105,12 @@ export class CommonServiceLayerService {
           }
         }),
         finalize(() => {
+          
           this.loaderService.hide();
         })
       );
     } catch (error) {
+      
       this.loaderService.hide();
       return EMPTY;
     }

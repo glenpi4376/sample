@@ -498,6 +498,7 @@ setPinCodeValidator(): void {
   trackById(index: number, item: any): any {
   return item.id; // or any unique key like item.code or item.slug
 }
+
 openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
   this.existingProjAndCreatenew=false
     this.isCardFav=isCardFav
@@ -539,6 +540,7 @@ openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,i
   }
 
 submitToMyFav() {
+  this.showAddFavSuccess=false
   if (!this.selectedProjectIds.length) {
     this.errorMessage = 'Please select a project';
     return;
@@ -554,7 +556,7 @@ submitToMyFav() {
   } else {
     console.warn('Selected project not found in favProjList');
   }
-  this.closeOverLay();
+
 }
  
 gotoMyfav(){
@@ -579,6 +581,8 @@ gotToPortfolio(categoryid:any){
     // window.location.reload();
   }
   addtoFavSubmit(){
+    
+    this.showAddFavSuccess=false
     if(this.isLoggedIn){
    
       this.AddToFav(this.selectedFavId,"",this.isCardFav,this.addFavProjectName)
@@ -611,7 +615,8 @@ gotToPortfolio(categoryid:any){
             
             this.showAddFavSuccess = true;
              // Optionally show the message
-          
+             this.getCategoryList()
+             this.getfavProjects()
             return;
           }
         
@@ -622,6 +627,7 @@ gotToPortfolio(categoryid:any){
       
     }
  loginClick(){
+    this.closeOverLay()
     this.router.navigate(['/mobile-signin/signin']);
   }
  goToHome() {

@@ -355,7 +355,7 @@ category.id=id;
     } else {
       console.warn('Selected project not found in favProjList');
     }
-    this.closeOverLay();
+  
   }
   
   // Add method to handle checkbox selection
@@ -425,8 +425,8 @@ this.existingProjAndCreatenew=false
 }
 addtoFavSubmit(){
   if(this.isLoggedIn){
- 
-    this.AddToFav(this.selectedFavId,"",this.isCardFav,this.addFavProjectName)
+    this.AddToFav(this.selectedFavId,"",this.isCardFav,this.addFavProjectName);
+    // Do NOT close the overlay here. The overlay will remain open and show the success message.
   }
 }
  AddToFav(stakeHolderId:any,id:any,iscardFav:boolean,projname:any) {
@@ -456,7 +456,8 @@ addtoFavSubmit(){
           
           this.showAddFavSuccess = true;
            // Optionally show the message
-        this.getCategoryDetails();
+           this.getCategoryDetails();
+           this.getfavProjects()
           return;
         }
        
@@ -464,8 +465,7 @@ addtoFavSubmit(){
         console.error('AddToFav API error:', error);
       });
     } catch (error) { console.error(error) }
-    this.getCategoryDetails();
-          this.getfavProjects()
+   
   }
   openModal() {
     this.showModal = true;

@@ -1,3 +1,11 @@
+:root{
+  --clr-base: rgba(155, 120, 91, 1);
+  --clr-base2: rgba(244, 228, 216, 1);
+  --clr-base3:rgba(251, 246, 242, 1);
+  --clr-dark-brown: rgba(72, 51, 46, 1);
+  --clr-gray :rgb(226, 222, 219);
+  --clr-green: rgba(4, 138, 129, 1);
+}
 .view-all-card-wrapper1{
     display: grid;
     grid-template-columns: repeat(4, 300px);
@@ -137,6 +145,9 @@ input.add-to-existing-fav-overlay[type="checkbox"] {
   cursor: pointer;
   vertical-align: middle;
   transition: all 0.2s ease;
+}
+.text-green {
+  color: var(--clr-green) !important;
 }
 input.add-to-existing-fav-overlay[type="checkbox"]:not(:checked) {
   background-image: url(../../../../assets/images/homepage/checkbox-round-unchecked.svg) !important;

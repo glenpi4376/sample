@@ -72,7 +72,7 @@
                     <div class="d-flex justify-content-end">
                       <img *ngIf="isLoggedIn && (!(item.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'Add to My Favourites',item.id,item.stakeHolderTypeId,item.isFavourite )" alt="" class="img-save  hover-pointer ">
                       <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',item.id)" alt="" class="img-save  hover-pointer ">
-                      <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTpl, footerTpl,'Login or Sign Up',item.id,item.stakeHolderTypeId,item.isFavourite)" class="img-saved  hover-pointer" alt="">
+                      <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',item.id,item.stakeHolderTypeId,item.isFavourite)" class="img-saved  hover-pointer" alt="">
                     </div>
                     <div>
                       <h5 class="my-2" aria-valuetext="architect-1">{{ item.cardTitle }}</h5>
@@ -151,14 +151,14 @@
 </div>
 
 
-<ng-template #bodyTpl>
+<ng-template #bodyTplLogin>
   <p class="fs-20-16 fw-medium mt-4 px-4">
     To connect with our top professionals, please log in or sign up and create a project. Let's bring your vision to life together!
   </p>
 
 </ng-template>
 
-<ng-template #footerTpl>
+<ng-template #footerTplLogin>
   <div class="footer-btn-container d-flex justify-content-center">
     <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0" (click)="loginClick()">
       <a class="text-white text-decoration-none">Continue</a>
