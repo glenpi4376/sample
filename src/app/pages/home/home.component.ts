@@ -164,10 +164,16 @@ searchLabel=''
     //  document.removeEventListener('click', this.closeDropdownOnOutsideClick.bind(this));
   
   }
-   
+  loginClick(){
+    this.router.navigate(['/mobile-signin/signin']);
+  }
   gotoMyfav(){
-   
+   if(localStorage.getItem("isLoggedin")=="true")
+   {
     this.router.navigate(['/home/my-favourites']);
+   }else{
+    
+   }
   }
   gotoMyConn(){
     this.router.navigate(['/home/my-connections']);

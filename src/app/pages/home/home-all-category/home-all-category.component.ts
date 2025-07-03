@@ -177,6 +177,7 @@ initSwipers() {
     // window.location.reload();
   }
   loginClick(){
+    this.closeOverLay()
     this.router.navigate(['/mobile-signin/signin']);
   }
   showSuccess(template: TemplateRef<any>) {
@@ -284,6 +285,7 @@ initSwipers() {
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
           
+          this.sortedCategory=[]
           this.categoryFullList.forEach((category:any) => {
             let id=null
             // Find the matching object in categorygroupedDetails
@@ -454,35 +456,10 @@ addtoFavSubmit(){
           
           this.showAddFavSuccess = true;
            // Optionally show the message
-        
+        this.getCategoryDetails();
           return;
         }
-        if (response && response.groupedResponse) {
-          this.showAddFavSuccess = true;
-          this.categorygroupedDetails = response.groupedResponse;
-          console.log(this.categorygroupedDetails);
-          this.categoryListService.setCategory(this.categorygroupedDetails);
-          this.categoryFullList.forEach((category:any) => {
-            let id=null
-            // Find the matching object in categorygroupedDetails
-            const group = this.categorygroupedDetails.find(group => {
-              const groupName = Object.keys(group)[0]; // Extract the key (name)
-              id=group[groupName][0]['stakeHolderTypeId'];
-              return groupName === category.def; // Check if name matches
-            });
-            // Only push to sortedList if a match was found
-            let val:any=(Object.values(group))[0]
-            if (val.length>0) {
-              category.id=id; 
-              this.sortedCategory.push(group);
-            }
-          });
-          console.log(this.sortedCategory);
-          this.getCategoryDetails();
-          this.getfavProjects()
-        } else {
-          console.warn('Unexpected response structure:', response);
-        }
+       
       }, (error) => {
         console.error('AddToFav API error:', error);
       });

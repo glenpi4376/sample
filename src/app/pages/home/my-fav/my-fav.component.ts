@@ -189,6 +189,7 @@ export class MyFavComponent implements AfterViewInit {
     }, 100);
   }
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
+ 
     this.overlayService.setOverlayTemplates({
       body,
       footer,
