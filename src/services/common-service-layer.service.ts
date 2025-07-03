@@ -1,6 +1,6 @@
 import { Injectable, TemplateRef } from '@angular/core';
 import { HttpLayerService } from './http-layer.service';
-import { BehaviorSubject, EMPTY, map, Observable, Subject, finalize } from 'rxjs';
+import { BehaviorSubject, EMPTY, map, Observable, Subject, finalize, tap, catchError } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from '../app/components/toastr/toastr.service';
 import { Config } from '../app/pages/admin/config/config';
@@ -94,22 +94,35 @@ export class CommonServiceLayerService {
         }
       }
       return this.http[request.method](URL, request).pipe(
-        map((res: any) => {
-          
-          if (res.status === 401) {
-            this.toast['error'](environment.sessionInValidMessage, res.statusText, { timeOut: 3000 });
-            this.logout();
-            return EMPTY;
-          } else {
-            return res;
+        tap((res: any) => {
+          // This only runs for successful responses (2xx)
+          if (res && res.status) {
+            console.log('API response status:', res.status);
           }
         }),
+        map((res: any) => {
+          // This only runs for successful responses (2xx)
+          return res;
+        }),
+        catchError((error) => {
+          // This runs for HTTP errors (like 401, 500, etc.)
+          if (error.status === 401) {
+            console.log('Caught 401 Unauthorized:', error);
+            //this.toast['error'](environment.sessionInValidMessage, error.statusText, { timeOut: 3000 });
+            this.logout();
+          } else {
+            console.error('API error:', error);
+          }
+          this.loaderService.hide();
+          return EMPTY; // or throwError(error) if you want to propagate
+        }),
         finalize(() => {
-          
+          // This always runs at the end
           this.loaderService.hide();
         })
       );
     } catch (error) {
+      
       
       this.loaderService.hide();
       return EMPTY;
