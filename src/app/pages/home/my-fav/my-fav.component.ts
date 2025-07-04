@@ -26,6 +26,7 @@ export class MyFavComponent implements AfterViewInit {
   selectedCardId: string | null = null;
   selectedCard: any = null;
   selectedStakeholder:any
+  showAddFavSuccess=false;
     phMaxval=0;
     connectForm: FormGroup;
     countryCode:any;
@@ -46,9 +47,10 @@ export class MyFavComponent implements AfterViewInit {
     permission: false,
     privacyPolicy: false
   };
-
+  addFavProjectName:any=''
   isFormValid = false;
-
+  errorMessage: string = '';
+ 
   constructor(
     private router: Router,
     private http: CommonServiceLayerService,
@@ -188,6 +190,75 @@ export class MyFavComponent implements AfterViewInit {
       });
     }, 100);
   }
+  openCreateProject(body: TemplateRef<any>, footer: TemplateRef<any>,header:string){
+    this.showAddFavSuccess=false;
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header,
+      panelClass: "overlay-content-width-lg"
+    });
+
+    // Let app.component handle actually displaying the overlay
+    document.body.style.overflow = 'hidden';
+    
+    // Use the injected appComponent to open the side overlay
+    this.appComponent.openSideOverlay();
+  }
+  submitToMyFav(){
+    if (!this.addFavProjectName || this.addFavProjectName.trim() === '') {
+      this.errorMessage = 'Project Name is required';
+      return;
+    }
+    this.errorMessage = '';
+    this.AddToFav(this.addFavProjectName);
+    this.showAddFavSuccess=true;
+  }
+  gotoMyConnect(){
+    this.appComponent.closeSideOverlay();
+    this.router.navigate(['/home/my-connections']);
+  }
+  closeOverLay()
+  {
+    this.showAddFavSuccess=false;
+    this.appComponent.closeSideOverlay();
+  }
+  AddToFav(projname:any) {
+    try {
+      console.log('AddToFav called with:', { addFavProjectName: this.addFavProjectName });
+      let payLoad: any = {
+   
+        projectName:projname ,
+        stakeHolderIds: [""]
+      };
+
+      const request: RequestPayLoadFormat = {
+        api: 'ADD_TO_FAVORITES',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: true,
+        options: { responseType: 'text' } // Expect plain text response
+      };
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        console.log('AddToFav API response:', response); // <-- Log the response here
+        if (typeof response === 'string') {
+          // Handle plain text response
+          
+          this.showAddFavSuccess = true;
+           this.getfavProjects()
+          return;
+        }
+       
+      }, (error) => {
+        console.error('AddToFav API error:', error);
+      });
+    } catch (error) { console.error(error) }
+   
+  }
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
  
     this.overlayService.setOverlayTemplates({
@@ -321,5 +392,8 @@ addconnection(){
     {
     this.addconnection()
     }
+  }
+  clearProjectNameError() {
+    this.errorMessage = '';
   }
 }

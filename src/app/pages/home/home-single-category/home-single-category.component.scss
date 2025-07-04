@@ -250,3 +250,39 @@ input.add-to-existing-fav-overlay[type="checkbox"]:checked {
         font-size: 18px !important;
     }
 }
+
+.add-to-my-fav-view-fav-btn {
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+  cursor: pointer;
+  opacity: 1;
+  background: #fff;
+  color: #48332e;
+  border: 2px solid #48332e;
+
+  &:disabled,
+  &[disabled] {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    background: #f5f5f5 !important;
+    color: #b0a9a4 !important;
+    border-color: #b0a9a4 !important;
+  }
+}
+
+.add-to-fav-continue-btn {
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+  cursor: pointer;
+  opacity: 1;
+  background: #48332e;
+  color: #fff;
+  border: 2px solid #48332e;
+
+  &:disabled,
+  &[disabled] {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    background: #f5f5f5 !important;
+    color: #b0a9a4 !important;
+    border-color: #b0a9a4 !important;
+  }
+}

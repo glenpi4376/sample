@@ -32,7 +32,14 @@
   --clr-parrot-green:#34c759;
   --clr-bright-red:rgba(255, 59, 48, 1);
 }
-
+@media (min-width: 1560px){
+  body{
+    max-width: 1500px !important;
+    background-color: var(--clr-base3);
+    margin: 0 auto !important;
+  }
+  
+}
 /* Global font settings */
 * {
   font-family: 'Poppins', sans-serif !important;

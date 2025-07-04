@@ -1,6 +1,6 @@
 <div class="wrapper">
     
-<div class="content">
+<div class="content bg-base3">
 <div   style="padding-top:86px">
    
   <div class="bg-base3">
@@ -216,7 +216,7 @@
             </button>
           </h2>
           <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-            <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+            <div class="accordion-body pt-0 border-2 border-bottom border-black ">
               <ul class="list-unstyled d-flex flex-column gap-3">
                 <li *ngFor="let area of areaList">
                   <input type="checkbox" 
@@ -242,7 +242,7 @@
       </button>
     </h2>
     <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-      <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+      <div class="accordion-body pt-0 border-2 border-bottom border-black ">
         <ul class="list-unstyled d-flex flex-column gap-3">
           <li>
             <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
@@ -267,7 +267,7 @@
             </button>
           </h2>
           <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-            <div class="accordion-body pt-0 border-2 border-bottom border-black px-4 px-md-5 mx-1 mx-md-4">
+            <div class="accordion-body pt-0 border-2 border-bottom border-black ">
           <ul class="list-unstyled d-flex flex-column gap-3" [formGroup]="filterForm">
   <li *ngFor="let rating of [5, 4, 3, 2, 1]">
     <input type="checkbox"
@@ -383,9 +383,19 @@
 </ng-template>
 <ng-template  #addToFavFooterTpl>
   <div *ngIf="favProjList.length && !existingProjAndCreatenew && !showAddFavSuccess" class="d-flex flex-column gap-3 align-items-center">
-    <button class="w-100-50 px-4 py-2 bg-transparent rounded-5 border-darkbrown mx-auto add-to-my-fav-view-fav-btn text-darkbrown opacity-25 " (click)="submitToMyFav()"  >Add to My Favorites</button>
+    <button class="w-100-50 px-4 py-2 rounded-5 border-darkbrown mx-auto"
+            (click)="submitToMyFav()"
+            [disabled]="!selectedProjectIds.length"
+            [ngClass]="selectedProjectIds.length ? 'add-to-fav-continue-btn bg-darkbrown text-base3' : 'add-to-my-fav-view-fav-btn bg-transparent text-darkbrown'">
+      Add to My Favorites
+    </button>
     <p class="mb-0">Or</p>
-    <button class="w-100-50 px-4 py-2 bg-darkbrown rounded-5 border-darkbrown mx-auto add-to-fav-continue-btn text-base3" (click)="showAddNewProj()">Add to New Project</button>
+    <button class="w-100-50 px-4 py-2 rounded-5 border-darkbrown mx-auto add-to-fav-continue-btn"
+            (click)="showAddNewProj()"
+            [disabled]="false"
+            [ngClass]="'add-to-fav-continue-btn bg-darkbrown text-base3'">
+      Add to New Project
+    </button>
 </div>
   <div *ngIf="!showAddFavSuccess && ((favProjList.length && existingProjAndCreatenew)|| !favProjList.length)" class="d-flex justify-content-center">
   <button class="w-fit-content px-4 py-2 bg-darkbrown rounded-5 border-0 mx-auto add-to-fav-btn text-base3" (click)="addtoFavSubmit()">Add to My Favorites</button>

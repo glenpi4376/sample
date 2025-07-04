@@ -147,4 +147,12 @@
         font-size: 10px;
       }
     }
+    @media (min-width: 1560px){
+      header{
+        max-width: 1500px !important;
+        background-color: var(--clr-base3);
+        margin: 0 auto !important;
+      }
+      
+    }
     

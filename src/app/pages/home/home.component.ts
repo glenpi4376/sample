@@ -170,13 +170,18 @@ searchLabel=''
   gotoMyfav(){
    if(localStorage.getItem("isLoggedin")=="true")
    {
+    this.toggleMobileMenu()
     this.router.navigate(['/home/my-favourites']);
    }else{
     
    }
   }
   gotoMyConn(){
+    if(localStorage.getItem("isLoggedin")=="true")
+      {
+    this.toggleMobileMenu()
     this.router.navigate(['/home/my-connections']);
+      }
   }
   myAccountClick(event: Event): void {
     event.stopPropagation();
@@ -533,6 +538,7 @@ this.categorySelected=category;
   }
 
   closeSideOverlay(): void {
+    
     this.appComponent.closeSideOverlay();
   }
 

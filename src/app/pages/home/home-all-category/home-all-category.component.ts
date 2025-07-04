@@ -172,9 +172,9 @@ initSwipers() {
   }
   closeOverLay()
   {
-    this.showAddFavSuccess=false
+    this.showAddFavSuccess=false;
+    this.selectedProjectIds = [];
     this.appComponent.closeSideOverlay();
-    // window.location.reload();
   }
   loginClick(){
     this.closeOverLay()
@@ -311,7 +311,6 @@ category.id=id;
   }
  
   gotoMyfav(){
-    this.closeOverLay()
     this.router.navigate(['/home/my-favourites']);
   }
   onViewAll(category:any,categoryId:any){
@@ -348,24 +347,25 @@ category.id=id;
       proj => proj.id === this.selectedProjectIds[0]
     );
     if (selectedProject) {
-     let id= selectedProject.id;
-      this.addFavProjectName= selectedProject.name;
-      this.AddToFav(this.selectedFavId,id,true,this.addFavProjectName)
+      let id = selectedProject.id;
+      this.addFavProjectName = selectedProject.name;
+      if (!this.addFavProjectName || this.addFavProjectName.trim() === '') {
+        this.errorMessage = 'Project Name is required';
+        return;
+      }
+      this.AddToFav(this.selectedFavId, id, true, this.addFavProjectName)
       // Use selectedProject.id and selectedProject.name as needed
     } else {
       console.warn('Selected project not found in favProjList');
     }
-  
   }
   
   // Add method to handle checkbox selection
   onProjectSelectionChange(projectId: string, isChecked: boolean) {
     if (isChecked) {
-      if (!this.selectedProjectIds.includes(projectId)) {
-        this.selectedProjectIds.push(projectId);
-      }
+      this.selectedProjectIds = [projectId]; // Only one selection allowed
     } else {
-      this.selectedProjectIds = this.selectedProjectIds.filter(id => id !== projectId);
+      this.selectedProjectIds = [];
     }
     console.log('Updated selected projects:', this.selectedProjectIds);
   }
@@ -385,43 +385,31 @@ category.id=id;
     this.appComponent.openModal(this.appComponent.shareModal);
   }
  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
-this.existingProjAndCreatenew=false
+  this.selectedProjectIds = [];
+  this.existingProjAndCreatenew=false
   this.isCardFav=isCardFav
   if(!isCardFav){
-  this.selectedFavId=index;
-}
+    this.selectedFavId=index;
+  }
   let loggedin=localStorage.getItem('isLoggedin');
-  // if((localStorage.getItem('isLoggedin')=='true')){
-
-  //   // this.AddToFav(index, 'test');
- 
-  //   }else{
-      
-      
   if((localStorage.getItem('isLoggedin')=='true')){
-
     // this.AddToFav(stakeHolderId,index, 'test',false);
- 
-    }
-      this.overlayService.setOverlayTemplates({
-        body,
-        footer,
-        header,
-        panelClass: "overlay-content-width-lg"
-      });
-  
-      // Let app.component handle actually displaying the overlay
-      document.body.style.overflow = 'hidden'; // Optional: prevent scroll
-      const appRoot = document.querySelector('app-root') as any;
-      if (appRoot && appRoot.component) {
-        appRoot.component.openSideOverlay(); // If manually bootstrapped
-      } else {
-        // fallback via service if needed
-      }
-        // openSideOverlay(): void {
-      const content = ``;
-      this.appComponent.openSideOverlay();
-//      }
+  }
+  this.overlayService.setOverlayTemplates({
+    body,
+    footer,
+    header,
+    panelClass: "overlay-content-width-lg"
+  });
+  document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+  const appRoot = document.querySelector('app-root') as any;
+  if (appRoot && appRoot.component) {
+    appRoot.component.openSideOverlay(); // If manually bootstrapped
+  } else {
+    // fallback via service if needed
+  }
+  const content = ``;
+  this.appComponent.openSideOverlay();
 }
 addtoFavSubmit(){
   if(this.isLoggedIn){

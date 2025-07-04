@@ -426,6 +426,11 @@ setPinCodeValidator(): void {
 
     // Make API request with filters
     this.getCategoryList();
+    this.closeAllSidebars();
+    this.isfiltervisible = false;
+
+    // Close the side overlay if it's open
+    this.appComponent.closeSideOverlay(); 
   }
   opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
     this.favProjList.forEach((data)=>{
@@ -500,44 +505,32 @@ setPinCodeValidator(): void {
 }
 
 openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
+  this.selectedProjectIds = [];
   this.existingProjAndCreatenew=false
-    this.isCardFav=isCardFav
-    if(!isCardFav){
+  this.isCardFav=isCardFav
+  if(!isCardFav){
     this.selectedFavId=index;
   }
-    let loggedin=localStorage.getItem('isLoggedin');
-    // if((localStorage.getItem('isLoggedin')=='true')){
-  
-    //   // this.AddToFav(index, 'test');
-   
-    //   }else{
-        
-        
-    if((localStorage.getItem('isLoggedin')=='true')){
-  
-      // this.AddToFav(stakeHolderId,index, 'test',false);
-   
-      }
-        this.overlayService.setOverlayTemplates({
-          body,
-          footer,
-          header,
-          panelClass: "overlay-content-width-lg"
-        });
-    
-        // Let app.component handle actually displaying the overlay
-        document.body.style.overflow = 'hidden'; // Optional: prevent scroll
-        const appRoot = document.querySelector('app-root') as any;
-        if (appRoot && appRoot.component) {
-          appRoot.component.openSideOverlay(); // If manually bootstrapped
-        } else {
-          // fallback via service if needed
-        }
-          // openSideOverlay(): void {
-        const content = ``;
-        this.appComponent.openSideOverlay();
-  //      }
+  let loggedin=localStorage.getItem('isLoggedin');
+  if((localStorage.getItem('isLoggedin')=='true')){
+    // this.AddToFav(stakeHolderId,index, 'test',false);
   }
+  this.overlayService.setOverlayTemplates({
+    body,
+    footer,
+    header,
+    panelClass: "overlay-content-width-sm"
+  });
+  document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+  const appRoot = document.querySelector('app-root') as any;
+  if (appRoot && appRoot.component) {
+    appRoot.component.openSideOverlay(); // If manually bootstrapped
+  } else {
+    // fallback via service if needed
+  }
+  const content = ``;
+  this.appComponent.openSideOverlay();
+}
 
 submitToMyFav() {
   this.showAddFavSuccess=false
@@ -576,9 +569,9 @@ gotToPortfolio(categoryid:any){
   }
   closeOverLay()
   {
-    this.showAddFavSuccess=false
+    this.showAddFavSuccess=false;
+    this.selectedProjectIds = [];
     this.appComponent.closeSideOverlay();
-    // window.location.reload();
   }
   addtoFavSubmit(){
     
@@ -716,11 +709,9 @@ closeModal(){}
   }
   onProjectSelectionChange(projectId: string, isChecked: boolean) {
     if (isChecked) {
-      if (!this.selectedProjectIds.includes(projectId)) {
-        this.selectedProjectIds.push(projectId);
-      }
+      this.selectedProjectIds = [projectId]; // Only one selection allowed
     } else {
-      this.selectedProjectIds = this.selectedProjectIds.filter(id => id !== projectId);
+      this.selectedProjectIds = [];
     }
     console.log('Updated selected projects:', this.selectedProjectIds);
   }
