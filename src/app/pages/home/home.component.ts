@@ -168,20 +168,20 @@ searchLabel=''
     this.router.navigate(['/mobile-signin/signin']);
   }
   gotoMyfav(){
-   if(localStorage.getItem("isLoggedin")=="true")
-   {
+  //  if(localStorage.getItem("isLoggedin")=="true")
+  //  {
     this.toggleMobileMenu()
     this.router.navigate(['/home/my-favourites']);
-   }else{
+  //  }else{
     
-   }
+  //  }
   }
   gotoMyConn(){
-    if(localStorage.getItem("isLoggedin")=="true")
-      {
+    // if(localStorage.getItem("isLoggedin")=="true")
+    //   {
     this.toggleMobileMenu()
     this.router.navigate(['/home/my-connections']);
-      }
+      // }
   }
   myAccountClick(event: Event): void {
     event.stopPropagation();

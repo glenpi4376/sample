@@ -71,6 +71,14 @@ export class OtpVerificationComponent {
     if (event.key === 'Backspace' && index > 0) {
       this.otpInputs.toArray()[index - 1].nativeElement.focus();
     }
+
+    // Alert when removing value from input
+    if (event.key === 'Backspace' && value === '') {
+      this.isOtpResponse = false;
+      const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
+      inputs.forEach(input => input.classList.remove('border-danger'));
+    }
+
     const isFullyFilled = this.otp.every(digit => /^\d$/.test(digit));
     if(isFullyFilled){
      
@@ -338,7 +346,9 @@ this.isOtpResponse=true;
   
           inputs.forEach(input => input.classList.add('border-danger'));
         }
-      }, (error: any) => {     this.isOtpValid = false;
+      }, (error: any) => {    
+        this.isOtpResponse=true
+        this.isOtpValid = false;
         const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
 
         inputs.forEach(input => input.classList.add('border-danger')); })
