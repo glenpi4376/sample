@@ -64,6 +64,11 @@
         padding: 10px; /* Card padding */
         margin: 10px; /* Space between cards */
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional shadow for visibility */
+        transition: border-radius 0.3s ease; /* Smooth transition for border radius */
+        
+        &:hover {
+          border-radius: 15px; /* Curved border on hover */
+        }
     }
     
     .icon-container {

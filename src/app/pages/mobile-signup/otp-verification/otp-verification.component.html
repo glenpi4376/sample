@@ -49,7 +49,7 @@
               <input #otpInput class="otp-input" type="text" placeholder="-" maxlength="1" 
                      (input)="onInputChange($event, 3)" (keyup)="onKeyUp($event, 3)" (paste)="onPaste($event)">
             </div>
-           {{isOtpValid}}{{isOtpResponse}}
+
             <p *ngIf="!isOtpValid   && isOtpResponse" class="otp-invalid-message fw-semibold text-danger mt-2 ">Wrong OTP, Please try again with correct OTP</p>
             <!-- <p class="Resend-OTP my-4 " (click)="onResendOtp()">Resend OTP </p> -->
             <div class="resend-container">

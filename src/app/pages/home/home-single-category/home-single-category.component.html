@@ -244,13 +244,13 @@
     <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
       <div class="accordion-body pt-0 border-2 border-bottom border-black ">
         <ul class="list-unstyled d-flex flex-column gap-3">
-          <li>
-            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Residential')" id="residential" [value]="'Residential'" (change)="onCheckboxChange($event, 'projectTypes')" />
-            <label class="fs-16-14" for="residential">Residential</label>
-          </li>
-          <li>
-            <input type="checkbox" [checked]="filterForm.value?.projectTypes?.includes('Commercial')" id="commercial" [value]="'Commercial'" (change)="onCheckboxChange($event, 'projectTypes')" />
-            <label class="fs-16-14" for="commercial">Commercial</label>
+          <li *ngFor="let projectType of projTypeList">
+            <input type="checkbox" 
+                   [checked]="filterForm.value?.projectTypes?.includes(projectType.value)" 
+                   [id]="projectType.value.toLowerCase()" 
+                   [value]="projectType.value" 
+                   (change)="onCheckboxChange($event, 'projectTypes')" />
+            <label class="fs-16-14" [for]="projectType.value.toLowerCase()">{{ projectType.label }}</label>
           </li>
         </ul>
     

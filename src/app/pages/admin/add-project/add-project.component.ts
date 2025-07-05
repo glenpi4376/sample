@@ -696,6 +696,7 @@ getProjectType() {
             value: data.projectType 
           });
         });
+        
         this.projTypeList = listData;
       }
     });

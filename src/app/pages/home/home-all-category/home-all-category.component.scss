@@ -53,6 +53,8 @@ html, body {
 }
 .categories > a>div:hover {
   background-color: rgba(231, 197, 170, 1) !important;
+  border-radius: 4px !important; /* Curved border on hover */
+  transition: border-radius 0.1s ease, background-color 0.3s ease; /* Smooth transition for both properties */
 }
 .cards-wrapper {
   display: flex;
@@ -187,52 +189,61 @@ html, body {
       display: none;
     }
   
-    .categories{
-      transition: all 0.3s ease;
+  .categories{
+    transition: all 0.3s ease;
+  }
+  .categories:hover{
+    background-color: rgba(231, 197, 170, 1) !important;
+    border-radius: 4px !important;
+  }
+
+  .categories > a > div {
+    transition: border-radius 0.3s ease, background-color 0.3s ease; /* Add transition to the div element */
+  }
+
+  // .categories:hover > a > div {
+  //   border-radius: 15px !important; /* Curved border on hover */
+  // }
+  /*Mobile Menu*/
+  
+  .contractor-categories-wrapper{
+    padding: 12px;
+    gap: 12px;
+  }
+  .contractor-categories-wrapper > a >div {
+    transition: all 0.3s ease-in-out;
+  }
+  .contractor-categories-wrapper > a>div:hover {
+    background-color: rgba(231, 197, 170, 1) !important;
+  }
+  .contractor-categories-wrapper div{
+    gap: 15px !important;
+    padding: 8px 10px;
+  }
+  /* Media Queries */
+  
+  @media (min-width:768px) and (max-width:1230px) {
+    .cards-wrapper{
+        display: flex;
+        justify-content: start;
     }
-    .categories:hover{
-      background-color: rgba(231, 197, 170, 1) !important;
-    }
-    /*Mobile Menu*/
-    
+    .card{
+    min-width: auto;
+    max-width: 300px !important;
+}
+  }
+  
+  @media (max-width:380px){
     .contractor-categories-wrapper{
-      padding: 12px;
-      gap: 12px;
-    }
-    .contractor-categories-wrapper > a >div {
-      transition: all 0.3s ease-in-out;
-    }
-    .contractor-categories-wrapper > a>div:hover {
-      background-color: rgba(231, 197, 170, 1) !important;
+      font-size: 10px;
+      padding: 9px;
+      gap: 9px;
     }
     .contractor-categories-wrapper div{
-      gap: 15px !important;
-      padding: 8px 10px;
+      gap: 10px !important;
+      padding: 6px 8px;
     }
-    /* Media Queries */
-  
-    @media (min-width:768px) and (max-width:1230px) {
-      .cards-wrapper{
-          display: flex;
-          justify-content: start;
-      }
-      .card{
-      min-width: auto;
-      max-width: 300px !important;
   }
-    }
-  
-    @media (max-width:380px){
-      .contractor-categories-wrapper{
-        font-size: 10px;
-        padding: 9px;
-        gap: 9px;
-      }
-      .contractor-categories-wrapper div{
-        gap: 10px !important;
-        padding: 6px 8px;
-      }
-    }
  
 
     

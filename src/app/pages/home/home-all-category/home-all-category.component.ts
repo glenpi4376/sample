@@ -25,6 +25,12 @@ interface addedProj {
   name: string;
   stakeHolderIds:string;
 }
+interface ProjectType {
+  id: number;
+  label: string;
+  selected: boolean;
+  value: string;
+}
 @Component({
   selector: 'app-home-all-category',
   standalone: true,
@@ -46,6 +52,7 @@ interface addedProj {
 export class HomeAllCategoryComponent {
   existingProjAndCreatenew=false
   favProjList: addedProj[]=[];
+  projTypeList: ProjectType[] = [];
   selectedProjectIds: string[] = [];
   swiper!: Swiper;
   selectedFavId:any;
@@ -384,6 +391,35 @@ category.id=id;
     });
     this.appComponent.openModal(this.appComponent.shareModal);
   }
+  getProjectType() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_PROJECT_TYPE',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData: ProjectType[] = [];
+          response.forEach((data: any) => {
+            listData.push({ 
+              id: data.id,
+              label: data.projectType, 
+              selected: false,
+              value: data.projectType 
+            });
+          });
+          this.projTypeList = listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
+  
  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
   this.selectedProjectIds = [];
   this.existingProjAndCreatenew=false

@@ -29,6 +29,12 @@ interface Area {
   name: string;
   count: number;
 }
+interface ProjectType {
+  id: number;
+  label: string;
+  selected: boolean;
+  value: string;
+}
 @Component({
   selector: 'app-home-single-category',
   standalone: true,
@@ -48,6 +54,7 @@ export class HomeSingleCategoryComponent {
  isCardFav=false;
  addFavProjectName: string = '';
  areaList:Area[] = [];
+ projTypeList: ProjectType[] = [];
     appliedFilters: AppliedFilter[] = [];
   isfiltervisible=false;
   swiperInstances: Swiper[] = [];
@@ -167,6 +174,35 @@ isModalVisible = false;
       })
     } catch (error) { console.error(error) }
   }
+
+  getProjectType() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_PROJECT_TYPE',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData: ProjectType[] = [];
+          response.forEach((data: any) => {
+            listData.push({ 
+              id: data.id,
+              label: data.projectType, 
+              selected: false,
+              value: data.projectType 
+            });
+          });
+          this.projTypeList = listData;
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
   addFilter(category: string, id: string): void {
     const exists = this.appliedFilters.some(f => f.filterCategory === category && f.filterId === id);
     if (exists) return;
@@ -235,13 +271,16 @@ setPinCodeValidator(): void {
   ngOnInit(): void {
     this.isLoggedIn = localStorage.getItem('isLoggedin') === 'true';
     this.filterForm = this.fb.group({
-      pinCode: [''],
-      projectTypes: this.fb.array([]),
+      pinCode: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
       area: this.fb.array([]),
-      ratings: this.fb.array([]),
+      projectTypes: this.fb.array([]),
+      ratings: [''],
+      experience: this.fb.array([]),
+      budget: this.fb.array([]),
+      style: this.fb.array([])
     });
     this.setPinCodeValidator();
-   
+    
     this.activatedRoute.queryParams.subscribe(params => {
       
       this.categoryName = params['name'];
@@ -253,7 +292,12 @@ setPinCodeValidator(): void {
         this.getAreaList(this.categoryId)
       }
     });
+    
+    this.getProjectType(); // Add this line to fetch project types
+    if(this.isLoggedIn){
+      this.getfavProjects()
     }
+  }
     getfavProjects() {
     
       try {
