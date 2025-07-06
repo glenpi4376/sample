@@ -65,12 +65,12 @@ export class PortfolioData {
 })
 export class ViewAllReviewComponent implements OnInit, AfterViewInit {
   portfolioData: PortfolioData = new PortfolioData();
-  categoryid: any;
+  id: any;
   rawUrl: any;
-  prevPageno = 1;
+  page = 1;
   baseurl: any;
-  stakeholderId: any;
-  stakeholderName: any;
+  categoryId: any;
+  categoryName: any;
   currentPage: number = 1;
   reviewsPerPage: number = 2;
   totalPages: number = 1;
@@ -105,11 +105,11 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     window.scrollTo(0, 0);
     
     this.activatedRoute.queryParams.subscribe(params => {
-      this.categoryid = params['id'];
-      this.prevPageno = params['page'];
-      this.stakeholderName = params['categoryName'];
-      this.stakeholderId = params['categoryId'];
-      this.getPortfolio(this.categoryid);
+      this.id = params['id'];
+      this.page = params['page'];
+      this.categoryName = params['categoryName'];
+      this.categoryId = params['categoryId'];
+      this.getPortfolio(this.page);
     });
   }
 
@@ -264,7 +264,14 @@ export class ViewAllReviewComponent implements OnInit, AfterViewInit {
     }
   }
   gotoHome(){
-    this.router.navigate(['/home/all-category']);
+    this.router.navigate(['/home/portfolio'], { 
+      queryParams: { 
+        id: this.id,
+        categoryName: this.categoryName ,
+        categoryId: this.categoryId,
+        page:2
+      }
+    });
   }
   openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any): void {
 

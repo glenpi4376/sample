@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChildren, ElementRef, QueryList, ViewChild, TemplateRef, Injector } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChildren, ElementRef, QueryList, ViewChild, TemplateRef, Injector, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import Swiper from 'swiper';
@@ -96,6 +96,8 @@ tagLine:any = '';
 taglineDescription:any = '';
 avgresponsetime:any = '';
 starRating:any = '';
+  showOverlay = false;
+  private ytPlayer: any;
   private modalRef: NgbModalRef | null = null;
   accordionDropdownUrl: string = '';
   arrowDownUrl: string = '';
@@ -168,7 +170,8 @@ starRating:any = '';
     private http: CommonServiceLayerService,
     private sanitizer: DomSanitizer,
     private loaderService: LoaderServiceService,
-    private sharedState: SharedStateService
+    private sharedState: SharedStateService,
+    private cdRef: ChangeDetectorRef
 ) {
   this.baseurl = Config.BASE_POINT_JSON;
   // Set all image URLs using the correct base path
@@ -322,7 +325,8 @@ if(response ){
   if (this.rawUrl && this.rawUrl.includes('youtube.com')) {
     const videoId = this.rawUrl.split('v=')[1]?.split('&')[0];
     if (videoId) {
-      this.rawUrl = `https://www.youtube.com/embed/${videoId}?controls=0&rel=0&modestbranding=1&showinfo=0&fs=0&disablekb=1`;
+      // No autoplay, controls=0, loop=1, and playlist=VIDEO_ID for minimal branding and no controls
+      this.rawUrl = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&controls=0&showinfo=0&fs=0&disablekb=1&loop=1&playlist=${videoId}`;
     }
   }
   this.showreelSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);
@@ -361,15 +365,42 @@ if(response ){
 }
 
 ngAfterViewInit(): void {
+  // Wait for the YouTube API to be ready
+  (window as any).onYouTubeIframeAPIReady = () => {
+    this.initYouTubePlayer();
+  };
+  // If API is already loaded
+  if ((window as any).YT && (window as any).YT.Player) {
+    this.initYouTubePlayer();
+  }
   // Initialize swipers after view is ready
   setTimeout(() => {
-      this.initializeOuterSwiper();
-      this.initializeInnerSwipers();
-      this.initializeReviewSwiper();
-    }, 100);
-  }
+    this.initializeOuterSwiper();
+    this.initializeInnerSwipers();
+    this.initializeReviewSwiper();
+  }, 100);
+}
 
-  private loadSwiperScripts(): void {
+initYouTubePlayer() {
+  // Only initialize if the iframe exists
+  const iframe = document.getElementById('showreel-iframe');
+  if (!iframe) return;
+  this.ytPlayer = new (window as any).YT.Player('showreel-iframe', {
+    events: {
+      'onStateChange': (event: any) => this.onPlayerStateChange(event)
+    }
+  });
+}
+
+onPlayerStateChange(event: any) {
+  // 0 = ended
+  if (event.data === 0) {
+    this.showOverlay = true;
+    this.cdRef.detectChanges(); // Force immediate overlay update
+  }
+}
+
+private loadSwiperScripts(): void {
     // Load Swiper CSS
     const swiperCss = document.createElement('link');
     swiperCss.rel = 'stylesheet';

@@ -28,5 +28,35 @@ export class FooterComponent {
         // }
     }
     
+    openAboutUs() {
+      // Open About Us page in a new window/tab
+      window.open('http://inweaver.com/about-us/', '_blank');
+    }
+
+    openInstagram() {
+      // Open Instagram page in a new window/tab
+      window.open('https://www.instagram.com/inweaver_/#', '_blank');
+    }
+
+    openFacebook() {
+      // Open Facebook page in a new window/tab
+      window.open('https://www.facebook.com/people/Inweaver/61563449617226/?mibextid=ZbWKwL', '_blank');
+    }
+
+    openLinkedIn() {
+      // Open LinkedIn page in a new window/tab
+      window.open('https://www.linkedin.com/company/in-weaver/about/?viewAsMember=true', '_blank');
+    }
+
+    openYouTube() {
+      // Open YouTube page in a new window/tab
+      window.open('https://www.youtube.com/@Inweaver-in', '_blank');
+    }
+
+    openTwitter() {
+      // Open Twitter page in a new window/tab (placeholder for future use)
+      // window.open('https://twitter.com/inweaver', '_blank');
+    }
+    
 
 } 

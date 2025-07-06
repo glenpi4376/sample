@@ -17,7 +17,7 @@
                         <a class="text-base4 fw-normal fs-20-18" href="#">My Connections</a>
                     </div>
                     <div class="d-flex flex-column justify-content-start gap-3 gap-sm-4">
-                        <a class="text-base4 fw-normal fs-20-18" href="#">About Us</a>
+                        <a class="text-base4 fw-normal fs-20-18" (click)="openAboutUs()" style="cursor: pointer;">About Us</a>
                         <a class="text-base4 fw-normal fs-20-18" href="#">Blogs</a>
                     </div>
                 </div>
@@ -30,11 +30,11 @@
                         </div>
                     </div>
                     <div class="d-flex gap-3 flex-nowrap">
-                        <img src="./assets/images/footer/LinkedIn.svg" alt="">
-                        <img src="./assets/images/footer/Twitter.svg" alt="">
-                        <img src="./assets/images/footer/instagram.svg" alt="">
-                        <img src="./assets/images/footer/facebook.svg" alt="">
-                        <img src="./assets/images/footer/youtube.svg" alt="">
+                        <img src="./assets/images/footer/LinkedIn.svg" alt="LinkedIn" (click)="openLinkedIn()" style="cursor: pointer;">
+                        <img src="./assets/images/footer/Twitter.svg" alt="Twitter" (click)="openTwitter()" style="cursor: pointer;">
+                        <img src="./assets/images/footer/instagram.svg" alt="Instagram" (click)="openInstagram()" style="cursor: pointer;">
+                        <img src="./assets/images/footer/facebook.svg" alt="Facebook" (click)="openFacebook()" style="cursor: pointer;">
+                        <img src="./assets/images/footer/youtube.svg" alt="YouTube" (click)="openYouTube()" style="cursor: pointer;">
                     </div>
                 </div>
             </div>
