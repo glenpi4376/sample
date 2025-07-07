@@ -3,11 +3,11 @@ import { Router } from '@angular/router';
 import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../services/common-service-layer.service';
 import { AppComponent } from '../../../app.component';
 import { FormBuilder } from '@angular/forms';
-
+import { FooterComponent } from '../../../components/footer/footer.component';
 @Component({
   selector: 'app-my-connections',
   standalone: true,
-  imports: [],
+  imports: [FooterComponent],
   templateUrl: './my-connections.component.html',
   styleUrl: './my-connections.component.scss'
 })

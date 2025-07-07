@@ -9,11 +9,11 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
 import { Router } from '@angular/router';
 import { AppComponent } from '../../../../app/app.component';
 import { NgSelectModule } from '@ng-select/ng-select';
-
+import { FooterComponent } from '../../../components/footer/footer.component';
 @Component({
   selector: 'app-my-fav',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgSelectModule,FooterComponent],
   templateUrl: './my-fav.component.html',
   styleUrl: './my-fav.component.scss'
 })
