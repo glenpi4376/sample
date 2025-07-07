@@ -362,3 +362,57 @@ input.add-to-existing-fav-overlay[type="checkbox"]:checked {
     border-color: #b0a9a4 !important;
   }
 }
+
+@media (max-width: 400px) {
+  .wrapper,
+  .content {
+    width: 100vw !important;
+    min-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+  body, html {
+    width: 100vw !important;
+    min-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+  }
+}
+
+@media (max-width: 280px) {
+  .wrapper,
+  .content,
+  body,
+  html {
+    width: 100vw !important;
+    min-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+  }
+  .mobile-menu-hamburger img {
+    max-width: 24px !important;
+    max-height: 24px !important;
+  }
+  .mobile-menu-hamburger {
+    padding: 2px !important;
+    margin: 0 !important;
+  }
+  .contractor-categories-wrapper,
+  .categories,
+  .header, .navbar, .top-bar {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    touch-action: auto !important;
+  }
+}

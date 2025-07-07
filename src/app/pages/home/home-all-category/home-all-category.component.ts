@@ -512,5 +512,8 @@ addtoFavSubmit(){
     return this._errorMessage;
   }
   private _errorMessage: string = '';
+  scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   }
 

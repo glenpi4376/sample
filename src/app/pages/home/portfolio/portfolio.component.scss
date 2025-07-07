@@ -846,3 +846,47 @@ input[type=number] {
   max-width: 100%;
   padding-right: 80px !important; // Make room for the copy button
 }
+
+.connect-now-fixed-bottom {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100vw;
+  z-index: 1050;
+  box-shadow: -1px 6px 16px 0px rgba(81, 81, 81, 0.623);
+  background: #fff;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+@media (min-width: 992px) {
+  .why-choose-us-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .why-chooseus-card {
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    flex: unset;
+  }
+}
+
+@media (min-width: 1196px) {
+  .why-choose-us-cards {
+    display: flex;
+    justify-content: space-between;
+    /* No gap property */
+  }
+  .why-chooseus-card {
+    flex: 0 0 282px;
+    width: 282px !important;
+    min-width: 0;
+    max-width: 282px;
+  }
+}

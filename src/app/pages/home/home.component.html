@@ -95,7 +95,9 @@
 
 <div class="body-overlay" [class.active]="isMenuOpen" (click)="closeAllSidebars()"></div>
 
-<router-outlet style="z-index:999;padding-top: 80px;"></router-outlet>
+<div class="home-main-wrapper">
+  <router-outlet style="z-index:999;padding-top: 80px;"></router-outlet>
+</div>
 
 
     <div class="modal fade logout-modal" id="loginModal" data-bs-backdrop="static" data-bs-keyboard="false"

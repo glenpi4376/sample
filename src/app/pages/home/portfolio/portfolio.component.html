@@ -130,7 +130,7 @@
     height="400"
     title="YouTube video player"
     frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     referrerpolicy="strict-origin-when-cross-origin"
     allowfullscreen>
   </iframe>
@@ -173,25 +173,18 @@
             <div class="w-100 bg-white px-3">
                 <div class="col-11 col-md-10 col-xxl-9 py-4 py-md-5 mx-auto d-flex flex-column">
                     <p class="fs-35-24 fw-semibold mb-4 text-black">Why Choose Us</p>
-                    <div class="w-100 d-flex flex-row justify-content-center why-choose-us-cards">
+                    <div class="why-choose-us-cards">
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
-                            <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
                             <p class="mb-0 text-base5 fw-medium fs-18-14 clamp-2-lines">{{protfolioData.whyChooseUs[0]}}</p>
                         </div>
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
-                              <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
                             <p class="mb-0 text-base5 fw-medium fs-18-14 clamp-2-lines">{{protfolioData.whyChooseUs[1]}}</p>
-                       
                         </div>
                         <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4 limited-card">
-                                  <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
                             <p class="mb-0 text-base5 fw-medium fs-18-14 clamp-2-lines">{{protfolioData.whyChooseUs[2]}}</p>
-                       
                         </div>
-                        <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4 me-3 me-md-0">
-                            <!-- <p class="mb-0 text-base5 fw-medium fs-24-18">nnn nnn mmmm mmm</p> -->
+                        <div class="bg-base6 why-chooseus-card rounded-2 py-3 px-3 px-md-2 px-xl-4">
                             <p class="mb-0 text-base5 fw-medium fs-18-14 clamp-2-lines">{{protfolioData.whyChooseUs[3]}}</p>
-                       
                         </div>
                     </div>
                 </div>
@@ -639,8 +632,7 @@
         </div>
     </ng-template>
     <!-- Connect Now button -->
-    <div class="position-sticky bottom-0 w-100 py-4 z-3 px-1 px-xl-4 px-xxl-5 bg-white"
-        style="box-shadow: -1px 6px 16px 0px rgba(81, 81, 81, 0.623);">
+    <div class="connect-now-fixed-bottom w-100 py-4 px-1 px-xl-4 px-xxl-5">
         <div class="px-3 px-md-4 px-lg-5 d-flex justify-content-center justify-content-lg-between align-items-center">
             <p class="fs-20-16 d-none d-lg-block mb-0"> Click 'Connect Now' to get started and turn your vision into
                 reality!</p>
