@@ -51,6 +51,7 @@ interface ProjectType {
 })
 export class HomeAllCategoryComponent {
   existingProjAndCreatenew=false
+  showCatergory:any[]=[]
   favProjList: addedProj[]=[];
   projTypeList: ProjectType[] = [];
   selectedProjectIds: string[] = [];
@@ -95,6 +96,7 @@ swiperInstances: Swiper[] = [];
   addFavProjectName: string = '';
   showFooter = false;
   showModal = false;
+  categoryCardList:any[]=[]
   selectedProjectId: string = '';
   constructor(
     private router: Router,
@@ -297,21 +299,38 @@ initSwipers() {
             let id=null
             // Find the matching object in categorygroupedDetails
             const group = this.categorygroupedDetails.find(group => {
-              const groupName = Object.keys(group)[0]; // Extract the key (name)
               
+              const groupName = Object.keys(group)[0]; // Extract the key (name)
+              if(group[groupName].length){
               id=group[groupName][0]['stakeHolderTypeId'];
               return groupName === category.def; // Check if name matches
+            }
+            else{
+              return
+            }
             });
           
             // Only push to sortedList if a match was found
-            let val:any=(Object.values(group))[0]
-            if (val.length>0) {
-category.id=id; 
+//             let val:any=(Object.values(group))[0]
+//             if (val.length>0) {
+// category.id=id; 
+if(group){
               this.sortedCategory.push(group);
-            }
+}
+           // }
           });
           
           console.log(this.sortedCategory);
+
+          // Populate showCatergory if def exists in sortedCategory
+          this.showCatergory = [];
+          this.categoryFullList.forEach((cat: any) => {
+            const exists = this.sortedCategory.some(group => Object.keys(group)[0] === cat.def);
+            if (exists) {
+              cat.id = this.getStakeHolderTypeIdForCategory(cat.def);
+              this.showCatergory.push(cat);
+            }
+          });
         } 
       })
     } catch (error) { console.error(error) }
@@ -514,6 +533,18 @@ addtoFavSubmit(){
   private _errorMessage: string = '';
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Get stakeHolderTypeId for a given category def from sortedCategory
+  getStakeHolderTypeIdForCategory(def: string): any {
+    const dict = this.sortedCategory.find(group => Object.keys(group)[0] === def);
+    if (dict) {
+      const key = Object.keys(dict)[0];
+      const valueArray = dict[key];
+      if (valueArray && valueArray.length > 0) {
+        return valueArray[0].stakeHolderTypeId;
+      }
+    }
+    return null;
   }
   }
 

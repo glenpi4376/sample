@@ -288,14 +288,14 @@ setPinCodeValidator(): void {
 
       if(this.categoryId!==null){
         this.getCategoryList()
-        this.getfavProjects()
+        // this.getfavProjects()
         this.getAreaList(this.categoryId)
       }
     });
     
     this.getProjectType(); // Add this line to fetch project types
     if(this.isLoggedIn){
-      this.getfavProjects()
+      // this.getfavProjects()
     }
   }
     getfavProjects() {
