@@ -412,7 +412,11 @@ input.add-to-existing-fav-overlay[type="checkbox"]:checked {
 }
 
 @media (max-width: 600px) {
+  .cards-wrapper {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
   .card {
-    touch-action: auto !important;
+    touch-action: pan-x !important;
   }
 }
