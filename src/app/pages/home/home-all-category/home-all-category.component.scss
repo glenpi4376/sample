@@ -8,7 +8,7 @@
     --clr-dark-brown: rgba(72, 51, 46, 1);
     --clr-gray :rgb(226, 222, 219);
     --clr-green: rgba(4, 138, 129, 1);
-  }
+  } 
   body{
     font-family: 'Poppins', sans-serif !important;
   }
@@ -78,7 +78,7 @@ html, body {
   max-width: 300px;
   position: relative;
   z-index: 1;
-  touch-action: pan-x;
+  touch-action: auto !important;
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -101,6 +101,13 @@ html, body {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+.top-label {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fff;
 }
 
 //================================================================================================
@@ -412,11 +419,7 @@ input.add-to-existing-fav-overlay[type="checkbox"]:checked {
 }
 
 @media (max-width: 600px) {
-  .cards-wrapper {
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-  }
   .card {
-    touch-action: pan-x !important;
+    touch-action: auto !important;
   }
 }

@@ -1,9 +1,9 @@
 
   
-<div class="wrapper" (click)="scrollToTop()">
+<div class="wrapper">
     <div class="content bg-base3">
       <section
-      class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row bg-base2 overflow-scroll px-md-0"
+      class="contractor-categories-wrapper w-100 d-flex justify-content-start justify-content-sm-center align-items-center flex-row bg-base2  px-md-0"
       style="scrollbar-width: none;padding-top:86px">
       <div class="categories p-0" *ngFor="let category of showCatergory;">
    
@@ -49,7 +49,7 @@
    
         <ng-container *ngFor="let key of getObjectKeys(category)">
         <h3 class="text-black fw-medium ps-4 ps-xl-0 ps-xl-1  pb-3 py-xl-5">Top {{ key }} for you</h3>
-        <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 overflow-scroll">
+        <div class="cards-wrapper container-fluid d-flex gap-3 gap-xxl-4 ps-4 px-xl-0 ">
          
             <ng-container *ngFor="let item of category[key]; let i = index">
               
@@ -67,7 +67,7 @@
                     </div>
                   </div>
                
-                  <div class="p-3 pb-4"    (click)="gotToPortfolio(item.id,category[key][0].stakeHolderTypeId); scrollToTop()">
+                  <div class="p-3 pb-4"    (click)="gotToPortfolio(item.id,category[key][0].stakeHolderTypeId)">
                   
                     <div class="d-flex justify-content-end">
                       <img *ngIf="isLoggedIn && (!(item.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'Add to My Favourites',item.id,item.stakeHolderTypeId,item.isFavourite )" alt="" class="img-save  hover-pointer ">
