@@ -165,6 +165,19 @@ copyShareLink() {
   }
 }
 
+showCustomToast(message: string, backgroundColor: string = '#048A81', textColor: string = '#FBF6F2') {
+  const toast = document.createElement('div');
+  toast.innerText = message;
+  toast.className = 'custom-toast';
+  toast.style.background = backgroundColor;
+  toast.style.color = textColor;
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => document.body.removeChild(toast), 500);
+  }, 5000);
+}
+
 
 
 

@@ -11,7 +11,7 @@ import { LoaderServiceService } from '../app/components/loader/loader-service.se
 export class RequestPayLoadFormat{
   api!: string;
   payLoad?:object;
-  method!: 'post' | 'get' | 'postFile';
+  method!: 'post' | 'get' | 'postFile'| 'delete';
   loader?:boolean;
   type!: 'API' | 'JSON';
   paramVal?:string;

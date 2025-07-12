@@ -272,6 +272,51 @@ initSwipers() {
     
     this.existingProjAndCreatenew=true
   }
+  removeFavourites(stakeholderId:any) {
+    try {
+  
+      let payLoad: any = {};
+  
+  
+  
+       const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + stakeholderId+'/'+'',
+  
+        method: 'delete',
+        //  paramVal:country.id,
+        type: 'API',
+  
+        loader: true,
+  
+        payLoad: payLoad,
+  
+        hideErrorMessage: false,
+        api: ''
+      };
+  
+  
+  console.log(request)
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+  let area=[]
+  
+        if (response) {
+          console.log(response)
+         
+          if (this.sortedCategory && Array.isArray(this.sortedCategory)) {
+            this.sortedCategory.forEach((item: any) => {
+              if (item.id === stakeholderId) {
+                item.isFavourite = false;
+              }
+            });
+          }
+          this.getCategoryDetails()
+     
+      
+        } 
+      })
+    } catch (error) { console.error(error) }
+  }
   getCategoryDetails() {
     try {
       let payLoad: any = {};
@@ -316,7 +361,7 @@ initSwipers() {
 // category.id=id; 
 if(group){
               this.sortedCategory.push(group);
-}
+            }
            // }
           });
           
@@ -379,7 +424,7 @@ if(group){
         this.errorMessage = 'Project Name is required';
         return;
       }
-      this.AddToFav(this.selectedFavId, id, true, this.addFavProjectName)
+      this.AddToFav(this.selectedFavId,)
       // Use selectedProject.id and selectedProject.name as needed
     } else {
       console.warn('Selected project not found in favProjList');
@@ -410,6 +455,9 @@ if(group){
     });
     this.appComponent.openModal(this.appComponent.shareModal);
   }
+  removeFavourite(id:any){
+
+  }
   getProjectType() {
     try {
       let payLoad: any = {};
@@ -438,46 +486,46 @@ if(group){
       });
     } catch (error) { console.error(error) }
   }
-  
+
  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
   this.selectedProjectIds = [];
   this.existingProjAndCreatenew=false
-  this.isCardFav=isCardFav
+this.isCardFav=isCardFav
   if(!isCardFav){
-    this.selectedFavId=index;
-  }
+  this.selectedFavId=index;
+}
   let loggedin=localStorage.getItem('isLoggedin');
   if((localStorage.getItem('isLoggedin')=='true')){
     // this.AddToFav(stakeHolderId,index, 'test',false);
-  }
-  this.overlayService.setOverlayTemplates({
-    body,
-    footer,
-    header,
-    panelClass: "overlay-content-width-lg"
-  });
-  document.body.style.overflow = 'hidden'; // Optional: prevent scroll
-  const appRoot = document.querySelector('app-root') as any;
-  if (appRoot && appRoot.component) {
-    appRoot.component.openSideOverlay(); // If manually bootstrapped
-  } else {
-    // fallback via service if needed
-  }
-  const content = ``;
-  this.appComponent.openSideOverlay();
+    }
+      this.overlayService.setOverlayTemplates({
+        body,
+        footer,
+        header,
+        panelClass: "overlay-content-width-lg"
+      });
+      document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+      const appRoot = document.querySelector('app-root') as any;
+      if (appRoot && appRoot.component) {
+        appRoot.component.openSideOverlay(); // If manually bootstrapped
+      } else {
+        // fallback via service if needed
+      }
+      const content = ``;
+      this.appComponent.openSideOverlay();
 }
 addtoFavSubmit(){
   if(this.isLoggedIn){
-    this.AddToFav(this.selectedFavId,"",this.isCardFav,this.addFavProjectName);
+    this.AddToFav(this.selectedFavId);
     // Do NOT close the overlay here. The overlay will remain open and show the success message.
   }
 }
- AddToFav(stakeHolderId:any,id:any,iscardFav:boolean,projname:any) {
+ AddToFav(stakeHolderId:any) {
     try {
-      console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
+     // console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
       let payLoad: any = {
-        id:id,
-        projectName:projname ,
+        id:'',
+        projectName:'' ,
         stakeHolderIds: [stakeHolderId]
       };
 
@@ -494,13 +542,20 @@ addtoFavSubmit(){
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
         console.log('AddToFav API response:', response); // <-- Log the response here
-        if (typeof response === 'string') {
+        if (response) {
           // Handle plain text response
-          
           this.showAddFavSuccess = true;
            // Optionally show the message
-           this.getCategoryDetails();
-           this.getfavProjects()
+           if (this.sortedCategory && Array.isArray(this.sortedCategory)) {
+            this.sortedCategory.forEach((item: any) => {
+              if (item.id === stakeHolderId) {
+                item.isFavourite = true;
+              }
+            });
+          }
+          this.getCategoryDetails()
+          // Show green, centered, fixed-bottom toaster
+          this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.');
           return;
         }
        
@@ -510,6 +565,7 @@ addtoFavSubmit(){
     } catch (error) { console.error(error) }
    
   }
+
   openModal() {
     this.showModal = true;
   }

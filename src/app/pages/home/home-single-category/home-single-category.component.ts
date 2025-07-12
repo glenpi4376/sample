@@ -588,7 +588,8 @@ submitToMyFav() {
   if (selectedProject) {
    let id= selectedProject.id;
     this.addFavProjectName= selectedProject.name;
-    this.AddToFav(this.selectedFavId,id,true,this.addFavProjectName)
+    this.AddToFav(this.selectedFavId)
+   
     // Use selectedProject.id and selectedProject.name as needed
   } else {
     console.warn('Selected project not found in favProjList');
@@ -622,15 +623,14 @@ gotToPortfolio(categoryid:any){
     this.showAddFavSuccess=false
     if(this.isLoggedIn){
    
-      this.AddToFav(this.selectedFavId,"",this.isCardFav,this.addFavProjectName)
+      this.AddToFav(this.selectedFavId)
     }
   }
-   AddToFav(stakeHolderId:any,id:any,iscardFav:boolean,projname:any) {
+   AddToFav(stakeHolderId:any) {
       try {
-        console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
         let payLoad: any = {
-          id:id,
-          projectName:projname ,
+          id:'',
+          projectName:'' ,
           stakeHolderIds: [stakeHolderId]
         };
   
@@ -638,7 +638,7 @@ gotToPortfolio(categoryid:any){
           api: 'ADD_TO_FAVORITES',
           method: 'post',
           type: 'API',
-          loader: true,
+          loader: false,
           payLoad: payLoad,
           hideErrorMessage: false,
           requiresAuth: true,
@@ -647,14 +647,19 @@ gotToPortfolio(categoryid:any){
   
         this.http.API_REQUEST(request).subscribe((response: any) => {
           console.log('AddToFav API response:', response); // <-- Log the response here
-          if (typeof response === 'string') {
+          if (response) {
             // Handle plain text response
-            
             this.showAddFavSuccess = true;
+             if (this.stakeholderCards.items && Array.isArray(this.stakeholderCards.items)) {
+            this.stakeholderCards.items.forEach((item: any) => {
+              if (item.id === stakeHolderId) {
+                item.isFavourite = true;
+              }
+            });
+          }
              // Optionally show the message
-             this.getCategoryList()
-             this.getfavProjects()
-            return;
+            this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.');
+          return;
           }
         
         }, (error) => {
@@ -772,4 +777,70 @@ closeModal(){}
     return this._errorMessage;
   }
   private _errorMessage: string = '';
+  showCustomToast(message: string) {
+    const toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.position = 'fixed';
+    toast.style.left = '50%';
+    toast.style.bottom = '40px';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.background = '#28a745';
+    toast.style.color = '#fff';
+    toast.style.padding = '16px 32px';
+    toast.style.borderRadius = '24px';
+    toast.style.fontSize = '18px';
+    toast.style.fontWeight = 'bold';
+    toast.style.zIndex = '9999';
+    toast.style.textAlign = 'center';
+    toast.style.boxShadow = '0 2px 12px rgba(0,0,0,0.15)';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.transition = 'opacity 0.5s';
+      toast.style.opacity = '0';
+      setTimeout(() => document.body.removeChild(toast), 500);
+    }, 10000);
+  }
+  removeFavourites(stakeholderId: any) {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + stakeholderId,
+        method: 'delete',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        api: ''
+      };
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          this.showRedToast('deleted');
+        }
+      });
+    } catch (error) { console.error(error); }
+  }
+
+  showRedToast(message: string) {
+    const toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.position = 'fixed';
+    toast.style.left = '50%';
+    toast.style.bottom = '40px';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.background = '#d32f2f';
+    toast.style.color = '#fff';
+    toast.style.padding = '16px 32px';
+    toast.style.borderRadius = '24px';
+    toast.style.fontSize = '18px';
+    toast.style.fontWeight = 'bold';
+    toast.style.zIndex = '9999';
+    toast.style.textAlign = 'center';
+    toast.style.boxShadow = '0 2px 12px rgba(0,0,0,0.15)';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.transition = 'opacity 0.5s';
+      toast.style.opacity = '0';
+      setTimeout(() => document.body.removeChild(toast), 500);
+    }, 5000);
+  }
 }

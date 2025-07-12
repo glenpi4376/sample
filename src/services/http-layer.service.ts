@@ -217,6 +217,29 @@ post(url: string, request: RequestPayLoadFormat): Observable<any> {
     return EMPTY;
   }
 }
+delete(url: string, request: RequestPayLoadFormat): Observable<any> {
+  try {
+    let headerJson: any = request.options ? request.options : {
+      Accept: 'application/json'
+    };
+    headerJson = { ...headerJson };
+    const headerOptions = {
+      headers: new HttpHeaders(headerJson)
+    };
+
+    // If you need to send a body with DELETE (not always supported by all backends)
+    let options: any = headerOptions;
+    if (request.payLoad) {
+      options.body = request.payLoad;
+    }
+
+    return this.handleResponse(this.http.delete(url, options), request, url).pipe(
+      finalize(() => {})
+    );
+  } catch (error) {
+    return EMPTY;
+  }
+}
 getUserInfo(){}
 }
   

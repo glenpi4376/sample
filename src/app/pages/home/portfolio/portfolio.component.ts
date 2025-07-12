@@ -14,6 +14,8 @@ import { environment } from '../../../../environments/environment';
 import { LoaderServiceService } from '../../../components/loader/loader-service.service';
 import { SharedStateService } from '../../../services/shared-state.service';
 import { FooterComponent } from '../../../components/footer/footer.component';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 export class RequestPayLoadFormat {
   api!: string;
@@ -38,6 +40,7 @@ tagLine!: string;
 taglineDescription!: string;
 avgresponsetime!: string;
 starRating!: number;
+
 rating5!:any;
 rating4!:any;
 rating3!:any;
@@ -56,7 +59,7 @@ servicesOffered!: any[];
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule, NgbModule,FooterComponent],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule,NgSelectModule,  NgbModule,FooterComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.scss']
@@ -68,6 +71,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
   @ViewChild('portfolioShareModal') portfolioShareModal!: TemplateRef<any>;
 categoryid:any;
 rawUrl:any;
+showAddFavSuccess:any=false;
 prevPageno=1
 baseurl:any;
 stakeholderId:any;
@@ -77,6 +81,9 @@ stakeholderName:any;
   protfolioData: data = new data();
   innerSwiperInstances: Swiper[] = [];
   reviewSwiperInstances: Swiper[] = [];
+  addConnProjectName:any=''
+  isFormValid = false;
+  errorMessage: string = '';
   bannerImage1:any=""
   bannerImage2:any=""
   redditUrl:any;
@@ -92,7 +99,27 @@ readMoreRating:any;
 showreellink:any;
 currentUrl:any;
 cardTitle:any = '';
+connProjList: any[]=[];
 tagLine:any = '';
+phMaxval=0;
+countryCode:any;
+@ViewChild('countryCodeelt') countryCodeElt!: ElementRef;
+countryValidation1:any[] = [
+{ '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
+// {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
+]
+dropdownVisible=false;
+formData = {
+  projectName: '',
+  pincode: '',
+  projectType: 'residential',
+  countryCode: '+91',
+  whatsappNumber: '',
+  permission: false,
+  privacyPolicy: false
+};
+mobileNumber:any;
+selectedCountryCodeVal:any=''
 taglineDescription:any = '';
 avgresponsetime:any = '';
 starRating:any = '';
@@ -152,7 +179,9 @@ starRating:any = '';
     // }
   ];
   ratingPercentages: { [key: number]: number } = {};
-
+  connectForm!: FormGroup;
+  selectedStakeholder:any
+    addFavProjectName:any=''
   private appComponent: AppComponent;
   public baseUrl = environment.baseUrl;
   public shareUrl: string;
@@ -161,7 +190,7 @@ starRating:any = '';
   public copyButtonText = 'Copy';
   private copyButtonTimeout: any;
   public displayUrl: string = '';
-
+  
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -171,7 +200,9 @@ starRating:any = '';
     private sanitizer: DomSanitizer,
     private loaderService: LoaderServiceService,
     private sharedState: SharedStateService,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
+    private overlayService: CommonServiceLayerService,
+    private fb: FormBuilder
 ) {
   this.baseurl = Config.BASE_POINT_JSON;
   // Set all image URLs using the correct base path
@@ -198,6 +229,15 @@ starRating:any = '';
   this.currentUrl = window.location.href;
   this.shareUrl = encodeURIComponent(this.currentUrl);
   this.appComponent = this.injector.get(AppComponent);
+  this.connectForm = this.fb.group({
+    projectName: ['', Validators.required],
+    pincode: ['', [Validators.required, Validators.pattern('^\\d{6}$')]],
+    projectType: ['residential', Validators.required],
+    countryCode: ['+91', Validators.required],
+    whatsappNumber: ['', [Validators.required, Validators.pattern('^\\d{10}$')]],
+    permission: [false, Validators.requiredTrue],
+    privacyPolicy: [false, Validators.requiredTrue],
+  });
   this.updateDisplayUrl();
 }  
 
@@ -225,7 +265,7 @@ ngOnInit(): void {
   
   // Initialize Facebook SDK
   this.initializeFacebookSDK();
-  
+  this.getConnProjects()
   // Get category ID from URL query parameters
   this.activatedRoute.queryParams.subscribe(params => {
     this.categoryid = params['id'];
@@ -280,7 +320,126 @@ private initializeFacebookSDK() {
     });
   };
 }
+getValidationData(key: string,type?:any): any {
+  
+  
 
+  this.selectedCountryCodeVal=key;
+  if(type=="click"){
+    this.mobileNumber=""
+    this.formData.whatsappNumber = '';
+  }
+  
+  const countryCode = this.countryValidation1.find(obj => obj[key]);
+  if(countryCode){
+    if (this.countryCodeElt && this.countryCodeElt.nativeElement) {
+      this.countryCodeElt.nativeElement.classList.add('active');
+    }
+    this.phMaxval=countryCode[key].maxLength
+    if(countryCode[key].minLength != countryCode[key].maxLength ){
+      countryCode[key].errorMessage= "Please enter a valid "+countryCode[key].minLength+" digit mobile number"
+  }else{
+    countryCode[key].errorMessage="Please enter a valid mobile number  ( "+countryCode[key].minLength+" digits)"+countryCode[key].maxLength
+  }
+}
+  else{
+    countryCode[key].errorMessage=null
+  }
+  this.countryCode=countryCode
+  return countryCode; 
+}
+submitToMyFav(){
+  if (!this.addConnProjectName || this.addConnProjectName.trim() === '') {
+    this.errorMessage = 'Project Name is required';
+    return;
+  }
+  this.errorMessage = '';
+  this.AddToFav(this.addConnProjectName);
+  this.showAddFavSuccess=true;
+}
+AddToFav(projname:any) {
+  try {
+  //  console.log('AddToFav called with:', { addFavProjectName: this.addFavProjectName });
+    let payLoad: any = {
+ 
+      projectName:projname ,
+      stakeHolderIds: [""]
+    };
+
+    const request: RequestPayLoadFormat = {
+      api: 'ADD_TO_FAVORITES',
+      method: 'post',
+      type: 'API',
+      loader: true,
+      payLoad: payLoad,
+      hideErrorMessage: false,
+      requiresAuth: true,
+      options: { responseType: 'text' } // Expect plain text response
+    };
+
+    this.http.API_REQUEST(request).subscribe((response: any) => {
+      console.log('AddToFav API response:', response); // <-- Log the response here
+      if (typeof response === 'string') {
+        // Handle plain text response
+        
+        this.showAddFavSuccess = true;
+         this.getConnProjects()
+        return;
+      }
+     
+    }, (error) => {
+      console.error('AddToFav API error:', error);
+    });
+  } catch (error) { console.error(error) }
+ 
+}
+allowOnlyNumbers(event: KeyboardEvent): boolean {
+  // Allow: Backspace, Delete, Tab, Escape, Enter, Arrow keys, Home, End
+  if (
+    ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key) ||
+    // Allow: Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+    (event.ctrlKey && ['a', 'c', 'v', 'x'].includes(event.key.toLowerCase()))
+  ) {
+    return true;
+  }
+  // Block if not a number
+  if (!/^[0-9]$/.test(event.key)) {
+    event.preventDefault();
+    return false;
+  }
+  return true;
+}
+getConnProjects() {
+    
+  try {
+    let payLoad: any = {};
+    
+    const request: RequestPayLoadFormat = {
+      api: 'GET_FAV_FAV',
+      method: 'get',
+      type: 'API',
+      loader: true,
+      payLoad: payLoad,
+      hideErrorMessage: false,
+      requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+    };
+ 
+    console.log('Request before API_REQUEST:', request);
+    this.http.API_REQUEST(request).subscribe((response: any) => {
+     if(response){
+      let dataList:any[]=[]
+      console.log(response)
+      response.forEach((item:any)=>{
+        if(dataList.length<4){
+        dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
+        }
+      })
+      this.connProjList=response
+      console.log(this.connProjList)
+     }
+    })
+  } catch (error) { console.error(error) }
+}
 shareOnFacebook() {
   const url = window.location.href;
   const shareUrl = `https://www.facebook.com/dialog/share?app_id=YOUR_APP_ID&href=${encodeURIComponent(url)}&display=popup&redirect_uri=${encodeURIComponent(url)}`;
@@ -295,7 +454,13 @@ shareOnFacebook() {
     `width=${width},height=${height},top=${top},left=${left},toolbar=0,status=0,scrollbars=1`
   );
 }
+toggleDropdown(event:any): void {
 
+  // this.dropdownRef.nativeElement.classList.toggle('show');
+
+  event?.stopPropagation();
+   this.dropdownVisible = !this.dropdownVisible;
+ }
 getPortfolio(category:any){
 
 try{
@@ -375,11 +540,11 @@ ngAfterViewInit(): void {
   }
   // Initialize swipers after view is ready
   setTimeout(() => {
-    this.initializeOuterSwiper();
-    this.initializeInnerSwipers();
-    this.initializeReviewSwiper();
-  }, 100);
-}
+      this.initializeOuterSwiper();
+      this.initializeInnerSwipers();
+      this.initializeReviewSwiper();
+    }, 100);
+  }
 
 initYouTubePlayer() {
   // Only initialize if the iframe exists
@@ -398,9 +563,9 @@ onPlayerStateChange(event: any) {
     this.showOverlay = true;
     this.cdRef.detectChanges(); // Force immediate overlay update
   }
-}
+  }
 
-private loadSwiperScripts(): void {
+  private loadSwiperScripts(): void {
     // Load Swiper CSS
     const swiperCss = document.createElement('link');
     swiperCss.rel = 'stylesheet';
@@ -734,5 +899,78 @@ onViewAllReviewClick(){
 
   setShowFooter(value: boolean) {
     this.sharedState.setShowFooter(value);
+  }
+  onSaveClick() {
+    console.log('Form submitted:', this.connectForm.value);
+    if(!this.connectForm.invalid)
+    {
+    this.addconnection()
+    }
+  }
+  addconnection(){
+    if(this.selectedStakeholder){
+     delete this.selectedStakeholder.isFavourite
+    try {
+      let payLoad: any = {
+        projectName: this.connectForm.get('projectName')?.value,
+        zipCode: this.connectForm.get('pincode')?.value,
+        projectType: this.connectForm.get('projectType')?.value,
+        whatsappNumber: this.connectForm.get('countryCode')?.value + this.connectForm.get('whatsappNumber')?.value,
+        contactPermission: this.connectForm.get('permission')?.value,
+        privacyPolicyAgreement: this.connectForm.get('privacyPolicy')?.value,
+        isFavourite: true,
+        stakeholderList: [this.selectedStakeholder]
+      };
+      
+      console.log(payLoad)
+      const request: RequestPayLoadFormat = {
+        api: 'ADD_CONNECT',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+      };
+      console.log('Request before API_REQUEST:', request);
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+       if(response){
+        let dataList:any[]=[]
+        console.log(response)
+        response.forEach((item:any)=>{
+          if(dataList.length<4){
+          dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
+          }
+        })
+       }
+      })
+    } catch (error) { console.error(error) }
+  }
+      
+  }
+  gotoMyConnect(){
+    this.appComponent.closeSideOverlay();
+    this.router.navigate(['/home/my-connections']);
+  }
+  get countryValidationKeys(): string[] {
+    return this.countryValidation1.flatMap(obj => Object.keys(obj));
+  }
+  clearProjectNameError() {
+    this.errorMessage = '';
+  }
+  onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
+ 
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header,
+      panelClass: "overlay-content-width-lg"
+    });
+
+    // Let app.component handle actually displaying the overlay
+    document.body.style.overflow = 'hidden';
+    
+    // Use the injected appComponent to open the side overlay
+    this.appComponent.openSideOverlay();
   }
 }

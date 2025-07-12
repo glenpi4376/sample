@@ -87,7 +87,7 @@
 
       <div class="p-3 pb-4" (click)="gotToPortfolio(card.id)">
         <div class="d-flex justify-content-end">
-          <img *ngIf="isLoggedIn && (!(card.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'Add to My Favourites',card.id,card.stakeHolderTypeId,card.isFavourite )" alt="" class="img-save  hover-pointer ">
+          <img *ngIf="isLoggedIn && (!(card.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(card.id )" alt="" class="img-save  hover-pointer ">
           <img *ngIf="isLoggedIn && card.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',card.id)" alt="" class="img-save  hover-pointer ">
           <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',card.id,card.stakeHolderTypeId,card.isFavourite)" class="img-saved  hover-pointer" alt="">
           </div>

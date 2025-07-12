@@ -70,8 +70,8 @@
                   <div class="p-3 pb-4"    (click)="gotToPortfolio(item.id,category[key][0].stakeHolderTypeId)">
                   
                     <div class="d-flex justify-content-end">
-                      <img *ngIf="isLoggedIn && (!(item.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(addToFavbodyTpl, addToFavFooterTpl,'Add to My Favourites',item.id,item.stakeHolderTypeId,item.isFavourite )" alt="" class="img-save  hover-pointer ">
-                      <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',item.id)" alt="" class="img-save  hover-pointer ">
+                      <img *ngIf="isLoggedIn && (!(item.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(item.id)" alt="" class="img-save  hover-pointer ">
+                      <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();removeFavourites(item.id)" alt="" class="img-save  hover-pointer ">
                       <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',item.id,item.stakeHolderTypeId,item.isFavourite)" class="img-saved  hover-pointer" alt="">
                     </div>
                     <div>

@@ -18,6 +18,12 @@
     width: 100%;
     margin: 0;
   }
+  .connect-form-input.new-project-input-dropdown:hover, .connect-form-input.new-project-input-dropdown:focus {
+    background-color: #fff !important;
+  }
+  .connect-form-input.new-project-input-dropdown option:checked {
+    background-color: #fff !important;
+  }
   .swiper{
     width: 100%;
     height: 100%;
@@ -890,3 +896,185 @@ input[type=number] {
     max-width: 282px;
   }
 }
+.project-type-ngselect .ng-dropdown-panel .ng-option {
+  background: #fff;
+  color: #333;
+  transition: background 0.2s;
+}
+.project-type-ngselect .ng-dropdown-panel .ng-option:hover,
+.project-type-ngselect .ng-dropdown-panel .ng-option.ng-option-marked {
+  background: #fff !important;
+  color: #222;
+}
+.project-type-ngselect .ng-dropdown-panel .ng-option.selected,
+.project-type-ngselect .ng-dropdown-panel .ng-option.ng-option-selected {
+  background: #e0e0e0 !important;
+  color: #111;
+}
+
+::ng-deep .project-type-ngselect .ng-select-container,
+::ng-deep .project-type-ngselect .ng-select-container:focus,
+::ng-deep .project-type-ngselect .ng-select-container.ng-has-value,
+::ng-deep .project-type-ngselect .ng-select-container.ng-select-focused,
+::ng-deep .project-type-ngselect .ng-select-container.ng-select-opened,
+::ng-deep .project-type-ngselect .ng-select-container:hover,
+::ng-deep .project-type-ngselect .ng-select-container:active {
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.project-type-ngselect.ng-select {
+  min-height: 40px !important;
+  height: 40px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  display: block;
+}
+
+::ng-deep .project-type-ngselect .ng-select-container {
+  min-height: 36px !important;
+  height: 36px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+.country-code {
+  min-width: 70px;
+  max-width: 90px;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0 !important;
+  border: 2px solid gray !important;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: white;
+  box-sizing: border-box;
+}
+.drop-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48px;
+  max-height: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  overflow: hidden;
+  background-color: rgba(251, 246, 242, 1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  z-index: 99;
+  visibility: hidden;
+}
+.drop-down.active {
+  height: auto;
+  max-height: fit-content;
+  padding: 0;
+  border: 2px solid gray !important;
+  width: 70px;
+  visibility: visible;
+}
+.drop-down-value {
+  padding: 8px 11px;
+}
+.drop-down-value:hover {
+  cursor: pointer;
+  background-color: rgb(214, 214, 214);
+}
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 25px !important;
+  min-height: 25px !important;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+ input[type="checkbox"]:not(:checked) {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+ input[type="checkbox"]:checked {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+
+.select-checkboxes input[type="checkbox"] {
+  -webkit-appearance: none; 
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 35px !important;
+  min-height: 35px !important;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.1s ease;
+}
+
+.select-checkboxes input[type="checkbox"]:not(:checked) {
+  background-image: url(../../../../assets/images/myfav/checkbox-round-not-selected.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+.select-checkboxes input[type="checkbox"]:checked {
+  background-image: url(../../../../assets/images/myfav/checkbox-round-selected.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+.phone-number {
+  height: 38px;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid gray;
+}
+.phone-number:focus-visible {
+  border-color: rgba(219, 169, 128, 1) !important;
+  outline: none;
+}
+.country-code {
+  margin-bottom: 0 !important;
+}
+.country-code.active {
+  border: 2px solid rgba(219, 169, 128, 1) !important;
+}
+.project-type-ngselect .ng-select-container .ng-placeholder {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 36px !important;
+  }
+  .position-relative {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }

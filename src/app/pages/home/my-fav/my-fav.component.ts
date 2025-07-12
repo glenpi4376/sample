@@ -278,8 +278,8 @@ export class MyFavComponent implements AfterViewInit {
     return this.countryValidation1.flatMap(obj => Object.keys(obj));
   }
 addconnection(){
-  if(this.selectedStakeholder){
-   delete this.selectedStakeholder.isFavourite
+
+   
   try {
     let payLoad: any = {
       projectName: this.connectForm.get('projectName')?.value,
@@ -315,7 +315,7 @@ addconnection(){
      }
     })
   } catch (error) { console.error(error) }
-}
+
     
 }
   getfavProjects() {
