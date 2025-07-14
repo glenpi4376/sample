@@ -902,14 +902,15 @@ onViewAllReviewClick(){
   }
   onSaveClick() {
     console.log('Form submitted:', this.connectForm.value);
-    if(!this.connectForm.invalid)
+    
+    if(!(this.connectForm.invalid))
     {
     this.addconnection()
     }
   }
   addconnection(){
-    if(this.selectedStakeholder){
-     delete this.selectedStakeholder.isFavourite
+  
+    
     try {
       let payLoad: any = {
         projectName: this.connectForm.get('projectName')?.value,
@@ -945,7 +946,7 @@ onViewAllReviewClick(){
        }
       })
     } catch (error) { console.error(error) }
-  }
+  
       
   }
   gotoMyConnect(){

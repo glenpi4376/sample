@@ -280,7 +280,7 @@ initSwipers() {
   
   
        const request: RequestPayLoadFormat = {
-        loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + stakeholderId+'/'+'',
+        loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + stakeholderId,
   
         method: 'delete',
         //  paramVal:country.id,
