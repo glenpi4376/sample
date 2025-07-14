@@ -94,6 +94,7 @@ swiperInstances: Swiper[] = [];
   popoverClass = 'filter-popover-all-category';
   showAddFavSuccess=false;
   addFavProjectName: string = '';
+  removeFavId:any=''
   showFooter = false;
   showModal = false;
   categoryCardList:any[]=[]
@@ -273,6 +274,11 @@ initSwipers() {
     this.existingProjAndCreatenew=true
   }
   removeFavourites(stakeholderId:any) {
+    console.log("HIIIIIIIIIII")
+    
+    if(this.removeFavId){
+    stakeholderId=this.removeFavId
+    }
     try {
   
       let payLoad: any = {};
@@ -304,18 +310,33 @@ initSwipers() {
           console.log(response)
          
           if (this.sortedCategory && Array.isArray(this.sortedCategory)) {
-            this.sortedCategory.forEach((item: any) => {
-              if (item.id === stakeholderId) {
-                item.isFavourite = false;
-              }
-            });
+                  this.sortedCategory.forEach((group: any) => {
+  const key = Object.keys(group)[0];
+  
+  const arr = group[key];
+  if (Array.isArray(arr)) {
+    const obj = arr.find((item: any) => item.id == stakeholderId);
+    if (obj) {
+      obj.isFavourite = false;
+      this.appComponent.showCustomToast('Service Provider deleted successfully! You can view it anytime in the My Favourites.','danger');
+    }
           }
-          this.getCategoryDetails()
+        
      
       
-        } 
+        })}}
       })
     } catch (error) { console.error(error) }
+  }
+  opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
+
+  this.removeFavId=id;
+    this.commonService.setOverlayTemplates({
+      body,
+      footer,
+      header
+    });
+    this.appComponent.openModal(this.appComponent.shareModal);
   }
   getCategoryDetails() {
     try {
@@ -440,24 +461,8 @@ if(group){
     }
     console.log('Updated selected projects:', this.selectedProjectIds);
   }
-  opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
-    this.favProjList.forEach((data)=>{
-      if(data.stakeHolderIds==id){
-        this.deleteProjectId=data.id
-        this.deleteProjectName=data.name
-      }
-    })
-  
-    this.commonService.setOverlayTemplates({
-      body,
-      footer,
-      header
-    });
-    this.appComponent.openModal(this.appComponent.shareModal);
-  }
-  removeFavourite(id:any){
-
-  }
+ 
+ 
   getProjectType() {
     try {
       let payLoad: any = {};
@@ -526,6 +531,7 @@ addtoFavSubmit(){
       let payLoad: any = {
         id:'',
         projectName:'' ,
+             stakeHolderId: stakeHolderId,
         stakeHolderIds: [stakeHolderId]
       };
 
@@ -546,17 +552,21 @@ addtoFavSubmit(){
           // Handle plain text response
           this.showAddFavSuccess = true;
            // Optionally show the message
-           if (this.sortedCategory && Array.isArray(this.sortedCategory)) {
-            this.sortedCategory.forEach((item: any) => {
-              if (item.id === stakeHolderId) {
-                item.isFavourite = true;
-              }
-            });
-          }
-          this.getCategoryDetails()
+           this.sortedCategory.forEach((group: any) => {
+  const key = Object.keys(group)[0];
+  const arr = group[key];
+  if (Array.isArray(arr)) {
+    const obj = arr.find((item: any) => item.id == stakeHolderId);
+    if (obj) {
+      obj.isFavourite = true;
+      this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.','success');
+    }
+  }
+});
+          // this.getCategoryDetails()
+          
           // Show green, centered, fixed-bottom toaster
-          this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.');
-          return;
+        return;
         }
        
       }, (error) => {

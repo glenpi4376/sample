@@ -52,6 +52,11 @@ body {
   height: 100vh;
   font-family: 'Poppins', sans-serif !important;
 }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
 .text-red {
     color: var(--clr-red);
 }

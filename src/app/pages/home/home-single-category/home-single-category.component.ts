@@ -658,7 +658,7 @@ gotToPortfolio(categoryid:any){
             });
           }
              // Optionally show the message
-            this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.');
+            this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.','success');
           return;
           }
         

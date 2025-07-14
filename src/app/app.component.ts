@@ -165,12 +165,30 @@ copyShareLink() {
   }
 }
 
-showCustomToast(message: string, backgroundColor: string = '#048A81', textColor: string = '#FBF6F2') {
+showCustomToast(message: string, type: string, textColor: string = '#FBF6F2') {
+  
+  let backgroundColor=''
+  if(type=='success'){
+    backgroundColor= '#048A81'
+  }
+  if(type=='danger'){
+       backgroundColor= 'red'
+  }
   const toast = document.createElement('div');
   toast.innerText = message;
   toast.className = 'custom-toast';
   toast.style.background = backgroundColor;
   toast.style.color = textColor;
+  toast.style.position = 'fixed';
+  toast.style.left = '50%';
+  toast.style.bottom = '0';
+  toast.style.transform = 'translateX(-50%)';
+  toast.style.zIndex = '2147483647';
+  toast.style.width = '703px';
+  toast.style.height = '44px';
+  toast.style.display = 'flex';
+  toast.style.alignItems = 'center';
+  toast.style.justifyContent = 'center';
   document.body.appendChild(toast);
   setTimeout(() => {
     toast.style.opacity = '0';

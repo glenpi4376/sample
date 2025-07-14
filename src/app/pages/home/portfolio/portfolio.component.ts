@@ -902,15 +902,13 @@ onViewAllReviewClick(){
   }
   onSaveClick() {
     console.log('Form submitted:', this.connectForm.value);
-    
-    if(!(this.connectForm.invalid))
+    if(!this.connectForm.invalid)
     {
     this.addconnection()
     }
   }
   addconnection(){
-  
-    
+
     try {
       let payLoad: any = {
         projectName: this.connectForm.get('projectName')?.value,
@@ -920,7 +918,7 @@ onViewAllReviewClick(){
         contactPermission: this.connectForm.get('permission')?.value,
         privacyPolicyAgreement: this.connectForm.get('privacyPolicy')?.value,
         isFavourite: true,
-        stakeholderList: [this.selectedStakeholder]
+        stakeholderList: [this.categoryid]
       };
       
       console.log(payLoad)
