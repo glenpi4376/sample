@@ -318,8 +318,8 @@ initSwipers() {
     const obj = arr.find((item: any) => item.id == stakeholderId);
     if (obj) {
       obj.isFavourite = false;
-      this.appComponent.showCustomToast('Service Provider deleted successfully! You can view it anytime in the My Favourites.','danger');
-    }
+      this.closeModal();
+        }
           }
         
      
