@@ -7,59 +7,36 @@
                 <p class="fs-35-24 fw-semibold mb-0 text-black" >My Favorites</p>
                 <button
                     class="text-chocolate bg-transparent rounded-5 px-2 px-md-4 fs-16-14 fw-medium my-fav-connect-now-form-opener"
-                    style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;" (click)="$event.stopPropagation();openCreateProject(addToFavbodyTpl, addToFavFooterTpl,'Add to My Favourites' )">Create
-                    Project</button>
-            </div>
-            <!-- edit/select -->
-            <div *ngFor="let project of favProjList; let projIdx = index">
-                <div class="w-100 mb-5 rounded-2 bg-lightbrown2 mt-5 d-flex flex-column flex-md-row justify-content-between px-2 px-md-5 py-2 align-items-center">
-                    <p class="fs-24-18 fw-medium mb-0 text-black">{{project.projectName }}</p>
-                    <div class="d-flex gap-4">
-                        <button
-                            class="text-white fs-24-18 fw-medium bg-transparent border-0 edit-project-opener">Edit</button>
-                        <button
-                            class="text-white fs-24-18 fw-medium border-0 rounded-5 select-project-btn"
-                            [class.active]="selectedProjectId === (project.id || project.projectId)"
-                            (click)="toggleProjectSelection(project.id || project.projectId)"
-                        >
-                            {{ selectedProjectId === (project.id || project.projectId) ? 'Cancel' : 'Select' }}
-                        </button>
-                    </div>
+                    style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;" (click)="onMutiselect(false)" *ngIf="!isMultiSelect">Select Multiple</button>
+           <button
+                    class="text-chocolate bg-transparent rounded-5 px-2 px-md-4 fs-16-14 fw-medium my-fav-connect-now-form-opener"
+                    style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;" *ngIf="isMultiSelect" (click)="onMutiselect(true)">Cancel</button>
+
                 </div>
-                <div class="my-fav-cards-row">
-                    <div class="my-fav-card border-0" *ngFor="let data of project.stakeHolderCards || [project]; let cardIdx = index">
+            <!-- edit/select -->
+          
+                <div class="my-fav-cards-row row">
+                    <div class="my-fav-card border-0 col-12 col-lg-4 my-5" *ngFor="let data of favProjList; let cardIdx = index">
                         <div class="bg-gray rounded-top-3 overflow-hidden">
-                            <div class="swiper mySwiper" #swiperRef [attr.id]="'swiper-' + projIdx + '-' + cardIdx">
+                            <div class="swiper mySwiper" #swiperRef [attr.id]="'swiper-' + cardIdx">
                                 <div class="swiper-wrapper">
-                                    <div
-              class="swiper-slide"
-              *ngFor="let image of data.imagesForCards"
-            >
-              <img
-                [src]="image"
-                alt="Card Image"
-                class="w-100 h-100 object-fit-cover"
-              />
-            </div>
-                                   
+                                    <div class="swiper-slide" *ngFor="let image of data.imagesForCards">
+                                        <img [src]="image" alt="Card Image" class="w-100 h-100 object-fit-cover" />
+                                    </div>
                                 </div>
-                                <div class="swiper-pagination" [attr.id]="'swiper-pagination-' + projIdx + '-' + cardIdx"></div>
-                                <div class="swiper-button-next" [attr.id]="'swiper-button-next-' + projIdx + '-' + cardIdx"></div>
-                                <div class="swiper-button-prev" [attr.id]="'swiper-button-prev-' + projIdx + '-' + cardIdx"></div>
+                                <div class="swiper-pagination" [attr.id]="'swiper-pagination-' + cardIdx"></div>
+                                <div class="swiper-button-next" [attr.id]="'swiper-button-next-' + cardIdx"></div>
+                                <div class="swiper-button-prev" [attr.id]="'swiper-button-prev-' + cardIdx"></div>
                             </div>
                         </div>
                         <div class="py-3 px-4 pb-4 bg-white rounded-bottom-3">
                             <div class="d-flex justify-content-end">
-                                <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block hover-pointer" alt=""
-                                    data-bs-toggle="modal" data-bs-target="#bookmarkModal">
-                                <img src="./assets/images/homepage/Share.svg" class="img-saved d-block hover-pointer ms-2"
-                                    alt="" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block hover-pointer" alt="" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
+                                <img src="./assets/images/homepage/Share.svg" class="img-saved d-block hover-pointer ms-2" alt="" data-bs-toggle="modal" data-bs-target="#exampleModal">
                             </div>
                             <div class="hover-pointer">
-                                <h5 onclick="window.location.href='./portfolio-page.html'" class="my-2"
-                                    aria-valuetext="architect-1">{{data.cardTitle || project.name}}</h5>
-                                <div onclick="window.location.href='./portfolio-page.html'"
-                                    class="d-flex gap-2 align-items-center mb-2">
+                                <h5 onclick="window.location.href='./portfolio-page.html'" class="my-2" aria-valuetext="architect-1">{{data.cardTitle}}</h5>
+                                <div onclick="window.location.href='./portfolio-page.html'" class="d-flex gap-2 align-items-center mb-2">
                                     <div class="d-flex flex-nowrap gap-1 ">
                                         <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
                                         <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
@@ -69,17 +46,22 @@
                                     </div>
                                     <p class="fw-normal mb-0 font h6">({{data.starRating}})</p>
                                 </div>
-                                <p onclick="window.location.href='./portfolio-page.html'" class="mb-05 fw-normal text">
-                                    Location - {{data.areaDetails[0].areaName}}</p>
-                                <div class="select-checkboxes" *ngIf="selectedProjectId === (project.id || project.projectId)">
-                                    <input type="checkbox" name="select-checkbox" class="select-checkbox" [checked]="selectedCardId === data.id" (change)="onCardCheckboxChange(data, $any($event.target).checked, project)">
-                                </div>
+                                <p onclick="window.location.href='./portfolio-page.html'" class="mb-05 fw-normal text">Location - {{data.areaDetails[0].areaName}}</p>
+                                <button
+  class="rounded-5 py-2 px-4 border-0 w-75 my-3 connect-now-btn"
+  [ngClass]="isMultiSelect ? 'bg-light text-dark' : 'bg-darkbrown text-white'"
+  (click)="onAddConnectionClick(bodyTpl, footerTpl, '', cardIdx, data.id, false)"
+>
+  Connect Now
+</button>
+<div class="select-checkboxes" *ngIf="isMultiSelect">
+  <input type="checkbox" name="select-checkbox" class="select-checkbox" [checked]="selectedCardId === data.id" (change)="onCardCheckboxChange(data, $any($event.target).checked, '')">
+</div>
                             </div>
                         </div>
-                        <img class="card-more-options hover-pointer" src="../../../../assets/images/myfav/more-button.svg" alt="">
                     </div>
                 </div>
-            </div>
+            
             <div class="w-100" style="margin: 8rem 0;" *ngIf="!favProjList || favProjList.length === 0">
                 <p class="fs-35-24 text-red mb-5 fw-semibold">Nothing here yet!</p>
                 <p class="fs-20-18 fw-normal mb-4">Start exploring and tap the Bookmark icon <img

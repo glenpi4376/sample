@@ -26,6 +26,7 @@ export class MyFavComponent implements AfterViewInit {
   selectedCardId: string | null = null;
   selectedCard: any = null;
   selectedStakeholder:any
+  isMultiSelect=false;
   showAddFavSuccess=false;
     phMaxval=0;
     connectForm: FormGroup;
@@ -160,22 +161,40 @@ export class MyFavComponent implements AfterViewInit {
     }
   }
 
-  initSwipers() {
+  initSwipers(retryCount = 0) {
     // Destroy any previous instances
     this.swiperInstances.forEach(instance => instance.destroy(true, true));
     this.swiperInstances = [];
 
     setTimeout(() => {
+      let allReady = true;
       this.swiperElements.forEach((swiperRef: ElementRef) => {
         const el = swiperRef.nativeElement as HTMLElement;
         const paginationEl = el.querySelector('.swiper-pagination');
         const nextEl = el.querySelector('.swiper-button-next');
         const prevEl = el.querySelector('.swiper-button-prev');
+        const slideCount = el.querySelectorAll('.swiper-slide').length;
+
+        if (!nextEl || !prevEl || !paginationEl) {
+          allReady = false;
+        }
+      });
+      if (!allReady && retryCount < 5) {
+        // Try again after a short delay
+        this.initSwipers(retryCount + 1);
+        return;
+      }
+      this.swiperElements.forEach((swiperRef: ElementRef) => {
+        const el = swiperRef.nativeElement as HTMLElement;
+        const paginationEl = el.querySelector('.swiper-pagination');
+        const nextEl = el.querySelector('.swiper-button-next');
+        const prevEl = el.querySelector('.swiper-button-prev');
+        const slideCount = el.querySelectorAll('.swiper-slide').length;
 
         const instance = new Swiper(el, {
           slidesPerView: 1,
           spaceBetween: 10,
-          loop: true,
+          loop: slideCount > 1,
           navigation: {
             nextEl: nextEl as HTMLElement,
             prevEl: prevEl as HTMLElement
@@ -185,7 +204,6 @@ export class MyFavComponent implements AfterViewInit {
             clickable: true
           }
         });
-
         this.swiperInstances.push(instance);
       });
     }, 100);
@@ -337,19 +355,21 @@ addconnection(){
       this.http.API_REQUEST(request).subscribe((response: any) => {
        if(response){
         let dataList:any[]=[]
-        console.log(response)
-        response.forEach((item:any)=>{
-          if(dataList.length<4){
-          dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
-          }
+     
+        response.stakeHolderCards.forEach((item:any)=>{
+             console.log(item)
         })
-        this.favProjList=response
-        console.log(this.favProjList)
+        this.favProjList=response.stakeHolderCards
+       
        }
       })
     } catch (error) { console.error(error) }
   }
-
+onMutiselect(event: any) {
+  this.isMultiSelect = !this.isMultiSelect;
+    console.log('Multi-select event:', event);
+    // Handle multi-select logic here
+  }
   onCardCheckboxChange(card: any, checked: boolean, project: any) {
     console.log('Checkbox changed:', { card, checked, project });
     if (checked) {
