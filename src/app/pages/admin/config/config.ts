@@ -27,7 +27,7 @@
           // ===== LOGIN START ============================
           GET_FAV_HOME: Config.BASE_POINT_API + 'User/Favourites/Get/Home',
           ADD_CONNECT: Config.BASE_POINT_API + 'User/Connections/Add',
-          GET_FAV_FAV: Config.BASE_POINT_API + 'User/Favourites/Get/Favourites',
+          GET_FAV_FAV: Config.BASE_POINT_API + 'User/Favourites/Get/favourites',
           GET_CONNECTIONS: Config.BASE_POINT_API + 'User/Connections/Get/MyConnections',
           GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
            GET_DASHBOARD_FILTER: Config.BASE_POINT_API + 'Dashboard/Filter',
