@@ -25,9 +25,13 @@ export class MyFavComponent implements AfterViewInit {
   selectedProjectId: string | null = null;
   selectedCardId: string | null = null;
   selectedCard: any = null;
-  selectedStakeholder:any
+  selectedCardIds:any[]=[];
+  selectedStakeholder:any;
   isMultiSelect=false;
+  selectedCards: any[] = []; // Array to store multiple selected cards
   showAddFavSuccess=false;
+  isCreateLinkSelected = false; // Track create link button state
+  projectNames: string[] = ['Project A', 'Project B', 'Project C', 'Project D']; // Sample project names for dropdown
     phMaxval=0;
     connectForm: FormGroup;
     countryCode:any;
@@ -43,6 +47,7 @@ export class MyFavComponent implements AfterViewInit {
     projectName: '',
     pincode: '',
     projectType: 'residential',
+    budget: 'Up to 25 Lacs',
     countryCode: '+91',
     whatsappNumber: '',
     permission: false,
@@ -64,6 +69,7 @@ export class MyFavComponent implements AfterViewInit {
       projectName: ['', Validators.required],
       pincode: ['', [Validators.required, Validators.pattern('^\\d{6}$')]],
       projectType: ['residential', Validators.required],
+      budget: ['Up to 25 Lacs', Validators.required],
       countryCode: ['+91', Validators.required],
       whatsappNumber: ['', [Validators.required, Validators.pattern('^\\d{10}$')]],
       permission: [false, Validators.requiredTrue],
@@ -107,6 +113,7 @@ export class MyFavComponent implements AfterViewInit {
   validateForm() {
     const projectNameValid = this.formData.projectName.trim() !== '';
     const pincodeValid = this.formData.pincode.length === 6;
+    const budgetValid = this.formData.budget.trim() !== '';
     const countryCodeValid = Boolean(this.selectedCountryCodeVal && this.selectedCountryCodeVal.trim() !== '');
 
     // WhatsApp validation based on country code
@@ -121,7 +128,7 @@ export class MyFavComponent implements AfterViewInit {
     const permissionValid = this.formData.permission === true;
     const privacyValid = this.formData.privacyPolicy === true;
 
-    this.isFormValid = projectNameValid && pincodeValid && countryCodeValid && whatsappValid && permissionValid && privacyValid;
+    this.isFormValid = projectNameValid && pincodeValid && budgetValid && countryCodeValid && whatsappValid && permissionValid && privacyValid;
   }
 
   // Method to handle form field changes
@@ -286,6 +293,16 @@ export class MyFavComponent implements AfterViewInit {
       panelClass: "overlay-content-width-lg"
     });
 
+this.selectedCardIds=[]
+if(this.isMultiSelect){
+  this.selectedCards.forEach((item)=>{
+
+    this.selectedCardIds.push(item.id)
+  })
+}else{
+this.selectedStakeholder
+    this.selectedCardIds.push(stakeHolderId);
+  }
     // Let app.component handle actually displaying the overlay
     document.body.style.overflow = 'hidden';
     
@@ -297,17 +314,19 @@ export class MyFavComponent implements AfterViewInit {
   }
 addconnection(){
 
-   
+
   try {
     let payLoad: any = {
       projectName: this.connectForm.get('projectName')?.value,
       zipCode: this.connectForm.get('pincode')?.value,
       projectType: this.connectForm.get('projectType')?.value,
-      whatsappNumber: this.connectForm.get('countryCode')?.value + this.connectForm.get('whatsappNumber')?.value,
+      budget: this.connectForm.get('budget')?.value,
+      countrycode:this.connectForm.get('countryCode')?.value ,
+      whatsappNumber: this.connectForm.get('whatsappNumber')?.value,
       contactPermission: this.connectForm.get('permission')?.value,
       privacyPolicyAgreement: this.connectForm.get('privacyPolicy')?.value,
       isFavourite: true,
-      stakeholderList: [this.selectedStakeholder]
+      stakeholderList: this.selectedCardIds
     };
     
     console.log(payLoad)
@@ -367,24 +386,61 @@ addconnection(){
   }
 onMutiselect(event: any) {
   this.isMultiSelect = !this.isMultiSelect;
-    console.log('Multi-select event:', event);
-    // Handle multi-select logic here
+  if (!this.isMultiSelect) {
+    // Clear all selections when exiting multi-select mode
+    this.selectedCards = [];
+    this.selectedCardId = null;
+    this.selectedCard = null;
+    this.selectedStakeholder = null;
   }
+  console.log('Multi-select event:', event);
+  // Handle multi-select logic here
+}
   onCardCheckboxChange(card: any, checked: boolean, project: any) {
     console.log('Checkbox changed:', { card, checked, project });
-    if (checked) {
-      this.selectedCardId = card.id;
-      this.selectedCard = card;
-      console.log('Selected card ID:', this.selectedCardId);
-      console.log('Checked:', card);
-      console.log('Project JSON:', project);
-      this.selectedStakeholder=card
+    
+    if (this.isMultiSelect) {
+      // Multi-select mode: add/remove from selectedCards array
+      if (checked) {
+        // Add card to selected cards if not already present
+        if (!this.selectedCards.find(selectedCard => selectedCard.id === card.id)) {
+          this.selectedCards.push(card);
+        }
+      } else {
+        // Remove card from selected cards
+        this.selectedCards = this.selectedCards.filter(selectedCard => selectedCard.id !== card.id);
+      }
+      
+      // Update selectedStakeholder to be an array of all selected cards
+      this.selectedStakeholder = this.selectedCards;
+      
+      console.log('Selected cards:', this.selectedCards);
+      console.log('Selected stakeholders:', this.selectedStakeholder);
     } else {
-      this.selectedCardId = null;
-      this.selectedCard = null;
-      console.log('Unchecked:', card);
-      this.selectedStakeholder={}
+      // Single select mode (existing logic)
+      if (checked) {
+        this.selectedCardId = card.id;
+        this.selectedCard = card;
+        console.log('Selected card ID:', this.selectedCardId);
+        console.log('Checked:', card);
+        console.log('Project JSON:', project);
+        this.selectedStakeholder = card;
+      } else {
+        this.selectedCardId = null;
+        this.selectedCard = null;
+        console.log('Unchecked:', card);
+        this.selectedStakeholder = {};
+      }
     }
+  }
+
+  isCardSelected(cardId: string): boolean {
+    // Check if a card is selected in multi-select mode
+    return this.selectedCards.some(selectedCard => selectedCard.id === cardId);
+  }
+
+  get selectedCardsCount(): number {
+    return this.selectedCards.length;
   }
 
   allowOnlyNumbers(event: KeyboardEvent): boolean {
@@ -404,6 +460,60 @@ onMutiselect(event: any) {
   setWhatsapp(val: string) {
     this.formData.whatsappNumber = val.replace(/\D/g, ''); // Only digits
     this.onFormFieldChange();
+  }
+
+  setBudget(val: string) {
+    this.formData.budget = val;
+    this.onFormFieldChange();
+  }
+
+  onCreateLinkClick() {
+    this.isCreateLinkSelected = !this.isCreateLinkSelected;
+    console.log('Create Link clicked, state:', this.isCreateLinkSelected);
+    
+    // Clear checkboxes regardless of state change
+    this.connectForm.get('permission')?.setValue(false);
+    this.connectForm.get('privacyPolicy')?.setValue(false);
+    this.formData.permission = false;
+    this.formData.privacyPolicy = false;
+    
+    // Enable/disable form controls based on state
+    if (this.isCreateLinkSelected) {
+      // Enable all form controls except checkboxes
+      this.connectForm.get('pincode')?.enable();
+      this.connectForm.get('projectType')?.enable();
+      this.connectForm.get('budget')?.enable();
+      this.connectForm.get('whatsappNumber')?.enable();
+      this.connectForm.get('countryCode')?.enable();
+      
+      // Clear project name and WhatsApp number
+      this.connectForm.get('projectName')?.setValue('');
+      this.connectForm.get('whatsappNumber')?.setValue('');
+      
+      // Reset dropdowns to first values
+      this.connectForm.get('projectType')?.setValue('residential');
+      this.connectForm.get('budget')?.setValue('Up to 25 Lacs');
+      this.connectForm.get('countryCode')?.setValue('+91');
+      
+      // Update formData for consistency
+      this.formData.projectName = '';
+      this.formData.whatsappNumber = '';
+      this.formData.projectType = 'residential';
+      this.formData.budget = 'Up to 25 Lacs';
+      this.formData.countryCode = '+91';
+      
+    } else {
+      // Disable form controls except project name and checkboxes
+      this.connectForm.get('pincode')?.disable();
+      this.connectForm.get('projectType')?.disable();
+      this.connectForm.get('budget')?.disable();
+      this.connectForm.get('whatsappNumber')?.disable();
+      this.connectForm.get('countryCode')?.disable();
+      
+      // Clear project name to show placeholder in dropdown
+      this.connectForm.get('projectName')?.setValue('');
+      this.formData.projectName = '';
+    }
   }
 
   onSaveClick() {
