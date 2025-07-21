@@ -87,10 +87,15 @@
 
       <div class="p-3 pb-4" (click)="gotToPortfolio(card.id)">
         <div class="d-flex justify-content-end">
-          <img *ngIf="isLoggedIn && (!(card.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(card.id )" alt="" class="img-save  hover-pointer ">
-          <img *ngIf="isLoggedIn && card.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',card.id)" alt="" class="img-save  hover-pointer ">
+      
+          <img *ngIf="isLoggedIn && (!(card.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(card.id)" alt="" class="img-save  hover-pointer ">
+          <!-- <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();removeFavourites(item.id)" alt="" class="img-save  hover-pointer ">
+          -->
+          <img *ngIf="isLoggedIn && card.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',card.id)" alt="" class="img-save  hover-pointer ">
+       
+         
           <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',card.id,card.stakeHolderTypeId,card.isFavourite)" class="img-saved  hover-pointer" alt="">
-          </div>
+        </div>
 
         <div>
           <h5 class="my-2" [attr.aria-valuetext]="card.cardTitle">{{ card.cardTitle }}</h5>
@@ -410,12 +415,11 @@
 <ng-template #modalbodyTpl class="modal-body px-0 pt-0">
   <div class="d-flex flex-row justify-content-around row container-fluid px-4 mx-auto">
       <p class="fs-24-18 fw-medium">Are you sure you want to remove this from your favourites?</p>
-      <p class="fs-16-14 fw-normal">This service provider is part of your project {{deleteProjectName}}.Removing them will also remove them from your project.</p>
-  </div>
+       </div>
   <div class="w-100 d-flex justify-content-center gap-2 gap-md-3">
       <button data-bs-dismiss="modal" aria-label="Close"
           class="py-2 px-4 text-darkbrown border-darkbrown bg-transparent rounded-5"  (click)="closeModal()">Cancel</button>
-      <button class="py-2 px-4 text-base3 bg-darkbrown border-darkbrown rounded-5">Remove</button>
+      <button class="py-2 px-4 text-base3 bg-darkbrown border-darkbrown rounded-5" (click)="removeFavourites(removeFavId)">Remove</button>
   </div>
 </ng-template>
 <ng-template #bodyTplLogin>

@@ -59,12 +59,14 @@ export class HomeSingleCategoryComponent {
   isfiltervisible=false;
   swiperInstances: Swiper[] = [];
   totalcount=0
+   removeFavId:any=''
     filterForm!: FormGroup;
   categoryName:any=''
   categoryId:any;
   selectedProjectIds: string[] = [];
   continuationToken=null;
   categoryList:any;
+  showModal = false;
   @ViewChildren('swiperRef') swiperElements!: QueryList<ElementRef>;
    stakeholderCards: any = { items: [] }
   @ViewChild(TestComponent) rightModal!: TestComponent;
@@ -477,20 +479,15 @@ setPinCodeValidator(): void {
     this.appComponent.closeSideOverlay(); 
   }
   opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
-    this.favProjList.forEach((data)=>{
-      if(data.stakeHolderIds==id){
-        this.deleteProjectId=data.id
-        this.deleteProjectName=data.name
-      }
-    })
-  
-    this.commonService.setOverlayTemplates({
-      body,
-      footer,
-      header
-    });
-    this.appComponent.openModal(this.appComponent.shareModal);
-  }
+
+    this.removeFavId=id;
+      this.commonService.setOverlayTemplates({
+        body,
+        footer,
+        header
+      });
+      this.appComponent.openModal(this.appComponent.shareModal);
+    }
   closeAllSidebars() {
     // implement sidebar close logic
   }
@@ -626,48 +623,58 @@ gotToPortfolio(categoryid:any){
       this.AddToFav(this.selectedFavId)
     }
   }
-   AddToFav(stakeHolderId:any) {
-      try {
-        let payLoad: any = {
-          id:'',
-          projectName:'' ,
-          stakeHolderIds: [stakeHolderId]
-        };
-  
-        const request: RequestPayLoadFormat = {
-          api: 'ADD_TO_FAVORITES',
-          method: 'post',
-          type: 'API',
-          loader: false,
-          payLoad: payLoad,
-          hideErrorMessage: false,
-          requiresAuth: true,
-          options: { responseType: 'text' } // Expect plain text response
-        };
-  
-        this.http.API_REQUEST(request).subscribe((response: any) => {
-          console.log('AddToFav API response:', response); // <-- Log the response here
-          if (response) {
-            // Handle plain text response
-            this.showAddFavSuccess = true;
-             if (this.stakeholderCards.items && Array.isArray(this.stakeholderCards.items)) {
-            this.stakeholderCards.items.forEach((item: any) => {
-              if (item.id === stakeHolderId) {
-                item.isFavourite = true;
-              }
-            });
-          }
-             // Optionally show the message
-            this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.','success');
-          return;
-          }
-        
-        }, (error) => {
-          console.error('AddToFav API error:', error);
-        });
-      } catch (error) { console.error(error) }
-      
+  AddToFav(stakeHolderId:any) {
+    try {
+     // console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
+      let payLoad: any = {
+        id:'',
+        projectName:'' ,
+             stakeHolderId: stakeHolderId,
+        stakeHolderIds: [stakeHolderId]
+      };
+
+      const request: RequestPayLoadFormat = {
+        api: 'ADD_TO_FAVORITES',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: true,
+        options: { responseType: 'text' } // Expect plain text response
+      };
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        console.log('AddToFav API response:', response); // <-- Log the response here
+        if (response) {
+          // Handle plain text response
+          this.showAddFavSuccess = true;
+           // Optionally show the message
+           
+           this.stakeholderCards.items.forEach((group: any) => {
+  const key = Object.keys(group)[0];
+  const arr = group[key];
+
+    
+    const obj = this.stakeholderCards.items.find((item: any) => item.id == stakeHolderId);
+    if (obj) {
+      obj.isFavourite = true;
+      this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.','success');
     }
+  
+});
+          // this.getCategoryDetails()
+          
+          // Show green, centered, fixed-bottom toaster
+        return;
+        }
+       
+      }, (error) => {
+        console.error('AddToFav API error:', error);
+      });
+    } catch (error) { console.error(error) }
+   
+  }
  loginClick(){
     this.closeOverLay()
     this.router.navigate(['/mobile-signin/signin']);
@@ -729,7 +736,10 @@ initSwipers() {
   }, 100);
 }
 
-closeModal(){}
+closeModal() {
+  this.showModal = false;
+  this.appComponent.closeModal();
+}
   getStarRating(percentage: number): (string)[] {
     const starRating = (percentage / 100) * 5; // Convert percentage to 5-star scale
     const integerPart = Math.floor(starRating); // Full stars
@@ -800,24 +810,60 @@ closeModal(){}
       setTimeout(() => document.body.removeChild(toast), 500);
     }, 10000);
   }
-  removeFavourites(stakeholderId: any) {
+  removeFavourites(stakeholderId:any) {
+    console.log("HIIIIIIIIIII")
+    
+    if(this.removeFavId){
+    stakeholderId=this.removeFavId
+    }
     try {
+  
       let payLoad: any = {};
-      const request: RequestPayLoadFormat = {
+  
+  
+  
+       const request: RequestPayLoadFormat = {
         loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + stakeholderId,
+  
         method: 'delete',
+        //  paramVal:country.id,
         type: 'API',
+  
         loader: true,
+  
         payLoad: payLoad,
+  
         hideErrorMessage: false,
         api: ''
       };
+  
+  
+  console.log(request)
+  
       this.http.API_REQUEST(request).subscribe((response: any) => {
+  let area=[]
+  
         if (response) {
-          this.showRedToast('deleted');
+          console.log(response)
+          
+          if (this.stakeholderCards.items && Array.isArray(this.stakeholderCards.items)) {
+                  this.stakeholderCards.items.forEach((group: any) => {
+  const key = Object.keys(group)[0];
+  
+  // const arr = group[key];
+
+    const obj = this.stakeholderCards.items.find((item: any) => item.id == stakeholderId);
+    if (obj) {
+      obj.isFavourite = false;
+      this.closeModal();
         }
-      });
-    } catch (error) { console.error(error); }
+          
+        
+     
+      
+        })}}
+      })
+    } catch (error) { console.error(error) }
   }
 
   showRedToast(message: string) {

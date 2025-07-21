@@ -9,36 +9,34 @@
                     Project</button> -->
             </div>
             <!-- Project 1-->
-            <div>
+            <div  *ngFor="let project of connectionList">
                 <div class="w-100 rounded-2 bg-lightbrown2 mt-5 d-flex justify-content-between px-2 px-md-5 py-2">
-                    <p class="fs-24-18 fw-medium mb-0 text-black">PROJECT - Shriram Greenfield 2 BHK</p>
+                    <p class="fs-24-18 fw-medium mb-0 text-black">{{project.projectName}}</p>
                 </div>
-                <div
-                    class="d-flex flex-row flex-wrap justify-content-center justify-content-lg-start gap-0 gap-lg-5 row">
-                    <div class="my-fav-card border-0 col-12 col-sm-6 col-lg-4 my-5" *ngFor="let card of connectionList">
+                <div class="my-fav-cards-row row">
+                    <div class="my-fav-card border-0 col-12 col-lg-4 my-5" *ngFor="let data of project.stakeHolderConnectionDetails; let cardIdx = index">
+               
                         <div class="bg-gray rounded-top-3 overflow-hidden">
-                            <div class="swiper mySwiper" #swiperRef>
+                            <div class="swiper mySwiper" #swiperRef [attr.id]="'swiper-' + cardIdx">
                                 <div class="swiper-wrapper">
-                                    <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg" alt=""></div>
-                                    <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                                    <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg" alt=""></div>
-                                    <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img4.jpg" alt=""></div>
-                                    <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
+                                    <div class="swiper-slide" *ngFor="let image of data.stakeHolderCardDetail.imagesForCards">
+                                       
+                                        <img [src]="image" alt="Card Image" class="w-100 h-100 object-fit-cover" />
+                                    </div>
                                 </div>
-                                <div class="swiper-pagination"></div>
-                                <div class="swiper-button-next"></div>
-                                <div class="swiper-button-prev"></div>
+                                <div class="swiper-pagination" [attr.id]="'swiper-pagination-' + cardIdx"></div>
+                                <div class="swiper-button-next" [attr.id]="'swiper-button-next-' + cardIdx"></div>
+                                <div class="swiper-button-prev" [attr.id]="'swiper-button-prev-' + cardIdx"></div>
                             </div>
                         </div>
                         <div class="py-3 px-4 pb-4 bg-white rounded-bottom-3">
                             <div class="d-flex justify-content-end">
-                                <img src="./assets/images/homepage/Save.svg" alt="" class="img-save d-none">
-                                <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block" alt="" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
-                                <img src="./assets/images/homepage/Share.svg" class="d-block hover-pointer ms-2" alt="" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                            </div>
-                            <div onclick="window.location.href='./portfolio-page.html'" class="hover-pointer">
-                                <h5 class="my-2" aria-valuetext="architect-1">Interior Designer</h5>
-                                <div class="d-flex gap-2 align-items-center mb-2">
+                                <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block hover-pointer" alt="" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
+                                <img src="./assets/images/homepage/Share.svg" class="img-saved d-block hover-pointer ms-2" alt="" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            </div> 
+                            <div class="hover-pointer">
+                                <h5 onclick="window.location.href='./portfolio-page.html'" class="my-2" aria-valuetext="architect-1">{{data.stakeHolderCardDetail.cardTitle}}</h5>
+                                <div onclick="window.location.href='./portfolio-page.html'" class="d-flex gap-2 align-items-center mb-2">
                                     <div class="d-flex flex-nowrap gap-1 ">
                                         <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
                                         <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
@@ -46,205 +44,26 @@
                                         <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
                                         <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
                                     </div>
-                                    <p class="fw-normal mb-0 font h6">(1.5)</p>
+                                    <p class="fw-normal mb-0 font h6">({{data.stakeHolderCardDetail.starRating}})</p>
                                 </div>
-                                <p class="mb-05 fw-normal text">Location - Hennur</p>
+                                <p onclick="window.location.href='./portfolio-page.html'" class="mb-05 fw-normal text">Location -{{data.stakeHolderCardDetail.areaDetails[0].areaName}} </p>
                                 <div class="d-flex gap-2 flex-nowrap align-items-center mt-2">
-                                    <p class="fs-16-14 fw-normal mb-0">Status</p>
-                                    <p class="fs-12 fw-normal bg-yellow p-2 rounded-2 mb-0">Invite Sent</p>
-                                </div>
-                            </div>
-                        </div>
-                        <img class="card-more-options hover-pointer" src="./assets/images/myfav/more-button.svg" alt="">
-                    </div>
-                </div>
-            </div>
-            <!-- project 2 -->
-            <div class="mt-3 mt-md-5 pt-3 pt-md-4">
-                <div class="w-100 rounded-2 bg-lightbrown2 mt-5 d-flex justify-content-between px-2 px-md-5 py-2">
-                    <p class="fs-24-18 fw-medium mb-0 text-black">PROJECT - Shriram Greenfield 2 BHK</p>
-                </div>
-                <div class="my-fav-card border-0 col-12 my-5 mx-auto mx-lg-0">
-                    <div class="bg-gray rounded-top-3 overflow-hidden">
-                        <div class="swiper mySwiper" #swiperRef>
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img
-                                        src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img4.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img
-                                        src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                            </div>
-                            <div class="swiper-pagination"></div>
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                        </div>
-                    </div>
-                    <div class="py-3 px-4 pb-4 bg-white rounded-bottom-3">
-                        <div class="d-flex justify-content-end">
-                            <img src="./assets/images/homepage/Save.svg" alt="" class="img-save d-none">
-                            <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block"
-                                alt="" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
-                            <img src="./assets/images/homepage/Share.svg"
-                                class="img-saved d-block hover-pointer ms-2" alt="" data-bs-toggle="modal"
-                                data-bs-target="#exampleModal">
-                        </div>
-                        <div onclick="window.location.href='./portfolio-page.html'" class="hover-pointer">
-                            <h5 class="my-2" aria-valuetext="architect-1">Interior Designer</h5>
-                            <div class="d-flex gap-2 align-items-center mb-2">
-                                <div class="d-flex flex-nowrap gap-1 ">
-                                    <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                    <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                </div>
-                                <p class="fw-normal mb-0 font h6">(1.5)</p>
-                            </div>
-                            <p class="mb-05 fw-normal text">Location - Hennur</p>
-                            <!-- <p class="mb-05">No. of projects executed <span>- 10</span></p> -->
-                            <!-- <div class="select-checkboxes">
-                                 <input type="checkbox" name="select-checkbox" class="select-checkbox d-none">
-                             </div> -->
-                            <div class="d-flex gap-2 flex-nowrap align-items-center mt-2">
-                                <p class="fs-16-14 fw-normal mb-0">Status</p>
-                                <p class="fs-12 fw-normal bg-green p-2 rounded-2 mb-0 text-white">Invite Accepted
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <img class="card-more-options hover-pointer" src="./assets/images/myfav/more-button.svg" alt="">
-                </div>
-            </div>
-            <!-- project 3 -->
-            <div class="mt-3 mt-md-5 pt-3 pt-md-4">
-                <div class="w-100 rounded-2 bg-lightbrown2 mt-5 d-flex justify-content-between px-2 px-md-5 py-2">
-                    <p class="fs-24-18 fw-medium mb-0 text-black">PROJECT - Shriram Greenfield 2 BHK</p>
-                </div>
-                <div class="my-fav-card border-0 col-12 my-5 mx-auto mx-lg-0">
-                    <div class="bg-gray rounded-top-3 overflow-hidden">
-                        <div class="swiper mySwiper" #swiperRef>
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img
-                                        src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img4.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img
-                                        src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                            </div>
-                            <div class="swiper-pagination"></div>
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                        </div>
-                    </div>
-                    <div class="py-3 px-4 pb-4 bg-white rounded-bottom-3">
-                        <div class="d-flex justify-content-end">
-                            <img src="./assets/images/homepage/Save.svg" alt="" class="img-save d-none">
-                            <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block"
-                                alt="" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
-                            <img src="./assets/images/homepage/Share.svg"
-                                class="img-saved d-block hover-pointer ms-2" alt="" data-bs-toggle="modal"
-                                data-bs-target="#exampleModal">
-                        </div>
-                        <div onclick="window.location.href='./portfolio-page.html'" class="hover-pointer">
-                            <h5 class="my-2" aria-valuetext="architect-1">Interior Designer</h5>
-                            <div class="d-flex gap-2 align-items-center mb-2">
-                                <div class="d-flex flex-nowrap gap-1 ">
-                                    <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                    <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                </div>
-                                <p class="fw-normal mb-0 font h6">(1.5)</p>
-                            </div>
-                            <p class="mb-05 fw-normal text">Location - Hennur</p>
-                            <!-- <p class="mb-05">No. of projects executed <span>- 10</span></p> -->
-                            <!-- <div class="select-checkboxes">
-                                 <input type="checkbox" name="select-checkbox" class="select-checkbox d-none">
-                             </div> -->
-                            <div class="d-flex gap-2 flex-nowrap align-items-center mt-2">
-                                <p class="fs-16-14 fw-normal mb-0">Status</p>
-                                <p class="fs-12 fw-normal bg-parrotGreen p-2 rounded-2 mb-0 text-white">Connected
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <img class="card-more-options hover-pointer" src="./assets/images/myfav/more-button.svg" alt="">
+                                    <p class="fs-16-14 fw-normal mb-0">Status </p>
+                                 
+                                    <p class="fs-12 fw-normal bg-yellow p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Pending'">Invite Sent</p>
+                                     <p class="fs-12 fw-normal bg-green p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Accepted'">Invite Accepted</p>
+                                     <p class="fs-12 fw-normal bg-parrotGreen p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Connected'">Connected</p>
+                                     <p class="fs-12 fw-normal bg-brightRed p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Regreted'">Invite Regreted</p>
+                             
 
-                </div>
-            </div>
-            <!-- project 4 -->
-            <div class="mt-3 mt-md-5 pt-3 pt-md-4">
-                <div class="w-100 rounded-2 bg-lightbrown2 mt-5 d-flex justify-content-between px-2 px-md-5 py-2">
-                    <p class="fs-24-18 fw-medium mb-0 text-black">PROJECT - Shriram Greenfield 2 BHK</p>
-                </div>
-                <div class="my-fav-card border-0 col-12 my-5 mx-auto mx-lg-0">
-                    <div class="bg-gray rounded-top-3 overflow-hidden">
-                        <div class="swiper mySwiper" #swiperRef>
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img
-                                        src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img3.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img src="./assets/images/sample-images/interior-Img4.jpg"
-                                        alt=""></div>
-                                <div class="swiper-slide"><img
-                                        src="./assets/images/sample-images/interior-Img1.jfif" alt=""></div>
-                            </div>
-                            <div class="swiper-pagination"></div>
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                        </div>
-                    </div>
-                    <div class="py-3 px-4 pb-4 bg-white rounded-bottom-3">
-                        <div class="d-flex justify-content-end">
-                            <img src="./assets/images/homepage/Save.svg" alt="" class="img-save d-none">
-                            <img src="./assets/images/homepage/Saved.svg" class="img-saved d-block"
-                                alt="" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
-                            <img src="./assets/images/homepage/Share.svg"
-                                class="img-saved d-block hover-pointer ms-2" alt="" data-bs-toggle="modal"
-                                data-bs-target="#exampleModal">
-                        </div>
-                        <div onclick="window.location.href='./portfolio-page.html'" class="hover-pointer">
-                            <h5 class="my-2" aria-valuetext="architect-1">Interior Designer</h5>
-                            <div class="d-flex gap-2 align-items-center mb-2">
-                                <div class="d-flex flex-nowrap gap-1 ">
-                                    <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
-                                    <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                    <img src="./assets/images/homepage/star-unrated.svg" alt="star unrated">
-                                </div>
-                                <p class="fw-normal mb-0 font h6">(1.5)</p>
-                            </div>
-                            <p class="mb-05 fw-normal text">Location - Hennur</p>
-                            <!-- <p class="mb-05">No. of projects executed <span>- 10</span></p> -->
-                            <!-- <div class="select-checkboxes">
-                                 <input type="checkbox" name="select-checkbox" class="select-checkbox d-none">
-                             </div> -->
-                            <div class="d-flex gap-2 flex-nowrap align-items-center mt-2">
-                                <p class="fs-16-14 fw-normal mb-0">Status</p>
-                                <p class="fs-12 fw-normal bg-brightRed p-2 rounded-2 mb-0 text-white">Invite
-                                    Regretted</p>
                             </div>
                         </div>
                     </div>
-                    <img class="card-more-options hover-pointer" src="./assets/images/myfav/more-button.svg" alt="">
-
                 </div>
-            </div>
-            <div class="w-100" style="margin: 8rem 0;">
+                    </div>
+        
+          
+            <div class="w-100" style="margin: 8rem 0;" *ngIf="!connectionList || connectionList.length === 0">
                 <p class="fs-35-24 text-red mb-5 fw-semibold">Nothing here yet!</p>
                 <p class="fs-20-18 fw-normal mb-4">Start exploring and tap the Bookmark icon <img
                         src="./assets/images/homepage/Save.svg" alt="">to save your favourite designers

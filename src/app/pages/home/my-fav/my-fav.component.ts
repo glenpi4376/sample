@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { AppComponent } from '../../../../app/app.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { FooterComponent } from '../../../components/footer/footer.component';
+import { Config } from '../../admin/config/config';
 @Component({
   selector: 'app-my-fav',
   standalone: true,
@@ -56,14 +57,16 @@ export class MyFavComponent implements AfterViewInit {
   addFavProjectName:any=''
   isFormValid = false;
   errorMessage: string = '';
- 
+  removeFavId=''
   constructor(
     private router: Router,
     private http: CommonServiceLayerService,
     private cdr: ChangeDetectorRef,
     private overlayService: CommonServiceLayerService,
     private appComponent: AppComponent,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    
+    private commonService: CommonServiceLayerService,
   ) {
     this.connectForm = this.fb.group({
       projectName: ['', Validators.required],
@@ -230,15 +233,7 @@ export class MyFavComponent implements AfterViewInit {
     // Use the injected appComponent to open the side overlay
     this.appComponent.openSideOverlay();
   }
-  submitToMyFav(){
-    if (!this.addFavProjectName || this.addFavProjectName.trim() === '') {
-      this.errorMessage = 'Project Name is required';
-      return;
-    }
-    this.errorMessage = '';
-    this.AddToFav(this.addFavProjectName);
-    this.showAddFavSuccess=true;
-  }
+
   gotoMyConnect(){
     this.appComponent.closeSideOverlay();
     this.router.navigate(['/home/my-connections']);
@@ -248,42 +243,7 @@ export class MyFavComponent implements AfterViewInit {
     this.showAddFavSuccess=false;
     this.appComponent.closeSideOverlay();
   }
-  AddToFav(projname:any) {
-    try {
-      console.log('AddToFav called with:', { addFavProjectName: this.addFavProjectName });
-      let payLoad: any = {
-   
-        projectName:projname ,
-        stakeHolderIds: [""]
-      };
 
-      const request: RequestPayLoadFormat = {
-        api: 'ADD_TO_FAVORITES',
-        method: 'post',
-        type: 'API',
-        loader: true,
-        payLoad: payLoad,
-        hideErrorMessage: false,
-        requiresAuth: true,
-        options: { responseType: 'text' } // Expect plain text response
-      };
-
-      this.http.API_REQUEST(request).subscribe((response: any) => {
-        console.log('AddToFav API response:', response); // <-- Log the response here
-        if (typeof response === 'string') {
-          // Handle plain text response
-          
-          this.showAddFavSuccess = true;
-           this.getfavProjects()
-          return;
-        }
-       
-      }, (error) => {
-        console.error('AddToFav API error:', error);
-      });
-    } catch (error) { console.error(error) }
-   
-  }
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
  
     this.overlayService.setOverlayTemplates({
@@ -312,6 +272,118 @@ this.selectedStakeholder
   get countryValidationKeys(): string[] {
     return this.countryValidation1.flatMap(obj => Object.keys(obj));
   }
+  removeFavourites(stakeholderId:any) {
+    console.log("HIIIIIIIIIII")
+    
+    if(this.removeFavId){
+    stakeholderId=this.removeFavId
+    }
+    try {
+  
+      let payLoad: any = {};
+  
+  
+  
+       const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + stakeholderId,
+  
+        method: 'delete',
+        //  paramVal:country.id,
+        type: 'API',
+  
+        loader: true,
+  
+        payLoad: payLoad,
+  
+        hideErrorMessage: false,
+        api: ''
+      };
+  
+  
+  console.log(request)
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+  let area=[]
+  
+        if (response) {
+          console.log(response)
+         
+          if (this.favProjList && Array.isArray(this.favProjList)) {
+            // Remove the item from favProjList
+            const index = this.favProjList.findIndex((item: any) => item.id == stakeholderId);
+            if (index !== -1) {
+              this.favProjList.splice(index, 1);
+              this.closeModal();
+            }
+          }
+        }
+      })
+    } catch (error) { console.error(error) }
+  }
+  closeModal() {
+   
+    this.appComponent.closeModal();
+  }
+  AddToFav(stakeHolderId:any) {
+    try {
+     // console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
+      let payLoad: any = {
+        id:'',
+        projectName:'' ,
+             stakeHolderId: stakeHolderId,
+        stakeHolderIds: [stakeHolderId]
+      };
+
+      const request: RequestPayLoadFormat = {
+        api: 'ADD_TO_FAVORITES',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: true,
+        options: { responseType: 'text' } // Expect plain text response
+      };
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        console.log('AddToFav API response:', response); // <-- Log the response here
+        if (response) {
+          // Handle plain text response
+          this.showAddFavSuccess = true;
+           // Optionally show the message
+           this.favProjList.forEach((group: any) => {
+  const key = Object.keys(group)[0];
+  const arr = group[key];
+  if (Array.isArray(arr)) {
+    const obj = arr.find((item: any) => item.id == stakeHolderId);
+    if (obj) {
+      obj.isFavourite = true;
+      this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.','success');
+    }
+  }
+});
+          // this.getCategoryDetails()
+          
+          // Show green, centered, fixed-bottom toaster
+        return;
+        }
+       
+      }, (error) => {
+        console.error('AddToFav API error:', error);
+      });
+    } catch (error) { console.error(error) }
+   
+  }
+  opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
+
+    this.removeFavId=id;
+      this.commonService.setOverlayTemplates({
+        body,
+        footer,
+        header
+      });
+      this.appComponent.openModal(this.appComponent.shareModal);
+    }
 addconnection(){
 
 
