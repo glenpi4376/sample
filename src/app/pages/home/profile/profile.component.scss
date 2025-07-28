@@ -1,0 +1,230 @@
+input{
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 2px solid rgba(181, 181, 181, 1);
+    min-height: 56px;
+    max-height: 56px;
+    font-size: 20px;
+}
+
+input:focus-visible {
+  border-color: rgba(219, 169, 128, 1) !important;
+  outline: none;
+}
+
+.profile-edit-submit-btn{
+    width: fit-content;
+}
+
+.profile-edit-form label, .profile-edit-form input, .profile-edit-form input::placeholder{
+    color: rgba(181, 181, 181, 1);
+    border-color: rgba(181, 181, 181, 1);
+}
+/* Profile Form Enhanced Styles */
+
+.profile-edit-form input:disabled {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+.profile-edit-form input:enabled {
+    background-color: white;
+    cursor: text;
+}
+
+.profile-edit-form label {
+    transition: color 0.3s ease;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.profile-edit-form input {
+    transition: border-color 0.3s ease, color 0.3s ease;
+    padding: 8px 12px;
+    border: 2px solid;
+}
+
+.profile-edit-submit-btn {
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.profile-edit-submit-btn:disabled {
+    cursor: not-allowed;
+}
+
+.hover-pointer {
+    transition: color 0.3s ease;
+}
+
+.hover-text-black:hover {
+    color: black;
+}
+
+.position-relative {
+    position: relative !important;
+}
+
+.profile-country-code, .profile-wa-country-code {
+    transition: opacity 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+    padding: 8px 12px;
+    border: 2px solid rgb(74, 74, 74);
+    background: white;
+    min-width: 70px;
+    min-height: 56px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+}
+.profile-wa-country-code.disabled{
+    border: 2px solid red !important;
+}
+.profile-country-code:hover, .profile-wa-country-code:hover {
+    border-color: rgba(219, 169, 128, 1);
+    color: rgba(219, 169, 128, 1);
+}
+
+/* Dropdown menu styling */
+.profile-drop-down {
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    border-radius: 10px;
+    margin-top: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.profile-drop-down-value {
+    padding: 8px 12px;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 20px;
+}
+
+.profile-drop-down-value:last-child {
+    border-bottom: none;
+}
+
+.profile-drop-down-value:hover {
+    background-color: #f8f9fa;
+    color: rgba(219, 169, 128, 1);
+}
+
+.profile-drop-down-value:active {
+    background-color: #e9ecef;
+}
+
+/* Phone number input styling */
+.profile-phone-number, .profile-wa-number {
+    padding: 8px 12px;
+    border: 2px solid rgba(181, 181, 181, 1);
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth checkbox transitions */
+.profile-edit-form input[type="checkbox"] {
+    transition: opacity 0.3s ease;
+    margin-right: 8px;
+}
+
+.profile-edit-form input[type="checkbox"]:disabled {
+    opacity: 0.6;
+  background-image: url('../../../../assets/images/checkbox-disabled.svg') !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+.profile-wa-number:disabled {
+    background-color: #f8f9fa !important;
+    color: rgba(181, 181, 181, 1);
+    cursor: not-allowed !important;
+}
+
+/* Disabled state styling for country codes */
+.profile-country-code[style*="pointer-events: none"],
+.profile-wa-country-code[style*="pointer-events: none"] {
+    background-color: #f5f5f5;
+    color: rgb(143, 143, 143);
+    cursor: not-allowed;
+    border-color: rgb(133, 133, 133);
+}
+
+/* Ensure proper spacing for phone number sections */
+.d-flex.gap-3.mb-4 {
+    align-items: flex-start;
+}
+
+/* Make sure flex grows work properly */
+.flex-grow-1 {
+    flex: 1;
+}
+input[type="checkbox"] {
+  -webkit-appearance: none; 
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 25px !important;
+  min-height: 25px !important;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+input[type="checkbox"]:not(:checked) {
+  background-image: url('../../../../assets/images/view-all-contractors/checkbox-unchecked.svg') !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+input[type="checkbox"]:checked {
+  background-image: url('../../../../assets/images/view-all-contractors/checkbox-checked.svg') !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+.d-flex.gap-3.mb-md-4:has(.profile-phone-number:focus) 
+.profile-country-code {
+  border: 2px solid rgba(219, 169, 128, 1) !important;
+  color: rgba(219, 169, 128, 1) !important;
+}
+
+.d-flex.gap-3.mb-md-4:has(.profile-wa-number:focus) 
+.profile-wa-country-code {
+  border: 2px solid rgba(219, 169, 128, 1) !important;
+  color: rgba(219, 169, 128, 1) !important;
+}
+
+@media (max-width: 768px) {
+    .profile-edit-submit-btn{
+    width: 100%;
+}
+}

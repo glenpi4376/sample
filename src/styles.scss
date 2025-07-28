@@ -40,6 +40,12 @@
   }
   
 }
+.w-100-50{
+  width: 50%;
+}
+.w-20{
+  width: 20%;
+}
 /* Global font settings */
 * {
   font-family: 'Poppins', sans-serif !important;
@@ -1090,7 +1096,7 @@ button.w-fit-content {
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
   }
-  .filter, .not-logged-in, .connect-form, .edit-project-form, .my-fav-connect-now-form  {
+  .filter, .not-logged-in, .connect-form, .edit-project-form, .my-fav-connect-now-form, .add-fav-overlay, .add-to-existing-fav-overlay, .edit-profile-form  {
     position: fixed;
     top: 0px; 
     right: -85vw;
@@ -1196,7 +1202,7 @@ button.w-fit-content {
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
   }
-  .filter, .not-logged-in, .connect-form, .edit-project-form, .my-fav-connect-now-form  {
+  .filter, .not-logged-in, .connect-form, .edit-project-form, .my-fav-connect-now-form , .edit-profile-form {
     position: fixed;
     top: 0px; 
     right: -85vw;

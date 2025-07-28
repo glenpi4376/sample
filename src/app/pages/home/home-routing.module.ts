@@ -10,6 +10,8 @@ import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ViewAllReviewComponent } from './view-all-review/view-all-review.component';
 import { MyFavComponent } from './my-fav/my-fav.component';
 import { MyConnectionsComponent } from './my-connections/my-connections.component';
+import { SpDashboardComponent } from './sp-dashboard/sp-dashboard.component';
+import { ProfileComponent } from './profile/profile.component';
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
@@ -21,6 +23,8 @@ const routes: Routes = [
        {path: 'view-all-review', component: ViewAllReviewComponent},
        {path: 'my-favourites', component: MyFavComponent},
        {path: 'my-connections', component: MyConnectionsComponent},
+       {path: 'profile', component: ProfileComponent},
+       {path: 'service_provider_dashboard', component: SpDashboardComponent},
     ]
   },
   {path: 'test', component: TestComponent}

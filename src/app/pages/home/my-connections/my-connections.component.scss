@@ -13,7 +13,26 @@ body, html {
   height: auto;
   overflow-y: auto;
 }
-
+.compact-modal-body {
+  .container-fluid {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  p {
+    margin-bottom: 8px !important;
+    font-size: 1.1rem !important;
+  }
+  .d-flex.justify-content-center {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  button {
+    min-width: 90px;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+}
 .main-content, .container-fluid {
   padding-bottom: 100px; // adjust to match sticky footer height
 }

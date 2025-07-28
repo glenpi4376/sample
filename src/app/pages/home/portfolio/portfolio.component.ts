@@ -20,7 +20,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 export class RequestPayLoadFormat {
   api!: string;
   payLoad?: object;
-  method!: 'post' | 'get' | 'postFile';
+  method!: 'post' | 'get' | 'postFile'|'delete';
   loader?:boolean;
   type!: 'API' | 'JSON';
   paramVal?:string;
@@ -37,10 +37,12 @@ bannerImage2!: string;
 showreellink!: any;
 cardTitle!: string;
 tagLine!: string;
+isFavourite:any;
 taglineDescription!: string;
 avgresponsetime!: string;
 starRating!: number;
-
+stakeHolderTypeId!:string;
+id:any;
 rating5!:any;
 rating4!:any;
 rating3!:any;
@@ -72,6 +74,7 @@ export class PortfolioComponent implements OnInit, AfterViewInit {
 categoryid:any;
 rawUrl:any;
 showAddFavSuccess:any=false;
+selectedProjectIds:any[]=[];
 prevPageno=1
 baseurl:any;
 stakeholderId:any;
@@ -97,6 +100,7 @@ readMoreReview:any=''
 readMoreTitle:any;
 readMoreRating:any; 
 showreellink:any;
+isLoggedIn=false;
 currentUrl:any;
 cardTitle:any = '';
 connProjList: any[]=[];
@@ -104,6 +108,7 @@ tagLine:any = '';
 phMaxval=0;
 countryCode:any;
 @ViewChild('countryCodeelt') countryCodeElt!: ElementRef;
+connectionList=[]
 countryValidation1:any[] = [
 { '+91': { minLength: 10, maxLength: 10, errorMessage: 'Please enter a valid 10-digit mobile number for India' }},
 // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
@@ -182,6 +187,9 @@ starRating:any = '';
   connectForm!: FormGroup;
   selectedStakeholder:any
     addFavProjectName:any=''
+     existingProjAndCreatenew=false
+    isCardFav=false
+ selectedFavId:any;
   private appComponent: AppComponent;
   public baseUrl = environment.baseUrl;
   public shareUrl: string;
@@ -190,7 +198,7 @@ starRating:any = '';
   public copyButtonText = 'Copy';
   private copyButtonTimeout: any;
   public displayUrl: string = '';
-  
+  removeFavId=''
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -259,6 +267,7 @@ private setCssVariables() {
 }
 
 ngOnInit(): void {
+    this.isLoggedIn = localStorage.getItem('isLoggedin') === 'true';
   // Loader will show for 2 seconds
   // Update Open Graph meta tags
   this.updateOpenGraphMetaTags();
@@ -357,42 +366,49 @@ submitToMyFav(){
   this.AddToFav(this.addConnProjectName);
   this.showAddFavSuccess=true;
 }
-AddToFav(projname:any) {
-  try {
-  //  console.log('AddToFav called with:', { addFavProjectName: this.addFavProjectName });
-    let payLoad: any = {
- 
-      projectName:projname ,
-      stakeHolderIds: [""]
-    };
+  AddToFav(stakeHolderId:any) {
+    try {
+     // console.log('AddToFav called with:', { stakeHolderId, id, iscardFav, addFavProjectName: this.addFavProjectName });
+      let payLoad: any = {
+        id:'',
+        projectName:'' ,
+             stakeHolderId: stakeHolderId,
+        stakeHolderIds: [stakeHolderId]
+      };
 
-    const request: RequestPayLoadFormat = {
-      api: 'ADD_TO_FAVORITES',
-      method: 'post',
-      type: 'API',
-      loader: true,
-      payLoad: payLoad,
-      hideErrorMessage: false,
-      requiresAuth: true,
-      options: { responseType: 'text' } // Expect plain text response
-    };
+      const request: RequestPayLoadFormat = {
+        api: 'ADD_TO_FAVORITES',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth:    localStorage.getItem("isLoggedin")=="true",
+        options: { responseType: 'text' } // Expect plain text response
+      };
 
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-      console.log('AddToFav API response:', response); // <-- Log the response here
-      if (typeof response === 'string') {
-        // Handle plain text response
-        
-        this.showAddFavSuccess = true;
-         this.getConnProjects()
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        console.log('AddToFav API response:', response); // <-- Log the response here
+        if (response) {
+          // Handle plain text response
+          this.showAddFavSuccess = true;
+           // Optionally show the message
+               this.protfolioData.isFavourite = true;
+      this.appComponent.showCustomToast('Service Provider saved successfully! You can view it anytime in the My Favourites.','success');
+   
+   
+          // this.getCategoryDetails()
+          
+          // Show green, centered, fixed-bottom toaster
         return;
-      }
-     
-    }, (error) => {
-      console.error('AddToFav API error:', error);
-    });
-  } catch (error) { console.error(error) }
- 
-}
+        }
+       
+      }, (error) => {
+        console.error('AddToFav API error:', error);
+      });
+    } catch (error) { console.error(error) }
+   
+  }
 allowOnlyNumbers(event: KeyboardEvent): boolean {
   // Allow: Backspace, Delete, Tab, Escape, Enter, Arrow keys, Home, End
   if (
@@ -440,6 +456,16 @@ getConnProjects() {
     })
   } catch (error) { console.error(error) }
 }
+loginClick(){
+    this.closeOverLay()
+    this.router.navigate(['/mobile-signin/signin']);
+  }
+    closeOverLay()
+  {
+    this.showAddFavSuccess=false;
+    this.selectedProjectIds = [];
+    this.appComponent.closeSideOverlay();
+  }
 shareOnFacebook() {
   const url = window.location.href;
   const shareUrl = `https://www.facebook.com/dialog/share?app_id=YOUR_APP_ID&href=${encodeURIComponent(url)}&display=popup&redirect_uri=${encodeURIComponent(url)}`;
@@ -473,7 +499,7 @@ const request: RequestPayLoadFormat = {
   payLoad: payLoad,
   hideErrorMessage: false,
    api: '',
-   requiresAuth: false // Set to true if authentication is required
+        requiresAuth:    localStorage.getItem("isLoggedin")=="true", // Set to true if authentication is required
 };
 
 this.http.API_REQUEST(request).subscribe((response: any) => {
@@ -495,6 +521,7 @@ if(response ){
     }
   }
   this.showreelSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);
+   this.protfolioData.id = response.id;
   this.protfolioData.cardTitle = response.cardTitle;
   this.protfolioData.tagLine = response.protfolioInfo.tagLine;
   this.protfolioData.avgResponseTime=response.avgResponseTime;
@@ -508,7 +535,7 @@ if(response ){
   this.protfolioData.whyChooseUs=response.protfolioInfo.uniqueSellingPropositions;
   this.protfolioData.servicesOffered=response.protfolioInfo.servicesOffered;
   this.protfolioData.processandapproach=response.protfolioInfo.processAndApproaches;
-
+this.protfolioData.isFavourite= response.isFavourite;
   this.protfolioData.rating1=response.ratingSummary['star_1']
   this.protfolioData.rating2=response.ratingSummary['star_2']
   this.protfolioData.rating3=response.ratingSummary['star_3']
@@ -528,7 +555,16 @@ if(response ){
   console.error(error);
 }
 }
+  opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
 
+    this.removeFavId=id;
+      this.commonService.setOverlayTemplates({
+        body,
+        footer,
+        header
+      });
+      this.appComponent.openModal(this.appComponent.shareModal);
+    }
 ngAfterViewInit(): void {
   // Wait for the YouTube API to be ready
   (window as any).onYouTubeIframeAPIReady = () => {
@@ -675,7 +711,49 @@ gotoHome(){
       this.innerSwiperInstances.push(swiper);
     });
   }
-
+  removeFavourites(stakeholderId:any) {
+    console.log("HIIIIIIIIIII")
+    
+    if(this.removeFavId){
+    stakeholderId=this.removeFavId
+    }
+    try {
+  
+      let payLoad: any = {};
+  
+  
+  
+       const request: RequestPayLoadFormat = {
+        loadURL: Config.BASE_POINT_API + 'User/Favourites/Remove/' + this.protfolioData.id,
+  
+        method: 'delete',
+        //  paramVal:country.id,
+        type: 'API',
+  
+        loader: true,
+  
+        payLoad: payLoad,
+  
+        hideErrorMessage: false,
+        api: '',
+         requiresAuth: localStorage.getItem("isLoggedin") === "true" // Set to true if authentication is required
+    
+      };
+  
+  
+  console.log(request)
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+  let area=[]
+  
+        if (response) {
+          console.log(response)
+          this.protfolioData.isFavourite = false;
+      this.closeModal();
+        }
+      })
+    } catch (error) { console.error(error) }
+  }
   initializeReviewSwiper(): void {
     this.reviewSwipers.forEach((swiperElement: ElementRef) => {
       const el: HTMLElement = swiperElement.nativeElement;
@@ -744,6 +822,34 @@ gotoHome(){
   //      // this.router.navigate(['/home/portfolio'], { queryParams: { category: this.categorySelected } });
   //     }
   // }
+  openSideOverlay(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,index:any,stakeHolderId:any,isCardFav:any): void {
+    this.selectedProjectIds = [];
+    this.existingProjAndCreatenew=false
+    this.isCardFav=isCardFav
+    if(!isCardFav){
+      this.selectedFavId=index;
+    }
+    let loggedin=localStorage.getItem('isLoggedin');
+    if((localStorage.getItem('isLoggedin')=='true')){
+      // this.AddToFav(stakeHolderId,index, 'test',false);
+    }
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header,
+      panelClass: "overlay-content-width-sm"
+    });
+    document.body.style.overflow = 'hidden'; // Optional: prevent scroll
+    const appRoot = document.querySelector('app-root') as any;
+    if (appRoot && appRoot.component) {
+      appRoot.component.openSideOverlay(); // If manually bootstrapped
+    } else {
+      // fallback via service if needed
+    }
+    const content = ``;
+    this.appComponent.openSideOverlay();
+  }
+  
   openModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,) {
     this.commonService.setOverlayTemplates({
       body,
@@ -946,6 +1052,33 @@ onViewAllReviewClick(){
     } catch (error) { console.error(error) }
   
       
+  }
+  getConnections() {
+    
+    try {
+      let payLoad: any = {};
+      
+      const request: RequestPayLoadFormat = {
+        api: 'GET_CONNECTIONS',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+      };
+   
+      console.log('Request before API_REQUEST:', request);
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+       if(response){
+        let dataList:any[]=[]
+        console.log(response)
+      
+        this.connectionList=response
+        console.log(this.connectionList)
+       }
+      })
+    } catch (error) { console.error(error) }
   }
   gotoMyConnect(){
     this.appComponent.closeSideOverlay();

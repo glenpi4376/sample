@@ -144,6 +144,9 @@ searchLabel=''
     if(page=='login'){
     this.router.navigate(['/mobile-signin/signin']);
     }
+    if(page=='profile'){
+      this.router.navigate(['/home/profile']);
+    }
   }
 
 // @HostListener('document:click', ['$event'])

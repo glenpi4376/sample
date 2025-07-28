@@ -50,8 +50,16 @@
                                     </div>
                                     <p class="fw-normal mb-0 font h6">({{data.starRating}})</p>
                                 </div>
+                                
                                 <p onclick="window.location.href='./portfolio-page.html'" class="mb-05 fw-normal text">Location - {{data.areaDetails[0].areaName}}</p>
-                                <button
+
+                               <p class="pt-1 text-danger mb-05" [style.visibility]="(data.projectNames?.length)==1 ? 'visible' : 'hidden'">
+  Already added to project {{data.projectNames[0]}}
+</p>
+<p class="pt-1 text-danger mb-05" [style.visibility]="(data.projectNames?.length)!==1&&(data.projectNames?.length) ? 'visible' : 'hidden'">
+  Already added to multiple projects
+</p>
+ <button
   class="rounded-5 py-2 px-4 border-0 w-75 my-3 connect-now-btn"
   [ngClass]="isMultiSelect ? 'bg-light text-dark' : 'bg-darkbrown text-white'"
   (click)="onAddConnectionClick(bodyTpl, footerTpl, '', cardIdx, data.id, false)"
@@ -77,12 +85,12 @@
             </div>
         </div>
     </div>
-    <div *ngIf="(selectedCardId && !isMultiSelect) || (selectedCards.length > 0 && isMultiSelect)" class="position-fixed bottom-0 w-100 py-4 z-3 px-1 px-xl-4 px-xxl-5 bg-white" style="box-shadow: -1px 6px 16px 0px rgba(81, 81, 81, 0.623);">
+    <div *ngIf="(selectedCardId && !isMultiSelect) || (selectedCards.length <= 3 && selectedCards.length > 0 && isMultiSelect)" class="position-fixed bottom-0 w-100 py-4 z-3 px-1 px-xl-4 px-xxl-5 bg-white" style="box-shadow: -1px 6px 16px 0px rgba(81, 81, 81, 0.623);">
         <div class="px-3 px-md-4 px-lg-5 d-flex justify-content-center justify-content-lg-between align-items-center">
             <p class="fs-20-16 d-none d-lg-block mb-0" *ngIf="!isMultiSelect"> Click 'Connect Now' to get started and turn your vision into reality!</p>
             <p class="fs-20-16 d-none d-lg-block mb-0" *ngIf="isMultiSelect"> {{selectedCardsCount}} item(s) selected. Click 'Connect Now' to connect with all selected service providers!</p>
             <!-- NOTE: for connect now button, if user is not logged in, add not-logged-in-opener class and if user is logged in add connect-form-opener class -->
-            <button class="bg-darkbrown border-0 rounded-5 py-2 px-5 px-md-4 text-white connect-form-opener" (click)="onAddConnectionClick(bodyTpl, footerTpl, '', '','',false)">Connect
+            <button   [disabled]="isMultiSelect && selectedCards.length > 3" class="bg-darkbrown border-0 rounded-5 py-2 px-5 px-md-4 text-white connect-form-opener" (click)="onAddConnectionClick(bodyTpl, footerTpl, '', '','',false)">Connect
                 Now</button>
         </div>
     </div>
@@ -100,28 +108,34 @@
                 </button>
             </div>
             <div class="d-flex flex-column">
-                <label for="new-project-name">Project Name</label>
-                <!-- Show dropdown when isCreateLinkSelected is false -->
-                <ng-select
-                  *ngIf="!isCreateLinkSelected"
-                  [items]="projectNames"
-                  formControlName="projectName"
-                  placeholder="Select Project"
-                  class="connect-form-input new-project-input-dropdown project-type-ngselect"
-                  [searchable]="false"
-                  [clearable]="false">
-                </ng-select>
-                <!-- Show textbox when isCreateLinkSelected is true -->
-                <input *ngIf="isCreateLinkSelected"
-                    type="text" 
-                    id="new-project-name" 
-                    placeholder="Enter Project Name"
-                    class="connect-form-input new-project-name" 
-                    title="Please enter project name"
-                    formControlName="projectName">
-                <span class="text-danger fw-medium ms-1 new-project-name-error"
-                    style="font-size: 12px;"></span>
-            </div>
+  <label for="new-project-name">Project Name</label>
+  <!-- Show dropdown when isCreateLinkSelected is false -->
+  <ng-select
+    *ngIf="!isCreateLinkSelected"
+    [items]="projectList"
+
+
+    
+    bindLabel="projectName"
+    bindValue="projectName"
+    formControlName="projectName"
+    placeholder="Select Project"
+    class="connect-form-input new-project-input-dropdown project-type-ngselect"
+    [searchable]="false"
+    [clearable]="false"
+    (change)="onProjectSelect($event)">
+  </ng-select>
+  <!-- Show textbox when isCreateLinkSelected is true -->
+  <input *ngIf="isCreateLinkSelected"
+      type="text" 
+      id="new-project-name" 
+      placeholder="Enter Project Name"
+      class="connect-form-input new-project-name" 
+      title="Please enter project name"
+      formControlName="projectName">
+  <span class="text-danger fw-medium ms-1 new-project-name-error"
+      style="font-size: 12px;"></span>
+</div>
             <div class="d-flex flex-column mt-3">
                 <label for="new-project-pincode">Pin Code</label>
                 <input type="text" 
@@ -129,10 +143,10 @@
                     placeholder="Enter Pin Code"
                     class="connect-form-input new-project-pincode" 
                     title="Please enter up to 6 digits"
-                    formControlName="pincode" 
+                    formControlName="zipCode" 
                     maxlength="6" 
                     (keypress)="allowOnlyNumbers($event)"
-                    [disabled]="!isCreateLinkSelected">
+                    >
                 <span class="text-danger fw-medium ms-1 new-pincode-error" style="font-size: 12px;"></span>
             </div>
             <div class="d-flex flex-column mt-3">
@@ -149,8 +163,7 @@
                   placeholder="Select project type"
                   class="connect-form-input new-project-input-dropdown project-type-ngselect"
                   [searchable]="false"
-                  [clearable]="false"
-                  [disabled]="!isCreateLinkSelected">
+                  [clearable]="false">
                 </ng-select>
                 <span class="text-danger fw-medium ms-1 new-project-type-error"
                     style="font-size: 12px;"></span>
@@ -172,7 +185,6 @@
                   class="connect-form-input new-project-input-dropdown project-type-ngselect"
                   [searchable]="false"
                   [clearable]="false"
-                  [disabled]="!isCreateLinkSelected"
                   (change)="setBudget($event)">
                 </ng-select>
                 <span class="text-danger fw-medium ms-1 new-project-budget-error"
@@ -186,7 +198,6 @@
                   <p class="country-code d-flex" 
                      (click)="toggleDropdown($event)" 
                      #countryCodeelt
-                     [class.disabled]="!isCreateLinkSelected"
                      [style.pointer-events]="!isCreateLinkSelected ? 'none' : 'auto'"
                      [style.opacity]="!isCreateLinkSelected ? '0.6' : '1'">
                     {{connectForm.get('countryCode')?.value}}
@@ -206,8 +217,7 @@
                          inputmode="numeric"
                          [attr.maxlength]="phMaxval"
                          formControlName="whatsappNumber"
-                         (keypress)="allowOnlyNumbers($event)"
-                         [disabled]="!isCreateLinkSelected">
+                         (keypress)="allowOnlyNumbers($event)">
                   <div class="invalid-feedback d-block" *ngIf="connectForm.get('whatsappNumber')?.invalid && connectForm.get('whatsappNumber')?.touched">
                     Please enter a valid Whatsapp Number.
                   </div>

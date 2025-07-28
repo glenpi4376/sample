@@ -11,6 +11,12 @@ import { AppComponent } from '../../../../app/app.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { Config } from '../../admin/config/config';
+interface Project {
+  projectName: string;
+  projInfo: {budget:string,
+          contactPermission:any,countryCode:string,privacyPolicyAgreement:any,
+        projectType:string,whatsAppNumber:string,zipCode:string};
+}
 @Component({
   selector: 'app-my-fav',
   standalone: true,
@@ -42,11 +48,12 @@ export class MyFavComponent implements AfterViewInit {
     // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
     ]
   dropdownVisible=false;
+  connProjList=[]
  selectedCountryCodeVal:any=''
   // Form validation properties
   formData = {
     projectName: '',
-    pincode: '',
+    zipCode: '',
     projectType: 'residential',
     budget: 'Up to 25 Lacs',
     countryCode: '+91',
@@ -58,6 +65,7 @@ export class MyFavComponent implements AfterViewInit {
   isFormValid = false;
   errorMessage: string = '';
   removeFavId=''
+  projectList:Project[]=[]
   constructor(
     private router: Router,
     private http: CommonServiceLayerService,
@@ -68,21 +76,22 @@ export class MyFavComponent implements AfterViewInit {
     
     private commonService: CommonServiceLayerService,
   ) {
-    this.connectForm = this.fb.group({
-      projectName: ['', Validators.required],
-      pincode: ['', [Validators.required, Validators.pattern('^\\d{6}$')]],
-      projectType: ['residential', Validators.required],
-      budget: ['Up to 25 Lacs', Validators.required],
-      countryCode: ['+91', Validators.required],
-      whatsappNumber: ['', [Validators.required, Validators.pattern('^\\d{10}$')]],
-      permission: [false, Validators.requiredTrue],
-      privacyPolicy: [false, Validators.requiredTrue],
-    });
+   this.connectForm = this.fb.group({
+  projectName: ['', Validators.required],
+  zipCode: [{value: '', disabled: !this.isCreateLinkSelected}, [Validators.required, Validators.pattern('^\\d{6}$')]],
+  projectType: [{value: '', disabled: !this.isCreateLinkSelected}, Validators.required],
+  budget: [{value: '', disabled: !this.isCreateLinkSelected}, Validators.required],
+  countryCode: [{value: '+91', disabled: !this.isCreateLinkSelected}, Validators.required],
+  whatsappNumber: [{value: '', disabled: !this.isCreateLinkSelected}, [Validators.required, Validators.pattern('^\\d{10}$')]],
+  permission: [false, Validators.requiredTrue],
+  privacyPolicy: [false, Validators.requiredTrue],
+});
   }
 
   ngOnInit(): void {
     this.getfavProjects()
     this.getValidationData("+91")
+    this.getConnProjects()
   }
   getValidationData(key: string,type?:any): any {
   
@@ -112,10 +121,24 @@ export class MyFavComponent implements AfterViewInit {
     this.countryCode=countryCode
     return countryCode; 
   }
+  onProjectSelect(selectedProjectName: any) {
+  const projInfo:any = this.projectList.find(p => p.projectName === selectedProjectName.projectName);
+ 
+  if (projInfo) {
+    this.connectForm.patchValue({
+      projectName: projInfo.projectName,
+      zipCode: projInfo.projInfo.zipCode,
+      projectType: projInfo.projInfo.projectType,
+      budget: projInfo.projInfo.budget,
+      whatsappNumber: projInfo.projInfo.whatsAppNumber,
+      countryCode: projInfo.projInfo.countryCode
+    });
+  }
+}
   // Form validation method
   validateForm() {
     const projectNameValid = this.formData.projectName.trim() !== '';
-    const pincodeValid = this.formData.pincode.length === 6;
+    const zipCodeValid = this.formData.zipCode.length === 6;
     const budgetValid = this.formData.budget.trim() !== '';
     const countryCodeValid = Boolean(this.selectedCountryCodeVal && this.selectedCountryCodeVal.trim() !== '');
 
@@ -131,7 +154,7 @@ export class MyFavComponent implements AfterViewInit {
     const permissionValid = this.formData.permission === true;
     const privacyValid = this.formData.privacyPolicy === true;
 
-    this.isFormValid = projectNameValid && pincodeValid && budgetValid && countryCodeValid && whatsappValid && permissionValid && privacyValid;
+    this.isFormValid = projectNameValid && zipCodeValid && budgetValid && countryCodeValid && whatsappValid && permissionValid && privacyValid;
   }
 
   // Method to handle form field changes
@@ -341,7 +364,7 @@ this.selectedStakeholder
         loader: true,
         payLoad: payLoad,
         hideErrorMessage: false,
-        requiresAuth: true,
+       requiresAuth: localStorage.getItem("isLoggedin")=="true",
         options: { responseType: 'text' } // Expect plain text response
       };
 
@@ -374,6 +397,38 @@ this.selectedStakeholder
     } catch (error) { console.error(error) }
    
   }
+  getConnProjects() {
+    
+    try {
+      let payLoad: any = {};
+      
+      const request: RequestPayLoadFormat = {
+        api: 'GET_CONNECTIONS',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+      };
+      this.projectList=[]
+      console.log('Request before API_REQUEST:', request);
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+       if(response){
+        let dataList:any[]=[]
+    
+        console.log(response)
+        response.forEach((item:any)=>{
+          
+
+         dataList.push({projectName:item.projectName,projInfo:{budget:item.budget,
+          contactPermission:item.contactPermission,countryCode:item.countryCode,privacyPolicyAgreement:item.privacyPolicyAgreement,
+        projectType:item.projectType,whatsAppNumber:item.whatsAppNumber,zipCode:item.zipCode}})
+        })
+     this.projectList=dataList
+      }})
+    } catch (error) { console.error(error) }
+  }
   opendeleteFavModal(body: TemplateRef<any>, footer: TemplateRef<any>,header:String,id:any) {
 
     this.removeFavId=id;
@@ -390,7 +445,7 @@ addconnection(){
   try {
     let payLoad: any = {
       projectName: this.connectForm.get('projectName')?.value,
-      zipCode: this.connectForm.get('pincode')?.value,
+      zipCode: this.connectForm.get('zipCode')?.value,
       projectType: this.connectForm.get('projectType')?.value,
       budget: this.connectForm.get('budget')?.value,
       countrycode:this.connectForm.get('countryCode')?.value ,
@@ -468,43 +523,31 @@ onMutiselect(event: any) {
   console.log('Multi-select event:', event);
   // Handle multi-select logic here
 }
-  onCardCheckboxChange(card: any, checked: boolean, project: any) {
-    console.log('Checkbox changed:', { card, checked, project });
-    
-    if (this.isMultiSelect) {
-      // Multi-select mode: add/remove from selectedCards array
-      if (checked) {
-        // Add card to selected cards if not already present
+onCardCheckboxChange(card: any, checked: boolean, project: any) {
+  console.log('Checkbox changed:', { card, checked, project });
+
+  if (this.isMultiSelect) {
+    if (checked) {
+      // Only allow up to 3 selections
+      if (this.selectedCards.length < 3) {
         if (!this.selectedCards.find(selectedCard => selectedCard.id === card.id)) {
           this.selectedCards.push(card);
         }
       } else {
-        // Remove card from selected cards
+        // If already selected, uncheck it
+        setTimeout(() => {
+          const checkbox = document.querySelector(`input[type='checkbox'][name='select-checkbox'][value='${card.id}']`) as HTMLInputElement;
+          if (checkbox) checkbox.checked = false;
+        });
+        this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
+        // Remove the card if it was just checked
         this.selectedCards = this.selectedCards.filter(selectedCard => selectedCard.id !== card.id);
       }
-      
-      // Update selectedStakeholder to be an array of all selected cards
-      this.selectedStakeholder = this.selectedCards;
-      
-      console.log('Selected cards:', this.selectedCards);
-      console.log('Selected stakeholders:', this.selectedStakeholder);
     } else {
-      // Single select mode (existing logic)
-      if (checked) {
-        this.selectedCardId = card.id;
-        this.selectedCard = card;
-        console.log('Selected card ID:', this.selectedCardId);
-        console.log('Checked:', card);
-        console.log('Project JSON:', project);
-        this.selectedStakeholder = card;
-      } else {
-        this.selectedCardId = null;
-        this.selectedCard = null;
-        console.log('Unchecked:', card);
-        this.selectedStakeholder = {};
-      }
+      this.selectedCards = this.selectedCards.filter(selectedCard => selectedCard.id !== card.id);
     }
   }
+}
 
   isCardSelected(cardId: string): boolean {
     // Check if a card is selected in multi-select mode
@@ -525,7 +568,7 @@ onMutiselect(event: any) {
   }
 
   setPincode(val: string) {
-    this.formData.pincode = val.replace(/\D/g, ''); // Only digits
+    this.formData.zipCode = val.replace(/\D/g, ''); // Only digits
     this.onFormFieldChange();
   }
 
@@ -552,7 +595,7 @@ onMutiselect(event: any) {
     // Enable/disable form controls based on state
     if (this.isCreateLinkSelected) {
       // Enable all form controls except checkboxes
-      this.connectForm.get('pincode')?.enable();
+      this.connectForm.get('zipCode')?.enable();
       this.connectForm.get('projectType')?.enable();
       this.connectForm.get('budget')?.enable();
       this.connectForm.get('whatsappNumber')?.enable();
@@ -576,7 +619,7 @@ onMutiselect(event: any) {
       
     } else {
       // Disable form controls except project name and checkboxes
-      this.connectForm.get('pincode')?.disable();
+      this.connectForm.get('zipCode')?.disable();
       this.connectForm.get('projectType')?.disable();
       this.connectForm.get('budget')?.disable();
       this.connectForm.get('whatsappNumber')?.disable();
