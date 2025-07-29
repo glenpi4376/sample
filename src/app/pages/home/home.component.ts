@@ -141,6 +141,7 @@ searchLabel=''
 
   }
   goto(page:any) {
+     this.toggleMobileMenu()
     if(page=='login'){
     this.router.navigate(['/mobile-signin/signin']);
     }

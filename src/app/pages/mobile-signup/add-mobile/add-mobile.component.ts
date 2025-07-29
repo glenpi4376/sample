@@ -124,9 +124,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
 
       this.http.API_REQUEST(request).subscribe((response: any) => {
 
-
         if (response) {
-          
           console.log(response)
           
           // this.otp=;

@@ -1,3 +1,35 @@
+// Set card width to 348px for desktop
+.fav-card, .connection-card {
+  width: 400px;
+  max-width: 100%;
+  min-width: 400px;
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+@media (max-width: 600px) {
+  .fav-card, .connection-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 98vw;
+  }
+}
+// Increase card width for my-fav cards
+.fav-card, .connection-card {
+  max-width: 420px;
+  width: 100%;
+  min-width: 400px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (max-width: 600px) {
+  .fav-card, .connection-card {
+    max-width: 98vw;
+    min-width: 0;
+    width: 100%;
+  }
+}
 :host {
   display: block;
   height: 100%;
@@ -177,8 +209,8 @@ body, html {
 
 .my-fav-card {
   flex: 0 0 calc(33.333% - 2rem);
-  max-width: 380px;
-  min-width: 260px;
+  max-width: 400px;
+  min-width: 400px;
   margin-bottom: 2rem;
   margin-left: 0;
   margin-right: 0;

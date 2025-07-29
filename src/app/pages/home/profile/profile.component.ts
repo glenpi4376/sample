@@ -77,6 +77,9 @@ export class ProfileComponent {
   }
 
   ngOnInit() {
+    console.log('ngOnInit called in ProfileComponent');
+  
+    
     this.getProfileData();
     document.addEventListener('click', this.handleDocumentClick.bind(this));
   }
@@ -88,10 +91,10 @@ mobileDropdownClick(event: MouseEvent) {
   this.isMobileDropdownOpen = !this.isMobileDropdownOpen;
 }
  getProfileData() {
-
+    console.log('getProfileData called in ProfileComponent');
+    
     try {
       let payLoad: any = {};
-      
       const request: RequestPayLoadFormat = {
         api: 'GET_PROFILE',
         method: 'get',
@@ -101,12 +104,14 @@ mobileDropdownClick(event: MouseEvent) {
         hideErrorMessage: false,
         requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
       };
-   
       console.log('Request before API_REQUEST:', request);
+      
       this.http.API_REQUEST(request).subscribe((response: any) => {
         if (response) {
-          console.log(response);
+          console.log('API response received in ProfileComponent:', response);
+          
           // Bind values
+          
           if (response.email) {
             this.profileForm.get('email')?.setValue(response.email);
             this.profileForm.get('email')?.setValidators([Validators.required]);
@@ -114,6 +119,7 @@ mobileDropdownClick(event: MouseEvent) {
           }
           if (response.phoneNumber) {
             this.profileForm.get('mobileNumber')?.setValue(response.phoneNumber);
+            this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
             // Always apply correct validators for mobile number
             const code = this.profileForm.get('mobileCode')?.value;
             this.setMobileNumberValidators(code);

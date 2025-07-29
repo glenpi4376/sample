@@ -66,6 +66,7 @@ export class MyFavComponent implements AfterViewInit {
   errorMessage: string = '';
   removeFavId=''
   projectList:Project[]=[]
+  showSuccess=false
   constructor(
     private router: Router,
     private http: CommonServiceLayerService,
@@ -456,6 +457,7 @@ addconnection(){
       stakeholderList: this.selectedCardIds
     };
     
+    
     console.log(payLoad)
     const request: RequestPayLoadFormat = {
       api: 'ADD_CONNECT',
@@ -476,12 +478,17 @@ addconnection(){
         dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
         }
       })
+      this.showSuccess=true;
      }
     })
   } catch (error) { console.error(error) }
 
     
 }
+  gotoMyConnections() {
+    this.appComponent.closeSideOverlay();
+    this.router.navigate(['/home/my-connections']);
+  }
   getfavProjects() {
     
     try {

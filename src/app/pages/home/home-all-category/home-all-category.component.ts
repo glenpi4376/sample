@@ -115,10 +115,11 @@ swiperInstances: Swiper[] = [];
   ) {}
 
   ngOnInit(): void {
+    console.log('ngOnInit called in HomeAllCategoryComponent');
+    
     this.getCategoryDetails();
     this.getfavProjects()
-this.isLoggedIn = localStorage.getItem('isLoggedin') === 'true';
-   
+    this.isLoggedIn = localStorage.getItem('isLoggedin') === 'true';
     this.sharedState.showFooter$.subscribe((val: boolean) => {
       this.showFooter = val;
       this.cdr.markForCheck();

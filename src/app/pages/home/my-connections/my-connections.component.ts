@@ -182,6 +182,17 @@ console.log(connectid)
       });
     }, 100);
   }
+  gotToPortfolio(categoryid:any){
+  
+    // this.router.navigate(['/home/portfolio'], { 
+    //   queryParams: { 
+    //     id: categoryid,
+    //     categoryName: this.categoryName ,
+    //     categoryId: this.categoryId,
+    //     page:4
+    //   }
+    // });
+  }
   closeModal() {
   this.showModal = false;
   this.appComponent.closeModal();
