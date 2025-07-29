@@ -621,7 +621,7 @@ onPlayerStateChange(event: any) {
 gotoHome(){
   if(this.prevPageno==1){
     this.router.navigate(['/home/all-category']);}
-    else{
+    else   if(this.prevPageno==2){
       this.router.navigate(['/home/single-category'], {
         queryParams: {
           name:this.stakeholderName,
@@ -630,8 +630,12 @@ gotoHome(){
  
 
 })
-    }}
-    
+    }else if(this.prevPageno==3){
+      this.router.navigate(['/home/my-favourites']);
+  }else if(this.prevPageno==4){
+    this.router.navigate(['/home/my-connections']);
+  }
+}
   initializeOuterSwiper(): void {
     if (this.outerSwipers.length > 0) {
       const swiperElement = this.outerSwipers.first.nativeElement;

@@ -423,7 +423,6 @@ if(group){
     this.router.navigate(['/home/portfolio'], { 
       queryParams: { 
         id: categoryid,
-        categoryId: stakeholderId,
         page:1
       }
     });

@@ -90,6 +90,7 @@ export class MyFavComponent implements AfterViewInit {
   }
 
   ngOnInit(): void {
+    debugger;
     this.getfavProjects()
     this.getValidationData("+91")
     this.getConnProjects()
@@ -442,7 +443,7 @@ this.selectedStakeholder
     }
 addconnection(){
 
-
+debugger;
   try {
     let payLoad: any = {
       projectName: this.connectForm.get('projectName')?.value,
@@ -470,16 +471,24 @@ addconnection(){
     };
     console.log('Request before API_REQUEST:', request);
     this.http.API_REQUEST(request).subscribe((response: any) => {
-     if(response){
-      let dataList:any[]=[]
-      console.log(response)
-      response.forEach((item:any)=>{
-        if(dataList.length<4){
-        dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
-        }
-      })
-      this.showSuccess=true;
-     }
+      debugger;
+      if (typeof response === 'string') {
+        // Handle string response (success message or error)
+        this.showSuccess = true;
+        alert(response); // Or use your toast service if available
+        return;
+      }
+      if (response) {
+        let dataList: any[] = [];
+        console.log(response);
+        this.showSuccess = true;
+        // If you expect an array/object, handle here
+        // response.forEach((item: any) => {
+        //   if (dataList.length < 4) {
+        //     dataList.push({ id: item.id, name: item.projectName, stakeHolderIds: item.stakeHolderIds[0] })
+        //   }
+        // })
+      }
     })
   } catch (error) { console.error(error) }
 
@@ -488,6 +497,15 @@ addconnection(){
   gotoMyConnections() {
     this.appComponent.closeSideOverlay();
     this.router.navigate(['/home/my-connections']);
+  }
+    gotToPortfolio(categoryid:any){
+  
+    this.router.navigate(['/home/portfolio'], { 
+      queryParams: { 
+        id: categoryid,
+        page:3
+      }
+    });
   }
   getfavProjects() {
     

@@ -603,8 +603,6 @@ gotToPortfolio(categoryid:any){
     this.router.navigate(['/home/portfolio'], { 
       queryParams: { 
         id: categoryid,
-        categoryName: this.categoryName ,
-        categoryId: this.categoryId,
         page:2
       }
     });

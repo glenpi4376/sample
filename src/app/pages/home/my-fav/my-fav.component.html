@@ -39,8 +39,8 @@
                                
                              </div>
                             <div class="hover-pointer">
-                                <h5 onclick="window.location.href='./portfolio-page.html'" class="my-2" aria-valuetext="architect-1">{{data.cardTitle}}</h5>
-                                <div onclick="window.location.href='./portfolio-page.html'" class="d-flex gap-2 align-items-center mb-2">
+                                <h5 (click)="gotToPortfolio(data.id)" class="my-2" aria-valuetext="architect-1">{{data.cardTitle}}</h5>
+                                <div (click)="gotToPortfolio(data.id)" class="d-flex gap-2 align-items-center mb-2">
                                     <div class="d-flex flex-nowrap gap-1 ">
                                         <img src="./assets/images/homepage/star-rated.svg" alt="star rated">
                                         <img src="./assets/images/homepage/star-half-rated.svg" alt="star unrated">
@@ -50,8 +50,8 @@
                                     </div>
                                     <p class="fw-normal mb-0 font h6">({{data.starRating}})</p>
                                 </div>
-                                
-                                <p onclick="window.location.href='./portfolio-page.html'" class="mb-05 fw-normal text">Location - {{data.areaDetails[0].areaName}}</p>
+
+                                <p (click)="gotToPortfolio(data.id)" class="mb-05 fw-normal text">Location - {{data.areaDetails[0].areaName}}</p>
 
                                <p class="pt-1 text-danger mb-05" [style.visibility]="(data.projectNames?.length)==1 ? 'visible' : 'hidden'">
   Already added to project {{data.projectNames[0]}}
@@ -294,6 +294,7 @@
     </div>
   </ng-template>
   <ng-template #footerTpl>
+    
     <div *ngIf="!showSuccess" class="d-flex justify-content-center mt-2">
         <button type="button"
             class="my-fav-send-invite-btn bg-darkbrown rounded-5 py-2 px-5 border-0 text-white"
