@@ -11,6 +11,7 @@ import { AppComponent } from '../../../../app/app.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { Config } from '../../admin/config/config';
+import { ToasterService } from '../../../components/toaster/toaster.service';
 interface Project {
   projectName: string;
   projInfo: {budget:string,
@@ -74,8 +75,8 @@ export class MyFavComponent implements AfterViewInit {
     private overlayService: CommonServiceLayerService,
     private appComponent: AppComponent,
     private fb: FormBuilder,
-    
     private commonService: CommonServiceLayerService,
+    private toasterService: ToasterService // <-- Add this line, replace 'any' with the actual ToasterService type if available
   ) {
    this.connectForm = this.fb.group({
   projectName: ['', Validators.required],
@@ -90,7 +91,7 @@ export class MyFavComponent implements AfterViewInit {
   }
 
   ngOnInit(): void {
-    debugger;
+    
     this.getfavProjects()
     this.getValidationData("+91")
     this.getConnProjects()
@@ -245,6 +246,11 @@ export class MyFavComponent implements AfterViewInit {
   }
   openCreateProject(body: TemplateRef<any>, footer: TemplateRef<any>,header:string){
     this.showAddFavSuccess=false;
+    
+    if(this.selectedCardIds.length>3){
+         this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
+         return;
+    }
     this.overlayService.setOverlayTemplates({
       body,
       footer,
@@ -271,15 +277,7 @@ export class MyFavComponent implements AfterViewInit {
 
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
  
-    this.overlayService.setOverlayTemplates({
-      body,
-      footer,
-      header,
-      panelClass: "overlay-content-width-lg"
-    });
-
-this.selectedCardIds=[]
-if(this.isMultiSelect){
+ if(this.isMultiSelect){
   this.selectedCards.forEach((item)=>{
 
     this.selectedCardIds.push(item.id)
@@ -288,11 +286,33 @@ if(this.isMultiSelect){
 this.selectedStakeholder
     this.selectedCardIds.push(stakeHolderId);
   }
+    if(this.selectedCardIds.length>3){
+       this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
+       return;
+    }else{
+    this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header,
+      panelClass: "overlay-content-width-lg"
+    });
+
+
+// if(this.isMultiSelect){
+//   this.selectedCards.forEach((item)=>{
+
+//     this.selectedCardIds.push(item.id)
+//   })
+// }else{
+// this.selectedStakeholder
+//     this.selectedCardIds.push(stakeHolderId);
+//   }
     // Let app.component handle actually displaying the overlay
     document.body.style.overflow = 'hidden';
     
     // Use the injected appComponent to open the side overlay
     this.appComponent.openSideOverlay();
+}
   }
   get countryValidationKeys(): string[] {
     return this.countryValidation1.flatMap(obj => Object.keys(obj));
@@ -442,8 +462,22 @@ this.selectedStakeholder
       this.appComponent.openModal(this.appComponent.shareModal);
     }
 addconnection(){
-
-debugger;
+  
+  let isprojectadded=false;
+  if(this.selectedCardIds.length>3){
+    this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
+    return;
+  }else{
+this.favProjList.forEach((item:any)=>{
+  this.selectedCardIds.forEach((card:any)=>{
+    if(item.id==card.id){
+      if(item.projectNames.includes(this.connectForm.get('projectName')?.value)){
+isprojectadded=true
+      }
+    
+    }})})
+if(isprojectadded)
+{
   try {
     let payLoad: any = {
       projectName: this.connectForm.get('projectName')?.value,
@@ -471,7 +505,7 @@ debugger;
     };
     console.log('Request before API_REQUEST:', request);
     this.http.API_REQUEST(request).subscribe((response: any) => {
-      debugger;
+      
       if (typeof response === 'string') {
         // Handle string response (success message or error)
         this.showSuccess = true;
@@ -491,7 +525,11 @@ debugger;
       }
     })
   } catch (error) { console.error(error) }
-
+}else{
+   this.showSuccess = true;
+  // this.appComponent.closeModal();
+}
+  }
     
 }
   gotoMyConnections() {
@@ -531,6 +569,7 @@ debugger;
              console.log(item)
         })
         this.favProjList=response.stakeHolderCards
+        console.log(this.favProjList)
        
        }
       })
@@ -559,6 +598,9 @@ onCardCheckboxChange(card: any, checked: boolean, project: any) {
           this.selectedCards.push(card);
         }
       } else {
+          if (!this.selectedCards.find(selectedCard => selectedCard.id === card.id)) {
+          this.selectedCards.push(card);
+        }
         // If already selected, uncheck it
         setTimeout(() => {
           const checkbox = document.querySelector(`input[type='checkbox'][name='select-checkbox'][value='${card.id}']`) as HTMLInputElement;
@@ -566,7 +608,7 @@ onCardCheckboxChange(card: any, checked: boolean, project: any) {
         });
         this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
         // Remove the card if it was just checked
-        this.selectedCards = this.selectedCards.filter(selectedCard => selectedCard.id !== card.id);
+       // this.selectedCards = this.selectedCards.filter(selectedCard => selectedCard.id !== card.id);
       }
     } else {
       this.selectedCards = this.selectedCards.filter(selectedCard => selectedCard.id !== card.id);

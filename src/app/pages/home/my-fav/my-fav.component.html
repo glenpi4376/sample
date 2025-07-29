@@ -200,8 +200,7 @@
                      #countryCodeelt
                      [style.pointer-events]="!isCreateLinkSelected ? 'none' : 'auto'"
                      [style.opacity]="!isCreateLinkSelected ? '0.6' : '1'">
-                    {{connectForm.get('countryCode')?.value}}
-                    <img src="./assets/images/arrow-down.svg" alt="" style="width:15px;height: 13px; margin-top: 0;" class="ps-1" role="button" aria-disabled="false">
+                        {{connectForm.get('countryCode')?.value}}
                   </p>
                   <div class="drop-down" [class.active]="dropdownVisible && isCreateLinkSelected">
                     <p class="drop-down-value" (click)="getValidationData(key,'click'); connectForm.get('countryCode')?.setValue(key)" *ngFor="let key of countryValidationKeys">
@@ -304,7 +303,7 @@
     </div>
      
       <div *ngIf="showSuccess" class="d-flex flex-column gap-3 align-items-center">
-        <button class="w-100-50 px-4 py-2 bg-transparent rounded-5 border-darkbrown mx-auto add-to-fav-view-fav-btn text-darkbrown" (click)="gotoMyConnections()">View My Connections</button>
+        <button class="w-100-50 px-4 py-2 bg-darkbrown rounded-5  rounded-5  mx-auto add-to-fav-view-fav-btn text-white" (click)="gotoMyConnections()">View My Connections</button>
 
        </div>
   </ng-template>

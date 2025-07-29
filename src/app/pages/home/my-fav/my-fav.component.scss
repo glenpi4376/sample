@@ -201,28 +201,538 @@ body, html {
   }
 
 .my-fav-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 24px;
+  justify-content: center;
+}
+
+.my-fav-card {
+  width: 400px;
+  min-width: 400px;
+  max-width: 400px;
+  margin-bottom: 24px;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .my-fav-cards-row {
+    grid-template-columns: repeat(2, 400px);
+  }
+}
+
+@media (max-width: 900px) {
+  .my-fav-cards-row {
+    grid-template-columns: 400px;
+    justify-content: center;
+  }
+  .my-fav-card {
+    width: 400px;
+    min-width: 400px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.connect-form-input {
+  padding: 6px 10px !important;
+  border-radius: 5px !important;
+  border: 2px solid gray !important;
+  transition: all .3s ease !important;
+  margin-top: 5px !important;
+  width: 100% !important;
+}
+
+.connect-form-input:focus, 
+.connect-form-input:active {
+  border: 2px solid rgba(219, 169, 128, 1) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+// Override global number input styles
+.connect-form-input[type="number"] {
+  border: 2px solid gray !important;
+  -moz-appearance: textfield !important;
+}
+
+.connect-form-input[type="number"]:focus {
+  border: 2px solid rgba(219, 169, 128, 1) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+// Remove spinner buttons from number inputs
+.connect-form-input[type="number"]::-webkit-outer-spin-button,
+.connect-form-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+// Overlay checkbox styling
+.new-form input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 25px !important;
+  min-height: 25px !important;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.new-form input[type="checkbox"]:not(:checked) {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+.new-form input[type="checkbox"]:checked {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+.country-code {
+  min-width: 70px;
+  max-width: 90px;
+  height: 38px;
+  padding: 0 28px 0 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0 !important;
+  border: 2px solid gray !important;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: white;
+  box-sizing: border-box;
+  position: relative;
+  background-image: url('../../../../assets/images/arrow-down.svg');
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 15px 13px;
+}
+.country-code.active {
+  border: 2px solid rgba(219, 169, 128, 1) !important;
+}
+.drop-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 35px;
+  max-height: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  overflow: hidden;
+  background-color: rgba(251, 246, 242, 1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  z-index: 99;
+  visibility: hidden;
+}
+
+.d-flex.align-items-center.gap-2 {
+  gap: 0 !important;
+  margin-bottom: 0 !important;
+}
+.position-relative {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+.country-code {
+  margin-bottom: 0 !important;
+}
+
+.connect-form-input.new-project-input-dropdown:hover, .connect-form-input.new-project-input-dropdown:focus {
+  background-color: #fff !important;
+}
+.connect-form-input.new-project-input-dropdown option:checked {
+  background-color: #fff !important;
+}
+
+.project-type-ngselect .ng-dropdown-panel .ng-option {
+  background: #fff;
+  color: #333;
+  transition: background 0.2s;
+}
+
+
+
+::ng-deep .project-type-ngselect .ng-select-container {
+  min-height: 36px !important;
+  height: 36px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.project-type-ngselect .ng-select-container .ng-placeholder {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 36px !important;
+  }
+
+.compact-modal-body {
+  .container-fluid {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  p {
+    margin-bottom: 8px !important;
+    font-size: 1.1rem !important;
+  }
+  .d-flex.justify-content-center {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  button {
+    min-width: 90px;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+}
+
+// --- Sideoverlay Dropdown Styles for my-fav component ---
+.sideoverlay-dropdown {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 16px auto;
+  z-index: 1000;
+}
+
+.sideoverlay-dropdown .dropdown-toggle {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #bfa07a;
+  border-radius: 6px;
+  background: #fff;
+  color: #5c4736;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.sideoverlay-dropdown .dropdown-toggle:focus,
+.sideoverlay-dropdown .dropdown-toggle.active {
+  border-color: #db9a80;
+  outline: none;
+}
+
+.sideoverlay-dropdown .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 2px solid #bfa07a;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 1001;
+  margin-top: 2px;
+  padding: 0;
+}
+
+.sideoverlay-dropdown .dropdown-item {
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #5c4736;
+  background: #fff;
+  cursor: pointer;
+  border-bottom: 1px solid #f2e6da;
+  transition: background 0.15s, color 0.15s;
+}
+.sideoverlay-dropdown .dropdown-item:last-child {
+  border-bottom: none;
+}
+.sideoverlay-dropdown .dropdown-item:hover,
+.sideoverlay-dropdown .dropdown-item.active {
+  background: #f7ede6;
+  color: #bfa07a;
+}
+
+// For overlay dark backgrounds
+.sideoverlay-dropdown.dark .dropdown-toggle,
+.sideoverlay-dropdown.dark .dropdown-menu {
+  background: #2d2320;
+  color: #fff;
+  border-color: #db9a80;
+}
+.sideoverlay-dropdown.dark .dropdown-item {
+  background: #2d2320;
+  color: #fff;
+}
+.sideoverlay-dropdown.dark .dropdown-item:hover,
+.sideoverlay-dropdown.dark .dropdown-item.active {
+  background: #5c4736;
+  color: #db9a80;
+}
+// --- End Sideoverlay Dropdown Styles ---
+// Set card width to 348px for desktop
+.fav-card, .connection-card {
+  width: 400px;
+  max-width: 100%;
+  min-width: 400px;
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+@media (max-width: 600px) {
+  .fav-card, .connection-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 98vw;
+  }
+}
+// Increase card width for my-fav cards
+.fav-card, .connection-card {
+  max-width: 420px;
+  width: 100%;
+  min-width: 400px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (max-width: 600px) {
+  .fav-card, .connection-card {
+    max-width: 98vw;
+    min-width: 0;
+    width: 100%;
+  }
+}
+:host {
+  display: block;
+  height: 100%;
+}
+
+body, html {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.bg-base3, .container-fluid {
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+}
+
+.main-content, .container-fluid {
+  padding-bottom: 100px; // adjust to match sticky footer height
+}
+
+.create-project-opener{
+    transition: all 0.15s ease;
+  }
+  .create-project-opener:hover{
+    background-color: rgba(238, 215, 197, 1) !important;
+    border-color: rgba(238, 215, 197, 1) !important;
+    transition: all 0.15s ease;
+  }
+  .my-fav-card{
+      max-width: 380px;
+      max-height: 430px;
+      position: relative;
+  }
+  .card-more-options{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    scale: .9;
+  }
+  
+  .swiper{
+    min-height: 211px !important;
+    max-height: 211px !important;
+    height: 211px !important;
+  }   
+  
+  .swiper-wrapper,
+  .swiper-slide {
+    height: 100%;
+  }
+  
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }   
+  
+  .my-fav-connect-now-form input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    min-width: 25px !important;
+    min-height: 25px !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+  }
+  
+  .my-fav-connect-now-form input[type="checkbox"]:not(:checked) {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .my-fav-connect-now-form input[type="checkbox"]:checked {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  
+  .select-checkboxes input[type="checkbox"] {
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+    appearance: none;
+    min-width: 35px !important;
+    min-height: 35px !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.1s ease;
+  }
+  
+  .select-checkboxes input[type="checkbox"]:not(:checked) {
+    background-image: url(../../../../assets/images/myfav/checkbox-round-not-selected.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .select-checkboxes input[type="checkbox"]:checked {
+    background-image: url(../../../../assets/images/myfav/checkbox-round-selected.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .select-project-btn{
+      background-color: transparent;
+      padding: 3px 16px !important;
+  }
+  .select-project-btn.active{
+      background: rgba(92, 71, 54, 1);
+      color: black;
+      border: 2px solid rgba(92, 71, 54, 1);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(128,0,0,0.08);
+  }
+
+  .connect-form input[type="checkbox"]:not(:checked) {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  
+  }
+  
+  .connect-form input[type="checkbox"]:checked {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  .swiper-button-next,
+  .swiper-button-prev {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .swiper-button-next:hover,
+  .swiper-button-prev:hover {
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+.my-fav-cards-row {
   display: flex;
   flex-wrap: wrap;
   gap: 3rem;
   justify-content: flex-start;
 }
 
-.my-fav-card {
-  flex: 0 0 calc(33.333% - 2rem);
-  max-width: 400px;
-  min-width: 400px;
-  margin-bottom: 2rem;
-  margin-left: 0;
-  margin-right: 0;
+
+.my-fav-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 24px;
+  justify-content: flex-start;
 }
 
-@media (max-width: 991.98px) {
-  .my-fav-card {
-    flex: 0 0 calc(50% - 1.5rem);
-    max-width: 380px;
+.my-fav-card {
+  width: 400px;
+  min-width: 400px;
+  max-width: 400px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1300px) {
+  .my-fav-cards-row {
+    grid-template-columns: repeat(2, 400px);
+    justify-content: center;
   }
 }
 
+@media (max-width: 900px) {
+  .my-fav-cards-row {
+    grid-template-columns: 400px;
+    justify-content: center;
+  }
+  .my-fav-card {
+    width: 400px;
+    min-width: 400px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 @media (max-width: 988.98px) {
   .my-fav-cards-row {
     justify-content: center;
@@ -315,37 +825,41 @@ body, html {
 .country-code {
   min-width: 70px;
   max-width: 90px;
-  height: 38px;
-  padding: 0 12px;
-  font-size: 16px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0 !important;
-  border: 2px solid gray !important;
-  border-radius: 8px;
-  cursor: pointer;
-  background-color: white;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: flex-start;
+}
+
+.my-fav-card {
+  width: 400px;
+  min-width: 400px;
+  max-width: 400px;
+  margin-bottom: 24px;
+  margin-left: 0;
+  margin-right: 0;
   box-sizing: border-box;
 }
-.country-code.active {
-  border: 2px solid rgba(219, 169, 128, 1) !important;
+
+@media (max-width: 1100px) {
+  .my-fav-cards-row {
+    justify-content: center;
+  }
 }
-.drop-down {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 35px;
-  max-height: 0;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  overflow: hidden;
-  background-color: rgba(251, 246, 242, 1);
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  z-index: 99;
-  visibility: hidden;
+
+@media (max-width: 900px) {
+  .my-fav-cards-row {
+    display: grid;
+    grid-template-columns: 400px;
+    justify-content: center;
+  }
+  .my-fav-card {
+    width: 400px;
+    min-width: 400px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .drop-down.active {
   height: auto;
