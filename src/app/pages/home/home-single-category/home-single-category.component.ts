@@ -276,7 +276,7 @@ setPinCodeValidator(): void {
       pinCode: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
       area: this.fb.array([]),
       projectTypes: this.fb.array([]),
-      ratings: [''],
+      ratings: this.fb.array([]),
       experience: this.fb.array([]),
       budget: this.fb.array([]),
       style: this.fb.array([])
@@ -374,7 +374,7 @@ setPinCodeValidator(): void {
   setRating(rating: number): void {
     const ratingsArray = this.filterForm.get('ratings') as FormArray;
     const ratingIndex = ratingsArray.value.indexOf(rating);
-    
+    debugger
     if (ratingIndex === -1) {
       // Add rating if not already selected
       ratingsArray.push(this.fb.control(rating));

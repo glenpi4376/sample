@@ -33,7 +33,7 @@
                                       <img *ngIf="isLoggedIn && (!(data.stakeHolderCardDetail.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(project.connectId,data.stakeHolderCardDetail.id)" alt="" class="img-save  hover-pointer ">
           <!-- <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();removeFavourites(item.id)" alt="" class="img-save  hover-pointer ">
           -->
-          <img *ngIf="isLoggedIn && data.stakeHolderCardDetail.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',project.connectId,data.stakeHolderCardDetail.id)" alt="" class="img-save  hover-pointer ">
+          <img *ngIf="isLoggedIn && data.stakeHolderCardDetail.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, 'Remove Service Provider?',project.connectId,data.stakeHolderCardDetail.id)" alt="" class="img-save  hover-pointer ">
 
           <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',data.stakeHolderCardDetail.id,data.stakeHolderCardDetail.stakeHolderTypeId,data.stakeHolderCardDetail.isFavourite)" class="img-saved  hover-pointer" alt="">
        </div>

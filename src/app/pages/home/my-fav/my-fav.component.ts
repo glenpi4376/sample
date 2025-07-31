@@ -251,6 +251,7 @@ export class MyFavComponent implements AfterViewInit {
          this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
          return;
     }
+     this.getConnProjects()
     this.overlayService.setOverlayTemplates({
       body,
       footer,
@@ -262,6 +263,7 @@ export class MyFavComponent implements AfterViewInit {
     document.body.style.overflow = 'hidden';
     
     // Use the injected appComponent to open the side overlay
+     this.getConnProjects()
     this.appComponent.openSideOverlay();
   }
 
@@ -276,9 +278,9 @@ export class MyFavComponent implements AfterViewInit {
   }
 
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
- 
- if(this.isMultiSelect){
-  this.selectedCards.forEach((item)=>{
+ this.selectedCardIds = [];
+ if (this.isMultiSelect) {
+  this.selectedCards.forEach((item) =>  {
 
     this.selectedCardIds.push(item.id)
   })
@@ -311,6 +313,7 @@ this.selectedStakeholder
     document.body.style.overflow = 'hidden';
     
     // Use the injected appComponent to open the side overlay
+     this.getConnProjects()
     this.appComponent.openSideOverlay();
 }
   }
@@ -463,20 +466,23 @@ this.selectedStakeholder
     }
 addconnection(){
   
-  let isprojectadded=false;
+  let isprojectadded = false;
+  let addedProjList: string[] = [];
+  
   if(this.selectedCardIds.length>3){
     this.appComponent.showCustomToast('You can select up to 3 cards only.', 'danger');
     return;
   }else{
 this.favProjList.forEach((item:any)=>{
   this.selectedCardIds.forEach((card:any)=>{
-    if(item.id==card.id){
+    if(item.id==card){
       if(item.projectNames.includes(this.connectForm.get('projectName')?.value)){
 isprojectadded=true
+addedProjList.push(item.cardTitle)
       }
     
     }})})
-if(isprojectadded)
+if(!isprojectadded)
 {
   try {
     let payLoad: any = {
@@ -504,29 +510,68 @@ if(isprojectadded)
       requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
     };
     console.log('Request before API_REQUEST:', request);
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-      
-      if (typeof response === 'string') {
-        // Handle string response (success message or error)
-        this.showSuccess = true;
-        alert(response); // Or use your toast service if available
-        return;
-      }
-      if (response) {
-        let dataList: any[] = [];
-        console.log(response);
-        this.showSuccess = true;
-        // If you expect an array/object, handle here
-        // response.forEach((item: any) => {
-        //   if (dataList.length < 4) {
-        //     dataList.push({ id: item.id, name: item.projectName, stakeHolderIds: item.stakeHolderIds[0] })
-        //   }
-        // })
-      }
-    })
+    try {
+      this.http.API_REQUEST(request).subscribe(
+        (response: any) => {
+          this.getfavProjects();
+          
+          if (typeof response === 'string') {
+            // Handle string response (success message or error)
+            this.showSuccess = true;
+            alert(response); // Or use your toast service if available
+            return;
+          }
+          if (response && typeof response === 'object' && response.status && response.status >= 400) {
+            // Handle error object returned from API_REQUEST (e.g., 400)
+            this.appComponent.showCustomToast(response.message || 'An error occurred.', 'danger');
+            return;
+          }
+          if (response) {
+            this.appComponent.showCustomToast('Connection added successfully', 'success');
+            let dataList: any[] = [];
+            console.log(response);
+            this.showSuccess = true;
+            // If you expect an array/object, handle here
+            // response.forEach((item: any) => {
+            //   if (dataList.length < 4) {
+            //     dataList.push({ id: item.id, name: item.projectName, stakeHolderIds: item.stakeHolderIds[0] })
+            //   }
+            // })
+          }
+        },
+        (error: any) => {
+          
+          // Handle 401 Unauthorized error (custom error thrown from API_REQUEST)
+          if (error && error.status === 401) {
+            this.appComponent.showCustomToast('Session expired. Please sign in again.', 'danger');
+            // Call logout from the service
+            if (this.http && typeof this.http.logout === 'function') {
+              this.http.logout();
+            } else if ((this as any).logout) {
+              (this as any).logout();
+            }
+            return;
+          }
+          // Catch and handle UnsubscriptionError or any other error
+          console.error('API_REQUEST subscription error:', error);
+          if (error && error.name === 'UnsubscriptionError') {
+            this.appComponent.showCustomToast('A subscription error occurred. Please try again.', 'danger');
+          } else if (error && error.message) {
+            this.appComponent.showCustomToast(error.message, 'danger');
+          } else {
+            this.appComponent.showCustomToast('An unexpected error occurred. Please try again.', 'danger');
+          }
+        }
+      );
+    } catch (error) {
+      // Catch synchronous errors
+      console.error('addconnection() outer error:', error);
+      this.appComponent.showCustomToast('An unexpected error occurred. Please try again.', 'danger');
+    }
   } catch (error) { console.error(error) }
 }else{
-   this.showSuccess = true;
+   this.appComponent.showCustomToast(addedProjList.join(', ') + ' already added to ' + this.connectForm.get('projectName')?.value, 'danger');
+
   // this.appComponent.closeModal();
 }
   }
@@ -576,6 +621,7 @@ if(isprojectadded)
     } catch (error) { console.error(error) }
   }
 onMutiselect(event: any) {
+  this.selectedCardIds=[]
   this.isMultiSelect = !this.isMultiSelect;
   if (!this.isMultiSelect) {
     // Clear all selections when exiting multi-select mode
@@ -699,6 +745,7 @@ onCardCheckboxChange(card: any, checked: boolean, project: any) {
   }
 
   onSaveClick() {
+    
     console.log('Form submitted:', this.connectForm.value);
     if(!this.connectForm.invalid)
     {

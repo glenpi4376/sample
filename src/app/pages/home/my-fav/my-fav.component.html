@@ -7,7 +7,7 @@
                 <p class="fs-35-24 fw-semibold mb-0 text-black" >My Favorites</p>
                 <button
                     class="text-chocolate bg-transparent rounded-5 px-2 px-md-4 fs-16-14 fw-medium my-fav-connect-now-form-opener"
-                    style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;" (click)="onMutiselect(false)" *ngIf="!isMultiSelect && favProjList.length">Select Multiple</button>
+                    style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;" (click)="onMutiselect(false)" *ngIf="!isMultiSelect && favProjList.length>1">Select Multiple</button>
            <button
                     class="text-chocolate bg-transparent rounded-5 px-2 px-md-4 fs-16-14 fw-medium my-fav-connect-now-form-opener"
                     style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;" *ngIf="isMultiSelect" (click)="onMutiselect(true)">Cancel</button>
@@ -34,7 +34,7 @@
                                 <img *ngIf=" (!(data.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(data.id)" alt="" class="img-save  hover-pointer ">
                                 <!-- <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();removeFavourites(item.id)" alt="" class="img-save  hover-pointer ">
                                 -->
-                                <img *ngIf=" data.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',data.id)" alt="" class="img-save  hover-pointer ">
+                                <img *ngIf=" data.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, 'Remove Service Provider?',data.id)" alt="" class="img-save  hover-pointer ">
                              
                                
                              </div>
@@ -248,14 +248,15 @@
             <div>
                 <p class="text-black fs-28-20 fw-medium mb-4">Thank You!</p>
                 <p class="fs-16 fw-medium text-black mb-5">Your request has been sent successfully. The
-                    service provider will review your project details and get in touch with you soon. We're
+                    Service Provider will review your project details and get in touch with you soon. We're
                     excited to help bring your vision to life!</p>
                 <p class="fs-16 fw-medium text-black mb-4">What's Next? <br>
                     You'll receive a confirmation email shortly</p>
                 <p class="fs-16 fw-medium text-black mb-4">Expect a response from inweaver within 24 hours.
                 </p>
-                <p class="fs-16 fw-medium text-black">You can visit My Connections page to see who responded
+                <p class="fs-16 fw-medium text-black">You can visit My Connections page to see responses
                     to your enquiry</p>
+                     <p class="fs-16 fw-medium text-black">Should you need any support in the meantime, please reach out to us by Email - support&#64;inweaver.com | WhatsApp - +916363387505</p>
             </div>
         </div>
     </form>

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { IwFileUploadComponent } from '../../../components/iw-file-upload/iw-file-upload.component';
 
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -11,7 +12,7 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule,NgSelectModule,  NgbModule,FooterComponent],
+  imports: [CommonModule, IwFileUploadComponent,FormsModule, ReactiveFormsModule,NgSelectModule,  NgbModule,FooterComponent],
    
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
@@ -22,9 +23,8 @@ export class ProfileComponent {
     const validationObj = this.countryValidation1.find(obj => obj[code]);
     return validationObj ? validationObj[code].maxLength : 10;
   }
-  // Prevent typing more than maxLength and non-numeric characters
+  // Prevent typing more than maxLength and non-numeric characters for mobile number
   onMobileNumberInput(event: any) {
-    
     const code = this.profileForm.get('mobileCode')?.value;
     const validationObj = this.countryValidation1.find(obj => obj[code]);
     const maxLength = validationObj ? validationObj[code].maxLength : 10;
@@ -39,6 +39,24 @@ export class ProfileComponent {
     }
     event.target.value = filtered;
     this.profileForm.get('mobileNumber')?.setValue(filtered, { emitEvent: false });
+  }
+
+  // Prevent typing more than maxLength and non-numeric characters for whatsapp number
+  onWhatsappNumberInput(event: any) {
+    const code = this.profileForm.get('whatsappCode')?.value;
+    const validationObj = this.countryValidation1.find(obj => obj[code]);
+    const maxLength = validationObj ? validationObj[code].maxLength : 10;
+    let value = event.target.value;
+    // Remove non-numeric characters and enforce maxLength
+    let filtered = '';
+    for (let i = 0; i < value.length && filtered.length < maxLength; i++) {
+      const char = value.charAt(i);
+      if (char >= '0' && char <= '9') {
+        filtered += char;
+      }
+    }
+    event.target.value = filtered;
+    this.profileForm.get('whatsappNumber')?.setValue(filtered, { emitEvent: false });
   }
   dropdownVisible = false;
   isProfileEditEnabled = false;
@@ -67,7 +85,7 @@ export class ProfileComponent {
       fullName: new FormControl({ value: '', disabled: true }, []),
       mobileCode: new FormControl({ value: this.selectedMobileCode, disabled: true }, []),
       mobileNumber: new FormControl({ value: '', disabled: true }, []),
-      email: new FormControl({ value: '', disabled: true }, []),
+      email: new FormControl({ value: '', disabled: true }, [Validators.pattern('[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]),
       whatsappCode: new FormControl({ value: this.selectedWhatsappCode, disabled: true }, []),
       whatsappNumber: new FormControl({ value: '', disabled: true }, []),
     });
@@ -83,7 +101,10 @@ export class ProfileComponent {
     this.getProfileData();
     document.addEventListener('click', this.handleDocumentClick.bind(this));
   }
-mobileDropdownClick(event: MouseEvent) {
+  onImageupload(event: any) {
+    // Handle image upload logic here
+  }
+  mobileDropdownClick(event: MouseEvent) {
   event.stopPropagation();
   if (!this.isMobileDropdownOpen) {
     this.isWhatsappDropdownOpen = false;
@@ -114,12 +135,15 @@ mobileDropdownClick(event: MouseEvent) {
           
           if (response.email) {
             this.profileForm.get('email')?.setValue(response.email);
-            this.profileForm.get('email')?.setValidators([Validators.required]);
+            this.profileForm.get('email')?.setValidators([
+              Validators.required,
+              Validators.email,
+              Validators.pattern('[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')
+            ]);
             this.profileForm.get('email')?.updateValueAndValidity();
           }
           if (response.phoneNumber) {
             this.profileForm.get('mobileNumber')?.setValue(response.phoneNumber);
-            this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
             // Always apply correct validators for mobile number
             const code = this.profileForm.get('mobileCode')?.value;
             this.setMobileNumberValidators(code);
@@ -202,6 +226,7 @@ setMobileNumberValidators(code: string) {
       // Use regex to enforce exact length and numeric-only
       const exactLengthPattern = `^[0-9]{${rules.maxLength}}$`;
       this.profileForm.get('mobileNumber')?.setValidators([
+        Validators.required,
         Validators.pattern(exactLengthPattern)
       ]);
       this.profileForm.get('mobileNumber')?.updateValueAndValidity();

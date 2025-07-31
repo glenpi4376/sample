@@ -16,7 +16,12 @@ import { SharedStateService } from '../../../services/shared-state.service';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-
+interface Project {
+  projectName: string;
+  projInfo: {budget:string,
+          contactPermission:any,countryCode:string,privacyPolicyAgreement:any,
+        projectType:string,whatsAppNumber:string,zipCode:string};
+}
 export class RequestPayLoadFormat {
   api!: string;
   payLoad?: object;
@@ -42,12 +47,14 @@ taglineDescription!: string;
 avgresponsetime!: string;
 starRating!: number;
 stakeHolderTypeId!:string;
+  showSuccess=false
 id:any;
 rating5!:any;
 rating4!:any;
 rating3!:any;
 rating2!:any;
 rating1!:any;
+isCreateLinkSelected = false;
   featuredProjects!: any[];
   whyChooseUs!: any[];
   reviews!: any[];
@@ -101,6 +108,7 @@ readMoreTitle:any;
 readMoreRating:any; 
 showreellink:any;
 isLoggedIn=false;
+isCreateLinkSelected = false;
 currentUrl:any;
 cardTitle:any = '';
 connProjList: any[]=[];
@@ -114,16 +122,18 @@ countryValidation1:any[] = [
 // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
 ]
 dropdownVisible=false;
-formData = {
-  projectName: '',
-  pincode: '',
-  projectType: 'residential',
-  countryCode: '+91',
-  whatsappNumber: '',
-  permission: false,
-  privacyPolicy: false
-};
+ formData = {
+    projectName: '',
+    zipCode: '',
+    projectType: 'residential',
+    budget: 'Up to 25 Lacs',
+    countryCode: '+91',
+    whatsappNumber: '',
+    permission: false,
+    privacyPolicy: false
+  };
 mobileNumber:any;
+  projectList:Project[]=[]
 selectedCountryCodeVal:any=''
 taglineDescription:any = '';
 avgresponsetime:any = '';
@@ -189,6 +199,8 @@ starRating:any = '';
     addFavProjectName:any=''
      existingProjAndCreatenew=false
     isCardFav=false
+    favProjList=[]; 
+    showSuccess=false
  selectedFavId:any;
   private appComponent: AppComponent;
   public baseUrl = environment.baseUrl;
@@ -238,17 +250,107 @@ starRating:any = '';
   this.shareUrl = encodeURIComponent(this.currentUrl);
   this.appComponent = this.injector.get(AppComponent);
   this.connectForm = this.fb.group({
-    projectName: ['', Validators.required],
-    pincode: ['', [Validators.required, Validators.pattern('^\\d{6}$')]],
-    projectType: ['residential', Validators.required],
-    countryCode: ['+91', Validators.required],
-    whatsappNumber: ['', [Validators.required, Validators.pattern('^\\d{10}$')]],
-    permission: [false, Validators.requiredTrue],
-    privacyPolicy: [false, Validators.requiredTrue],
-  });
+  projectName: ['', Validators.required],
+  zipCode: [{value: '', disabled: !this.isCreateLinkSelected}, [Validators.required, Validators.pattern('^\\d{6}$')]],
+  projectType: [{value: '', disabled: !this.isCreateLinkSelected}, Validators.required],
+  budget: [{value: '', disabled: !this.isCreateLinkSelected}, Validators.required],
+  countryCode: [{value: '+91', disabled: !this.isCreateLinkSelected}, Validators.required],
+  whatsappNumber: [{value: '', disabled: !this.isCreateLinkSelected}, [Validators.required, Validators.pattern('^\\d{10}$')]],
+  permission: [false, Validators.requiredTrue],
+  privacyPolicy: [false, Validators.requiredTrue],
+});
   this.updateDisplayUrl();
 }  
+ setBudget(val: string) {
+    this.formData.budget = val;
+    this.onFormFieldChange();
+  }
+   validateForm() {
+    const projectNameValid = this.formData.projectName.trim() !== '';
+    const zipCodeValid = this.formData.zipCode.length === 6;
+    const budgetValid = this.formData.budget.trim() !== '';
+    const countryCodeValid = Boolean(this.selectedCountryCodeVal && this.selectedCountryCodeVal.trim() !== '');
 
+    // WhatsApp validation based on country code
+    let whatsappValid = false;
+    const countryValidation = this.countryValidation1.find(obj => obj[this.selectedCountryCodeVal]);
+    if (countryValidation) {
+      const { minLength, maxLength } = countryValidation[this.selectedCountryCodeVal];
+      const whatsappStr = this.formData.whatsappNumber;
+      whatsappValid = whatsappStr.length >= minLength && whatsappStr.length <= maxLength;
+    }
+
+    const permissionValid = this.formData.permission === true;
+    const privacyValid = this.formData.privacyPolicy === true;
+
+    this.isFormValid = projectNameValid && zipCodeValid && budgetValid && countryCodeValid && whatsappValid && permissionValid && privacyValid;
+  }
+    onProjectSelect(selectedProjectName: any) {
+  const projInfo:any = this.projectList.find(p => p.projectName === selectedProjectName.projectName);
+ 
+  if (projInfo) {
+    this.connectForm.patchValue({
+      projectName: projInfo.projectName,
+      zipCode: projInfo.projInfo.zipCode,
+      projectType: projInfo.projInfo.projectType,
+      budget: projInfo.projInfo.budget,
+      whatsappNumber: projInfo.projInfo.whatsAppNumber,
+      countryCode: projInfo.projInfo.countryCode
+    });
+  }
+}
+    onFormFieldChange() {
+    this.validateForm();
+    console.log('Current formData:', this.formData);
+  }
+   onCreateLinkClick() {
+    this.isCreateLinkSelected = !this.isCreateLinkSelected;
+    console.log('Create Link clicked, state:', this.isCreateLinkSelected);
+    
+    // Clear checkboxes regardless of state change
+    this.connectForm.get('permission')?.setValue(false);
+    this.connectForm.get('privacyPolicy')?.setValue(false);
+    this.formData.permission = false;
+    this.formData.privacyPolicy = false;
+    
+    // Enable/disable form controls based on state
+    if (this.isCreateLinkSelected) {
+      // Enable all form controls except checkboxes
+      this.connectForm.get('zipCode')?.enable();
+      this.connectForm.get('projectType')?.enable();
+      this.connectForm.get('budget')?.enable();
+      this.connectForm.get('whatsappNumber')?.enable();
+      this.connectForm.get('countryCode')?.enable();
+      
+      // Clear project name and WhatsApp number
+      this.connectForm.get('projectName')?.setValue('');
+      this.connectForm.get('whatsappNumber')?.setValue('');
+      
+      // Reset dropdowns to first values
+      this.connectForm.get('projectType')?.setValue('residential');
+      this.connectForm.get('budget')?.setValue('Up to 25 Lacs');
+      this.connectForm.get('countryCode')?.setValue('+91');
+      
+      // Update formData for consistency
+      this.formData.projectName = '';
+      this.formData.whatsappNumber = '';
+      this.formData.projectType = 'residential';
+      this.formData.budget = 'Up to 25 Lacs';
+      this.formData.countryCode = '+91';
+      
+    } else {
+      // Disable form controls except project name and checkboxes
+      this.connectForm.get('zipCode')?.disable();
+      this.connectForm.get('projectType')?.disable();
+      this.connectForm.get('budget')?.disable();
+      this.connectForm.get('whatsappNumber')?.disable();
+      this.connectForm.get('countryCode')?.disable();
+      
+      // Clear project name to show placeholder in dropdown
+      this.connectForm.get('projectName')?.setValue('');
+      this.formData.projectName = '';
+    }
+  }
 private setCssVariables() {
   // Log the CSS variables being set
   console.log('Setting CSS variables with URLs:', {
@@ -274,7 +376,9 @@ ngOnInit(): void {
   
   // Initialize Facebook SDK
   this.initializeFacebookSDK();
-  this.getConnProjects()
+this.getfavProjects()
+    this.getValidationData("+91")
+    this.getConnProjects()
   // Get category ID from URL query parameters
   this.activatedRoute.queryParams.subscribe(params => {
     this.categoryid = params['id'];
@@ -306,6 +410,10 @@ ngOnInit(): void {
   // Load Swiper scripts
   this.loadSwiperScripts();
 }
+  gotoMyConnections() {
+    this.appComponent.closeSideOverlay();
+    this.router.navigate(['/home/my-connections']);
+  }
 readMoreClick(review:any,title:any,rating:any,body: TemplateRef<any>,footer: TemplateRef<any>,header:any){
   
   this.readMoreReview=review
@@ -425,37 +533,38 @@ allowOnlyNumbers(event: KeyboardEvent): boolean {
   }
   return true;
 }
-getConnProjects() {
+  getConnProjects() {
     
-  try {
-    let payLoad: any = {};
+    try {
+      let payLoad: any = {};
+      
+      const request: RequestPayLoadFormat = {
+        api: 'GET_CONNECTIONS',
+        method: 'get',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+      };
+      this.projectList=[]
+      console.log('Request before API_REQUEST:', request);
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+       if(response){
+        let dataList:any[]=[]
     
-    const request: RequestPayLoadFormat = {
-      api: 'GET_FAV_FAV',
-      method: 'get',
-      type: 'API',
-      loader: true,
-      payLoad: payLoad,
-      hideErrorMessage: false,
-      requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
-    };
- 
-    console.log('Request before API_REQUEST:', request);
-    this.http.API_REQUEST(request).subscribe((response: any) => {
-     if(response){
-      let dataList:any[]=[]
-      console.log(response)
-      response.forEach((item:any)=>{
-        if(dataList.length<4){
-        dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
-        }
-      })
-      this.connProjList=response
-      console.log(this.connProjList)
-     }
-    })
-  } catch (error) { console.error(error) }
-}
+        console.log(response)
+        response.forEach((item:any)=>{
+          
+
+         dataList.push({projectName:item.projectName,projInfo:{budget:item.budget,
+          contactPermission:item.contactPermission,countryCode:item.countryCode,privacyPolicyAgreement:item.privacyPolicyAgreement,
+        projectType:item.projectType,whatsAppNumber:item.whatsAppNumber,zipCode:item.zipCode}})
+        })
+     this.projectList=dataList
+      }})
+    } catch (error) { console.error(error) }
+  }
 loginClick(){
     this.closeOverLay()
     this.router.navigate(['/mobile-signin/signin']);
@@ -1018,18 +1127,35 @@ onViewAllReviewClick(){
     }
   }
   addconnection(){
-
+    
+    let isprojectadded = false;
+    let addedProjList: string[] = [];
+    
+   
+  this.favProjList.forEach((item:any)=>{
+      if(item.id==this.categoryid){
+        if(item.projectNames.includes(this.connectForm.get('projectName')?.value)){
+  isprojectadded=true
+  addedProjList.push(item.cardTitle)
+        }
+      
+      }})
+  if(!isprojectadded)
+  {
     try {
       let payLoad: any = {
         projectName: this.connectForm.get('projectName')?.value,
-        zipCode: this.connectForm.get('pincode')?.value,
+        zipCode: this.connectForm.get('zipCode')?.value,
         projectType: this.connectForm.get('projectType')?.value,
-        whatsappNumber: this.connectForm.get('countryCode')?.value + this.connectForm.get('whatsappNumber')?.value,
+        budget: this.connectForm.get('budget')?.value,
+        countrycode:this.connectForm.get('countryCode')?.value ,
+        whatsappNumber: this.connectForm.get('whatsappNumber')?.value,
         contactPermission: this.connectForm.get('permission')?.value,
         privacyPolicyAgreement: this.connectForm.get('privacyPolicy')?.value,
         isFavourite: true,
         stakeholderList: [this.categoryid]
       };
+      
       
       console.log(payLoad)
       const request: RequestPayLoadFormat = {
@@ -1042,21 +1168,103 @@ onViewAllReviewClick(){
         requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
       };
       console.log('Request before API_REQUEST:', request);
-      this.http.API_REQUEST(request).subscribe((response: any) => {
-       if(response){
-        let dataList:any[]=[]
-        console.log(response)
-        response.forEach((item:any)=>{
-          if(dataList.length<4){
-          dataList.push({id:item.id,name:item.projectName,stakeHolderIds:item.stakeHolderIds[0]})
+      try {
+        this.http.API_REQUEST(request).subscribe(
+          (response: any) => {
+            this.getfavProjects();
+            
+            if (typeof response === 'string') {
+              // Handle string response (success message or error)
+              this.showSuccess = true;
+              alert(response); // Or use your toast service if available
+              return;
+            }
+            if (response && typeof response === 'object' && response.status && response.status >= 400) {
+              // Handle error object returned from API_REQUEST (e.g., 400)
+              this.appComponent.showCustomToast(response.message || 'An error occurred.', 'danger');
+              return;
+            }
+            if (response) {
+              this.appComponent.showCustomToast('Connection added successfully', 'success');
+              let dataList: any[] = [];
+              console.log(response);
+              this.showSuccess = true;
+              // If you expect an array/object, handle here
+              // response.forEach((item: any) => {
+              //   if (dataList.length < 4) {
+              //     dataList.push({ id: item.id, name: item.projectName, stakeHolderIds: item.stakeHolderIds[0] })
+              //   }
+              // })
+            }
+          },
+          (error: any) => {
+            
+            // Handle 401 Unauthorized error (custom error thrown from API_REQUEST)
+            if (error && error.status === 401) {
+              this.appComponent.showCustomToast('Session expired. Please sign in again.', 'danger');
+              // Call logout from the service
+              if (this.http && typeof this.http.logout === 'function') {
+                this.http.logout();
+              } else if ((this as any).logout) {
+                (this as any).logout();
+              }
+              return;
+            }
+            // Catch and handle UnsubscriptionError or any other error
+            console.error('API_REQUEST subscription error:', error);
+            if (error && error.name === 'UnsubscriptionError') {
+              this.appComponent.showCustomToast('A subscription error occurred. Please try again.', 'danger');
+            } else if (error && error.message) {
+              this.appComponent.showCustomToast(error.message, 'danger');
+            } else {
+              this.appComponent.showCustomToast('An unexpected error occurred. Please try again.', 'danger');
+            }
           }
-        })
-       }
-      })
+        );
+      } catch (error) {
+        // Catch synchronous errors
+        console.error('addconnection() outer error:', error);
+        this.appComponent.showCustomToast('An unexpected error occurred. Please try again.', 'danger');
+      }
     } catch (error) { console.error(error) }
+  }else{
+     this.appComponent.showCustomToast(addedProjList.join(', ') + ' already added to ' + this.connectForm.get('projectName')?.value, 'danger');
   
+    // this.appComponent.closeModal();
+  }
+    
       
   }
+    getfavProjects() {
+      
+      try {
+        let payLoad: any = {};
+        
+        const request: RequestPayLoadFormat = {
+          api: 'GET_FAV_FAV',
+          method: 'get',
+          type: 'API',
+          loader: true,
+          payLoad: payLoad,
+          hideErrorMessage: false,
+          requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+        };
+     
+        console.log('Request before API_REQUEST:', request);
+        this.http.API_REQUEST(request).subscribe((response: any) => {
+         if(response){
+          let dataList:any[]=[]
+       
+          response.stakeHolderCards.forEach((item:any)=>{
+               console.log(item)
+          })
+          this.favProjList=response.stakeHolderCards
+          console.log(this.favProjList)
+         
+         }
+        })
+      } catch (error) { console.error(error) }
+    }
   getConnections() {
     
     try {

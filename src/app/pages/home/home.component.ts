@@ -149,7 +149,9 @@ searchLabel=''
       this.router.navigate(['/home/profile']);
     }
   }
-
+gotoProfile() {
+  this.router.navigate(['/home/profile']);
+}
 // @HostListener('document:click', ['$event'])
 // handleOutsideClick(event: MouseEvent): void {
 //   

@@ -1,6 +1,6 @@
 import { Injectable, TemplateRef } from '@angular/core';
 import { HttpLayerService } from './http-layer.service';
-import { BehaviorSubject, EMPTY, map, Observable, Subject, finalize, tap, catchError } from 'rxjs';
+import { BehaviorSubject, EMPTY, map, Observable, Subject, finalize, tap, catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from '../app/components/toastr/toastr.service';
 import { Config } from '../app/pages/admin/config/config';
@@ -95,26 +95,43 @@ export class CommonServiceLayerService {
       }
       return this.http[request.method](URL, request).pipe(
         tap((res: any) => {
+          
           // This only runs for successful responses (2xx)
           if (res && res.status) {
             console.log('API response status:', res.status);
           }
         }),
         map((res: any) => {
+          
           // This only runs for successful responses (2xx)
           return res;
         }),
         catchError((error) => {
+          
           // This runs for HTTP errors (like 401, 500, etc.)
           if (error.status === 401) {
             console.log('Caught 401 Unauthorized:', error);
-            //this.toast['error'](environment.sessionInValidMessage, error.statusText, { timeOut: 3000 });
-            this.logout();
+            this.loaderService.hide();
+            // Throw a custom error for 401, handle logout/navigation in component
+            return throwError(() => ({ status: 401, message: 'Unauthorized', original: error }));
           } else {
-            console.error('API error:', error);
+            this.loaderService.hide();
+            let errObj: any = error && error.error !== undefined ? error.error : error;
+            if (typeof errObj === 'string') {
+              try {
+                errObj = JSON.parse(errObj);
+              } catch (e) {
+                errObj = { message: errObj, statusCode: error.status || 400 };
+              }
+            } else if (!errObj || typeof errObj !== 'object') {
+              errObj = { message: 'Unknown error', statusCode: error.status || 400 };
+            }
+            // Attach statusCode if missing
+            if (!errObj.statusCode && error.status) {
+              errObj.statusCode = error.status;
+            }
+            return throwError(() => errObj);
           }
-          this.loaderService.hide();
-          return EMPTY; // or throwError(error) if you want to propagate
         }),
         finalize(() => {
           // This always runs at the end

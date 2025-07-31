@@ -91,7 +91,7 @@
           <img *ngIf="isLoggedIn && (!(card.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(card.id)" alt="" class="img-save  hover-pointer ">
           <!-- <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();removeFavourites(item.id)" alt="" class="img-save  hover-pointer ">
           -->
-          <img *ngIf="isLoggedIn && card.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, '',card.id)" alt="" class="img-save  hover-pointer ">
+          <img *ngIf="isLoggedIn && card.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, 'Remove Service Provider?',card.id)" alt="" class="img-save  hover-pointer ">
        
          
           <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',card.id,card.stakeHolderTypeId,card.isFavourite)" class="img-saved  hover-pointer" alt="">
