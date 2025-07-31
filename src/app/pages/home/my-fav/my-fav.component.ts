@@ -18,6 +18,10 @@ interface Project {
           contactPermission:any,countryCode:string,privacyPolicyAgreement:any,
         projectType:string,whatsAppNumber:string,zipCode:string};
 }
+interface ProjectType {
+  label: string;
+  value: string;
+}
 @Component({
   selector: 'app-my-fav',
   standalone: true,
@@ -29,6 +33,7 @@ export class MyFavComponent implements AfterViewInit {
   @ViewChildren('swiperRef') swiperElements!: QueryList<ElementRef>;
   swiperInstances: Swiper[] = [];
   favProjList: any[]=[];
+   projTypeList: ProjectType[] = [];
   mobileNumber:any;
   selectedProjectId: string | null = null;
   selectedCardId: string | null = null;
@@ -50,18 +55,14 @@ export class MyFavComponent implements AfterViewInit {
     ]
   dropdownVisible=false;
   connProjList=[]
+  budgetList=  [ {label: 'Up to 25 Lacs', value: 'Up to 25 Lacs'},
+                    {label: '25 to 50 Lacs', value: '25 to 50 Lacs'},
+                    {label: '50 to 75 Lacs', value: '50 to 75 Lacs'},
+                    {label: '75 to 100 Lacs', value: '75 to 100 Lacs'},
+                    {label: '100+ Lacs', value: '100+ Lacs'}]
  selectedCountryCodeVal:any=''
   // Form validation properties
-  formData = {
-    projectName: '',
-    zipCode: '',
-    projectType: 'residential',
-    budget: 'Up to 25 Lacs',
-    countryCode: '+91',
-    whatsappNumber: '',
-    permission: false,
-    privacyPolicy: false
-  };
+  formData:any = {};
   addFavProjectName:any=''
   isFormValid = false;
   errorMessage: string = '';
@@ -95,6 +96,7 @@ export class MyFavComponent implements AfterViewInit {
     this.getfavProjects()
     this.getValidationData("+91")
     this.getConnProjects()
+    this.getProjectType();
   }
   getValidationData(key: string,type?:any): any {
   
@@ -245,6 +247,7 @@ export class MyFavComponent implements AfterViewInit {
     }, 100);
   }
   openCreateProject(body: TemplateRef<any>, footer: TemplateRef<any>,header:string){
+    this.showSuccess=false;
     this.showAddFavSuccess=false;
     
     if(this.selectedCardIds.length>3){
@@ -266,7 +269,43 @@ export class MyFavComponent implements AfterViewInit {
      this.getConnProjects()
     this.appComponent.openSideOverlay();
   }
-
+  getProjectType() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_PROJECT_TYPE',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+      };
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData: ProjectType[] = [];
+          response.forEach((data: any) => {
+            listData.push({ 
+              label: data.projectType, 
+              value: data.projectType 
+            });
+          });
+          
+          this.projTypeList = listData;
+           this.formData = {
+    projectName: '',
+    zipCode: '',
+    projectType: this.projTypeList[0].label, // Default to first project type option
+    budget: this.budgetList[0].label, // Default to first budget option
+    countryCode: '+91',
+    whatsappNumber: '',
+    permission: false,
+    privacyPolicy: false
+  };
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
   gotoMyConnect(){
     this.appComponent.closeSideOverlay();
     this.router.navigate(['/home/my-connections']);
@@ -279,6 +318,7 @@ export class MyFavComponent implements AfterViewInit {
 
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
  this.selectedCardIds = [];
+ this.showSuccess=false
  if (this.isMultiSelect) {
   this.selectedCards.forEach((item) =>  {
 
@@ -696,6 +736,20 @@ onCardCheckboxChange(card: any, checked: boolean, project: any) {
   }
 
   onCreateLinkClick() {
+         this.connectForm.get('projectName')?.setValue('');
+      this.connectForm.get('whatsappNumber')?.setValue('');
+      
+      // Reset dropdowns to first values
+      this.connectForm.get('projectType')?.setValue(this.projTypeList[0].value);
+      this.connectForm.get('budget')?.setValue(this.budgetList[0].value);
+      this.connectForm.get('countryCode')?.setValue('+91');
+      
+      // Update formData for consistency
+      this.formData.projectName = '';
+      this.formData.whatsappNumber = '';
+      this.formData.projectType = this.projTypeList[0].value;
+      this.formData.budget = this.budgetList[0].value;
+      this.formData.countryCode = '+91';
     this.isCreateLinkSelected = !this.isCreateLinkSelected;
     console.log('Create Link clicked, state:', this.isCreateLinkSelected);
     
@@ -719,8 +773,8 @@ onCardCheckboxChange(card: any, checked: boolean, project: any) {
       this.connectForm.get('whatsappNumber')?.setValue('');
       
       // Reset dropdowns to first values
-      this.connectForm.get('projectType')?.setValue('residential');
-      this.connectForm.get('budget')?.setValue('Up to 25 Lacs');
+      this.connectForm.get('projectType')?.setValue(this.projTypeList[0].label);
+      this.connectForm.get('budget')?.setValue(this.budgetList[0].label);
       this.connectForm.get('countryCode')?.setValue('+91');
       
       // Update formData for consistency

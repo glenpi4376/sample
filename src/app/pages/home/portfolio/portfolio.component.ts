@@ -28,6 +28,7 @@ export class RequestPayLoadFormat {
   method!: 'post' | 'get' | 'postFile'|'delete';
   loader?:boolean;
   type!: 'API' | 'JSON';
+  
   paramVal?:string;
   hideErrorMessage?:boolean;
   options?:object;
@@ -65,6 +66,10 @@ servicesOffered!: any[];
   starRatingPercentage!: string;
  
 }
+interface ProjectType {
+  label: string;
+  value: string;
+}
 @Component({
   selector: 'app-portfolio',
   standalone: true,
@@ -84,9 +89,15 @@ showAddFavSuccess:any=false;
 selectedProjectIds:any[]=[];
 prevPageno=1
 baseurl:any;
+  budgetList=  [ {label: 'Up to 25 Lacs', value: 'Up to 25 Lacs'},
+                    {label: '25 to 50 Lacs', value: '25 to 50 Lacs'},
+                    {label: '50 to 75 Lacs', value: '50 to 75 Lacs'},
+                    {label: '75 to 100 Lacs', value: '75 to 100 Lacs'},
+                    {label: '100+ Lacs', value: '100+ Lacs'}]
 stakeholderId:any;
 stakeholderName:any;
   showreelSafeUrl!: SafeResourceUrl;
+   projTypeList: ProjectType[] = [];
   outerSwiperInstance: Swiper | null = null;
   protfolioData: data = new data();
   innerSwiperInstances: Swiper[] = [];
@@ -122,16 +133,7 @@ countryValidation1:any[] = [
 // {'+971': { minLength: 12, maxLength: 12, errorMessage: 'Please enter a valid mobile number for UAE (9-12 digits)'} },
 ]
 dropdownVisible=false;
- formData = {
-    projectName: '',
-    zipCode: '',
-    projectType: 'residential',
-    budget: 'Up to 25 Lacs',
-    countryCode: '+91',
-    whatsappNumber: '',
-    permission: false,
-    privacyPolicy: false
-  };
+ formData:any = {};
 mobileNumber:any;
   projectList:Project[]=[]
 selectedCountryCodeVal:any=''
@@ -312,7 +314,20 @@ starRating:any = '';
     this.connectForm.get('privacyPolicy')?.setValue(false);
     this.formData.permission = false;
     this.formData.privacyPolicy = false;
-    
+         this.connectForm.get('projectName')?.setValue('');
+      this.connectForm.get('whatsappNumber')?.setValue('');
+      
+      // Reset dropdowns to first values
+      this.connectForm.get('projectType')?.setValue(this.projTypeList[0].value);
+      this.connectForm.get('budget')?.setValue(this.budgetList[0].value);
+      this.connectForm.get('countryCode')?.setValue('+91');
+      
+      // Update formData for consistency
+      this.formData.projectName = '';
+      this.formData.whatsappNumber = '';
+      this.formData.projectType = this.projTypeList[0].value;
+      this.formData.budget = this.budgetList[0].value;
+      this.formData.countryCode = '+91';
     // Enable/disable form controls based on state
     if (this.isCreateLinkSelected) {
       // Enable all form controls except checkboxes
@@ -323,20 +338,7 @@ starRating:any = '';
       this.connectForm.get('countryCode')?.enable();
       
       // Clear project name and WhatsApp number
-      this.connectForm.get('projectName')?.setValue('');
-      this.connectForm.get('whatsappNumber')?.setValue('');
-      
-      // Reset dropdowns to first values
-      this.connectForm.get('projectType')?.setValue('residential');
-      this.connectForm.get('budget')?.setValue('Up to 25 Lacs');
-      this.connectForm.get('countryCode')?.setValue('+91');
-      
-      // Update formData for consistency
-      this.formData.projectName = '';
-      this.formData.whatsappNumber = '';
-      this.formData.projectType = 'residential';
-      this.formData.budget = 'Up to 25 Lacs';
-      this.formData.countryCode = '+91';
+ 
       
     } else {
       // Disable form controls except project name and checkboxes
@@ -373,7 +375,7 @@ ngOnInit(): void {
   // Loader will show for 2 seconds
   // Update Open Graph meta tags
   this.updateOpenGraphMetaTags();
-  
+   this.getProjectType();
   // Initialize Facebook SDK
   this.initializeFacebookSDK();
 this.getfavProjects()
@@ -465,6 +467,43 @@ getValidationData(key: string,type?:any): any {
   this.countryCode=countryCode
   return countryCode; 
 }
+ getProjectType() {
+    try {
+      let payLoad: any = {};
+      const request: RequestPayLoadFormat = {
+        api: 'GET_PROJECT_TYPE',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false
+        , requiresAuth: false
+      };
+  
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+          let listData: ProjectType[] = [];
+          response.forEach((data: any) => {
+            listData.push({ 
+              label: data.projectType, 
+              value: data.projectType 
+            });
+          });
+          this.projTypeList = listData;
+               this.formData = {
+    projectName: '',
+    zipCode: '',
+    projectType: this.projTypeList[0].label, // Default to first project type option
+    budget: this.budgetList[0].label, // Default to first budget option
+    countryCode: '+91',
+    whatsappNumber: '',
+    permission: false,
+    privacyPolicy: false
+  };
+        }
+      });
+    } catch (error) { console.error(error) }
+  }
 submitToMyFav(){
   if (!this.addConnProjectName || this.addConnProjectName.trim() === '') {
     this.errorMessage = 'Project Name is required';

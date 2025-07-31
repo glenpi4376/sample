@@ -152,11 +152,7 @@
             <div class="d-flex flex-column mt-3">
                 <label for="new-project-type">Project Type</label>
                 <ng-select
-                  [items]="[
-                    {label: 'Residential', value: 'residential'},
-                    {label: 'Commercial', value: 'commercial'},
-                    {label: 'Other', value: 'other'}
-                  ]"
+                  [items]="projTypeList"
                   bindLabel="label"
                   bindValue="value"
                   formControlName="projectType"
@@ -171,13 +167,7 @@
             <div class="d-flex flex-column mt-3">
                 <label for="new-project-budget">Approximate Budget Range</label>
                 <ng-select
-                  [items]="[
-                    {label: 'Up to 25 Lacs', value: 'Up to 25 Lacs'},
-                    {label: '25 - 50 Lacs', value: '25 - 50 Lacs'},
-                    {label: '50 to 75 Lacs', value: '50 to 75 Lacs'},
-                    {label: '75 to 100 Lacs', value: '75 to 100 Lacs'},
-                    {label: '100+ Lacs', value: '100+ Lacs'}
-                  ]"
+                  [items]="budgetList"
                   bindLabel="label"
                   bindValue="value"
                   formControlName="budget"
