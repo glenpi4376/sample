@@ -52,10 +52,10 @@
                                     <p (click)="gotToPortfolio(data.stakeHolderCardDetail.id)" class="mb-05 fw-normal text">Location -{{data.stakeHolderCardDetail.areaDetails[0].areaName}} </p>
                                     <div class="d-flex gap-2 flex-nowrap align-items-center mt-2">
                                         <p class="fs-16-14 fw-normal mb-0">Status </p>
-                                        <p class="fs-12 fw-normal bg-yellow p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Pending'">Invite Sent</p>
-                                        <p class="fs-12 fw-normal bg-green p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Accepted'">Invite Accepted</p>
-                                        <p class="fs-12 fw-normal bg-parrotGreen p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Connected'">Connected</p>
-                                        <p class="fs-12 fw-normal bg-brightRed p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatus=='Regreted'">Invite Regreted</p>
+                                        <p class="fs-12 fw-normal bg-yellow p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatusId==1">Invite Sent</p>
+                                        <p class="fs-12 fw-normal bg-green p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatusId==2">Invite Accepted</p>
+                                        <p class="fs-12 fw-normal bg-parrotGreen p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatusId==3">Connected</p>
+                                        <p class="fs-12 fw-normal bg-brightRed p-2 rounded-2 mb-0 ms-3" *ngIf="data.connectionStatusId==4">Invite Regreted</p>
                                     </div>
                                 </div>
                             </div>

@@ -37,6 +37,11 @@ export class AppComponent {
   showLoader = false;
 
   closeOverlay() {
+
+     this.headerTpl;
+  this.panelClassTpl= null;
+  this.bodyTpl=null;
+  this.footerTpl = null;
     this.isSideOverlayOpen=false
     this.overlayService.closeOverlay();
       setTimeout(() => {
@@ -46,10 +51,13 @@ export class AppComponent {
     }, this.animationDuration);
   }
   constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService, private modalService: NgbModal, private loaderService: LoaderServiceService) {
-  this.overlayService.header$.subscribe((tpl) => (this.headerTpl = tpl));
-  this.overlayService.body$.subscribe((tpl) => (this.bodyTpl = tpl));
-  this.overlayService.footer$.subscribe((tpl) => (this.footerTpl = tpl));
-  this.overlayService.panelClass$.subscribe((tpl) => (this.panelClassTpl = tpl));
+  this.overlayService.header$.subscribe((tpl) => {
+    
+       this.headerTpl = tpl === '' ? null : tpl;
+});
+  this.overlayService.body$.subscribe((tpl) => {this.bodyTpl = tpl? tpl : null});
+  this.overlayService.footer$.subscribe((tpl) => {this.footerTpl = tpl? tpl : null});
+  this.overlayService.panelClass$.subscribe((tpl) => {this.panelClassTpl = tpl? tpl : null});
   // Subscribe to loader state
   this.loaderService.loaderState.subscribe((state: LoaderState) => {
     this.showLoader = state.show;

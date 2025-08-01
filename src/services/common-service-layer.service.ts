@@ -7,7 +7,6 @@ import { Config } from '../app/pages/admin/config/config';
 import { environment } from '../environments/environment';
 import { LoaderServiceService } from '../app/components/loader/loader-service.service';
 
-
 export class RequestPayLoadFormat{
   api!: string;
   payLoad?:object;
@@ -27,43 +26,53 @@ interface OverlayContent {
   body: TemplateRef<any>;
   footer?: TemplateRef<any>;
 }
+
 @Injectable({
   providedIn: 'root'
 })
-
 export class CommonServiceLayerService {
   constructor(
     private http: HttpLayerService,
     private router: Router,
-   // public sharedService: SharedService,
+    // public sharedService: SharedService,
     private toast: ToastrService,
     private loaderService:LoaderServiceService
   ) {}
-    private header = new Subject<String>();
-  private body = new Subject<TemplateRef<any>>();
-  private footer = new Subject<TemplateRef<any>>();
-  private panelClass = new Subject<String>();
+
+  // Use BehaviorSubject for state management, initializing with null
+  private header = new BehaviorSubject<String | null>(null);
+  private body = new BehaviorSubject<TemplateRef<any> | null>(null);
+  private footer = new BehaviorSubject<TemplateRef<any> | null>(null);
+  private panelClass = new BehaviorSubject<String | null>(null);
 
   header$ = this.header.asObservable();
   body$ = this.body.asObservable();
   footer$ = this.footer.asObservable();
- panelClass$ = this.panelClass.asObservable();
+  panelClass$ = this.panelClass.asObservable();
+
   setOverlayTemplates({
     header,
     body,
     footer,
     panelClass
   }: {
-    header?: String;
-    body?: TemplateRef<any>;
-    footer?: TemplateRef<any>;
-    panelClass?:String;
+    header?: String| null;
+    body?: TemplateRef<any>| null;
+    footer?: TemplateRef<any>| null;
+    panelClass?:String| null;
   }) {
-    if (header) this.header.next(header);
-    if (body) this.body.next(body);
-    if (footer) this.footer.next(footer);
-    if (panelClass) this.panelClass.next(panelClass);
+    // The previous bug was here. We should always emit a value, even if it's null,
+    // to clear the previous state. The `if (header)` check was preventing this.
+    // By simply calling `next`, we correctly handle null, undefined, or an empty string.
+    this.header.next(header || null);
+    this.body.next(body || null);
+    this.footer.next(footer || null);
+    this.panelClass.next(panelClass || null);
   }
+
+  // NOTE: The rest of the service methods remain unchanged from your original code.
+  // It's good practice to keep them for context, but the fix is in setOverlayTemplates.
+
   private contentSource = new BehaviorSubject<OverlayContent | null>(null);
   content$ = this.contentSource.asObservable();
 
@@ -74,6 +83,7 @@ export class CommonServiceLayerService {
   closeOverlay() {
     this.contentSource.next(null);
   }
+
   API_REQUEST(request: RequestPayLoadFormat): Observable<any> {
     
     try {
@@ -145,8 +155,6 @@ export class CommonServiceLayerService {
       return EMPTY;
     }
   }
-
-
 
   public logout(): void {
     

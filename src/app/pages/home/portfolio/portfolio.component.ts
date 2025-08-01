@@ -1342,6 +1342,7 @@ onViewAllReviewClick(){
     this.errorMessage = '';
   }
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
+ this.showSuccess=false;
  
     this.overlayService.setOverlayTemplates({
       body,

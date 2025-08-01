@@ -102,6 +102,10 @@ export class ProfileComponent {
     document.addEventListener('click', this.handleDocumentClick.bind(this));
   }
   onImageupload(event: any) {
+    console.log('Image uploaded:', event);
+    console.log(event)
+    var formData = new FormData();
+    formData.append('file', event.target.files[0]);
     // Handle image upload logic here
   }
   mobileDropdownClick(event: MouseEvent) {

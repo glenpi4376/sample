@@ -318,6 +318,7 @@ export class MyFavComponent implements AfterViewInit {
 
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
  this.selectedCardIds = [];
+ this.resetForm();
  this.showSuccess=false
  if (this.isMultiSelect) {
   this.selectedCards.forEach((item) =>  {
@@ -552,15 +553,18 @@ if(!isprojectadded)
     console.log('Request before API_REQUEST:', request);
     try {
       this.http.API_REQUEST(request).subscribe(
+     
         (response: any) => {
+             
           this.getfavProjects();
           
-          if (typeof response === 'string') {
+          if (response.statusCode === 205) {
             // Handle string response (success message or error)
-            this.showSuccess = true;
-            alert(response); // Or use your toast service if available
+
+             this.appComponent.showCustomToast(response.message, 'danger');
             return;
-          }
+          }else if (response.statusCode === 203) {}
+          this.showSuccess=true;
           if (response && typeof response === 'object' && response.status && response.status >= 400) {
             // Handle error object returned from API_REQUEST (e.g., 400)
             this.appComponent.showCustomToast(response.message || 'An error occurred.', 'danger');
@@ -734,8 +738,19 @@ onCardCheckboxChange(card: any, checked: boolean, project: any) {
     this.formData.budget = val;
     this.onFormFieldChange();
   }
-
+resetForm(){
+  this.connectForm.reset();
+  this.formData = {
+    projectName:this.projectNames[0], // Default to first project name
+    whatsappNumber: '',
+    projectType: this.projTypeList[0].value,
+    budget: this.budgetList[0].value,
+    countryCode: '+91',
+    zipCode: '+91'
+  };
+}
   onCreateLinkClick() {
+    
          this.connectForm.get('projectName')?.setValue('');
       this.connectForm.get('whatsappNumber')?.setValue('');
       

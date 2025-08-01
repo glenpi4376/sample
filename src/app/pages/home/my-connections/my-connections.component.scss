@@ -194,44 +194,67 @@ body, html {
   justify-content: flex-start;
 }
 
-.my-fav-card {
-  flex: 0 0 calc(33.333% - 2rem);
-  max-width: 400px;
-  min-width: 400px;
-  margin-bottom: 2rem;
-  margin-left: 0;
-  margin-right: 0;
-}
-
-@media (max-width: 991.98px) {
-  .my-fav-card {
-    flex: 0 0 calc(50% - 1.5rem);
-    max-width: 380px;
+  .my-fav-card{
+      max-width: 380px;
+      max-height: 430px;
+      position: relative;
   }
-}
-
-@media (max-width: 767.98px) {
-  .my-fav-cards-row {
-    justify-content: center;
-    padding-left: 1rem;
-    padding-right: 1rem;
+  .card-more-options{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    scale: .9;
   }
-  .my-fav-card {
-    flex: 0 0 100%;
-    max-width: 380px;
-    margin-left: auto;
-    margin-right: auto;
+  
+  .swiper{
+    min-height: 211px !important;
+    max-height: 211px !important;
+    height: 211px !important;
+  }   
+  
+  .swiper-wrapper,
+  .swiper-slide {
+    height: 100%;
   }
-}
-
-// Sticky project header bar (adjust selector as needed)
-// .project-header-sticky, .bg-lightbrown2 {
-//   position: sticky;
-//   top: 0;
-//   z-index: 20;
-//   background: #fff;
-//   }
-
+  
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }   
+  
+  .my-fav-connect-now-form input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    min-width: 25px !important;
+    min-height: 25px !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+  }
+  
+  .my-fav-connect-now-form input[type="checkbox"]:not(:checked) {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
+  
+  .my-fav-connect-now-form input[type="checkbox"]:checked {
+    background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-color: transparent;
+  }
 .connect-form-input {
   padding: 6px 10px !important;
   border-radius: 5px !important;
@@ -248,6 +271,62 @@ body, html {
   box-shadow: none !important;
 }
 
+.my-fav-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 380px);
+  gap: 20px;
+  justify-content: center;
+}
+
+.my-fav-card {
+  width: 380px;
+  min-width: 380px;
+  max-width: 380px;
+  margin-bottom: 24px;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .my-fav-cards-row {
+    grid-template-columns: repeat(2, 380px);
+  }
+}
+
+@media (max-width: 900px) {
+  .my-fav-cards-row {
+    grid-template-columns: 380px;
+    justify-content: center;
+  }
+  .my-fav-card {
+    width: 380px;
+    min-width: 380px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 1100px) {
+  .my-fav-cards-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .my-fav-cards-row {
+    display: grid;
+    grid-template-columns: 380px;
+    justify-content: center;
+  }
+  .my-fav-card {
+    width: 380px;
+    min-width: 380px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 // Override global number input styles
 .connect-form-input[type="number"] {
   border: 2px solid gray !important;
