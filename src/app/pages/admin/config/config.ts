@@ -38,6 +38,7 @@
           GET_PORTFOLIO_DETAILS: Config.BASE_POINT_API +'Config/StakeHolder/Get',
           GET_SERVICES_OFFERED: Config.BASE_POINT_API +'Config/ServicesOffered/List',
           ADD_STAKEHOLDER: Config.BASE_POINT_API + 'Moderator/StakeHolder/Add',
+           UPDATE_PROFILE: Config.BASE_POINT_API + 'Account/UpdateProfile',
           GET_STATE: Config.BASE_POINT_API + 'Config/Location/State/List/',
           GET_CITY: Config.BASE_POINT_API + 'Config/Location/City/List/',
           GET_SERVICE_PROVIDER: Config.BASE_POINT_API + 'Config/StakeHolderType/Get',

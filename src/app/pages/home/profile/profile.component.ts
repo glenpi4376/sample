@@ -260,19 +260,59 @@ setMobileNumberValidators(code: string) {
       });
       return;
     }else{
+      debugger;
     if(this.ismobileLogin){
       if(this.loginMobile!==this.profileForm.get('mobileNumber')?.value){
         this.isloginValueChanged=true
         this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
+    }else{
+ this.isloginValueChanged=false
+this.onUpdateProfile();
     }
-  }else if(this.loginEmail!==this.profileForm.get('email')?.value){
+  }else if((!this.ismobileLogin)){
+    if(this.loginEmail!==this.profileForm.get('email')?.value){
      this.isloginValueChanged=true
     console.log('Profile Form Values:', this.profileForm);
   }else{
     this.isloginValueChanged=false
+this.onUpdateProfile();
   }
 }
 }
+}
+ onUpdateProfile() {
+  debugger;
+    try {
+      let payLoad: any = {};
+      
+ payLoad={ id: localStorage.getItem('user_id'),
+  userName: this.profileForm.get('fullName')?.value,
+  phoneCountryCode: this.profileForm.get('mobileCode')?.value,
+  phoneNumber: this.profileForm.get('mobileNumber')?.value,
+  whatsAppCountryCode: this.profileForm.get('whatsappCode')?.value,
+  whatsAppNumber: this.profileForm.get('whatsappNumber')?.value,
+  email: this.profileForm.get('email')?.value,
+ }
+
+      const request: RequestPayLoadFormat = {
+        api: 'UPDATE_PROFILE',
+        method: 'post',
+        type: 'API',
+        loader: true,
+        payLoad: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+      };
+
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if (response) {
+       
+          
+        
+        } 
+      })
+    } catch (error) { console.error(error) }
+  }
 verifyLoginDetails() {
   if (this.isloginValueChanged) {
     // Logic to verify login details
