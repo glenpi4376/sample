@@ -260,7 +260,7 @@ setMobileNumberValidators(code: string) {
       });
       return;
     }else{
-      debugger;
+      
     if(this.ismobileLogin){
       if(this.loginMobile!==this.profileForm.get('mobileNumber')?.value){
         this.isloginValueChanged=true
@@ -281,7 +281,7 @@ this.onUpdateProfile();
 }
 }
  onUpdateProfile() {
-  debugger;
+  
     try {
       let payLoad: any = {};
       
