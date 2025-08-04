@@ -374,7 +374,7 @@ setPinCodeValidator(): void {
   setRating(rating: number): void {
     const ratingsArray = this.filterForm.get('ratings') as FormArray;
     const ratingIndex = ratingsArray.value.indexOf(rating);
-    debugger
+    
     if (ratingIndex === -1) {
       // Add rating if not already selected
       ratingsArray.push(this.fb.control(rating));
@@ -603,6 +603,8 @@ gotToPortfolio(categoryid:any){
     this.router.navigate(['/home/portfolio'], { 
       queryParams: { 
         id: categoryid,
+        categoryName:  this.categoryName,
+        categoryId: this.categoryId,
         page:2
       }
     });

@@ -57,7 +57,9 @@ export class HomeComponent implements OnInit {
     { image: '../../../assets/images/architect.svg' },
     { image: '../../../assets/images/int_designer.svg' },
   ];
-
+  gotoSpDashboard(){
+    this.router.navigate(['/home/service_provider_dashboard']);
+  }
   onSlideRangeChange(indexes: number[] | void): void {
     this.slidesChangeMessage = `Slides have been switched: ${indexes}`;
   }
@@ -109,8 +111,9 @@ searchLabel=''
   @ViewChild('categoryPanelTemplate') categoryPanelTemplate!: TemplateRef<any>;
 @ViewChild('accountContainer', { static: false }) accountContainerRef!: ElementRef;
   showFooter = false;
-
+userType:any=''
   ngOnInit(): void {
+    this.userType=localStorage.getItem('user_type')
         document.addEventListener('click', this.closeDropdownOnOutsideClick.bind(this));
     this.isLoggedin=(localStorage.getItem('isLoggedin')=='true')?true:false;
     this.categoryChunks = this.chunkCategories(this.categoryList, 2);
@@ -127,6 +130,7 @@ searchLabel=''
       this.cdRef.markForCheck();
     });
   }
+
   getObjectKeys(obj: any){
 
     console.log(obj)

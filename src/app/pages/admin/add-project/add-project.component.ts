@@ -104,6 +104,9 @@ ratingOptions = [
   { value: '5', id: '5' }
 ];
 selectedRating: Array<any> = [];
+selectedReviewRating1: Array<any> = [];
+selectedReviewRating2: Array<any> = [];
+selectedReviewRating3: Array<any> = [];
 selectedProjectTypes: string[] = [];
 
 constructor(private fb: FormBuilder,private http: CommonServiceLayerService, private toasterService: ToasterService) {
@@ -168,6 +171,18 @@ constructor(private fb: FormBuilder,private http: CommonServiceLayerService, pri
         cardImage3:[''],
         cardImage4:[''],
         cardImage5:[''],
+        // Review Section 1
+        reviewRating1: ['', Validators.required],
+        reviewTitle1: ['', Validators.required],
+        reviewDescription1: ['', [Validators.required, Validators.maxLength(500)]],
+        // Review Section 2
+        reviewRating2: ['', Validators.required],
+        reviewTitle2: ['', Validators.required],
+        reviewDescription2: ['', [Validators.required, Validators.maxLength(500)]],
+        // Review Section 3
+        reviewRating3: ['', Validators.required],
+        reviewTitle3: ['', Validators.required],
+        reviewDescription3: ['', [Validators.required, Validators.maxLength(500)]],
         projects:this.fb.array([]),
       })}
  ngOnInit(): void {
@@ -439,6 +454,24 @@ onFormSubmit(): void {
       // projectType:['Commercial'],
       style:["Contemporary"],
       starRating: parseInt(this.projectForm.controls['rating'].value)? parseInt(this.projectForm.controls['rating'].value):0,
+      // Reviews data
+      reviews: [
+        {
+          rating: parseInt(this.projectForm.controls['reviewRating1'].value),
+          title: this.projectForm.controls['reviewTitle1'].value,
+          description: this.projectForm.controls['reviewDescription1'].value
+        },
+        {
+          rating: parseInt(this.projectForm.controls['reviewRating2'].value),
+          title: this.projectForm.controls['reviewTitle2'].value,
+          description: this.projectForm.controls['reviewDescription2'].value
+        },
+        {
+          rating: parseInt(this.projectForm.controls['reviewRating3'].value),
+          title: this.projectForm.controls['reviewTitle3'].value,
+          description: this.projectForm.controls['reviewDescription3'].value
+        }
+      ],
       protfolioInfo: {
           tagLine: this.projectForm.controls['tagLine'].value,
           description: this.projectForm.controls['tagLineDesc'].value,
@@ -802,6 +835,24 @@ ischecked: boolean = false
   selectedRatingEvent(event: any) {
     this.selectedRating = [event];
     this.projectForm.patchValue({ rating: event.value });
+  }
+
+  // Add method to handle review rating selection
+  selectedReviewRatingEvent(event: any, reviewNumber: number) {
+    switch(reviewNumber) {
+      case 1:
+        this.selectedReviewRating1 = [event];
+        this.projectForm.patchValue({ reviewRating1: event.value });
+        break;
+      case 2:
+        this.selectedReviewRating2 = [event];
+        this.projectForm.patchValue({ reviewRating2: event.value });
+        break;
+      case 3:
+        this.selectedReviewRating3 = [event];
+        this.projectForm.patchValue({ reviewRating3: event.value });
+        break;
+    }
   }
 
   getCountry() {

@@ -382,6 +382,7 @@ this.getfavProjects()
     this.getValidationData("+91")
     this.getConnProjects()
   // Get category ID from URL query parameters
+  
   this.activatedRoute.queryParams.subscribe(params => {
     this.categoryid = params['id'];
     this.prevPageno = params['page'];
@@ -770,6 +771,7 @@ gotoHome(){
   if(this.prevPageno==1){
     this.router.navigate(['/home/all-category']);}
     else   if(this.prevPageno==2){
+      
       this.router.navigate(['/home/single-category'], {
         queryParams: {
           name:this.stakeholderName,
@@ -989,7 +991,7 @@ gotoHome(){
       body,
       footer,
       header,
-      panelClass: "overlay-content-width-sm"
+      panelClass: "overlay-content-width-lg"
     });
     document.body.style.overflow = 'hidden'; // Optional: prevent scroll
     const appRoot = document.querySelector('app-root') as any;
@@ -1212,29 +1214,30 @@ onViewAllReviewClick(){
           (response: any) => {
             this.getfavProjects();
             
-            if (typeof response === 'string') {
-              // Handle string response (success message or error)
-              this.showSuccess = true;
-              alert(response); // Or use your toast service if available
-              return;
-            }
-            if (response && typeof response === 'object' && response.status && response.status >= 400) {
-              // Handle error object returned from API_REQUEST (e.g., 400)
-              this.appComponent.showCustomToast(response.message || 'An error occurred.', 'danger');
-              return;
-            }
-            if (response) {
-              this.appComponent.showCustomToast('Connection added successfully', 'success');
-              let dataList: any[] = [];
-              console.log(response);
-              this.showSuccess = true;
-              // If you expect an array/object, handle here
-              // response.forEach((item: any) => {
-              //   if (dataList.length < 4) {
-              //     dataList.push({ id: item.id, name: item.projectName, stakeHolderIds: item.stakeHolderIds[0] })
-              //   }
-              // })
-            }
+           if (response.statusCode === 205) {
+            // Handle string response (success message or error)
+
+             this.appComponent.showCustomToast(response.message, 'danger');
+            return;
+          }else if (response.statusCode === 203) {}
+          this.showSuccess=true;
+          if (response && typeof response === 'object' && response.status && response.status >= 400) {
+            // Handle error object returned from API_REQUEST (e.g., 400)
+            this.appComponent.showCustomToast(response.message || 'An error occurred.', 'danger');
+            return;
+          }
+          if (response) {
+            this.appComponent.showCustomToast('Connection added successfully', 'success');
+            let dataList: any[] = [];
+            console.log(response);
+            this.showSuccess = true;
+            // If you expect an array/object, handle here
+            // response.forEach((item: any) => {
+            //   if (dataList.length < 4) {
+            //     dataList.push({ id: item.id, name: item.projectName, stakeHolderIds: item.stakeHolderIds[0] })
+            //   }
+            // })
+          }
           },
           (error: any) => {
             
@@ -1342,7 +1345,8 @@ onViewAllReviewClick(){
     this.errorMessage = '';
   }
   onAddConnectionClick(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
- this.showSuccess=false;
+ console.log(this.protfolioData)
+    this.showSuccess=false;
  
     this.overlayService.setOverlayTemplates({
       body,
@@ -1357,4 +1361,5 @@ onViewAllReviewClick(){
     // Use the injected appComponent to open the side overlay
     this.appComponent.openSideOverlay();
   }
+   
 }

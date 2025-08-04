@@ -30,13 +30,13 @@
                             </div>
                             <div class="py-3 px-4 pb-4 bg-white rounded-bottom-3" (click)="gotToPortfolio(data.stakeHolderCardDetail)">
                                 <div class="d-flex justify-content-end">
-                                      <img *ngIf="isLoggedIn && (!(data.stakeHolderCardDetail.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(project.connectId,data.stakeHolderCardDetail.id)" alt="" class="img-save  hover-pointer ">
-          <!-- <img *ngIf="isLoggedIn && item.isFavourite" src="./assets/images/homepage/Saved.svg"  (click)="$event.stopPropagation();removeFavourites(item.id)" alt="" class="img-save  hover-pointer ">
-          -->
+                                      <!-- <img *ngIf="isLoggedIn && (!(data.stakeHolderCardDetail.isFavourite))  " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();AddToFav(project.connectId,data.stakeHolderCardDetail.id)" alt="" class="img-save  hover-pointer ">
+      
           <img *ngIf="isLoggedIn && data.stakeHolderCardDetail.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalbodyTpl, modalbodyTpl, 'Remove Service Provider?',project.connectId,data.stakeHolderCardDetail.id)" alt="" class="img-save  hover-pointer ">
 
           <img *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',data.stakeHolderCardDetail.id,data.stakeHolderCardDetail.stakeHolderTypeId,data.stakeHolderCardDetail.isFavourite)" class="img-saved  hover-pointer" alt="">
-       </div>
+       -->
+        </div>
                                 <div class="hover-pointer">
                                     <h5 (click)="gotToPortfolio(data.stakeHolderCardDetail.id)" class="my-2" aria-valuetext="architect-1">{{data.stakeHolderCardDetail.cardTitle}}</h5>
                                     <div (click)="gotToPortfolio(data.stakeHolderCardDetail.id)" class="d-flex gap-2 align-items-center mb-2">

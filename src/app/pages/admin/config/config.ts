@@ -29,6 +29,7 @@
           ADD_CONNECT: Config.BASE_POINT_API + 'User/Connections/Add',
           GET_FAV_FAV: Config.BASE_POINT_API + 'User/Favourites/Get/favourites',
           GET_CONNECTIONS: Config.BASE_POINT_API + 'User/Connections/Get/MyConnections',
+          GET_STAKEHOLDER_DASHBOARD: Config.BASE_POINT_API + 'stakeholder/dashboard',
           GET_PROFILE: Config.BASE_POINT_API + 'Account/Profile',
           GET_CATEGORY_DETAILS: Config.BASE_POINT_API + 'Dashboard/Home',
            GET_DASHBOARD_FILTER: Config.BASE_POINT_API + 'Dashboard/Filter',

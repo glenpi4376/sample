@@ -1,1 +1,115 @@
-<p>sp-dashboard works!</p>
+<!-- Service Provider Dashboard -->
+<div class="d-flex flex-column justify-content-between h-100" style="padding-top:86px">
+
+    <div class="bg-base3">
+        <div class="px-3 px-xl-4 px-xxl-5 py-4">
+            <div class="px-0 px-md-4 px-lg-5 d-flex flex-row gap-4">
+                <div class="bg-white w-20 rounded-4 p-4 d-none d-xl-block" style="max-height: 600px;">
+                    <p class="fw-normal text-black fs-16 bg-base3 py-2 ps-3 rounded-3 mt-3 mx-2">Dashboard</p>
+                </div>
+                 <div class="main-content">
+    <!-- KPI Cards Section -->
+    <div class="kpi-section">
+      <div class="kpi-card title-card-bg">
+        <div class="kpi-icon"></div>
+        <div class="kpi-content">
+          <h3>{{ statusCounts?.totalLeads || 0 }}</h3>
+          <p>Total Leads</p>
+        </div>
+      </div>
+      <div class="kpi-card title-card-bg">
+        <div class="kpi-icon"></div>
+        <div class="kpi-content">
+          <h3>{{ statusCounts?.openLeads || 0 }}</h3>
+          <p>Open Leads</p>
+        </div>
+      </div>
+      <div class="kpi-card title-card-bg">
+        <div class="kpi-icon"></div>
+        <div class="kpi-content">
+          <h3>{{ statusCounts?.wonProjects || 0 }}</h3>
+          <p>Won Projects</p>
+        </div>
+      </div>
+      <div class="kpi-card title-card-bg">
+        <div class="kpi-icon"></div>
+        <div class="kpi-content">
+          <h3>{{ statusCounts?.winRate || 0 }}%</h3>
+          <p>Win Rate</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Section -->
+    <div class="controls-section">
+      <button class="filter-btn">
+        <i class="filter-icon"></i>
+        <span>Filters</span>
+      </button>
+      <button class="export-btn">
+        <i class="export-icon"></i>
+      </button>
+    </div>
+
+    <!-- Connect Items Section -->
+    <div class="connect-items-section">
+      <div class="connect-card" *ngFor="let item of spconnectionList; let i = index">
+        <div class="connect-header">
+          <h4>Connect ID: {{item.connectId}}</h4>
+          <span class="status-badge" [ngClass]="item.connectStatus">{{item.connectStatus}}</span>
+        </div>
+        
+        <div class="connect-details">
+          <div class="detail-row">
+            <span class="label">Date:</span>
+            <span class="value">{{item.requestedDate}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Time:</span>
+            <span class="value">{{item.requestedTime}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Project location:</span>
+            <span class="value">{{item.projectLocation}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Project type:</span>
+            <span class="value">{{item.projectType}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Project name:</span>
+            <span class="value">{{item.projectName}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Budget:</span>
+            <span class="value">{{item.budget}}</span>
+          </div>
+        </div>
+
+        <div class="connect-actions">
+          <button class="accept-btn" 
+                  [disabled]="item.connectStatus !== 'Open'"
+                  (click)="acceptConnect(item)">
+            Accept
+          </button>
+          <button class="regret-btn" 
+                  [disabled]="item.connectStatus !== 'Open'"
+                  (click)="regretConnect(item)">
+            Regret
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+               
+            </div>
+        </div>
+    </div>
+       
+</div>
+
+
+
+
+
+

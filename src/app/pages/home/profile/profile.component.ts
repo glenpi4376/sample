@@ -18,6 +18,10 @@ import { CommonServiceLayerService, RequestPayLoadFormat } from '../../../../ser
   styleUrl: './profile.component.scss'
 })
 export class ProfileComponent {
+  ismobileLogin: boolean = false;
+  isloginValueChanged: boolean = false;
+  loginEmail:any=''
+  loginMobile:any=''
   getMobileNumberMaxLength(): number {
     const code = this.profileForm.get('mobileCode')?.value;
     const validationObj = this.countryValidation1.find(obj => obj[code]);
@@ -138,6 +142,9 @@ export class ProfileComponent {
           // Bind values
           
           if (response.email) {
+            this.ismobileLogin=false;
+
+          this.loginEmail=response.email;
             this.profileForm.get('email')?.setValue(response.email);
             this.profileForm.get('email')?.setValidators([
               Validators.required,
@@ -147,6 +154,8 @@ export class ProfileComponent {
             this.profileForm.get('email')?.updateValueAndValidity();
           }
           if (response.phoneNumber) {
+            this.ismobileLogin=true;
+            this.loginMobile=response.phoneNumber;
             this.profileForm.get('mobileNumber')?.setValue(response.phoneNumber);
             // Always apply correct validators for mobile number
             const code = this.profileForm.get('mobileCode')?.value;
@@ -250,7 +259,28 @@ setMobileNumberValidators(code: string) {
         control.markAsTouched();
       });
       return;
+    }else{
+    if(this.ismobileLogin){
+      if(this.loginMobile!==this.profileForm.get('mobileNumber')?.value){
+        this.isloginValueChanged=true
+        this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
     }
+  }else if(this.loginEmail!==this.profileForm.get('email')?.value){
+     this.isloginValueChanged=true
     console.log('Profile Form Values:', this.profileForm);
+  }else{
+    this.isloginValueChanged=false
   }
+}
+}
+verifyLoginDetails() {
+  if (this.isloginValueChanged) {
+    // Logic to verify login details
+  }
+}
+updateProfile() {
+  if (this.profileForm.valid) {
+    // Logic to update the profile
+  } 
+}
 }

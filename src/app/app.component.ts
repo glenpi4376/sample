@@ -6,6 +6,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToasterComponent } from './components/toaster/toaster.component';
 import { LoaderServiceService } from './components/loader/loader-service.service';
 import { LoaderState } from './components/loader/loader-state';
+import { ScrollService } from './services/scroll.service';
 
 import { CommonServiceLayerService } from '../services/common-service-layer.service';
 
@@ -50,7 +51,14 @@ export class AppComponent {
       document.body.style.overflow = '';
     }, this.animationDuration);
   }
-  constructor(private cdr: ChangeDetectorRef,private router: Router, private overlayService: CommonServiceLayerService, private modalService: NgbModal, private loaderService: LoaderServiceService) {
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private router: Router, 
+    private overlayService: CommonServiceLayerService, 
+    private modalService: NgbModal, 
+    private loaderService: LoaderServiceService,
+    private scrollService: ScrollService
+  ) {
   this.overlayService.header$.subscribe((tpl) => {
     
        this.headerTpl = tpl === '' ? null : tpl;
@@ -63,11 +71,7 @@ export class AppComponent {
     this.showLoader = state.show;
     this.cdr.detectChanges();
   });
-  this.router.events.subscribe((event) => {
-    if (event instanceof NavigationEnd) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  });
+  // The ScrollService will handle scroll-to-top on navigation automatically
   }
   ngOnInit(): void {
     if (!localStorage.getItem('access_token')) {

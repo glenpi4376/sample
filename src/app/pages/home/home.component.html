@@ -32,6 +32,7 @@
                         <div class="my-account-dropdown">
                             <ul class="list-unstyled p-2">
                                 <li class="p-1 ps-3 fs-16-14" (click)="gotoProfile()">Profile</li>
+                                <li *ngIf="userType=='StakeHolder'" class="p-1 ps-3 fs-16-14" (click)="gotoSpDashboard()">Dashboard</li>
                                 <!-- <li class="p-1 ps-3 fs-16-14">Help</li> -->
                                 <li class="p-1 ps-3 fs-16-14" (click)="logout()">Logout</li>    
                             </ul>
@@ -83,6 +84,7 @@
                                 <div class="accordion-body p-0">
                                     <ul class="py-0">
                                         <li class="text-base" (click)="goto('profile')">Edit Profile</li>
+                                        <li class="text-base" (click)="goto('profile')">Dashnoard</li>
                                         <li class="text-base" (click)="logout()">Logout</li>
                                     </ul>
                                 </div>

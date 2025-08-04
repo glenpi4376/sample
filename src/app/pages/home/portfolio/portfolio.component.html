@@ -375,7 +375,7 @@
                                     <p class="fw-normal fs-24-18 text-black mb-0">{{protfolioData.starRating}}</p>
                                     <img src="./assets/images/homepage/star-rated.svg" style="height: 100%;" alt="">
                                 </div>
-                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">{{protfolioData.reviews.length}} Reviews</p>
+                                <p style="font-size: 12px; color:rgb(169, 167, 167);" class="mb-0">{{protfolioData?.reviews?.length}} Reviews</p>
                             </div>
                             <div>
                                 <p class="fw-normal fs-24-18 text-black mb-0">{{protfolioData.starRatingPercentage}}</p>
@@ -650,182 +650,182 @@
         </div>
     </div>
     <ng-template #bodyConnectNewTpl>
-    <form *ngIf="connectForm && !showSuccess" [formGroup]="connectForm" (ngSubmit)="onSaveClick()" class=" justify-content-between new-form px-2">
-        <div class="new-project-form-wrapper pt-3">
-            <div class="d-flex justify-content-between align-items-center my-4">
-                <p class="fs-24-18 fw-semibold mb-0">Project Details</p>
-                <button type="button" 
-                        class="text-chocolate bg-transparent rounded-5 px-2 px-md-4 fs-16-14 fw-medium"
-                        style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;"
-                        (click)="onCreateLinkClick()">
-                    {{ isCreateLinkSelected ? 'Select Project' : 'Create Project' }}
-                </button>
-            </div>
-            <div class="d-flex flex-column">
-  <label for="new-project-name">Project Name</label>
-  <!-- Show dropdown when isCreateLinkSelected is false -->
-  <ng-select
-    *ngIf="!isCreateLinkSelected"
-    [items]="projectList"
-
-
+        <form *ngIf="connectForm && !showSuccess" [formGroup]="connectForm" (ngSubmit)="onSaveClick()" class=" justify-content-between new-form px-2">
+            <div class="new-project-form-wrapper pt-3">
+                <div class="d-flex justify-content-between align-items-center my-4">
+                    <p class="fs-24-18 fw-semibold mb-0">Project Details</p>
+                    <button type="button" 
+                            class="text-chocolate bg-transparent rounded-5 px-2 px-md-4 fs-16-14 fw-medium"
+                            style="color: rgba(72, 51, 46, 1); border:2px solid rgba(72, 51, 46, 1); max-height: 40px;"
+                            (click)="onCreateLinkClick()">
+                        {{ isCreateLinkSelected ? 'Select Project' : 'Create Project' }}
+                    </button>
+                </div>
+                <div class="d-flex flex-column">
+      <label for="new-project-name">Project Name</label>
+      <!-- Show dropdown when isCreateLinkSelected is false -->
+      <ng-select
+        *ngIf="!isCreateLinkSelected"
+        [items]="projectList"
     
-    bindLabel="projectName"
-    bindValue="projectName"
-    formControlName="projectName"
-    placeholder="Select Project"
-    class="connect-form-input new-project-input-dropdown project-type-ngselect"
-    [searchable]="false"
-    [clearable]="false"
-    (change)="onProjectSelect($event)">
-  </ng-select>
-  <!-- Show textbox when isCreateLinkSelected is true -->
-  <input *ngIf="isCreateLinkSelected"
-      type="text" 
-      id="new-project-name" 
-      placeholder="Enter Project Name"
-      class="connect-form-input new-project-name" 
-      title="Please enter project name"
-      formControlName="projectName">
-  <span class="text-danger fw-medium ms-1 new-project-name-error"
-      style="font-size: 12px;"></span>
-</div>
-            <div class="d-flex flex-column mt-3">
-                <label for="new-project-pincode">Pin Code</label>
-                <input type="text" 
-                    id="new-project-pincode" 
-                    placeholder="Enter Pin Code"
-                    class="connect-form-input new-project-pincode" 
-                    title="Please enter up to 6 digits"
-                    formControlName="zipCode" 
-                    maxlength="6" 
-                    (keypress)="allowOnlyNumbers($event)"
-                    >
-                <span class="text-danger fw-medium ms-1 new-pincode-error" style="font-size: 12px;"></span>
-            </div>
-            <div class="d-flex flex-column mt-3">
-                <label for="new-project-type">Project Type</label>
-               <ng-select
-                  [items]="projTypeList"
-                  bindLabel="label"
-                  bindValue="value"
-                  formControlName="projectType"
-                  placeholder="Select project type"
-                  class="connect-form-input new-project-input-dropdown project-type-ngselect"
-                  [searchable]="false"
-                  [clearable]="false">
-                </ng-select>
-                <span class="text-danger fw-medium ms-1 new-project-type-error"
-                    style="font-size: 12px;"></span>
-            </div>
-            <div class="d-flex flex-column mt-3">
-                <label for="new-project-budget">Approximate Budget Range</label>
-                <ng-select
-                  [items]="budgetList"
-                  bindLabel="label"
-                  bindValue="value"
-                  formControlName="budget"
-                  placeholder="Select Budget Range"
-                  class="connect-form-input new-project-input-dropdown project-type-ngselect"
-                  [searchable]="false"
-                  [clearable]="false"
-                  (change)="setBudget($event)">
-                </ng-select>
-                <span class="text-danger fw-medium ms-1 new-project-budget-error"
-                    style="font-size: 12px;"></span>
-            </div>
-            <div class="d-flex flex-column mt-3">
-              <label for="new-project-whatsapp">Whatsapp Number</label>
-              <div class="d-flex gap-3 align-items-center">
-                <!-- Country Code drop down -->
-                <div class="position-relative">
-                  <p class="country-code d-flex" 
-                     (click)="toggleDropdown($event)" 
-                     #countryCodeelt
-                     [style.pointer-events]="!isCreateLinkSelected ? 'none' : 'auto'"
-                     [style.opacity]="!isCreateLinkSelected ? '0.6' : '1'">
-                        {{connectForm.get('countryCode')?.value}}
-                  </p>
-                  <div class="drop-down" [class.active]="dropdownVisible && isCreateLinkSelected">
-                    <p class="drop-down-value" (click)="getValidationData(key,'click'); connectForm.get('countryCode')?.setValue(key)" *ngFor="let key of countryValidationKeys">
-                      {{ key }}
-                    </p>
+    
+        
+        bindLabel="projectName"
+        bindValue="projectName"
+        formControlName="projectName"
+        placeholder="Select Project"
+        class="connect-form-input new-project-input-dropdown project-type-ngselect"
+        [searchable]="false"
+        [clearable]="false"
+        (change)="onProjectSelect($event)">
+      </ng-select>
+      <!-- Show textbox when isCreateLinkSelected is true -->
+      <input *ngIf="isCreateLinkSelected"
+          type="text" 
+          id="new-project-name" 
+          placeholder="Enter Project Name"
+          class="connect-form-input new-project-name" 
+          title="Please enter project name"
+          formControlName="projectName">
+      <span class="text-danger fw-medium ms-1 new-project-name-error"
+          style="font-size: 12px;"></span>
+    </div>
+                <div class="d-flex flex-column mt-3">
+                    <label for="new-project-pincode">Pin Code</label>
+                    <input type="text" 
+                        id="new-project-pincode" 
+                        placeholder="Enter Pin Code"
+                        class="connect-form-input new-project-pincode" 
+                        title="Please enter up to 6 digits"
+                        formControlName="zipCode" 
+                        maxlength="6" 
+                        (keypress)="allowOnlyNumbers($event)"
+                        >
+                    <span class="text-danger fw-medium ms-1 new-pincode-error" style="font-size: 12px;"></span>
+                </div>
+                <div class="d-flex flex-column mt-3">
+                    <label for="new-project-type">Project Type</label>
+                    <ng-select
+                      [items]="projTypeList"
+                      bindLabel="label"
+                      bindValue="value"
+                      formControlName="projectType"
+                      placeholder="Select project type"
+                      class="connect-form-input new-project-input-dropdown project-type-ngselect"
+                      [searchable]="false"
+                      [clearable]="false">
+                    </ng-select>
+                    <span class="text-danger fw-medium ms-1 new-project-type-error"
+                        style="font-size: 12px;"></span>
+                </div>
+                <div class="d-flex flex-column mt-3">
+                    <label for="new-project-budget">Approximate Budget Range</label>
+                    <ng-select
+                      [items]="budgetList"
+                      bindLabel="label"
+                      bindValue="value"
+                      formControlName="budget"
+                      placeholder="Select Budget Range"
+                      class="connect-form-input new-project-input-dropdown project-type-ngselect"
+                      [searchable]="false"
+                      [clearable]="false"
+                      (change)="setBudget($event)">
+                    </ng-select>
+                    <span class="text-danger fw-medium ms-1 new-project-budget-error"
+                        style="font-size: 12px;"></span>
+                </div>
+                <div class="d-flex flex-column mt-3">
+                  <label for="new-project-whatsapp">Whatsapp Number</label>
+                  <div class="d-flex gap-3 align-items-center">
+                    <!-- Country Code drop down -->
+                    <div class="position-relative">
+                      <p class="country-code d-flex" 
+                         (click)="toggleDropdown($event)" 
+                         #countryCodeelt
+                         [style.pointer-events]="!isCreateLinkSelected ? 'none' : 'auto'"
+                         [style.opacity]="!isCreateLinkSelected ? '0.6' : '1'">
+                            {{connectForm.get('countryCode')?.value}}
+                      </p>
+                      <div class="drop-down" [class.active]="dropdownVisible && isCreateLinkSelected">
+                        <p class="drop-down-value" (click)="getValidationData(key,'click'); connectForm.get('countryCode')?.setValue(key)" *ngFor="let key of countryValidationKeys">
+                          {{ key }}
+                        </p>
+                      </div>
+                    </div>
+                    <!-- Number -->
+                    <div class="flex-grow-1">
+                      <input class="phone-number w-100" 
+                             placeholder="Enter Whatsapp Number" 
+                             type="text"
+                             inputmode="numeric"
+                             [attr.maxlength]="phMaxval"
+                             formControlName="whatsappNumber"
+                             (keypress)="allowOnlyNumbers($event)">
+                      <div class="invalid-feedback d-block" *ngIf="connectForm.get('whatsappNumber')?.invalid && connectForm.get('whatsappNumber')?.touched">
+                        Please enter a valid Whatsapp Number.
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <!-- Number -->
-                <div class="flex-grow-1">
-                  <input class="phone-number w-100" 
-                         placeholder="Enter Whatsapp Number" 
-                         type="text"
-                         inputmode="numeric"
-                         [attr.maxlength]="phMaxval"
-                         formControlName="whatsappNumber"
-                         (keypress)="allowOnlyNumbers($event)">
-                  <div class="invalid-feedback d-block" *ngIf="connectForm.get('whatsappNumber')?.invalid && connectForm.get('whatsappNumber')?.touched">
-                    Please enter a valid Whatsapp Number.
-                  </div>
+                <div class="d-flex mt-3">
+                    <input type="checkbox" name="permission" id="new-project-permission-checkbox" formControlName="permission">
+                    <label for="new-project-permission-checkbox" class="hover-pointer fs-12 fw-normal">Inweaver values your privacy and does not share your personal information at any stage with any third party. Once you choose a service provider, Inweaver arranges an online meeting with you and the provider during which you can choose to share your contact information.</label>
                 </div>
-              </div>
+                <div class="d-flex mt-3">
+                    <input type="checkbox" name="privacy-policy-checkbox" id="new-project-privacy-policy-checkbox" formControlName="privacyPolicy">
+                    <label for="new-project-privacy-policy-checkbox" class="hover-pointer fs-12 fw-normal ">
+                        By continuing, you confirm that you have read and understood our
+                        <span> <a href="./privacyPolicy.html" style="color: rgba(210, 90, 64, 1);" class="hover-text-chocolate transition">Privacy Policy</a></span> and
+                        <span> <a href="./termsAndConditions.html" style="color: rgba(210, 90, 64, 1);" class="hover-text-chocolate transition">Terms of Platform Use,</a></span>
+                        and you consent to be contacted by Inweaver via Email, phone or WhatsApp as checked above.
+                    </label>
+                </div>
             </div>
-            <div class="d-flex mt-3">
-                <input type="checkbox" name="permission" id="new-project-permission-checkbox" formControlName="permission">
-                <label for="new-project-permission-checkbox" class="hover-pointer fs-12 fw-normal">Inweaver values your privacy and does not share your personal information at any stage with any third party. Once you choose a service provider, Inweaver arranges an online meeting with you and the provider during which you can choose to share your contact information.</label>
+            <div class="d-flex justify-content-center new-project-form-button-wrapper">
+                <!-- <button type="submit"
+                    class="new-project-form-button bg-darkbrown rounded-5 py-2 px-5 border-0 text-white my-4 my-md-5"
+                    [disabled]="!connectForm.valid">Save</button> -->
             </div>
-            <div class="d-flex mt-3">
-                <input type="checkbox" name="privacy-policy-checkbox" id="new-project-privacy-policy-checkbox" formControlName="privacyPolicy">
-                <label for="new-project-privacy-policy-checkbox" class="hover-pointer fs-12 fw-normal ">
-                    By continuing, you confirm that you have read and understood our
-                    <span> <a href="./privacyPolicy.html" style="color: rgba(210, 90, 64, 1);" class="hover-text-chocolate transition">Privacy Policy</a></span> and
-                    <span> <a href="./termsAndConditions.html" style="color: rgba(210, 90, 64, 1);" class="hover-text-chocolate transition">Terms of Platform Use,</a></span>
-                    and you consent to be contacted by Inweaver via Email, phone or WhatsApp as checked above.
-                </label>
-            </div>
-        </div>
-        <div class="d-flex justify-content-center new-project-form-button-wrapper">
-            <!-- <button type="submit"
-                class="new-project-form-button bg-darkbrown rounded-5 py-2 px-5 border-0 text-white my-4 my-md-5"
-                [disabled]="!connectForm.valid">Save</button> -->
-        </div>
-        <div class="new-project-submit-success d-none ps-2 pe-4">
-            <p class="text-center fs-35-24 fw-semibold my-4 my-xl-5" style="color: rgba(4, 138, 129, 1);">
-                Submission successful</p>
-            <div>
-                <p class="text-black fs-28-20 fw-medium mb-4">Thank You!</p>
-                <p class="fs-16 fw-medium text-black mb-5">Your request has been sent successfully. The
-                    Service Provider will review your project details and get in touch with you soon. We're
-                    excited to help bring your vision to life!</p>
-                <p class="fs-16 fw-medium text-black mb-4">What's Next? <br>
-                    You'll receive a confirmation email shortly</p>
-                <p class="fs-16 fw-medium text-black mb-4">Expect a response from inweaver within 24 hours.
-                </p>
-                <p class="fs-16 fw-medium text-black">You can visit My Connections page to see responses
-                    to your enquiry</p>
-                     <p class="fs-16 fw-medium text-black">Should you need any support in the meantime, please reach out to us by Email - support&#64;inweaver.com | WhatsApp - +916363387505</p>
-            </div>
-        </div>
-    </form>
-    <div  *ngIf="showSuccess" class=" flex-column justify-content-between h-100 px-0 px-md-3 pt-4 pb-5 add-fav-project-sucess-page">
-            <div class="my-fav-form-submit-success  px-2">
-                <p class="text-center fs-35-24 fw-semibold my-4 mb-xl-5" style="color: rgba(4, 138, 129, 1);">
+            <div class="new-project-submit-success d-none ps-2 pe-4">
+                <p class="text-center fs-35-24 fw-semibold my-4 my-xl-5" style="color: rgba(4, 138, 129, 1);">
                     Submission successful</p>
                 <div>
                     <p class="text-black fs-28-20 fw-medium mb-4">Thank You!</p>
-                    <p class="fs-16 fw-medium text-black mb-5">Your request has been sent successfully. The architect
-                        will review your project details and get in touch with you soon. We're excited to help bring
-                        your vision to life!</p>
+                    <p class="fs-16 fw-medium text-black mb-5">Your request has been sent successfully. The
+                        Service Provider will review your project details and get in touch with you soon. We're
+                        excited to help bring your vision to life!</p>
                     <p class="fs-16 fw-medium text-black mb-4">What's Next? <br>
                         You'll receive a confirmation email shortly</p>
                     <p class="fs-16 fw-medium text-black mb-4">Expect a response from inweaver within 24 hours.
                     </p>
-                    <p class="fs-16 fw-medium text-black">You can visit <a class="text-red text-decoration-none hover-pointer"
-                            (click)="gotoMyConnect()">My Connections</a>
-                        page to see who responded
+                    <p class="fs-16 fw-medium text-black">You can visit My Connections page to see responses
                         to your enquiry</p>
+                         <p class="fs-16 fw-medium text-black">Should you need any support in the meantime, please reach out to us by Email - support&#64;inweaver.com | WhatsApp - +916363387505</p>
                 </div>
             </div>
-                 
-                
-              </div>
+        </form>
+         <div  *ngIf="showSuccess" class=" flex-column justify-content-between h-100 px-0 px-md-3 pt-4 pb-5 add-fav-project-sucess-page">
+                <div class="my-fav-form-submit-success  px-2">
+                    <p class="text-center fs-35-24 fw-semibold my-4 mb-xl-5" style="color: rgba(4, 138, 129, 1);">
+                        Submission successful</p>
+                    <div>
+                        <p class="text-black fs-28-20 fw-medium mb-4">Thank You!</p>
+                        <p class="fs-16 fw-medium text-black mb-5">Your request has been sent successfully. The architect
+                            will review your project details and get in touch with you soon. We're excited to help bring
+                            your vision to life!</p>
+                        <p class="fs-16 fw-medium text-black mb-4">What's Next? <br>
+                            You'll receive a confirmation email shortly</p>
+                        <p class="fs-16 fw-medium text-black mb-4">Expect a response from inweaver within 24 hours.
+                        </p>
+                        <p class="fs-16 fw-medium text-black">You can visit <a class="text-red text-decoration-none hover-pointer"
+                                (click)="gotoMyConnect()">My Connections</a>
+                            page to see who responded
+                            to your enquiry</p>
+                    </div>
+                </div>
+                     
+                    
+                  </div>
   </ng-template>
       
       <ng-template #footerConnectNewTpl>
