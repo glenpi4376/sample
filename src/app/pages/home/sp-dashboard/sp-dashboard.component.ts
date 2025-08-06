@@ -1,10 +1,11 @@
 // sp-dashboard.component.ts
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Config } from '../../admin/config/config';
 import { CommonServiceLayerService ,RequestPayLoadFormat} from '../../../../services/common-service-layer.service';
+import { AppComponent } from '../../../app.component';
 
 interface ConnectDetail {
   id: string;
@@ -117,7 +118,10 @@ export class SpDashboardComponent implements OnInit {
     { id: 5, afl: 'eee', col2: 'Data2', col3: 'Data3' },
   ];
 
-  constructor(private http:CommonServiceLayerService){}
+  constructor(private http:CommonServiceLayerService,
+      private overlayService: CommonServiceLayerService ,
+       private appComponent: AppComponent
+  ){}
 
   ngOnInit() {
     this.total = this.listOfData.length;
@@ -204,6 +208,33 @@ export class SpDashboardComponent implements OnInit {
       console.error(error) 
     }
   }
+  onOTPOverlatOpen(body: TemplateRef<any>, footer: TemplateRef<any>, header: string, index: any, stakeHolderId: any, isCardFav: any) {
+ 
+      this.overlayService.setOverlayTemplates({
+        body,
+        footer,
+        header,
+        panelClass: "overlay-content-width-lg"
+      });
+  
+  
+  // if(this.isMultiSelect){
+  //   this.selectedCards.forEach((item)=>{
+  
+  //     this.selectedCardIds.push(item.id)
+  //   })
+  // }else{
+  // this.selectedStakeholder
+  //     this.selectedCardIds.push(stakeHolderId);
+  //   }
+      // Let app.component handle actually displaying the overlay
+      document.body.style.overflow = 'hidden';
+      
+      // Use the injected appComponent to open the side overlay
+    
+      this.appComponent.openSideOverlay();
+  
+    }
   onQueryParamsChange(params: any) {
     console.log('Query params changed:', params);
     const { pageIndex, pageSize, sort, filter } = params;

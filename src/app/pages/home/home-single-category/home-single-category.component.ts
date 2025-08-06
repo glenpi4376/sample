@@ -525,20 +525,36 @@ setPinCodeValidator(): void {
         requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
       };
 
-      this.http.API_REQUEST(request).subscribe((response: any) => {
-        if (response && Array.isArray(response.items)) {
-          const existingIds = new Set(this.stakeholderCards.items.map((item:any) => item.id));
+     this.http.API_REQUEST(request).subscribe({
+  next: (response: any) => {
+    if (response && Array.isArray(response.items)) {
+      const existingIds = new Set(this.stakeholderCards.items.map((item: any) => item.id));
 
-          response.items.forEach((item: any) => {
-            if (!existingIds.has(item.id)) {
-              this.stakeholderCards.items.push(item);
-            }
-          });
-          this.totalcount =  response.items.length;
-          this.continuationToken = response.continuationToken;
+      response.items.forEach((item: any) => {
+        if (!existingIds.has(item.id)) {
+          this.stakeholderCards.items.push(item);
         }
       });
-    } catch (error) { console.error(error) }
+
+      this.totalcount = response.items.length;
+      this.continuationToken = response.continuationToken;
+    }
+  },
+  error: (err) => {
+    console.log(err.statusCode)
+    console.error('API error caught in component:', err);
+    localStorage.setItem('isLoggedin', 'false');
+    this.getCategoryList();
+
+    // You can add user-friendly handling here
+    if (err.statusCode === 401) {
+      // E.g., redirect to login or show unauthorized message
+    }
+  }
+});
+
+  }
+     catch (error) { console.error(error) }
   }
 
   trackById(index: number, item: any): any {

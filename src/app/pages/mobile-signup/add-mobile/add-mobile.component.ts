@@ -74,7 +74,7 @@ export class AddMobileComponent  implements OnInit, AfterViewInit, OnDestroy {
    @ViewChild('mobileNumberInput') mobileNumberInputRef!: ElementRef;
   isPageLoaded = false; // Add flag to track page load
   ngOnInit(): void {
-    
+    localStorage.setItem('loginType', this.isEmailselected ? "email" : "mobile");
     this.phoneNumberLoginButtonDisabled = true;
     this.outsideFieldClick=false;
     this.getValidationData("+91")
@@ -326,9 +326,11 @@ ngOnDestroy(): void {
  
    if(selectedValue=="email"){
     this.isEmailselected=true
+    
    }else{
     this.isEmailselected=false
    }
+    localStorage.setItem('loginType', this.isEmailselected ? "email" : "mobile");
   }
 
   // toggleDropdown(): void {

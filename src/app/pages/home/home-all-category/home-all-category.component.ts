@@ -19,6 +19,7 @@ import { SharedStateService } from '../../../services/shared-state.service';
 import { Config } from '../../admin/config/config';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { FooterComponent } from '../../../components/footer/footer.component';
+import { error } from 'jquery';
 
 interface addedProj {
   id: string;
@@ -354,9 +355,10 @@ initSwipers() {
         requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
       };
 
-      this.http.API_REQUEST(request).subscribe((response: any) => {
+      this.http.API_REQUEST(request).subscribe({
+        next: (response: any) => {
         if (response) {
-          console.log(response)
+         console.log(response)
           this.categorygroupedDetails = response.groupedResponse;
           console.log(this.categorygroupedDetails);
           this.categoryListService.setCategory(this.categorygroupedDetails);
@@ -399,8 +401,20 @@ if(group){
             }
           });
         } 
-      })
-    } catch (error) { console.error(error) }
+      },
+      error: (error: any) => {
+        console.error('Error fetching category details:', error);
+         localStorage.setItem('isLoggedin', 'false');
+      this.getCategoryDetails();
+      console.error(error) 
+    
+      
+      }})
+    } catch (error) {
+      
+      localStorage.setItem('isLoggedin', 'false');
+      this.getCategoryDetails();
+      console.error(error) }
   }
  
   gotoMyfav(){

@@ -25,6 +25,8 @@
         // API endpoints
         public static API: any = {
           // ===== LOGIN START ============================
+          GET_PROFILE_CHANGE_OTP: Config.BASE_POINT_API + 'Account/Profile/SendOtp',
+          VERIFY_PROFILE_CHANGE_OTP: Config.BASE_POINT_API + 'Account/Profile/VerifyOtp',
           GET_FAV_HOME: Config.BASE_POINT_API + 'User/Favourites/Get/Home',
           ADD_CONNECT: Config.BASE_POINT_API + 'User/Connections/Add',
           GET_FAV_FAV: Config.BASE_POINT_API + 'User/Favourites/Get/favourites',
@@ -44,6 +46,8 @@
           GET_SERVICE_PROVIDER: Config.BASE_POINT_API + 'Config/StakeHolderType/Get',
         //  GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'Dashboard/HomeSorted',
          GET_USERID_SEND_OTP: Config.BASE_POINT_API + 'generateOTP',
+       
+        GET_PROFILE_OTP: Config.BASE_POINT_API + 'Profile/VerifyOtp',
           VERIFY_OTP: Config.BASE_POINT_API + 'login',
           ADD_TO_FAVORITES: Config.BASE_POINT_API + 'User/Favourites/Add',
           // Add more endpoints as needed

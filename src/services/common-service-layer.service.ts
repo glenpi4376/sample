@@ -116,33 +116,29 @@ export class CommonServiceLayerService {
           // This only runs for successful responses (2xx)
           return res;
         }),
-        catchError((error) => {
-          
-          // This runs for HTTP errors (like 401, 500, etc.)
-          if (error.status === 401) {
-            console.log('Caught 401 Unauthorized:', error);
-            this.loaderService.hide();
-            // Throw a custom error for 401, handle logout/navigation in component
-            return throwError(() => ({ status: 401, message: 'Unauthorized', original: error }));
-          } else {
-            this.loaderService.hide();
-            let errObj: any = error && error.error !== undefined ? error.error : error;
-            if (typeof errObj === 'string') {
-              try {
-                errObj = JSON.parse(errObj);
-              } catch (e) {
-                errObj = { message: errObj, statusCode: error.status || 400 };
-              }
-            } else if (!errObj || typeof errObj !== 'object') {
-              errObj = { message: 'Unknown error', statusCode: error.status || 400 };
-            }
-            // Attach statusCode if missing
-            if (!errObj.statusCode && error.status) {
-              errObj.statusCode = error.status;
-            }
-            return throwError(() => errObj);
-          }
-        }),
+       catchError((error) => {
+  this.loaderService.hide();
+
+  let errObj: any = error?.error ?? error;
+
+  if (typeof errObj === 'string') {
+    try {
+      errObj = JSON.parse(errObj);
+    } catch {
+      errObj = { message: errObj, statusCode: error.status || 400 };
+    }
+  } else if (!errObj || typeof errObj !== 'object') {
+    errObj = { message: 'Unknown error', statusCode: error.status || 400 };
+  }
+
+  if (!errObj.statusCode && error.status) {
+    errObj.statusCode = error.status;
+  }
+
+  console.log('Throwing error observable:', errObj);
+  return throwError(() => errObj); // ✅ This is critical
+}),
+
         finalize(() => {
           // This always runs at the end
           this.loaderService.hide();

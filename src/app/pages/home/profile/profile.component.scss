@@ -301,3 +301,57 @@ input[type="checkbox"]:checked {
     width: 100%;
 }
 }
+/* OTP Begins */
+
+.number-input-wrapper {
+  gap: 24px;
+  justify-content: center;
+  margin: 20px 0 0 0;
+}
+
+.number-input-wrapper input {
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  font-size: 24px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+.number-input-wrapper input:focus {
+  border-color: rgba(219, 169, 128, 1);
+  outline: none;
+  box-shadow: 0 0 5px rgba(219, 169, 128, 0.5);
+}
+
+.number-input-wrapper input.filled {
+  border-color: rgba(219, 169, 128, 1);
+}
+
+.number-input-wrapper input::-webkit-outer-spin-button,
+.number-input-wrapper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number-input-wrapper input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.Resend-OTP{
+  text-decoration: underline;
+  color: rgba(210, 90, 64, 1);
+  cursor: pointer;
+  width: max-content;
+}
+.timer{
+  font-family: 'Poppins', sans-serif;
+  display: block;
+  font-weight: 500 !important;
+}
+.hidden {
+  display: none;
+}
+
