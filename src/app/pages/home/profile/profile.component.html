@@ -159,7 +159,8 @@
 
 <ng-template #bodyTplLogin>
   <div *ngIf="!showSuccess" class="Enter-OTP-wrapper ">
-          <h3 class="fw-bold" style="font-family: 'Poppins';">Enter OTP</h3>
+           <p class="text-center fs-35-24 fw-semibold my-4 my-xl-5" style="color: rgba(4, 138, 129, 1);">
+               Verify your {{ !ismobileLogin ? 'Email Id' : 'Mobile Number' }}</p>
           <h6 class="fw-normal">We have sent an OTP to your {{ !ismobileLogin ? 'Email Id' : 'Mobile Number' }}.Please verify your {{ !ismobileLogin  ? 'Email Id' : 'Mobile Number' }}  by entering OTP below</h6>
 
           <div>
