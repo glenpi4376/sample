@@ -135,7 +135,7 @@ export class CommonServiceLayerService {
   if (!errObj.statusCode && error.status) {
     errObj.statusCode = error.status;
       if (error.status==500) {
-    this.loaderService.triggerToast( "Something wend wrong. Please contact the Systen Admin", 'danger');
+    this.loaderService.triggerToast( "Something went wrong. Please contact the System Admin", 'danger');
 return throwError(() => new Error('500 Internal Server Error'));
   }
   }
