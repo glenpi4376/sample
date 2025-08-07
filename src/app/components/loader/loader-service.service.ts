@@ -23,4 +23,10 @@ export class LoaderServiceService {
   hide() {
     this.loaderSubject.next({ show: false });
   }
+   private toastSubject = new Subject<{ message: string; type: string }>();
+  toast$ = this.toastSubject.asObservable();
+
+  triggerToast(message: string, type: string) {
+    this.toastSubject.next({ message, type });
+  }
 }

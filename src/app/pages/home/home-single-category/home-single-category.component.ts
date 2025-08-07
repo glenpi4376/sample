@@ -1,4 +1,4 @@
-import { Component, ViewChild, ViewChildren, ElementRef, TemplateRef, QueryList, ChangeDetectorRef } from '@angular/core';
+ import { Component, ViewChild, ViewChildren, ElementRef, TemplateRef, QueryList, ChangeDetectorRef } from '@angular/core';
 import Swiper from 'swiper';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IwButtonComponent } from '../../../components/iw-button/iw-button.component';
@@ -540,17 +540,29 @@ setPinCodeValidator(): void {
       this.continuationToken = response.continuationToken;
     }
   },
-  error: (err) => {
-    console.log(err.statusCode)
-    console.error('API error caught in component:', err);
-    localStorage.setItem('isLoggedin', 'false');
-    this.getCategoryList();
+ error: (err) => {
+  console.error('API error caught in component:', err);
 
-    // You can add user-friendly handling here
-    if (err.statusCode === 401) {
-      // E.g., redirect to login or show unauthorized message
-    }
+  // Check the full structure
+  console.log('Full error:', err);
+
+  // Defensive access
+  const statusCode = err?.statusCode;
+  const message = err?.message;
+
+  if (statusCode === 401) {
+    // Show message or redirect
+     this.getCategoryList();
+    console.warn('Unauthorized:', message);
+  } else {
+    console.warn('Other error:', message);
   }
+
+  localStorage.setItem('isLoggedin', 'false');
+  
+ 
+}
+
 });
 
   }
@@ -906,3 +918,5 @@ closeModal() {
     }, 5000);
   }
 }
+
+

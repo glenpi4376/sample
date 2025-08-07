@@ -6,6 +6,7 @@ import { ToastrService } from '../app/components/toastr/toastr.service';
 import { Config } from '../app/pages/admin/config/config';
 import { environment } from '../environments/environment';
 import { LoaderServiceService } from '../app/components/loader/loader-service.service';
+import { AppComponent } from '../app/app.component';
 
 export class RequestPayLoadFormat{
   api!: string;
@@ -36,7 +37,7 @@ export class CommonServiceLayerService {
     private router: Router,
     // public sharedService: SharedService,
     private toast: ToastrService,
-    private loaderService:LoaderServiceService
+    private loaderService:LoaderServiceService,
   ) {}
 
   // Use BehaviorSubject for state management, initializing with null
@@ -95,7 +96,7 @@ export class CommonServiceLayerService {
       // Add Authorization header if requiresAuth is true
       if (request.requiresAuth !== false) {
         const token = localStorage.getItem('access_token');
-        if (token) {
+        if (token!== null && token !== 'false') {
           if (!request.options) request.options = {};
           request.options = {
             ...request.options,
@@ -133,6 +134,10 @@ export class CommonServiceLayerService {
 
   if (!errObj.statusCode && error.status) {
     errObj.statusCode = error.status;
+      if (error.status==500) {
+    this.loaderService.triggerToast( "Something wend wrong. Please contact the Systen Admin", 'danger');
+return throwError(() => new Error('500 Internal Server Error'));
+  }
   }
 
   console.log('Throwing error observable:', errObj);
@@ -160,4 +165,10 @@ export class CommonServiceLayerService {
       this.router.navigate(['/mobile-signin/signin']);
   
   })}
+  logoutandrefresh(): void {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.reload();
 }
+}
+

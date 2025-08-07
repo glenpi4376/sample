@@ -74,10 +74,18 @@ export class AppComponent {
   // The ScrollService will handle scroll-to-top on navigation automatically
   }
   ngOnInit(): void {
+    this.loaderService.toast$.subscribe(({ message, type }) => {
+      this.showCustomToast(message, type);
+    });
     if (!localStorage.getItem('access_token')) {
       localStorage.setItem('access_token', 'false');
       this.router.navigateByUrl('/home');
     }
+  }
+    showCustomToast1(message: string, type: string) {
+    // Your existing toast logic
+    console.log(`[Toast: ${type}] ${message}`);
+    // or use ToastrService
   }
 
   openSideOverlay(content: string = ''): void {
@@ -230,3 +238,6 @@ showCustomToast(message: string, type: string, textColor: string = '#FBF6F2') {
   //   }, this.animationDuration);
   // }
 }
+
+
+
