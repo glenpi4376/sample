@@ -690,7 +690,7 @@ this.protfolioData.isFavourite= response.isFavourite;
   this.protfolioData.rating3=response.ratingSummary['star_3']
   this.protfolioData.rating4=response.ratingSummary['star_4']
   this.protfolioData.rating5=response.ratingSummary['star_5']
-  this.protfolioData.reviews=response.ratings;
+  this.protfolioData.reviews=response.reviews;
   
   this.calculateRatingPercentages();
   

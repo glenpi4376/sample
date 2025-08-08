@@ -457,19 +457,25 @@ onFormSubmit(): void {
       // Reviews data
       reviews: [
         {
-          rating: parseInt(this.projectForm.controls['reviewRating1'].value),
-          title: this.projectForm.controls['reviewTitle1'].value,
-          description: this.projectForm.controls['reviewDescription1'].value
+         ratingValue:  parseInt(this.projectForm.controls['reviewRating1'].value),
+      userName: this.projectForm.controls['reviewTitle1'].value,
+      title: this.projectForm.controls['reviewTitle1'].value,
+      description:  this.projectForm.controls['reviewDescription1'].value,
+      isPublished: true
         },
         {
-          rating: parseInt(this.projectForm.controls['reviewRating2'].value),
-          title: this.projectForm.controls['reviewTitle2'].value,
-          description: this.projectForm.controls['reviewDescription2'].value
+          ratingValue:  parseInt(this.projectForm.controls['reviewRating2'].value),
+      userName: this.projectForm.controls['reviewTitle2'].value,
+      title: this.projectForm.controls['reviewTitle2'].value,
+      description:  this.projectForm.controls['reviewDescription2'].value,
+      isPublished: true
         },
         {
-          rating: parseInt(this.projectForm.controls['reviewRating3'].value),
+          ratingValue:  parseInt(this.projectForm.controls['reviewRating3'].value),
+          userName: this.projectForm.controls['reviewTitle3'].value,
           title: this.projectForm.controls['reviewTitle3'].value,
-          description: this.projectForm.controls['reviewDescription3'].value
+          description: this.projectForm.controls['reviewDescription3'].value,
+            isPublished: true
         }
       ],
       protfolioInfo: {
@@ -565,8 +571,11 @@ onFormSubmit(): void {
       address1:this.projectForm.controls['address'].value,
       address2:"string",
       address3:"string",
-      address4:"string"
+      address4:"string",
+   
+
     }
+
     //   let data={
     //     stakeHolderTypeId:this.projectForm.controls['stakeholderType'].value,
     //     companyName:this.projectForm.controls['companyName'].value,

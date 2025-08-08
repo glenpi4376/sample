@@ -71,33 +71,74 @@ font-family: "Poppins", sans-serif;
 .fs-16{
 font-size: 16px !important;
 }
+@media (min-width: 1200px) {
+  .swiper {
+    width: 774px;
+    height: 846px;
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .swiper-slide {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .swiper-outer-wrapper {
+    width: 774px !important; /* Match the swiper size */
+    height: 846px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slider-sec {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
 
 .swiper-outer-wrapper{
 width: 100% !important;
 }
 .swiper {
-  width: 100%;
-  height: 100%;
+
+  max-width: 583px;         /* constrain width */
+  max-height: 638px;        /* limit height to screen */
+  margin: 0 auto;
   border-radius: 13px;
   overflow: hidden;
   position: relative;
 }
 
+/* Each slide gets full swiper width */
 .swiper-slide {
+  width: 100% !important;  /* Important for Swiper layout */
+  height: auto;
   text-align: center;
-  font-size: 18px;
-  background: #fff;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: #fff;
 }
 
-.swiper-wrapper img {
+/* Ensure images fit inside their slide */
+.swiper-slide img {
+  height: 50vh;           /* exactly 50% of viewport height */
+  width: auto;            /* maintain aspect ratio */
+  max-width: 100%;        /* prevent overflow horizontally */
+  object-fit: contain;    /* scale image to fit within box */
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
+
+
 .chevron-prev-wrapper{
   position: absolute;
   bottom: 3rem;
@@ -306,6 +347,6 @@ display: none;
 
 @media (min-width:1200px) {
 .swiper-outer-wrapper{
-  width: 60% !important;
+  width: 40% !important;
 }
 }
