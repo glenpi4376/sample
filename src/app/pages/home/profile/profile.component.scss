@@ -5,13 +5,13 @@
   box-sizing: border-box;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .profile-form, form {
     padding: 16px 8px !important;
   }
 }
 // Save button responsive style for small screens
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .profile-edit-submit-btn {
     width: auto !important;
     min-width: 90px;
@@ -24,8 +24,8 @@
     margin-right: auto;
   }
 }
-// Add margin for small screens
-@media (max-width: 600px) {
+//Add margin for small screens
+@media (max-width: 767px) {
   .profile-form,
   form {
     margin-left: 8px !important;
@@ -33,7 +33,7 @@
   }
 }
 // Responsive: Make form controls and their parents full width on small screens
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   form,
   .profile-form,
   .form-group,

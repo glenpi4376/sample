@@ -35,11 +35,12 @@
           <img width="25px" *ngIf="isLoggedIn && protfolioData.isFavourite" src="./assets/images/homepage/Saved.svg"     (click)="$event.stopPropagation();opendeleteFavModal(modalDeletebodyTpl, modalDeletebodyTpl, 'Remove Service Provider?',protfolioData.id)" alt="" class="img-save  hover-pointer ">
 
 
-          <img width="25px" *ngIf="!isLoggedIn " src="./assets/images/homepage/Save.svg"  (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',protfolioData.id,protfolioData.stakeHolderTypeId,protfolioData.isFavourite)" class="img-saved  hover-pointer" alt="">
-
+          <img class="img-save  hover-pointer " src="./assets/images/homepage/Save.svg" alt="" (click)="$event.stopPropagation();openSideOverlay(bodyTplLogin, footerTplLogin,'Login or Sign Up',protfolioData.id,protfolioData.stakeHolderTypeId,protfolioData.isFavourite)" width="25px">
+                               
                                 <p class="fs-24-18 fw-medium text-black mb-3">Save</p>
                             </div>
                             <div class="d-flex gap-2 hover-pointer" (click)="openShareModal(modalbodyTpl, modalbodyTpl, 'Share','')">
+                              
                                 <img class="img-save  hover-pointer " src="./assets/images/homepage/Share.svg" alt="" width="25px">
                                 <p class="fs-24-18 fw-medium text-black mb-3">Share</p>
                             </div>

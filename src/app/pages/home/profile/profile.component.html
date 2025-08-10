@@ -158,8 +158,8 @@
 </div>
 
 <ng-template #bodyTplLogin>
-  <div *ngIf="!showSuccess" class="Enter-OTP-wrapper ">
-           <p class="text-center fs-35-24 fw-semibold my-4 my-xl-5" style="color: rgba(4, 138, 129, 1);">
+  <div *ngIf="isloginValueChanged" class="Enter-OTP-wrapper ">
+           <p class="text-center fs-20-16 fw-semibold my-3 my-xl-3" style="color: rgba(4, 138, 129, 1);">
                Verify your {{ !ismobileLogin ? 'Email Id' : 'Mobile Number' }}</p>
           <h6 class="fw-normal">We have sent an OTP to your {{ !ismobileLogin ? 'Email Id' : 'Mobile Number' }}.Please verify your {{ !ismobileLogin  ? 'Email Id' : 'Mobile Number' }}  by entering OTP below</h6>
 
@@ -182,7 +182,7 @@
             <p *ngIf="!isOtpValid   && isOtpResponse" class="otp-invalid-message fw-semibold text-danger mt-2 ">Wrong OTP, Please try again with correct OTP</p>
             <!-- <p class="Resend-OTP my-4 " (click)="onResendOtp()">Resend OTP </p> -->
             <div class="resend-container">
-            <p (click)="onResendOtp()" class="Resend-OTP my-4" [ngClass]="{'is-disabled': isResendDisabled}">Resend OTP</p>
+            <p (click)="onResendOtp(!ismobileLogin ? 'email' : 'mobile',true)" class="Resend-OTP my-4" [ngClass]="{'is-disabled': isResendDisabled}">Resend OTP</p>
 
           </div>
             <p class="OTP-timer pt-2"></p>
@@ -192,11 +192,44 @@
          
           </div>
         </div>
-  <div *ngIf="showSuccess">Success essage</div>
+         <div *ngIf="isOtherMandatoryFieldEdited" class="Enter-OTP-wrapper-Other ">
+           <p class="text-center fs-20-16 fw-semibold my-3 my-xl-3" style="color: rgba(4, 138, 129, 1);">
+               Verify your {{ !ismobileLogin ? 'Mobile Number' : 'Email Id' }}</p>
+          <h6 class="fw-normal">We have sent an OTP to your {{ !ismobileLogin ? 'Mobile Number' : 'Email Id' }}.Please verify your {{ !ismobileLogin  ? 'Mobile Number' : 'Email Id' }}  by entering OTP below</h6>
+
+          <div>
+           
+            <div class="d-flex number-input-wrapper justify-content-start">
+              <input #otpInputOther class="otp-input-other" type="text" placeholder="-" maxlength="1" 
+                     (input)="onInputChangeOther($event, 0)" (keyup)="onKeyUpOther($event, 0)" (paste)="onPasteOther($event)">
+              
+              <input #otpInputOther class="otp-input-other" type="text" placeholder="-" maxlength="1" 
+                     (input)="onInputChangeOther($event, 1)" (keyup)="onKeyUpOther($event, 1)" (paste)="onPasteOther($event)">
+              
+              <input #otpInputOther class="otp-input-other" type="text" placeholder="-" maxlength="1" 
+                     (input)="onInputChangeOther($event, 2)" (keyup)="onKeyUpOther($event, 2)" (paste)="onPasteOther($event)">
+              
+              <input #otpInputOther class="otp-input-other" type="text" placeholder="-" maxlength="1" 
+                     (input)="onInputChangeOther($event, 3)" (keyup)="onKeyUpOther($event, 3)" (paste)="onPasteOther($event)">
+            </div>
+
+            <p *ngIf="!isOtpValidOther   && isOtpResponseOther" class="otp-invalid-message fw-semibold text-danger mt-2 ">Wrong OTP, Please try again with correct OTP</p>
+            <!-- <p class="Resend-OTP my-4 " (click)="onResendOtp()">Resend OTP </p> -->
+            <div class="resend-container">
+            <p (click)="onResendOtp(!ismobileLogin ? 'mobile' : 'email',false)" class="Resend-OTP my-4" [ngClass]="{'is-disabled': isResendDisabledOther}">Resend OTP</p>
+
+          </div>
+            <p class="OTP-timer pt-2"></p>
+            <div id="some_div"class="timer" [style.visibility]="othertimerMessage ? 'visible' : 'hidden'">{{ othertimerMessage }}</div>
+
+
+         
+          </div>
+        </div>
 </ng-template>
 
 <ng-template #footerTplLogin>
-  <div *ngIf="!showSuccess" class="footer-btn-container d-flex justify-content-center">
+  <div class="footer-btn-container d-flex justify-content-center">
    <div class="btn-form pt-1">
   <div class="input-field pt-3">
     <button 
@@ -204,24 +237,12 @@
       type="submit"
       id="send"
       (click)="onContinueClick()"
-      [disabled]="!isOtpValid">
+      [disabled]="!isOtpValid && !isOtpValidOther">
       Continue
     </button>
   </div>
 </div>
   </div>
-  <div *ngIf="showSuccess">
-       <div class="btn-form pt-1">
-  <div class="input-field pt-3">
-    <button 
-      class="btn btn-secondary form-control form-control-lg "
-      type="submit"
-      id="send"
-      (click)="onCloseOverlay()"
-      [disabled]="false">
-      Continue
-    </button>
-  </div>
-</div>
-  </div>
+
 </ng-template>
+<app-footer ></app-footer>

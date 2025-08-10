@@ -135,7 +135,7 @@ isModalVisible = false;
         loader: true,
   
         payLoad: payLoad,
-  
+  requiresAuth:false,
         hideErrorMessage: false,
         api: ''
       };
@@ -174,7 +174,10 @@ isModalVisible = false;
       
         } 
       })
-    } catch (error) { console.error(error) }
+    } 
+    catch (error) {
+      
+       console.error(error) }
   }
 
   getProjectType() {
@@ -185,6 +188,7 @@ isModalVisible = false;
         method: 'post',
         type: 'API',
         loader: true,
+        requiresAuth:false,
         payLoad: payLoad,
         hideErrorMessage: false
       };
