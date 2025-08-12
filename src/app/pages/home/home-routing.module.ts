@@ -15,7 +15,9 @@ import { ProfileComponent } from './profile/profile.component';
 const routes: Routes = [
   {path: '', component: HomeComponent,
     children: [
-      { path: '', redirectTo: 'all-category', pathMatch: 'full' },
+       {path: '', component: HomeAllCategoryComponent},
+
+      // { path: '', redirectTo: 'all-category', pathMatch: 'full' },
       {path: 'test-home', component: TestHomeComponent},
       {path: 'single-category', component: HomeSingleCategoryComponent},
       {path: 'all-category', component: HomeAllCategoryComponent},
