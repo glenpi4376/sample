@@ -217,12 +217,14 @@ input:focus-visible {
 /* Smooth checkbox transitions */
 .profile-edit-form input[type="checkbox"] {
     transition: opacity 0.3s ease;
-    margin-right: 8px;
+    // margin-right: 8px;
 }
-
+.text-danger{
+  font-size:85%;
+}
 .profile-edit-form input[type="checkbox"]:disabled {
     opacity: 0.6;
-  background-image: url('../../../../assets/images/checkbox-disabled.svg') !important;
+ // background-image: url('../../../../assets/images/checkbox-disabled.svg') !important;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -261,7 +263,7 @@ input[type="checkbox"] {
   min-height: 25px !important;
   border: 1px solid #ccc;
   border-radius: 4px;
-  margin-right: 8px;
+ // margin-right: 8px;
   position: relative;
   cursor: pointer;
   vertical-align: middle;

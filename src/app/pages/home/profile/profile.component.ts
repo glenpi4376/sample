@@ -27,6 +27,11 @@ export class ProfileComponent {
   isloginValueChanged: boolean = false;
   loginEmail:any=''
   loginMobile:any=''
+  loginfullname:any=""
+  loginwhatapp:any=""
+  loginwhatappcode:any=""
+  loginMobilecode:any=""
+  isCheckboxDisabled=false;
     @ViewChildren('otpInput') otpInputs!: QueryList<ElementRef>;
     @ViewChildren('otpInputOther') otpInputsOther!: QueryList<ElementRef>;
     otpContinueBtn!: HTMLButtonElement | null;
@@ -36,6 +41,8 @@ export class ProfileComponent {
     showOtherOtpOption=false
     isOTPSubmitDisabled=true;
     isContinueDisabled=false;
+    sameAsMobile="sameAsMobile"
+    isSameasMobileChecked=false;
     otperrorMsg!: HTMLElement | null;
     timerMessage: string = '';
     otp: string[] = ['', '', '', ''];
@@ -193,14 +200,20 @@ export class ProfileComponent {
       this.http.API_REQUEST(request).subscribe((response: any) => {
         if (response) {
           console.log('API response received in ProfileComponent:', response);
-          
+          this.isCheckboxDisabled=true
           // Bind values
           
           if (response) {
-            
+                 this.loginEmail=response.email;
+          this.loginMobilecode=response.phoneNumberCode;
+          this.loginfullname=response.name;
+          this.loginwhatapp=response.whatsapp;
+          this.loginwhatappcode=response.whatsappcode
+          this.isSameasMobileChecked=response.isSameAsMobile
+        
 if(!this.ismobileLogin){
-          this.loginEmail=response.email;
-          this.isOtherMandatoryFieldVal=response.phoneNumber;
+  
+       this.isOtherMandatoryFieldVal=response.phoneNumber;
             this.profileForm.get('email')?.setValidators([
               Validators.required,
               Validators.email,
@@ -243,6 +256,7 @@ if(!this.ismobileLogin){
     whatsAppNumber: this.profileForm.get('whatsappNumber')?.value,
     email: this.profileForm.get('email')?.value,
     userType: localStorage.getItem('user_type') ,
+    isSameAsMobile:this.isSameasMobileChecked
 
    
    
@@ -309,10 +323,15 @@ whatsappDropdownClick(event: MouseEvent) {
       const control = this.profileForm.get(key);
       if (this.isProfileEditEnabled) {
         control?.enable();
+        this.isCheckboxDisabled=false;
       } else {
         control?.disable();
+        this.isCheckboxDisabled=true
       }
     });
+    if(!this.isProfileEditEnabled){
+      this.getProfileData()
+    }
   }
 
   selectMobileCode(code: string) {
@@ -362,6 +381,7 @@ setMobileNumberValidators(code: string) {
   }
 
   onSaveClick() {
+     this.updateProfileData()
      this.resetOtp()
      
      this.isLoginModeOTPValidated=false
@@ -369,7 +389,8 @@ setMobileNumberValidators(code: string) {
      
     
     console.log(this.profileForm)
-    if (this.profileForm.invalid) {
+      if (true) {
+   // if (this.profileForm.invalid) {
       // Mark all controls as touched to trigger validation messages
       Object.values(this.profileForm.controls).forEach(control => {
         control.markAsTouched();
@@ -385,50 +406,72 @@ setMobileNumberValidators(code: string) {
         this.isLoginModeOTPValidated=false
         this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
 //this.updateProfileData();
- this.resendOtp('mobile',true);
+
+//  this.resendOtp('mobile',true);
 
     }else {
         this.isloginValueChanged=false
         this.isLoginModeOTPValidated=true
-    }   
-     if(this.isOtherMandatoryFieldVal!== this.profileForm.get('email')?.value){
+    }  
+  
+     if((this.isOtherMandatoryFieldVal!== this.profileForm.get('email')?.value)){
           this.isOtherMandatoryFieldEdited = true;
           this.isOtherLoginModeOTPValidated=false
           
        
           this.profileForm.get('email')?.setValidators([Validators.required, Validators.email]);
              this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
-              this.resendOtp('email',false);
+           
 
         }else{
           this.isOtherMandatoryFieldEdited = false;
             this.isOtherLoginModeOTPValidated=true
         }
+         if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
+            this.showOtherOtpOption=true
+         
+          }else{
+              this.showOtherOtpOption=false
+                 if(this.isOtherLoginModeOTPValidated && this.isLoginModeOTPValidated){
+              //  this.updateProfileData()
+                  this.appComponent.closeSideOverlay();
+                 this.appComponent.showCustomToast("Profile updated successfully", 'success');
+
+            }
+          }
+      if(this.isloginValueChanged){
+           this.resendOtp('mobile',true);
+      }
+      if(this.isOtherMandatoryFieldEdited){
+        this.resendOtp('email',false);
+      }
   }else
   {
      if(this.loginEmail!==this.profileForm.get('email')?.value){
      this.isloginValueChanged=true
      this.isLoginModeOTPValidated=false;
-    //   this.updateProfileData();
-      this.profileForm.get('email')?.setValidators([Validators.required]);
+     //  this.updateProfileData();
+    //  this.profileForm.get('email')?.setValidators([Validators.required]);
     console.log('Profile Form Values:', this.profileForm);
-  this.resendOtp('email',true);
+
      
   }else{
     this.isloginValueChanged=false
       this.isLoginModeOTPValidated=true
   }
+  
+  
    if(this.isOtherMandatoryFieldVal!== this.profileForm.get('mobileNumber')?.value){
           this.isOtherMandatoryFieldEdited = true;
           this.isOtherLoginModeOTPValidated=false;
           this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
-         // this.updateProfileData()
-           this.resendOtp('mobile',false);
+          //this.updateProfileData()
+        
         }else {
           this.isOtherMandatoryFieldEdited = false;
           this.isOtherLoginModeOTPValidated=true
         }
-}
+
 
        if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
             this.showOtherOtpOption=true
@@ -436,13 +479,19 @@ setMobileNumberValidators(code: string) {
           }else{
               this.showOtherOtpOption=false
                  if(this.isOtherLoginModeOTPValidated && this.isLoginModeOTPValidated){
-                this.updateProfileData()
+              //  this.updateProfileData()
                   this.appComponent.closeSideOverlay();
                  this.appComponent.showCustomToast("Profile updated successfully", 'success');
 
             }
           }
-    
+             if(this.isloginValueChanged){
+           this.resendOtp('email',true);
+      }
+      if(this.isOtherMandatoryFieldEdited){
+        this.resendOtp('mobile',false);
+      }
+        }
   if(this.isloginValueChanged || this.isOtherMandatoryFieldEdited){
     this.isOTPSubmitDisabled=false;
     this.otp = ['', '', '', ''];
@@ -704,7 +753,25 @@ OnOTPSubmit(){
   //   this.validateOtp();
   //   }
 }
+onCheckboxChange(event:any){
+  console.log(event)
+  const isChecked = event.target.checked;
+  console.log(isChecked);
+  if(isChecked){
+    
+  this.isSameasMobileChecked=true
+    this.profileForm.patchValue({
+whatsappCode:this.profileForm.get('mobileCode')?.value,
+whatsappNumber:this.profileForm.get('mobileNumber')?.value
+    })
+  }else{
+    this.isSameasMobileChecked=false
+  }
+  
+}
 resetOtp(){
+  this.isOtpResponseOther=false;
+   this.isOtpResponse=false;
    this.otp = ['', '', '', ''];
    this.otpOther=['', '', '', ''];
       let inputs1= document.querySelectorAll<HTMLInputElement>('.otp-input');
@@ -746,20 +813,20 @@ resetOtp(){
     if(isloginval){
       if(this.type=="email"){
         payLoad.phoneNumber = "";
-          payLoad.emailId =this.loginEmail;
+          payLoad.email =this.loginEmail;
       }
       else{
          payLoad.phoneNumber = this.loginMobile;
-          payLoad.emailId = "";
+          payLoad.email = "";
       }
     }else{
       if(this.type=="email"){
         payLoad.phoneNumber = "";
-          payLoad.emailId =this.isOtherMandatoryFieldVal? this.isOtherMandatoryFieldVal : this.profileForm.get('email')?.value;
+          payLoad.email =this.isOtherMandatoryFieldVal? this.isOtherMandatoryFieldVal : this.profileForm.get('email')?.value;
       }
       else{
          payLoad.phoneNumber = this.isOtherMandatoryFieldVal? this.isOtherMandatoryFieldVal : this.profileForm.get('mobileNumber')?.value;
-          payLoad.emailId = "";
+          payLoad.email = "";
       }
     }
       payLoad.loginMethod = this.type;
@@ -894,7 +961,7 @@ this.isSubmitted=true;
       };
 
 
-this.isLoginModeOTPValidated=true
+//this.isLoginModeOTPValidated=true
       this.http.API_REQUEST(request).subscribe((response: any) => {
         
         if( response?.status==200){ 
@@ -902,8 +969,73 @@ this.isLoginModeOTPValidated=true
           this.isOtpResponse=true
         this.isOtpValid = true;
           this.otpContinueBtn?.setAttribute("disabled", "true");
+          
+              if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
+            this.showOtherOtpOption=true
+              if(this.ismobileLogin){
+     
+ 
+        this.isloginValueChanged=false
+        this.isLoginModeOTPValidated=true
+      
+     if(this.isOtherMandatoryFieldVal!== this.profileForm.get('email')?.value){
+          this.isOtherMandatoryFieldEdited = true;
+          this.isOtherLoginModeOTPValidated=false
+          
+       
+          this.profileForm.get('email')?.setValidators([Validators.required, Validators.email]);
+             this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
+              this.resendOtp('email',false);
+
+        }else{
+          this.isOtherMandatoryFieldEdited = false;
+            this.isOtherLoginModeOTPValidated=true
+        }
+  }else
+  {
+
+    this.isloginValueChanged=false
+      this.isLoginModeOTPValidated=true
+  
+   if(this.isOtherMandatoryFieldVal!== this.profileForm.get('mobileNumber')?.value){
+          this.isOtherMandatoryFieldEdited = true;
+          this.isOtherLoginModeOTPValidated=false;
+          this.profileForm.get('mobileNumber')?.setValidators([Validators.required]);
+         this.updateProfileData()
+          // this.resendOtp('mobile',false);
+        }else {
+          this.isOtherMandatoryFieldEdited = false;
+          this.isOtherLoginModeOTPValidated=true
+        }
+}
+
+       if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
+            this.showOtherOtpOption=true
+         
+          }else{
+              this.showOtherOtpOption=false
+                 if(this.isOtherLoginModeOTPValidated && this.isLoginModeOTPValidated){
+                this.updateProfileData()
+                  this.appComponent.closeSideOverlay();
+                 this.appComponent.showCustomToast("Profile updated successfully", 'success');
+
+            }
+          }
+         
+          }else{
+              this.showOtherOtpOption=false
+                 if(this.isOtherLoginModeOTPValidated && this.isLoginModeOTPValidated){
+              // this.updateProfileData()
+                  this.appComponent.closeSideOverlay();
+                 this.appComponent.showCustomToast("Profile updated successfully", 'success');
+
+            }
+          }
         }
          else if(response?.status==203){
+          
+          this.isLoginModeOTPValidated=false
+          this.showOtherOtpOption=false
             this.isOtpResponse=true;
       this.isOtpValid = false; 
       const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input');
@@ -911,18 +1043,7 @@ this.isLoginModeOTPValidated=true
       inputs.forEach(input => input.classList.add('border-danger')); 
   
          }
-           if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
-            this.showOtherOtpOption=true
-         
-          }else{
-              this.showOtherOtpOption=false
-                 if(this.isOtherLoginModeOTPValidated && this.isLoginModeOTPValidated){
-               this.updateProfileData()
-                  this.appComponent.closeSideOverlay();
-                 this.appComponent.showCustomToast("Profile updated successfully", 'success');
-
-            }
-          }
+       
       })
      
     } catch(error) {  
@@ -978,17 +1099,7 @@ this.isOtherLoginModeOTPValidated=true
           this.isOtpResponseOther=true
         this.isOtpValidOther = true;
          // this.otpContinueBtn?.setAttribute("disabled", "true");
-        }
-         else if(response?.status==203){
-           this.isOtherLoginModeOTPValidated=false
-            this.isOtpResponseOther=true;
-      this.isOtpValidOther = false; 
-      const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input-other');
-  
-      inputs.forEach(input => input.classList.add('border-danger')); 
-  
-         }
-           if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
+             if(((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (this.isloginValueChanged && this.isLoginModeOTPValidated))|| ((this.isOtherMandatoryFieldEdited && !this.isOtherLoginModeOTPValidated) && (!this.isloginValueChanged))){
             this.showOtherOtpOption=true
          
           }else{
@@ -1000,6 +1111,17 @@ this.isOtherLoginModeOTPValidated=true
 
             }
           }
+        }
+         else if(response?.status==203){
+           this.isOtherLoginModeOTPValidated=false
+            this.isOtpResponseOther=true;
+      this.isOtpValidOther = false; 
+      const inputs = document.querySelectorAll<HTMLInputElement>('.otp-input-other');
+  
+      inputs.forEach(input => input.classList.add('border-danger')); 
+  
+         }
+       
       })
      
      

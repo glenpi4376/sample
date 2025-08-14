@@ -110,7 +110,7 @@
              [style.opacity]="isProfileEditEnabled ? '1' : '0.6'"
              [class.disabled]="!isProfileEditEnabled === true"
              (click)="isProfileEditEnabled && whatsappDropdownClick($event)">
-            {{profileForm.get('whatsappCode')?.value || '+91'}}
+            {{profileForm.get('whatsappCode')?.value }}
             <img src="./assets/images/arrow-down.svg" alt=""
                 style="width:25px;height: 20px;" class="ps-1"
                 role="button" [attr.aria-disabled]="!isProfileEditEnabled">
@@ -136,7 +136,14 @@
               </div>
               <div *ngIf="profileForm.get('whatsappNumber')?.errors?.['pattern']">Whatsapp number must contain only digits.</div>
             </div>
-        
+                <input type="checkbox" 
+                   [checked]="isSameasMobileChecked" 
+                   [id]="sameAsMobile" 
+                   [value]="sameAsMobile" 
+                   (change)="onCheckboxChange($event)"
+                   [disabled]="isCheckboxDisabled" />
+            <label class="fs-16-14" [for]="sameAsMobile"><p style="font-size:80%">Same as Mobile Number</p></label>
+         
         
         
               </div>
@@ -193,10 +200,10 @@
          
           </div>
         </div>
-         <div *ngIf="showOtherOtpOption" class="Enter-OTP-wrapper-Other ">
+        <div *ngIf="showOtherOtpOption" class="Enter-OTP-wrapper-Other ">
            <p class="text-center fs-20-16 fw-semibold my-3 my-xl-3" style="color: rgba(4, 138, 129, 1);">
                Verify your {{ !ismobileLogin ? 'Mobile Number' : 'Email Id' }}</p>
-          <h6 class="fw-normal">We have sent an OTP to your {{ !ismobileLogin ? 'Mobile Number' : 'Email Id' }}.Please verify your {{ !ismobileLogin  ? 'Mobile Number' : 'Email Id' }}-{{ !ismobileLogin  ? profileForm.value.mobileNumber : profileForm.value.email  }}  by entering OTP below</h6>
+          <h6 class="fw-normal">We have sent an OTP to your {{ !ismobileLogin ? 'Mobile Number' : 'Email Id' }}.Please verify your {{ !ismobileLogin  ? 'Mobile Number' : 'Email Id' }}-{{ !ismobileLogin  ? loginMobile : loginEmail  }}  by entering OTP below</h6>
 
           <div>
            
@@ -237,8 +244,7 @@
             class=" bg-darkbrown rounded-5 py-2 px-5 border-0 text-white"
             [disabled]="isOtherLoginModeOTPValidated && isLoginModeOTPValidated"
             [class.opacity-25]="!((isOtherLoginModeOTPValidated) && (isLoginModeOTPValidated))"
-            (click)="onContinueClick()">continue</button>
-{{this.isOtherMandatoryFieldEdited}} && ({{this.isloginValueChanged}} && {{this.isLoginModeOTPValidated}})... {{this.isOtherMandatoryFieldEdited}} && {{!this.isloginValueChanged}}{{showOtherOtpOption}}
+            (click)="onContinueClick()">continue</button> 
             <!-- <button 
       class="btn btn-secondary form-control form-control-lg "
       type="submit"

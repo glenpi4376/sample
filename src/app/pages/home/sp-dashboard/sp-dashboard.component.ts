@@ -51,7 +51,12 @@ interface DataItem {
   col2: string;
   col3: string;
 }
-
+interface RegretReason {
+  id: number;
+  label: string;
+  selected: boolean;
+  value: string;
+}
 @Component({
   selector: 'app-sp-dashboard',
   standalone: true,
@@ -60,9 +65,12 @@ interface DataItem {
   styleUrl: './sp-dashboard.component.scss'
 })
 export class SpDashboardComponent implements OnInit {
+  regretEvent:any;
+  regretReasonSelected=''
+   regretReasonList: RegretReason[] = [];
   uploadingProgress = false;
   dashboardData: DashboardResponse | null = null;
-  spconnectionList: ConnectDetail[] = [];
+  spconnectionList: any[] = [];
   statusCounts: StatusCounts | null = null;
   continuationToken: string | null = null;
   // Pagination properties
@@ -120,20 +128,33 @@ export class SpDashboardComponent implements OnInit {
 
   constructor(private http:CommonServiceLayerService,
       private overlayService: CommonServiceLayerService ,
-       private appComponent: AppComponent
+       private appComponent: AppComponent,
+         private commonService: CommonServiceLayerService ,
   ){}
 
   ngOnInit() {
     this.total = this.listOfData.length;
     this.getStakeHolderConnections();
+    this.getRegretList()
   }
+ openRegretModal(body: TemplateRef<any>,footer: TemplateRef<any>,header:string,event:any,index:any) {
+this.regretEvent=event
+   
+      this.overlayService.setOverlayTemplates({
+      body,
+      footer,
+      header,
+      panelClass: "overlay-content-width-lg"
+    });
 
+      this.appComponent.openModal(this.appComponent.shareModal);
+    }
   getStakeHolderConnections() {
     try {
       let payLoad: any = {};
       payLoad.serviceProviderId =localStorage.getItem('user_id');
       payLoad.pageSize = "2";
-      payLoad.ContinuationToken = null;
+      payLoad.ContinuationToken = this.continuationToken;
       
       const request: RequestPayLoadFormat = {
         loadURL: Config.BASE_POINT_API + 'Stakeholder/Dashboard/' + localStorage.getItem('user_id'),
@@ -146,13 +167,14 @@ export class SpDashboardComponent implements OnInit {
       };
      
       console.log('Request before API_REQUEST:', request);
-      this.http.API_REQUEST(request).subscribe((response: DashboardResponse) => {
+      this.http.API_REQUEST(request).subscribe((response: any) => {
         if(response) {
           console.log('Dashboard Response:', response);
           this.dashboardData = response;
           this.spconnectionList = response.connectDetails || [];
           this.statusCounts = response.statusCounts;
-          this.total = this.spconnectionList.length;
+          this.total = response.connectDetails.length;
+      this.continuationToken = response.continuationToken;
         }
       })
     } catch (error) { 
@@ -202,6 +224,81 @@ export class SpDashboardComponent implements OnInit {
           this.spconnectionList = response.connectDetails || [];
           this.statusCounts = response.statusCounts;
           this.total = this.spconnectionList.length;
+        }
+      })
+    } catch (error) { 
+      console.error(error) 
+    }
+  }
+  getRegretList(){
+      let listData: RegretReason[] = [];
+      this.regretReasonList=listData;
+      this.regretReasonList=[{ id: 1,
+  label: "Project too far",
+  selected: false,
+  value: "Project too far"},
+  { id: 2,
+  label: "Project too far",
+  selected: false,
+  value: "Project too far"},
+  { id: 3,
+  label: "Project too far",
+  selected: false,
+  value: "Project too far"},
+
+      ]
+  }
+  onCheckboxChange(event:any,selectedindex:any){
+    
+    console.log(event)
+    console.log(selectedindex)
+    this.regretReasonList.forEach((item, index) => {
+    item.selected = index === selectedindex;
+  });
+  this.regretReasonSelected=event.label
+  }
+  onRegret(event:any){
+
+this.regretEvent=event;
+  }
+  submitRegretReason(){
+    
+      this.onActionClick('regret',this.regretEvent,this.regretReasonSelected)
+  }
+  closeModal(){}
+  onActionClick(type:any,event:any,remark:any){
+    
+    console.log(event)
+    console.log(type)
+      try {
+      let payLoad: any = {};
+      payLoad.stakeHolderId=localStorage.getItem('user_id');
+  payLoad.id=event.id,
+payLoad.connectId= event.connectId,
+payLoad.connectRequestedUserId=event.requestedUserId,
+ payLoad.remarks=remark,
+payLoad.newConnectionStatus=(type=='accept'?'Accepted':'Regretted')
+
+      
+      const request: RequestPayLoadFormat = {
+        api:'GET_STAKEHOLDER_ACTION',
+        method: 'postFile',
+        type: 'API',
+        loader: true,
+        formData: payLoad,
+        hideErrorMessage: false,
+        requiresAuth: localStorage.getItem("isLoggedin")=="true" // Set to true if authentication is required
+       };
+     
+      console.log('Request before API_REQUEST:', request);
+      this.http.API_REQUEST(request).subscribe((response: any) => {
+        if(response) {
+          console.log('Dashboard Response:', response);
+          this.dashboardData = response;
+          this.spconnectionList = response.connectDetails || [];
+          this.statusCounts = response.statusCounts;
+          this.total = response.connectDetails.length;
+      this.continuationToken = response.continuationToken;
         }
       })
     } catch (error) { 
