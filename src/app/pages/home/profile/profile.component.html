@@ -136,18 +136,21 @@
               </div>
               <div *ngIf="profileForm.get('whatsappNumber')?.errors?.['pattern']">Whatsapp number must contain only digits.</div>
             </div>
-                <input type="checkbox" 
+              
+        
+        
+              </div>
+           
+      </div>
+         <div class="row"> <div class="col"><input type="checkbox" 
                    [checked]="isSameasMobileChecked" 
                    [id]="sameAsMobile" 
                    [value]="sameAsMobile" 
                    (change)="onCheckboxChange($event)"
                    [disabled]="isCheckboxDisabled" />
             <label class="fs-16-14" [for]="sameAsMobile"><p style="font-size:80%">Same as Mobile Number</p></label>
-         
-        
-        
-              </div>
-      </div>
+        </div> 
+          </div>
     </div>
   </div>
     <div class="d-flex justify-content-center my-4">

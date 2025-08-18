@@ -5,6 +5,36 @@
   background-color: #f8f9fa;
   font-family: 'Poppins', sans-serif;
 }
+.new-form input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 25px !important;
+  min-height: 25px !important;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.new-form input[type="checkbox"]:not(:checked) {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-unchecked.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
+
+.new-form input[type="checkbox"]:checked {
+  background-image: url(../../../../assets/images/view-all-contractors/checkbox-checked.svg) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-color: transparent;
+}
 
 // Sidebar
 .sidebar {
@@ -234,6 +264,7 @@
           color: #fff;
           box-shadow: 0 2px 6px rgba(255, 193, 7, 0.3);
         }
+
         
         &.Won {
           background-color: #28a745;
@@ -242,6 +273,16 @@
         }
         
         &.Lost {
+          background-color: #dc3545;
+          color: #fff;
+          box-shadow: 0 2px 6px rgba(220, 53, 69, 0.3);
+        }
+            &.Accepted {
+          background-color: #09a24b;
+          color: #fff;
+          box-shadow: 0 2px 6px rgba(220, 53, 69, 0.3);
+        }
+          &.Regretted {
           background-color: #dc3545;
           color: #fff;
           box-shadow: 0 2px 6px rgba(220, 53, 69, 0.3);

@@ -21,6 +21,11 @@ export class FooterComponent {
       
     //  }
     }
+    onPrivacyPolicyClick(){
+       const urlTree = this.router.createUrlTree(['/privacy_policy']);
+  const url = window.location.origin + this.router.serializeUrl(urlTree);
+  window.open(url, '_blank');
+    }
     gotoMyConn(){
       // if(localStorage.getItem("isLoggedin")=="true")
       // //   {

@@ -41,7 +41,7 @@
     </div>
 
     <!-- Controls Section -->
-    <div class="controls-section">
+    <!-- <div class="controls-section">
       <button class="filter-btn">
         <i class="filter-icon"></i>
         <span>Filters</span>
@@ -49,7 +49,7 @@
       <button class="export-btn">
         <i class="export-icon"></i>
       </button>
-    </div>
+    </div> -->
 
     <!-- Connect Items Section -->
     <div class="connect-items-section">
@@ -112,20 +112,29 @@
 
 
 <ng-template #modalbodyTpl class="modal-body px-0 pt-0">
-  <div class="d-flex flex-row justify-content-around row container-fluid px-4 mx-auto">
+  <div class="d-flex flex-row justify-content-around row container-fluid px-4 mx-auto new-form">
       <p class="fs-24-18 fw-medium">Please select the reason for regret?</p>
    
-        <ul class="list-unstyled d-flex flex-column gap-3">
-       
-          <li *ngFor="let regretReason of regretReasonList;let i=index;">
-            <input type="checkbox" 
-                   [checked]="regretReason.selected" 
-                   [id]="regretReason.value.toLowerCase()" 
-                   [value]="regretReason.value" 
-                   (change)="onCheckboxChange(regretReason, i)" />
-            <label class="fs-16-14" [for]="regretReason.value.toLowerCase()">{{ regretReason.label }}</label>
-          </li>
-        </ul>
+  <ul class="list-unstyled">
+  <li *ngFor="let regretReason of regretReasonList; let i = index" class="pb-2 d-flex align-items-start mb-2">
+    <div class="checkbox-col me-2">
+      <input
+        type="checkbox"
+        [checked]="regretReason.selected"
+        [id]="regretReason.value.toLowerCase()"
+        [value]="regretReason.value"
+        (change)="onCheckboxChange(regretReason, i)"
+      />
+    </div>
+    <div class="label-col">
+      <label class="fs-16-14 mb-0" [for]="regretReason.value.toLowerCase()">
+        {{ regretReason.label }}
+      </label>
+    </div>
+  </li>
+</ul>
+
+
        </div>
   <div class="w-100 d-flex justify-content-center gap-2 gap-md-3">
       <button data-bs-dismiss="modal" aria-label="Close"

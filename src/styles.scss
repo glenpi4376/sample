@@ -251,7 +251,15 @@ body{
     height: 70px;
     width: 250px;
 }
-
+.overlay-content-width-sm{
+  width: 400px !important;
+}
+.overlay-content-width-lg{
+  width: 500px !important;
+}
+.overlay-content-width-lg-800{
+  width: 800px !important;
+}
 /* Mobile Menu */
 // .body-overlay {
 //     position: fixed;

@@ -27,6 +27,22 @@
 .overlay-content-width-lg{
   width: 500px !important;
 }
+.overlay-content-width-lg-800 {
+  width: 800px !important;
+  max-width: 90vw; // for responsiveness (optional)
+}
+
+.modal-container {
+  margin: auto;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+::ng-deep .overlay-content-width-lg-800 .modal-dialog {
+  max-width: 800px !important;
+  width: 90vw; // for responsiveness
+}
+
 .overlay-content {
   position: fixed;
   top: 0;
@@ -97,6 +113,10 @@
     bottom: 0;
     z-index: 2;
   }
+}
+.modal-body {
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 :host {

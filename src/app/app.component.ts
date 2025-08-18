@@ -23,7 +23,7 @@ export class AppComponent {
   overlayContent = '';
   private animationDuration = 300;
   headerTpl: String | null = null;
-  panelClassTpl: String | null = null;
+  panelClassTpl: String | null = '';
   bodyTpl: TemplateRef<any> | null = null;
   footerTpl: TemplateRef<any> | null = null;
   isOverlayOpen = false;
@@ -117,10 +117,18 @@ closeSideOverlay(): void {
 }
 
 openModal(content: any) {
+  if( this.panelClassTpl=="overlay-content-width-lg-800"){
   this.modalRef = this.modalService.open(content, {
     backdrop: 'static',
-    keyboard: false
+    keyboard: false,
+    size: 'lg', centered: true
   });
+}else{
+    this.modalRef = this.modalService.open(content, {
+    backdrop: 'static',
+    keyboard: false,
+  });
+}
   document.body.classList.add('modal-open');
 }
 

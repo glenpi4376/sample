@@ -144,7 +144,7 @@ this.regretEvent=event
       body,
       footer,
       header,
-      panelClass: "overlay-content-width-lg"
+      panelClass: "overlay-content-width-lg-800"
     });
 
       this.appComponent.openModal(this.appComponent.shareModal);
@@ -233,18 +233,31 @@ this.regretEvent=event
   getRegretList(){
       let listData: RegretReason[] = [];
       this.regretReasonList=listData;
-      this.regretReasonList=[{ id: 1,
-  label: "Project too far",
+      this.regretReasonList=[
+   //     { id: 1,
+  // label: "Project ",
+  // selected: false,
+  // value: "Project too far"},
+  // { id: 2,
+  // label: "Project too far",
+  // selected: false,
+  // value: "Project too far"},
+  // { id: 3,
+  // label: "Project too far",
+  // selected: false,
+  // value: "Project too far"},
+{ id: 1,
+  value: "reason1",
   selected: false,
-  value: "Project too far"},
+  label: "Thank you for reaching out and connecting with us. At the moment, we are at full capacity and unfortunately unable to take up new projects. We truly appreciate your interest and hope to have the opportunity to collaborate in the future."},
   { id: 2,
-  label: "Project too far",
+  value: "reason2",
   selected: false,
-  value: "Project too far"},
+  label: "Thank you for reaching out and connecting with us. We regret to inform you that your project location falls outside our current service area, and therefore we will not be able to take up the project at this time. We truly appreciate your interest and hope to expand our services to your region in the future."},
   { id: 3,
-  label: "Project too far",
+  value: "reason3",
   selected: false,
-  value: "Project too far"},
+  label: "Thank you for reaching out and connecting with us. We regret to inform you that the tentative budget mentioned falls below our minimum project value range, and therefore we will not be able to take up your project at this stage. We truly appreciate your interest and would be happy to reconnect in the future should your requirements align with our services."},
 
       ]
   }
